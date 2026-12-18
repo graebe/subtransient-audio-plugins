@@ -70,7 +70,7 @@ const PRODUCTS = {
   },
   spectrogram: {
     juce: { cmake: 'plugins/spectrogram/CMakeLists.txt', bundle: 'NISpectrogram' },
-    crates: ['spectro-core', 'spectro-recv', 'spectro-capi'].map(
+    crates: ['spectro-recv', 'spectro-capi'].map(
       (c) => `engines/spectro/crates/${c}/Cargo.toml`),
   },
   'listen-in': {
@@ -90,7 +90,7 @@ const PRODUCTS = {
   },
   'loudness-meter': {
     juce: { cmake: 'plugins/loudness-meter/CMakeLists.txt', bundle: 'NILoudnessMeter' },
-    crates: ['lm-core', 'lm-capi'].map(
+    crates: ['lm-capi'].map(
       (c) => `engines/loudness-meter/crates/${c}/Cargo.toml`),
   },
   /* The directory is `modules/bit-crusher`, the module ID `ni-bit-crusher`. */
@@ -128,6 +128,16 @@ const PRODUCTS = {
   'music-core': {
     crates: ['engines/shared/crates/music-core/Cargo.toml'],
   },
+  /* BS.1770 / R128 measurement and the STFT spectrogram analyzer, shared and
+   * versioned like music-core: each moved out of a product engine (NI
+   * Loudness Meter's, NI Spectrogram's) when a second product needed it, so
+   * its version is its own now, not the product's. */
+  'ni-loudness': {
+    crates: ['engines/shared/crates/ni-loudness/Cargo.toml'],
+  },
+  'ni-spectro': {
+    crates: ['engines/shared/crates/ni-spectro/Cargo.toml'],
+  },
   /* The directory is `modules/side-chain` and the module ID inside it is
    * `ni-side-chain`: charlesvestal/schwung-ducker already owns `ducker` on the
    * device. The path is what this test needs; the ID is module.json's business. */
@@ -136,6 +146,14 @@ const PRODUCTS = {
     module: 'modules/side-chain/module.json',
     crates: ['sc-core', 'sc-capi', 'sc-move'].map(
       (c) => `engines/side-chain/crates/${c}/Cargo.toml`),
+  },
+  /* A standalone application (apps/, docs/adr/0009), not a plugin: its build
+   * reads its version from versions.json as a plugin's does
+   * (ni_juce_version), so what is checked is that it asks for its own. */
+  'sound-analysis': {
+    app: { cmake: 'apps/sound-analysis/CMakeLists.txt', name: 'NI Sound Analysis' },
+    crates: ['sa-core', 'sa-capi', 'sa-cli'].map(
+      (c) => `engines/sound-analysis/crates/${c}/Cargo.toml`),
   },
 };
 
@@ -274,8 +292,8 @@ for (const [product, where] of Object.entries(PRODUCTS)) {
   const want = VERSIONS[product];
 
   test(`${product}: it is either a bundle or a crate, and says which`, () => {
-    assert.ok(where.juce || where.crates,
-      `${product} names neither a plugin build nor any crates, so ` +
+    assert.ok(where.juce || where.app || where.crates,
+      `${product} names neither a plugin build, an application nor any crates, so ` +
       `nothing about its version is actually checked`);
   });
 
@@ -310,6 +328,19 @@ for (const [product, where] of Object.entries(PRODUCTS)) {
       const info = readFileSync(join(res, 'Resources', 'moduleinfo.json'), 'utf8');
       assert.match(info, new RegExp(`"Version":\\s*"${spellings(want).numeric.replaceAll('.', '\\.')}"`),
         'moduleinfo.json Version');
+    });
+  }
+
+  if (where.app) {
+    test(`${product}: its application build asks for its own version`, () => {
+      const cmake = read(where.app.cmake);
+      const call = /ni_juce_version\(\s*(\S+)/.exec(cmake)?.[1];
+      assert.equal(call, product,
+        `${where.app.cmake}: ni_juce_version's first argument is the versions.json key`);
+      assert.match(cmake, /\bVERSION\s+\$\{version_numbers\}/, `${where.app.cmake}: VERSION`);
+      assert.match(cmake, /\bBUILD_VERSION\s+\$\{version_build\}/, `${where.app.cmake}: BUILD_VERSION`);
+      assert.equal(/\bPRODUCT_NAME\s+"([^"]*)"/.exec(cmake)?.[1], where.app.name, `${where.app.cmake}: PRODUCT_NAME`);
+      assert.match(where.app.name, /^NI /, `${where.app.name}: an application is "NI <Name>"`);
     });
   }
 

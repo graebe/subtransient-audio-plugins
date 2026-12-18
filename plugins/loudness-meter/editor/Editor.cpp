@@ -47,7 +47,7 @@ int indexOf (float normalised, int count)
     return count > 1 ? juce::jlimit (0, count - 1, (int) std::lround (normalised * (float) (count - 1))) : 0;
 }
 
-/* The Span choices in seconds; 0 is everything (lm-core's params::SPANS). */
+/* The Span choices in seconds; 0 is everything (lm-capi's params::SPANS). */
 constexpr int spans[] = { 10, 30, 60, 300, 900, 3600, 0 };
 } // namespace
 
@@ -192,7 +192,7 @@ void Editor::tick()
     const auto& t = target();
     const auto range = ruler::of (choiceOf (Param::scale), t.loudness);
 
-    Graph::State g;
+    ni::ui::LoudnessHistory::State g;
     g.hops = &model.history();
     g.epoch = shown.epoch;
     g.range = range;
@@ -208,7 +208,7 @@ void Editor::tick()
     g.relative = choiceOf (Param::unit) == 1;
     plot.setState (g);
 
-    Bars::State b;
+    ni::ui::LoudnessBars::State b;
     b.range = range;
     b.target = t.loudness;
     b.tolerance = t.tolerance;

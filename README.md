@@ -26,6 +26,7 @@ GPL-3.0-or-later.
 | [NI Tilt](plugins/tilt/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
 | [NI All Pass](plugins/all-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
 | [NI Loudness Meter](plugins/loudness-meter/README.md) | VST3 | `engines/loudness-meter` |
+| [NI Sound Analysis](apps/sound-analysis/README.md) | a macOS app | `engines/sound-analysis` |
 
 ## How it is put together
 
@@ -155,7 +156,7 @@ Most of them are not smoke tests, and the repository leans on them hard:
 | `sf_processor`, `sf_rt`, `sf_host_<product>` | the nine single filters on the real engine: each product's parameters its table, each heard doing what it is named for, the bypass, the state and the v1 fixtures exact, the window with only the product's controls; no allocation on the audio path; each built VST3 as a DAW hosts it |
 | `sc_processor`, `sc_host` | NI Side-Chain on the real engine: the sets earlier builds saved reopened and saved back byte for byte, a note ducking from its own sample, CC 120 and CC 123 opening a held duck, a key ducking the track, the shape drawn against the duck played — in the processor, and in the built VST3 as a DAW hosts it, the engine's golden render bit for bit |
 | `bc_processor`, `bc_host` | NI Bit-Crusher on the real engine: the parameters declared from the engine's table, a saved set reopened with every value exactly, a reactivation letting go of what was held, the window at its size — in the processor, and in the built VST3 as a DAW hosts it, the patch typed in and the engine's golden render bit for bit |
-| `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing |
+| `ni_shared`, `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing — the analyzer's (ni-spectro) in `ni_shared`, the receiver's and the C ABI's in `spectro_core` |
 | `sg_processor`, `sg_host` | NI Spectrogram on the real analyzer: the sets earlier builds saved reopened and saved back byte for byte, a tone drawn at its frequency straight into the editor's buffers, a Listen-In's bus from another process listed by its name and drawn, the audio through bit for bit — in the processor, and in the built VST3 as a DAW hosts it |
 | `abus_ipc` | a bus written in one process and read in another. **The only test that would fail over a process-local ring, which is the whole reason the transport is shared memory.** `abus_ipc_rosetta` and `abus_ipc_rosetta_reader` do it between the x86_64 and arm64 slices, as Live under Rosetta and a native host would |
 | `abus_core` | the ring's wrap and overrun, the claim protocol, and a writer running flat out against a slow reader with every delivered block checked for continuity — a spliced buffer looks exactly like audio |
@@ -239,6 +240,7 @@ Each product's manual lives with it, and this site renders those same files:
 | [NI Tilt](plugins/tilt/README.md) | one tilt filter, NI Filter Designer's own — [in Live](plugins/tilt/docs/live.md), [on the Move](plugins/tilt/docs/schwung.md) |
 | [NI All Pass](plugins/all-pass/README.md) | one all-pass filter, NI Filter Designer's own — [in Live](plugins/all-pass/docs/live.md), [on the Move](plugins/all-pass/docs/schwung.md) |
 | [NI Loudness Meter](plugins/loudness-meter/README.md) | LUFS, loudness range and true peak against eighteen delivery targets — [in Live](plugins/loudness-meter/docs/live.md) |
+| [NI Sound Analysis](apps/sound-analysis/README.md) | a standalone app that listens to NI Listen-In buses: spectrograms of every track, compare and clash, the full loudness meter, and the problems it finds — [with Live](apps/sound-analysis/docs/live.md), [the problems](apps/sound-analysis/docs/problems.md) |
 
 What changed in each release, per product, is in [CHANGELOG.md](CHANGELOG.md).
 

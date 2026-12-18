@@ -399,16 +399,18 @@ add_subdirectory(single-filter)
 
 # ---------------------------------------------------------------- Spectrogram
 
-# THE ANALYZER'S OWN TESTS, which are cargo's: the FFT against a naive DFT, the
-# band mapping, and a counting global allocator proving the audio path allocates
-# nothing. Run from here rather than left to be remembered.
+# THE RECEIVER'S AND THE C ABI'S OWN TESTS, which are cargo's: several sources
+# into one picture, the worker, and a counting global allocator proving the
+# audio path allocates nothing. Run from here rather than left to be
+# remembered. The analyzer's own (the FFT against a naive DFT, the band
+# mapping) are ni_shared's: it is engines/shared/crates/ni-spectro.
 #
 # RUST_ENV and RUST_CARGO come from cmake/RustToolchain.cmake, which found the
 # toolchain the hard way (rustup's shims are often not on PATH).
 # -p, not --manifest-path: there is ONE workspace and it is at the repository
 # root, so the crates are selected by name rather than by pointing cargo at a
 # per-engine Cargo.toml that no longer exists.
-ni_cargo_test(spectro_core spectro-core spectro-recv spectro-capi)
+ni_cargo_test(spectro_core spectro-recv spectro-capi)
 
 # The same claims through the C ABI the plugin links, because a hand-written
 # header can drift from its implementation without either side failing to
@@ -468,8 +470,10 @@ ni_cargo_test(shell_core shell-core shell-capi)
 # THE SHARED CRATES' OWN TESTS. Every product's goldens cover them through the
 # products; these pin each piece on its own -- the analyzer with its editor's
 # half (the spectrum), which the workspace's features switch on (the shells'
-# capi crates ask for it).
-ni_cargo_test(ni_shared ni-dsp ni-schwung ni-params ni-filter ni-filter-node ni-analyzer)
+# capi crates ask for it); the loudness measurement with EBU Tech 3341's and
+# 3342's conformance cases; the spectrogram analyzer's FFT against a naive DFT.
+ni_cargo_test(ni_shared ni-dsp ni-schwung ni-params ni-filter ni-filter-node ni-analyzer
+              ni-loudness ni-spectro)
 
 # THE SCHWUNG HOST'S TABLES, FROM ITS OWN HEADERS. ni-schwung mirrors
 # host_api_v1_t and audio_fx_api_v2_t in Rust; abi/layout.def writes their
@@ -525,12 +529,12 @@ ni_cargo_test(cd_core_rs cd-core cd-capi)
 
 # ------------------------------------------------------------ NI Loudness Meter
 
-# THE ENGINE'S OWN CLAIMS, which are cargo's: the K-weighting against the
-# Recommendation's coefficients and at every rate, the true peak between the
-# samples, the gates, EBU Tech 3341's and 3342's conformance cases
-# synthesised from their definitions, and a counting allocator over everything
-# the audio thread calls. The C ABI from C, against the header cbindgen
-# writes (lm-capi/build.rs) and the real archive.
+# THE ENGINE'S OWN CLAIMS, which are cargo's: the parameter table, the
+# readings and the history through the shell, and a counting allocator over
+# everything the audio thread calls. The measurement's own (the K-weighting,
+# the true peak, the gates, EBU Tech 3341's and 3342's conformance cases) are
+# ni_shared's: it is engines/shared/crates/ni-loudness. The C ABI from C,
+# against the header cbindgen writes (lm-capi/build.rs) and the real archive.
 add_executable(lm_core_tests ${CMAKE_SOURCE_DIR}/engines/loudness-meter/tests/test_core.c)
 target_link_libraries(lm_core_tests PRIVATE lm_engine)
 if (NOT WIN32)
@@ -538,7 +542,33 @@ if (NOT WIN32)
 endif()
 add_test(NAME lm_core COMMAND lm_core_tests)
 
-ni_cargo_test(lm_core_rs lm-core lm-capi)
+ni_cargo_test(lm_core_rs lm-capi)
+
+# ------------------------------------------------------------ NI Sound Analysis
+
+# THE ENGINE'S OWN CLAIMS, which are cargo's: every detector against
+# synthetic signals with known answers, the event lifecycle, the engine end to
+# end over real buses in-process (a sender that quits and returns, a new
+# sample rate, lost frames), the C ABI with its worker thread, and the
+# worker's steady state under the allocation guard; and ni-sound-analysis,
+# the command line and MCP server (sa-cli), its built binary run end to end
+# over real buses -- analyse, watch --ndjson, and the MCP protocol spoken over
+# its stdin and stdout. The C ABI from C, against
+# the header cbindgen writes (sa-capi/build.rs) and the real archive.
+add_executable(sa_core_tests ${CMAKE_SOURCE_DIR}/engines/sound-analysis/tests/test_core.c)
+target_link_libraries(sa_core_tests PRIVATE sa_engine)
+if (NOT WIN32)
+    target_link_libraries(sa_core_tests PRIVATE m)
+endif()
+add_test(NAME sa_core COMMAND sa_core_tests)
+
+ni_cargo_test(sa_core_rs sa-core sa-capi sa-cli)
+
+# Both claim buses: each on a namespace of its own (see EACH CARGO SUITE ON
+# BUSES OF ITS OWN, below).
+foreach(t sa_core sa_core_rs)
+    set_property(TEST ${t} APPEND PROPERTY ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}/${t}")
+endforeach()
 
 # The handoff's seam, holding a real bus writer the way NI Listen-In does.
 # The shell_handoff_* symbols ride in libbus_capi.a, so that is what it links.
@@ -889,6 +919,15 @@ endif()
 # this list is exhaustive: every test here in a tier and a product, every
 # program in the product whose tests run it. tests/ui, tests/cpp and
 # tests/<product> place their own.
+# NI SOUND ANALYSIS, the application (apps/sound-analysis): the built app
+# over the real engine, its window hidden, pumped for a second -- it scans,
+# draws and exits 0 -- and the same over its demo model. In a bus namespace
+# of this build's own, so it never reads a Live session's buses.
+add_test(NAME sound_analysis_smoke COMMAND NISoundAnalysis --smoke)
+add_test(NAME sound_analysis_smoke_demo COMMAND NISoundAnalysis --smoke --demo)
+set_tests_properties(sound_analysis_smoke sound_analysis_smoke_demo PROPERTIES
+    ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}/sound_analysis_smoke")
+
 ni_test_tiers(
     PRODUCT shared
         PROGRAMS juce_host nist_fixtures ni_alloc_guard abus_roundtrip abus_ipc abus_tap
@@ -952,6 +991,9 @@ ni_test_tiers(
         PROGRAMS vz_core_tests vz_render_ab
         QUICK vz_core_rs vz_core_time_only vz_move_rs vz_core
         FULL vz_render_ab:render
+    PRODUCT sound-analysis
+        PROGRAMS NISoundAnalysis sa_core_tests
+        QUICK sa_core_rs sa_core sound_analysis_smoke sound_analysis_smoke_demo
     PRODUCT filter-designer
         PROGRAMS fd_core_tests fd_render_ab
         QUICK fd_core_rs fd_move_rs fd_core
