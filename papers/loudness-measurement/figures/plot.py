@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Torben Gräber
-"""Turn data.csv (written by the ni-loudness `paper_figures` example) into the
+"""Turn data.csv (written by the st-loudness `paper_figures` example) into the
 paper's SVG figures and results.md. Standard library only.
 
     . scripts/rust-env.sh
-    cargo run -p ni-loudness --release --example paper_figures \\
+    cargo run -p st-loudness --release --example paper_figures \\
         > papers/loudness-measurement/figures/data.csv
     python3 papers/loudness-measurement/figures/plot.py
 """
@@ -307,7 +307,7 @@ def table(header, rows):
 
 
 def results(d):
-    md = ["<!-- Written by figures/plot.py from data.csv (`cargo run -p ni-loudness --release "
+    md = ["<!-- Written by figures/plot.py from data.csv (`cargo run -p st-loudness --release "
           "--example paper_figures`). Do not edit. -->", ""]
 
     def sec(title, note, header, rows):

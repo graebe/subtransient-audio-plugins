@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's session and its chunk. See State.h.
+ * Subtransient Spectrogram's session and its chunk. See State.h.
  */
 #include "State.h"
 
 #include "Wire.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <functional>
 
@@ -33,7 +33,7 @@ std::string commaList (const std::vector<T>& values)
     {
         if (i > 0)
             out += ',';
-        ni::wire::append_int (out, (long long) values[i]);
+        st::wire::append_int (out, (long long) values[i]);
     }
     return out;
 }
@@ -48,9 +48,9 @@ bool same (float a, float b)
 std::string pair (float a, float b)
 {
     std::string out;
-    ni::wire::append_fixed (out, a, 2);
+    st::wire::append_fixed (out, a, 2);
     out += ':';
-    ni::wire::append_fixed (out, b, 2);
+    st::wire::append_fixed (out, b, 2);
     return out;
 }
 } // namespace
@@ -62,23 +62,23 @@ bool Fields::operator== (const Fields& o) const
         && same (rangeLo, o.rangeLo) && same (rangeHi, o.rangeHi) && grid == o.grid;
 }
 
-const ni::nist::Layout& layout()
+const st::nist::Layout& layout()
 {
     /* The selection, then the clash, the view, the comparison, the zoom and
      * the grid, each added after the one before it. */
-    static const ni::nist::Layout l { nullptr, 0, {}, 1, 6 };
+    static const st::nist::Layout l { nullptr, 0, {}, 1, 6 };
     return l;
 }
 
 std::vector<std::string> strings (const Fields& f)
 {
     std::string compare;
-    ni::wire::append_int (compare, f.cmpA);
+    st::wire::append_int (compare, f.cmpA);
     compare += ':';
-    ni::wire::append_int (compare, f.cmpB);
+    st::wire::append_int (compare, f.cmpB);
     compare += f.clashOn ? ":1" : ":0";
     std::string grid;
-    ni::wire::append_int (grid, f.grid);
+    st::wire::append_int (grid, f.grid);
     return { commaList (f.sources), pair (f.clashFloorDb, f.clashBalanceDb), commaList (f.view), compare,
              pair (f.rangeLo, f.rangeHi), grid };
 }
@@ -138,15 +138,15 @@ bool apply (const std::vector<std::string>& s, Fields& f)
 
 std::vector<std::uint8_t> write (const Fields& f, bool bypass)
 {
-    ni::nist::State s;
+    st::nist::State s;
     s.strings = strings (f);
     s.bypass = bypass;
-    return ni::nist::write (layout(), s);
+    return st::nist::write (layout(), s);
 }
 
 std::optional<Loaded> read (const void* data, std::size_t size, const Fields& current)
 {
-    const auto state = ni::nist::read (layout(), data, size);
+    const auto state = st::nist::read (layout(), data, size);
     if (! state)
         return std::nullopt;
     Loaded out { current, state->bypass };

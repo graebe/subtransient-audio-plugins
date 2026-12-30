@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's window. Editor.h has its layout and its rules.
+ * Subtransient Filter Designer's window. Editor.h has its layout and its rules.
  */
 #include "Editor.h"
 
@@ -15,7 +15,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::fd
+namespace st::fd
 {
 
 namespace
@@ -38,13 +38,13 @@ constexpr std::array<int, 4> selectWidths { 120, 150, 114, 100 };
 
 /* The content: lets its controls' light reach past it. */
 class Editor::View final : public juce::Component,
-                           public ni::ui::Luminous
+                           public st::ui::Luminous
 {
 public:
-    View() { setTitle ("NI Filter Designer"); }
+    View() { setTitle ("Subtransient Filter Designer"); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* A select's label over it, in the label style: ink-muted, ink-dim while
@@ -77,14 +77,14 @@ private:
 
 /* ------------------------------------------------------------- editor -- */
 
-Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
+Editor::Editor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       view (std::make_unique<View>()),
       response (std::make_unique<ResponseWell> (m)),
       nodes (std::make_unique<NodeRow> (m)),
-      inspectorPanel (std::make_unique<ni::ui::Panel> ("Node 1")),
-      outPanel (std::make_unique<ni::ui::Panel> ("Output"))
+      inspectorPanel (std::make_unique<st::ui::Panel> ("Node 1")),
+      outPanel (std::make_unique<st::ui::Panel> ("Output"))
 {
     view->addAndMakeVisible (*response);
     view->addAndMakeVisible (*nodes);
@@ -95,9 +95,9 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
 
     const auto knob = [this] (int index, const char* label, const juce::String& line, const juce::String& value)
     {
-        auto k = std::make_unique<ni::ui::ParamKnob> (model.parameter (index), label);
+        auto k = std::make_unique<st::ui::ParamKnob> (model.parameter (index), label);
         k->setBipolar (model.bipolar (index));
-        ni::ui::setInfo (*k, line);
+        st::ui::setInfo (*k, line);
         k->setReadoutInfo (value);
         return k;
     };
@@ -105,14 +105,14 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     outKnobs.push_back (knob (param::scale, "Scale", info::scale, info::plainValue));
     for (auto& k : outKnobs)
         outPanel->addAndMakeVisible (*k);
-    adaptive = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::adaptiveQ), "Adaptive");
-    ni::ui::setInfo (*adaptive, info::adaptive);
+    adaptive = std::make_unique<st::ui::ParamToggle> (model.parameter (param::adaptiveQ), "Adaptive");
+    st::ui::setInfo (*adaptive, info::adaptive);
     outPanel->addAndMakeVisible (*adaptive);
-    matched = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::matchedCuts), "Matched");
-    ni::ui::setInfo (*matched, info::matched);
+    matched = std::make_unique<st::ui::ParamToggle> (model.parameter (param::matchedCuts), "Matched");
+    st::ui::setInfo (*matched, info::matched);
     outPanel->addAndMakeVisible (*matched);
-    bypassSwitch = std::make_unique<ni::ui::ParamToggle> (model.bypassParameter(), "Bypass");
-    ni::ui::setInfo (*bypassSwitch, info::bypass);
+    bypassSwitch = std::make_unique<st::ui::ParamToggle> (model.bypassParameter(), "Bypass");
+    st::ui::setInfo (*bypassSwitch, info::bypass);
     outPanel->addAndMakeVisible (*bypassSwitch);
 
     /* THE WINDOW. */
@@ -153,7 +153,7 @@ void Editor::select (int s)
     refreshInspector();
 }
 
-ni::ui::ParamKnob* Editor::knobFor (int index)
+st::ui::ParamKnob* Editor::knobFor (int index)
 {
     for (auto& k : knobs)
         if (k->binding().parameter().getParameterIndex() == index)
@@ -164,7 +164,7 @@ ni::ui::ParamKnob* Editor::knobFor (int index)
     return nullptr;
 }
 
-ni::ui::ParamSelect* Editor::selectFor (int index)
+st::ui::ParamSelect* Editor::selectFor (int index)
 {
     for (auto& s : selects)
         if (s->binding().parameter().getParameterIndex() == index)
@@ -172,7 +172,7 @@ ni::ui::ParamSelect* Editor::selectFor (int index)
     return nullptr;
 }
 
-ni::ui::ParamToggle* Editor::toggleFor (int index)
+st::ui::ParamToggle* Editor::toggleFor (int index)
 {
     for (auto& t : toggles)
         if (t->binding().parameter().getParameterIndex() == index)
@@ -197,21 +197,21 @@ void Editor::rebuildInspector()
 
     const auto addKnob = [this] (int index, const char* label, const juce::String& line, const juce::String& value, bool choice = false)
     {
-        std::unique_ptr<ni::ui::ParamKnob> k;
+        std::unique_ptr<st::ui::ParamKnob> k;
         if (choice)
-            k = std::make_unique<ni::ui::ParamChoiceKnob> (model.parameter (index), label);
+            k = std::make_unique<st::ui::ParamChoiceKnob> (model.parameter (index), label);
         else
-            k = std::make_unique<ni::ui::ParamKnob> (model.parameter (index), label);
+            k = std::make_unique<st::ui::ParamKnob> (model.parameter (index), label);
         k->setBipolar (model.bipolar (index));
-        ni::ui::setInfo (*k, line);
+        st::ui::setInfo (*k, line);
         k->setReadoutInfo (value);
         inspectorPanel->addAndMakeVisible (*k);
         knobs.push_back (std::move (k));
     };
     const auto addToggle = [this] (int index, const char* label, const juce::String& line)
     {
-        auto t = std::make_unique<ni::ui::ParamToggle> (model.parameter (index), label);
-        ni::ui::setInfo (*t, line);
+        auto t = std::make_unique<st::ui::ParamToggle> (model.parameter (index), label);
+        st::ui::setInfo (*t, line);
         inspectorPanel->addAndMakeVisible (*t);
         toggles.push_back (std::move (t));
     };
@@ -237,7 +237,7 @@ void Editor::rebuildInspector()
     {
         int field;
         const char* label;
-        ni::ui::InfoText line;
+        st::ui::InfoText line;
     } choices[] = {
         { param::type, "Type", info::type },
         { param::family, "Family", info::family },
@@ -246,8 +246,8 @@ void Editor::rebuildInspector()
     };
     for (const auto& ch : choices)
     {
-        auto sel = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::node (s, ch.field)));
-        ni::ui::setInfo (*sel, ch.line);
+        auto sel = std::make_unique<st::ui::ParamSelect> (model.parameter (param::node (s, ch.field)));
+        st::ui::setInfo (*sel, ch.line);
         inspectorPanel->addAndMakeVisible (*sel);
         selects.push_back (std::move (sel));
         auto cap = std::make_unique<Caption> (ch.label);
@@ -259,7 +259,7 @@ void Editor::rebuildInspector()
      * high-pass's or low-pass's is even. So the field shows what is heard. */
     auto& family = *selects[1];
     auto& order = *selects[2];
-    const auto pick = [] (ni::ui::ParamSelect& sel, int index)
+    const auto pick = [] (st::ui::ParamSelect& sel, int index)
     {
         const int last = sel.getOptions().size() - 1;
         sel.binding().commit (last > 0 ? (float) index / (float) last : 0.0f);
@@ -322,7 +322,7 @@ void Editor::refreshInspector()
     const bool pass = t == type::highPass || t == type::lowPass;
     if (auto* k = knobFor (param::node (s, param::q)))
     {
-        ni::ui::setInfo (*k, pass ? info::passQ : info::q);
+        st::ui::setInfo (*k, pass ? info::passQ : info::q);
         k->setEnabled ((used & uses::q) != 0);
     }
     if (auto* k = knobFor (param::node (s, param::freq)))
@@ -350,15 +350,15 @@ void Editor::layout()
     {
         const int index = t->binding().parameter().getParameterIndex();
         if (index == param::isoOn || (selection < ResponseWell::isolator && index == param::node (selection, param::on)))
-            t->setBounds (area.getRight() - t->idealWidth(), area.getY() - ni::ui::Panel::titleGap - ni::ui::Panel::titleLine - 6,
+            t->setBounds (area.getRight() - t->idealWidth(), area.getY() - st::ui::Panel::titleGap - st::ui::Panel::titleLine - 6,
                           t->idealWidth(), rowH);
     }
     if (selection == ResponseWell::isolator)
     {
         const int cell = (area.getWidth() - 5 * knobGap) / 6;
         for (size_t i = 0; i < knobs.size(); ++i)
-            knobs[i]->setBounds (area.getX() + (int) i * (cell + knobGap), area.getY(), cell, ni::ui::Knob::cardHeight);
-        const int y = area.getY() + ni::ui::Knob::cardHeight + rowGap;
+            knobs[i]->setBounds (area.getX() + (int) i * (cell + knobGap), area.getY(), cell, st::ui::Knob::cardHeight);
+        const int y = area.getY() + st::ui::Knob::cardHeight + rowGap;
         for (size_t i = 0; i < 3; ++i)
         {
             const int w = toggles[i]->idealWidth();
@@ -378,14 +378,14 @@ void Editor::layout()
         const int y = area.getY() + labelH + labelGap + rowH + rowGap;
         const int cell = (area.getWidth() - 4 * knobGap) / 5;
         for (size_t i = 0; i < knobs.size(); ++i)
-            knobs[i]->setBounds (area.getX() + (int) i * (cell + knobGap), y, cell, ni::ui::Knob::cardHeight);
+            knobs[i]->setBounds (area.getX() + (int) i * (cell + knobGap), y, cell, st::ui::Knob::cardHeight);
     }
 
     const auto out = outPanel->contentBounds();
     const int cell = (out.getWidth() - 2 * knobGap) / 3;
     for (size_t i = 0; i < outKnobs.size(); ++i)
-        outKnobs[i]->setBounds (out.getX() + (int) i * (cell + knobGap), out.getY(), cell, ni::ui::Knob::cardHeight);
-    const int switches = out.getY() + ni::ui::Knob::cardHeight + rowGap;
+        outKnobs[i]->setBounds (out.getX() + (int) i * (cell + knobGap), out.getY(), cell, st::ui::Knob::cardHeight);
+    const int switches = out.getY() + st::ui::Knob::cardHeight + rowGap;
     adaptive->setBounds (out.getX(), switches, adaptive->idealWidth(), rowH);
     bypassSwitch->setBounds (out.getRight() - bypassSwitch->idealWidth(), switches, bypassSwitch->idealWidth(), rowH);
     /* Under Adaptive: the other switch of how the filters are designed. */
@@ -405,4 +405,4 @@ void Editor::resized()
     layout();
 }
 
-} // namespace ni::fd
+} // namespace st::fd

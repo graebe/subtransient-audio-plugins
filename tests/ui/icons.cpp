@@ -34,7 +34,7 @@ TEST_CASE ("icons: the set is the design's fifteen, in its order")
     /* And the mirror has no glyph the kit does not know: a sixteenth would be
      * a new release of the system, to be added here on purpose. */
     juce::StringArray onDisk;
-    for (const auto& f : juce::File (NI_ROOT).getChildFile ("design/scheme/project/assets/Icons")
+    for (const auto& f : juce::File (ST_ROOT).getChildFile ("design/scheme/project/assets/Icons")
                              .findChildFiles (juce::File::findFiles, false, "*.svg"))
         onDisk.add (f.getFileNameWithoutExtension());
     onDisk.sort (false);

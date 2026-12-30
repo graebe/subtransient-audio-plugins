@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Sound Analysis's window, built from the kit: 1280 x 800 to start, and
+ * Subtransient Sound Analysis's window, built from the kit: 1280 x 800 to start, and
  * any size from 1100 x 720 up.
  *
  *   top        Target, Ceiling, Reset, Pause and Grid / Stack; the session
@@ -41,11 +41,11 @@
 
 #include <array>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class MainView final : public juce::Component,
-                       public ni::ui::InfoHost
+                       public st::ui::InfoHost
 {
 public:
     static constexpr int startWidth = 1280;
@@ -69,7 +69,7 @@ public:
     /* Scan the buses now. */
     void scan();
 
-    ni::ui::InfoState& infoState() override { return info; }
+    st::ui::InfoState& infoState() override { return info; }
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -80,15 +80,15 @@ public:
     TileArea& tiles() noexcept { return tileArea; }
     LoudnessPanel& loudness() noexcept { return panel; }
     ProblemTimeline& timeline() noexcept { return problems; }
-    ni::ui::Select& targetSelect() noexcept { return targetBox; }
-    ni::ui::Select& ceilingSelect() noexcept { return ceilingBox; }
-    ni::ui::Select& compareASelect() noexcept { return compareA; }
-    ni::ui::Select& compareBSelect() noexcept { return compareB; }
-    ni::ui::Toggle& clashToggle() noexcept { return clashShown; }
-    ni::ui::Button& resetButton() noexcept { return resetBtn; }
-    ni::ui::Button& pauseButton() noexcept { return pauseBtn; }
-    ni::ui::Button& gridButton() noexcept { return layouts[0]; }
-    ni::ui::Button& stackButton() noexcept { return layouts[1]; }
+    st::ui::Select& targetSelect() noexcept { return targetBox; }
+    st::ui::Select& ceilingSelect() noexcept { return ceilingBox; }
+    st::ui::Select& compareASelect() noexcept { return compareA; }
+    st::ui::Select& compareBSelect() noexcept { return compareB; }
+    st::ui::Toggle& clashToggle() noexcept { return clashShown; }
+    st::ui::Button& resetButton() noexcept { return resetBtn; }
+    st::ui::Button& pauseButton() noexcept { return pauseBtn; }
+    st::ui::Button& gridButton() noexcept { return layouts[0]; }
+    st::ui::Button& stackButton() noexcept { return layouts[1]; }
     bool isPaused() const noexcept { return paused; }
     /* Frames run so far: what the smoke test asks of a live window. */
     int frames() const noexcept { return frameCount; }
@@ -110,24 +110,24 @@ private:
     Model& model;
     Session state;
 
-    ni::ui::InfoState info;
-    ni::ui::InfoTracker tracker { *this, info };
-    ni::ui::FrameClock clock { *this };
-    ni::ui::FrameClock::Subscription frame;
+    st::ui::InfoState info;
+    st::ui::InfoTracker tracker { *this, info };
+    st::ui::FrameClock clock { *this };
+    st::ui::FrameClock::Subscription frame;
     double lastFrame = -1.0e9, lastScan = -1.0e9;
 
-    ni::ui::Select targetBox, ceilingBox;
-    ni::ui::Button resetBtn, pauseBtn;
-    std::array<ni::ui::Button, 2> layouts;
-    ni::ui::ButtonGroup layoutGroup;
+    st::ui::Select targetBox, ceilingBox;
+    st::ui::Button resetBtn, pauseBtn;
+    std::array<st::ui::Button, 2> layouts;
+    st::ui::ButtonGroup layoutGroup;
 
     SourceList sourceList;
     TileArea tileArea;
-    ni::ui::Select compareA, compareB;
-    ni::ui::Toggle clashShown { "Clash over A" };
+    st::ui::Select compareA, compareB;
+    st::ui::Toggle clashShown { "Clash over A" };
     LoudnessPanel panel;
     ProblemTimeline problems;
-    ni::ui::Hint bar;
+    st::ui::Hint bar;
 
     bool paused = false;
     int frameCount = 0;
@@ -138,4 +138,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (MainView)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

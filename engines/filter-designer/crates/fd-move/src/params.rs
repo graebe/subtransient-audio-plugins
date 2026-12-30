@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`chain_params` -- how Schwung's knob grid draws NI Filter Designer.
+`chain_params` -- how Schwung's knob grid draws Subtransient Filter Designer.
 
 THE STRIPPED-DOWN MODULE: the isolator a DJ reaches for, and two cuts to
 frame it. Two pages of eight knobs, the plugin's keys, so a value means the
@@ -27,7 +27,7 @@ parse_value`), and the module reads the value back in the same words
 own labels.
 
 WRITTEN BY build.rs FROM THE ENGINE'S TABLE (fd_core::Param::info, through
-ni_params::chain), so every range, default, label and unit is the engine's
+st_params::chain), so every range, default, label and unit is the engine's
 unless build.rs says otherwise, where it shows: the grid's names, the two Q
 ranges narrowed, the frequency steps (steps.rs), and the defaults the module
 sets the engine to (setup.rs). THE TESTS BELOW still hold the result to the

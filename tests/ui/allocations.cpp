@@ -36,7 +36,7 @@ void* operator new[] (std::size_t size) { return allocate (size); }
 void operator delete (void* p) noexcept { std::free (p); }
 void operator delete[] (void* p) noexcept { std::free (p); }
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 long long allocations() noexcept
@@ -44,4 +44,4 @@ long long allocations() noexcept
     return count;
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

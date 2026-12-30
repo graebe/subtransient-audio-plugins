@@ -1,21 +1,21 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Torben Gräber
 #
-# NI Spectrogram, on the JUCE shell (cmake/NiJucePlugin.cmake).
+# Subtransient Spectrogram, on the JUCE shell (cmake/StJucePlugin.cmake).
 #
-# NISpectrogram.vst3 is the iPlug2 bundle's name, so installing this build
+# SubtransientSpectrogram.vst3 is the iPlug2 bundle's name, so installing this build
 # replaces that one rather than standing beside it with the same class; the
 # class is the iPlug2 one (IPLUG2_CLASS), and its one parameter, the host's
 # Bypass, keeps an index for an ID (LEGACY_PARAM_IDS) as every product's do.
 # The analyzer is spectro_engine, which carries the Listen-In transport and
 # the shell's handoff in its one archive. The editor is editor/, on the native
 # kit.
-ni_add_juce_plugin(spectrogram
-    TARGET NISpectrogram
-    NAME "NI Spectrogram"
+st_add_juce_plugin(spectrogram
+    TARGET SubtransientSpectrogram
+    NAME "Subtransient Spectrogram"
     CODE SpGr
     CATEGORIES Fx Analyzer
-    IPLUG2_CLASS
+    IPLUG2_CLASS NISpectrogram
     LEGACY_PARAM_IDS
     EDITOR
     ENGINE spectro_engine
@@ -24,5 +24,5 @@ ni_add_juce_plugin(spectrogram
         EngineModel.cpp EngineModel.h
         State.cpp State.h
         Wire.cpp Wire.h
-        ${CMAKE_SOURCE_DIR}/plugins/_shared/ni/Wire.cpp)
-target_include_directories(NISpectrogram PRIVATE ${CMAKE_SOURCE_DIR}/plugins/_shared)
+        ${CMAKE_SOURCE_DIR}/plugins/_shared/st/Wire.cpp)
+target_include_directories(SubtransientSpectrogram PRIVATE ${CMAKE_SOURCE_DIR}/plugins/_shared)

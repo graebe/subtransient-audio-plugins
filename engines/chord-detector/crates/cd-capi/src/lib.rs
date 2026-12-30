@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `cd_*` C ABI: NI Chord-Detector's engine as its JUCE shell holds it.
+The `cd_*` C ABI: Subtransient Chord-Detector's engine as its JUCE shell holds it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
 and hand the call to `cd-core`. What a chord is called is decided there.
@@ -41,7 +41,7 @@ use std::sync::Mutex;
 use cd_core::text::{write_chord, write_degree, write_description, write_name, write_notes};
 use cd_core::{Detector, Names, NoteEvent, Param, Transport, PARAM_COUNT};
 use music_core::{Key, Mode, Note, Pitch, Spelling};
-use ni_dsp::ffi::{cstr, drop_box, usable_rate};
+use st_dsp::ffi::{cstr, drop_box, usable_rate};
 use shell_core::{capi, Bridge, Model};
 
 #[cfg(test)]
@@ -563,10 +563,10 @@ pub unsafe extern "C" fn cd_core_end_block(core: *mut CdCore, frames: u32) {
 
 /* ------------------------------------------------------ the parameter table */
 
-pub use ni_params::{NiParamInfo, NiParamKind};
+pub use st_params::{StParamInfo, StParamKind};
 
 /// Parameter `index`'s kind: always a choice.
-fn kind(index: i32) -> Option<ni_params::Kind> {
+fn kind(index: i32) -> Option<st_params::Kind> {
     Param::from_i32(index).map(|p| p.info().kind)
 }
 
@@ -582,8 +582,8 @@ pub extern "C" fn cd_param_count() -> i32 {
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn cd_param_info(index: i32, out: *mut NiParamInfo) -> bool {
-    ni_params::c_info(kind(index), out)
+pub unsafe extern "C" fn cd_param_info(index: i32, out: *mut StParamInfo) -> bool {
+    st_params::c_info(kind(index), out)
 }
 
 /// Parameter `index`'s stable key, as a saved state names it, into `out`.
@@ -594,7 +594,7 @@ pub unsafe extern "C" fn cd_param_info(index: i32, out: *mut NiParamInfo) -> boo
 /// `out` is null or has room for `cap` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn cd_param_key(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
 }
 
 /// Parameter `index`'s display name, as `cd_param_key`.
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn cd_param_key(index: i32, out: *mut c_char, cap: c_int) 
 /// As `cd_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn cd_param_name(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
 }
 
 /// The label of option `option` of parameter `index`, as `cd_param_key`.
@@ -612,7 +612,7 @@ pub unsafe extern "C" fn cd_param_name(index: i32, out: *mut c_char, cap: c_int)
 /// As `cd_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn cd_param_label(index: i32, option: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
+    st_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
 }
 
 /// `value` of parameter `index` as every shell prints it: its label, as
@@ -622,7 +622,7 @@ pub unsafe extern "C" fn cd_param_label(index: i32, option: i32, out: *mut c_cha
 /// As `cd_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn cd_param_text(index: i32, value: f64, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(kind(index).and_then(|k| k.choice_text(value)), out, cap)
+    st_params::c_text(kind(index).and_then(|k| k.choice_text(value)), out, cap)
 }
 
 /// What a user typed, read as parameter `index`'s value into `out`: the

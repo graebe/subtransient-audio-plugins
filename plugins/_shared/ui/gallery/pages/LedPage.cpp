@@ -15,9 +15,9 @@
 namespace
 {
 
-using ni::ui::Led;
+using st::ui::Led;
 
-struct LedPage final : public ni::ui::gallery::DisplayPage
+struct LedPage final : public st::ui::gallery::DisplayPage
 {
     static constexpr int column = 120, row = 28;
 
@@ -53,4 +53,4 @@ struct LedPage final : public ni::ui::gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "LED", [] { return std::make_unique<LedPage>(); });
+ST_GALLERY_PAGE ("Display", "LED", [] { return std::make_unique<LedPage>(); });

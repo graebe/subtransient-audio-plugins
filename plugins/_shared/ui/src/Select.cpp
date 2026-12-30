@@ -15,7 +15,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -614,4 +614,4 @@ std::unique_ptr<juce::AccessibilityHandler> Select::createAccessibilityHandler()
     return std::make_unique<SelectAccessibility> (*this);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

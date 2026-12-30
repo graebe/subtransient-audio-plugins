@@ -21,10 +21,10 @@
 
 #include <doctest.h>
 
-using ni::ui::Knob;
-using ni::ui::gallery::Pointer;
-using ni::ui::test::FakeParameters;
-using ni::ui::test::settle;
+using st::ui::Knob;
+using st::ui::gallery::Pointer;
+using st::ui::test::FakeParameters;
+using st::ui::test::settle;
 
 namespace
 {
@@ -125,7 +125,7 @@ TEST_CASE ("knob: every key is one edit -- arrows, Shift, Page to the detents, H
     Recorded r;
     r.knob.setDetents ({ 0.25, 0.75 });
     auto& dial = r.knob.dial();
-    using ni::ui::gallery::key;
+    using st::ui::gallery::key;
 
     CHECK (key (dial, juce::KeyPress::upKey));
     CHECK (key (dial, juce::KeyPress::rightKey, juce::ModifierKeys::shiftModifier));
@@ -149,7 +149,7 @@ TEST_CASE ("knob: Enter types into the readout, and what is typed goes to the ow
 {
     Recorded r;
     r.knob.setValueText ("12.5 ms");
-    ni::ui::gallery::key (r.knob.dial(), juce::KeyPress::returnKey);
+    st::ui::gallery::key (r.knob.dial(), juce::KeyPress::returnKey);
     REQUIRE (r.knob.readout().isBeingEdited());
 
     auto* field = r.knob.readout().getCurrentTextEditor();
@@ -169,7 +169,7 @@ TEST_CASE ("knob: disabled, it neither drags nor takes keys")
     p.down (r.knob.dial(), r.centre());
     p.drag (r.centre().translated (0.0f, -20.0f));
     p.up();
-    CHECK_FALSE (ni::ui::gallery::key (r.knob.dial(), juce::KeyPress::upKey));
+    CHECK_FALSE (st::ui::gallery::key (r.knob.dial(), juce::KeyPress::upKey));
     CHECK (r.said() == "");
 }
 
@@ -203,7 +203,7 @@ TEST_CASE ("param knob: a drag is one gesture in the host, a click none, a doubl
 {
     FakeParameters params;
     auto& amount = addPercent (params, "amount", 100.0f);
-    ni::ui::ParamKnob knob (amount, "Amount");
+    st::ui::ParamKnob knob (amount, "Amount");
     knob.setBounds (0, 0, 96, Knob::cardHeight);
     CHECK (knob.getValueText() == "100.00 %");
     CHECK (knob.getValue() == doctest::Approx (1.0f));
@@ -227,7 +227,7 @@ TEST_CASE ("param knob: typed text is the plugin's to read; a text source overri
 {
     FakeParameters params;
     auto& attack = addPercent (params, "attack", 10.0f);
-    ni::ui::ParamKnob knob (attack, "Attack");
+    st::ui::ParamKnob knob (attack, "Attack");
 
     knob.onText ("25");
     CHECK (params.log() == "begin 0, value 0 0.250, end 0");
@@ -257,7 +257,7 @@ TEST_CASE ("param knob: a change from the host moves it")
 {
     FakeParameters params;
     auto& amount = addPercent (params, "amount", 100.0f);
-    ni::ui::ParamKnob knob (amount, "Amount");
+    st::ui::ParamKnob knob (amount, "Amount");
     amount.setValueNotifyingHost (0.25f);
     CHECK (knob.getValue() == doctest::Approx (0.25f));
     CHECK (knob.getValueText() == "25.00 %");
@@ -267,7 +267,7 @@ TEST_CASE ("param select: the parameter's choices, a choice committed, the host'
 {
     FakeParameters params;
     auto& curve = params.addChoice ("curve", "Env Curve", { "Linear", "Exponential", "S-Curve" }, 0);
-    ni::ui::ParamSelect select (curve);
+    st::ui::ParamSelect select (curve);
     CHECK (select.getOptions() == juce::StringArray { "Linear", "Exponential", "S-Curve" });
     CHECK (select.getIndex() == 0);
 
@@ -283,7 +283,7 @@ TEST_CASE ("param toggle: a parameter of two is a switch, on at the second")
 {
     FakeParameters params;
     auto& dir = params.addChoice ("fadeDir", "Fade Dir", { "In", "Out" }, 0);
-    ni::ui::ParamToggle out (dir, "Out");
+    st::ui::ParamToggle out (dir, "Out");
     out.setBounds (0, 0, out.idealWidth(), 28);
     CHECK_FALSE (out.isOn());
 
@@ -296,11 +296,11 @@ TEST_CASE ("param toggle: a parameter of two is a switch, on at the second")
     CHECK_FALSE (out.isOn());
 }
 
-NI_SNAPSHOT_TEST ("knob: every state of the card")
+ST_SNAPSHOT_TEST ("knob: every state of the card")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-knob")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-knob");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-knob");
 }

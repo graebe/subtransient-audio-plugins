@@ -49,7 +49,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* "Every control declares what it does in one line of at most 72 characters." */
@@ -77,7 +77,7 @@ void infoStringIsLongerThan72Characters();
  * A line written in the source, checked against the limit where it is
  * written:
  *
- *   inline constexpr ni::ui::InfoText rate { "Rate — the length of one step, synced to the song tempo." };
+ *   inline constexpr st::ui::InfoText rate { "Rate — the length of one step, synced to the song tempo." };
  *
  * A constexpr one over 72 characters does not compile. Built at run time --
  * from a non-constant -- it asserts instead. Sources are UTF-8 (the dash
@@ -246,4 +246,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (InfoTracker)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

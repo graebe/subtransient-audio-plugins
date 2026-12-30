@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 ParamChoiceKnob::ParamChoiceKnob (juce::RangedAudioParameter& p, const juce::String& label)
@@ -43,4 +43,4 @@ float ParamChoiceKnob::stepFrom (float from, float to, int options)
     return (float) index / (float) last;
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -130,10 +130,10 @@ instead of losing it towards silence.
 
 The module comes with its own editor page, which looks and works like the
 plugin's editor in Live. It runs in the browser on a laptop or phone on the
-same network as the Move, and it changes the NI Trance Gate that is running on
+same network as the Move, and it changes the Subtransient Trance Gate that is running on
 the Move.
 
-1. Put NI Trance Gate on a track's audio effect slot.
+1. Put Subtransient Trance Gate on a track's audio effect slot.
 2. Open **http://move.local:7700/remote-ui** and choose that track's tab
    (**Slot 1** to **Slot 4**).
 3. The editor appears in the module's section, in place of the generic
@@ -175,7 +175,7 @@ Open the Web Manager on your Move — `http://move.local:7700` — go to
 **Modules**, and install from the GitHub URL:
 
 ```
-graebe/neon-ingvy-audio-plugins
+graebe/subtransient-audio-plugins
 ```
 
 It installs to `/data/UserData/schwung/modules/audio_fx/trance-gate/` on the

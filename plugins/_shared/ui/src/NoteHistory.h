@@ -28,7 +28,7 @@
 #include <limits>
 #include <utility>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class NoteHistory
@@ -100,4 +100,4 @@ private:
     std::deque<Mark> names;
 };
 
-} // namespace ni::ui
+} // namespace st::ui

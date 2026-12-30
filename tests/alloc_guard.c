@@ -21,7 +21,7 @@
  * runs the tests.
  *
  * ONE THREAD, NOT THE PROCESS. Only the thread that called
- * ni_alloc_watch_begin is counted, so a framework thread posting a timer
+ * st_alloc_watch_begin is counted, so a framework thread posting a timer
  * message meanwhile cannot fail the check. Nothing here allocates or locks:
  * an atomic thread handle and an atomic count.
  */
@@ -33,13 +33,13 @@
 static _Atomic(pthread_t) gWatched;
 static atomic_long gCount;
 
-void ni_alloc_watch_begin(void)
+void st_alloc_watch_begin(void)
 {
   atomic_store(&gCount, 0);
   atomic_store(&gWatched, pthread_self());
 }
 
-long ni_alloc_watch_end(void)
+long st_alloc_watch_end(void)
 {
   atomic_store(&gWatched, (pthread_t) 0);
   return atomic_load(&gCount);

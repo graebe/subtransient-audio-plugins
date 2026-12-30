@@ -1,5 +1,5 @@
 ---
-title: NI Listen-In
+title: Subtransient Listen-In
 tagline: A tap on any track — passes audio through, publishes it on a numbered bus.
 order: 3
 hosts: [live]
@@ -8,13 +8,13 @@ engine: engines/audio-bus
 crates: [bus-core, bus-capi]
 tests: [abus_core, abus_roundtrip, abus_ipc, li_processor, li_host]
 notOnMove: >-
-  Live-only (owner, 2026-10-16): NI Listen-In is pure Live functionality, a
+  Live-only (owner, 2026-10-16): Subtransient Listen-In is pure Live functionality, a
   transport between two plugins in one host, and the Move runs one module at a
   time with no second plugin to read the bus.
   So there is no `bus-move` crate and `cmake/Schwung.cmake` looks for none.
 ---
 
-# NI Listen-In
+# Subtransient Listen-In
 
 Drop it on a track, or into an instrument rack's chain. Audio passes through
 **bit for bit** and a copy is published on one of **sixteen numbered buses**,
@@ -31,19 +31,19 @@ would need two Spectrograms on two tracks, each drawing its own picture, and
 your eyes doing the overlay. What you want is both spectra in **one** picture,
 and that needs one analyzer able to read audio from somewhere it is not.
 
-This is that somewhere. An NI Listen-In on the bass and another on the pad, and a
+This is that somewhere. An Subtransient Listen-In on the bass and another on the pad, and a
 receiver can draw both.
 
 ## Two controls
 
 **Bus** picks one of **sixteen numbered slots**, 1 to 16. It is a host
 parameter — automatable, saved with the set, and restored when you reopen it.
-**Name** is what a reader such as NI Spectrogram lists the bus as: up to 31
+**Name** is what a reader such as Subtransient Spectrogram lists the bus as: up to 31
 bytes, saved with the set too, though not as a parameter — a name is not a
 number. Sixteen buses, because a number you can hold in your head beats a
 picker you have to read.
 
-**A slot belongs to one NI Listen-In at a time.** The first to take a number
+**A slot belongs to one Subtransient Listen-In at a time.** The first to take a number
 holds it; a second one set to the same number says `slot taken` and publishes
 nothing, rather than both writing into one bus. That holds across tracks, sets
 and processes alike. The second one does not take over by itself when the
@@ -51,7 +51,7 @@ first goes away: give it another number, or move its Bus off the number and
 back once the slot is free.
 
 **After a restart the buses come back by themselves.** Reopen the set and each
-NI Listen-In claims its saved number again, with its saved name, and a
+Subtransient Listen-In claims its saved number again, with its saved name, and a
 Spectrogram that was reading it finds it again within about a second. Even
 after a crash, a slot held by a Live that is no longer running is reclaimed.
 
@@ -105,7 +105,7 @@ Live loads VST3 plugins in process, which is what it was built for.
 
 ## The plugin around the bus
 
-NI Listen-In is a VST3 on the house JUCE shell (`cmake/NiJucePlugin.cmake`),
+Subtransient Listen-In is a VST3 on the house JUCE shell (`cmake/StJucePlugin.cmake`),
 with a native editor (`editor/`), for macOS (Linux and Windows follow). It took over
 from the earlier builds without breaking a set: the same bundle name and VST3
 class, Bus at the same parameter ID, and the same saved state, byte for byte.

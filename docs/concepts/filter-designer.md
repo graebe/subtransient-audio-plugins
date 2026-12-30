@@ -1,6 +1,6 @@
-# NI Filter Designer: concept
+# Subtransient Filter Designer: concept
 
-Status: built, 2026-10-12, on `feature/filter-designer` (M1-M5): ni-filter,
+Status: built, 2026-10-12, on `feature/filter-designer` (M1-M5): st-filter,
 fd-core, fd-capi, fd-move, the VST3 and its editor, the Move module and the
 manuals. What changed from the concept while building is noted where it
 happened. The window is drawn on the
@@ -38,10 +38,10 @@ The chain runs in slot order. Order only matters audibly when L/R and M/S
 nodes are mixed, which do not commute. M = (L+R)/2 and S = (L−R)/2, so the
 round trip is exact.
 
-## The DSP (a shared crate, `ni-filter`)
+## The DSP (a shared crate, `st-filter`)
 
 The filter design lives in a new product-free crate,
-`engines/shared/crates/ni-filter`, so Bit-Crusher's private filters can later
+`engines/shared/crates/st-filter`, so Bit-Crusher's private filters can later
 move onto it. Everything inside runs in f64. Only the audio I/O and the
 editor's curves are f32.
 
@@ -89,7 +89,7 @@ scaling. High-pass and low-pass use `Ω_c = tan(π·fc/fs)`. Band-Pass and Notch
 section on its own would bend Butterworth and equiripple shapes above about
 fs/8 and move the Chebyshev II and Elliptic zeros. With Matched Cuts on, a
 high-pass or low-pass is instead matched section by section to its analog
-prototype (`ni_filter::family_matched`, ADR 0005's amendment); band-pass and
+prototype (`st_filter::family_matched`, ADR 0005's amendment); band-pass and
 notch stay on this path.
 
 **Freq is the −3 dB point in every family.** The exception is Linkwitz-Riley,
@@ -154,7 +154,7 @@ nothing in the window moves when the type changes.
 - **Two tiers of recomputation.** The prototype (Family, Order, Ripple, Stopband) is recomputed only when one of those changes, at most every 64 samples while Ripple or Stopband glide, and at most four prototypes per control tick across the nodes. The mapping (Freq, Q, Gain, Scale, sample rate) is recomputed on a 16-sample control grid counted from a global sample counter, so the output is identical for every block size. Coefficients are interpolated linearly inside the sub-block, sample by sample (g, k, the mix and the gain, the loop solved again), so a sweep puts no lines at multiples of fs/16; the isolator's crossovers move the same way. The SVF needs only g > 0 and k > 0 to stay stable under that.
 - **Designs that weigh are budgeted too.** High in the band a shelf's or a matched cut's section is chosen from several realisations (matched with either sign at Nyquist, or bilinear), each held to the analog curve on a grid: at most four such designs per tick. A node that waits is served first on the next tick, and its move is spread over the sub-blocks it waited, so a throttled glide is still interpolated sample by sample.
 - **Realisation switches morph.** Where a glide carries a section from one realisation to another the curve steps (the design takes the best at each setting, and two tie there): the step is then moved over 20 ms instead of one sub-block, so it does not click.
-- **Smoothing** reuses `ni_dsp::smooth` at control rate (`coef(fs/16)`, the house 5 ms): Freq glides in log₂, Q in log, Gain in dB.
+- **Smoothing** reuses `st_dsp::smooth` at control rate (`coef(fs/16)`, the house 5 ms): Freq glides in log₂, Q in log, Gain in dB.
 - **Family and Matched Cuts morph.** The playing cascade runs in second-order form (a first-order section is a second-order one with a cancelled pole), and a change of how a node does what it does moves it over 20 ms from the old design to the new, section by section, its state carried: no two filters out of phase are summed.
 - **Type, Order, Channel and bypass crossfade.** Each slot holds two preallocated instances. A change designs the second one and runs it on the input unheard until it has settled (its 40 dB decay, at most 500 ms), then crossfades over 20 ms, with cos² and sin² weights: a narrow, low design comes in at its level, not from silence. A change that arrives during a fade waits for its end. A bypassed or empty node does not run, and its state is zero.
 - **Safety:**
@@ -201,7 +201,7 @@ automation point, so every type and family goes in now.
 **An empty instance is bit-exact:** every type is Empty, the isolator is off,
 and Output 0 dB multiplies by exactly 1.0. A test holds it to that.
 
-The host's bypass goes through `ni::Processor`, as in every product.
+The host's bypass goes through `st::Processor`, as in every product.
 
 ## The window (888 × 708, Ultraviolet)
 
@@ -273,7 +273,7 @@ shell-core's bridge, as Vocalize publishes its envelopes
   - The total, `total_db[512]`, in the lane the editor asks for (as built: exact, from the chain's 2×2 transfer on the stereo pair in slot order -- what the lane's own input becomes, the other half silent; a Stereo selection's lane is the mid).
   - The three isolator bands.
   - Each curve is evaluated from the exact digital sections.
-- **Analyzer bands:** `pre_db[256]` and `post_db[256]`, through realfft, of the lane drawn (as built: 512 bands each; the engine's rings keep that lane's signal). The band mapping moves from spectro-core into ni-dsp, because products may not depend on each other.
+- **Analyzer bands:** `pre_db[256]` and `post_db[256]`, through realfft, of the lane drawn (as built: 512 bands each; the engine's rings keep that lane's signal). The band mapping moves from spectro-core into st-dsp, because products may not depend on each other.
 - **Serials:** one per node, so the editor rebuilds a path only when its node changed.
 - **Size and cadence:** about 45 KB per frame, at shell-core's 100 Hz.
 - **Budget:**
@@ -297,7 +297,7 @@ the state is zero.
 
 | level | what |
 |---|---|
-| ni-filter, analytic | Butterworth, Chebyshev I/II against their closed forms at 400 points, orders 1–8, relative error 1e-9; Elliptic passband ripple and stopband floor to 1e-6 dB; Bessel poles as roots of the reverse Bessel polynomial; LR low + high = 1 |
+| st-filter, analytic | Butterworth, Chebyshev I/II against their closed forms at 400 points, orders 1–8, relative error 1e-9; Elliptic passband ripple and stopband floor to 1e-6 dB; Bessel poles as roots of the reverse Bessel polynomial; LR low + high = 1 |
 | digital = analog | Hd(e^jω) = Ha(j·tan(ω/2)·scale) within 1e-9 (the single-prewarp test); −3 dB at Freq for every family and order at 20 Hz, 1 kHz, 10 kHz and 0.45·fs, at 44.1–192 kHz |
 | drawn = rendered | an impulse through the SVF cascade, 65536-point FFT, against the published curve, under 1e-6 dB |
 | stability | proptest across type, family, order, Freq, Q, Ripple and Stopband extremes and sample rates: every g and k finite and positive, the output bounded; a 10 ms sweep of 20 Hz → 20 kHz at Q 40 |
@@ -318,15 +318,15 @@ Each one starts on its own go-ahead.
 | | delivers |
 |---|---|
 | M0 | this concept, ADR 0005, the canvas board |
-| M1 | `ni-filter`: designs, sections, response evaluation, the analytic and stability tests |
+| M1 | `st-filter`: designs, sections, response evaluation, the analytic and stability tests |
 | M2 | `fd-core` and `fd-capi`: the chain, isolator, parameters, smoothing, crossfades, the picture |
-| M3 | `plugins/filter-designer` (`NIFilterDesigner`, "NI Filter Designer", code `FlDs`, `Fx EQ`), the kit's ResponseWell and NodeCell, Ultraviolet promotion |
+| M3 | `plugins/filter-designer` (`SubtransientFilterDesigner`, "Subtransient Filter Designer", code `FlDs`, `Fx EQ`), the kit's ResponseWell and NodeCell, Ultraviolet promotion |
 | M4 | `fd-move` and `modules/filter-designer` |
 | M5 | the tutorial docs (`plugins/filter-designer/docs/live.md`, `plugins/filter-designer/docs/schwung.md`), README, CHANGELOG, the site |
 
 M1 to M3 also touch the repository-wide lists a product joins:
 
-- `NI_PRODUCTS` and `ni_add_rust_engine` in the root `CMakeLists.txt`
+- `ST_PRODUCTS` and `st_add_rust_engine` in the root `CMakeLists.txt`
 - `tests/CMakeLists.txt`
 - `versions.json` and `tests/versions.test.mjs`
 - the release workflows' tag lists

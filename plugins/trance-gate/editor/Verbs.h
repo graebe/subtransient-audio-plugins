@@ -26,8 +26,8 @@
  *              replaces the current one, a bank all eight, a whole patch
  *              everything -- or it refuses, with its reason, and nothing
  *              changes. No text is an empty text, which the engine words
- *   export     the save panel, proposing "NI Trance Gate Slot 3.nitgslot"
- *              (or "NI Trance Gate Bank.nitgbank") in the last folder; the
+ *   export     the save panel, proposing "Subtransient Trance Gate Slot 3.nitgslot"
+ *              (or "Subtransient Trance Gate Bank.nitgbank") in the last folder; the
  *              slot's text is taken when the panel answers, so it is what
  *              the slot holds then
  *   import     the open panel for either kind; the file decides what it
@@ -56,7 +56,7 @@
 #include <memory>
 #include <string>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class Verbs final
@@ -81,8 +81,8 @@ public:
     ~Verbs();
 
     /* The column of icons, laid out at its own size (idealSize()). */
-    ni::ui::ButtonGroup& group() noexcept { return icons; }
-    ni::ui::Button& button (Verb v) noexcept { return *buttons[(std::size_t) v]; }
+    st::ui::ButtonGroup& group() noexcept { return icons; }
+    st::ui::Button& button (Verb v) noexcept { return *buttons[(std::size_t) v]; }
 
     void copy();
     void paste();
@@ -101,11 +101,11 @@ private:
     FilePanels& files;
     Report reportTo;
 
-    std::array<std::unique_ptr<ni::ui::Button>, (std::size_t) Verb::count> buttons;
-    ni::ui::ButtonGroup icons { ni::ui::ButtonGroup::Form::column };
+    std::array<std::unique_ptr<st::ui::Button>, (std::size_t) Verb::count> buttons;
+    st::ui::ButtonGroup icons { st::ui::ButtonGroup::Form::column };
 
     JUCE_DECLARE_WEAK_REFERENCEABLE (Verbs)
     JUCE_DECLARE_NON_COPYABLE (Verbs)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

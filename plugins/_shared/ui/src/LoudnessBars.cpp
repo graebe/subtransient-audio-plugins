@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 using loudness::maxChannels;
@@ -134,4 +134,4 @@ void LoudnessBars::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

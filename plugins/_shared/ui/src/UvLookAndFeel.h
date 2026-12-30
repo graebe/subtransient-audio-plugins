@@ -44,7 +44,7 @@ public:
     juce::Typeface::Ptr getTypefaceForFont (const juce::Font&) override;
 
     /* ---- knob: the Knob card, on a rotary juce::Slider. A slider whose
-     * property "ni.bipolar" is true draws its arc from 12 o'clock, as a
+     * property "st.bipolar" is true draws its arc from 12 o'clock, as a
      * bipolar knob's is (Knob README). */
     void drawRotarySlider (juce::Graphics&, int x, int y, int w, int h, float pos,
                            float startAngle, float endAngle, juce::Slider&) override;

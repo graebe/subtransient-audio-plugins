@@ -46,7 +46,7 @@ stops before anything is downloaded, and the build script says why.
 
 ## Keep the image local
 
-The built image -- `ni-cross-windows:<digest>-amd64` -- contains the CRT and
+The built image -- `st-cross-windows:<digest>-amd64` -- contains the CRT and
 the SDK. **It is for this machine only: never push it to a registry**, and
 never base a published image on it. Only its first stage, `tools`, is free of
 Microsoft's files (`docker build --target tools ...`); that one could be
@@ -56,7 +56,7 @@ The same goes for Docker's build cache, which keeps the `sdk` layer too. To
 remove both (the second command clears every project's unused build cache,
 not only this one's):
 
-    docker image rm $(docker images -q ni-cross-windows)
+    docker image rm $(docker images -q st-cross-windows)
     docker builder prune -a
 
 ## What reaches a plugin

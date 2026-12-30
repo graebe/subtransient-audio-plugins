@@ -8,34 +8,34 @@ says what the crate may do and which thread calls what.
 
 use std::os::raw::{c_char, c_int};
 
-use ni_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
-use ni_filter::Family;
-pub use ni_params::{NiParamInfo, NiParamKind};
+use st_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
+use st_filter::Family;
+pub use st_params::{StParamInfo, StParamKind};
 use sf_core::params::{self, Field};
 use sf_core::{Engine, Lane, Shape, FIELDS};
 
 /* --------------------------------------------------------- the products */
 
-/* A product is its filter's shape, numbered as NI Filter Designer's Type
+/* A product is its filter's shape, numbered as Subtransient Filter Designer's Type
  * parameter numbers them (0 is Empty, which is none). */
 
-/// NI Bell.
+/// Subtransient Bell.
 pub const SF_SHAPE_BELL: u32 = 1;
-/// NI Low Shelf.
+/// Subtransient Low Shelf.
 pub const SF_SHAPE_LOW_SHELF: u32 = 2;
-/// NI High Shelf.
+/// Subtransient High Shelf.
 pub const SF_SHAPE_HIGH_SHELF: u32 = 3;
-/// NI High Pass.
+/// Subtransient High Pass.
 pub const SF_SHAPE_HIGH_PASS: u32 = 4;
-/// NI Low Pass.
+/// Subtransient Low Pass.
 pub const SF_SHAPE_LOW_PASS: u32 = 5;
-/// NI Band Pass.
+/// Subtransient Band Pass.
 pub const SF_SHAPE_BAND_PASS: u32 = 6;
-/// NI Notch.
+/// Subtransient Notch.
 pub const SF_SHAPE_NOTCH: u32 = 7;
-/// NI All Pass.
+/// Subtransient All Pass.
 pub const SF_SHAPE_ALL_PASS: u32 = 8;
-/// NI Tilt.
+/// Subtransient Tilt.
 pub const SF_SHAPE_TILT: u32 = 9;
 
 /// The product numbered `shape` (SF_SHAPE_*), if there is one.
@@ -265,7 +265,7 @@ pub unsafe extern "C" fn sf_core_is_silent(core: *const SfCore) -> bool {
 /* ------------------------------------------------------ the parameter table */
 
 /* Each product's table: the same entry points as every product's, with the
- * product first. What a parameter is, in C, is ni-params' `NiParamInfo`. */
+ * product first. What a parameter is, in C, is st-params' `StParamInfo`. */
 
 fn param(shape: u32, index: i32) -> Option<(Shape, Field)> {
     let s = shape_of(shape)?;
@@ -277,7 +277,7 @@ fn info(shape: u32, index: i32) -> Option<params::Info> {
     param(shape, index).map(|(s, f)| params::info(s, f))
 }
 
-fn kind(shape: u32, index: i32) -> Option<ni_params::Kind> {
+fn kind(shape: u32, index: i32) -> Option<st_params::Kind> {
     info(shape, index).map(|i| i.kind)
 }
 
@@ -304,8 +304,8 @@ pub extern "C" fn sf_field_index(shape: u32, field: u32) -> i32 {
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn sf_param_info(shape: u32, index: i32, out: *mut NiParamInfo) -> bool {
-    ni_params::c_info(kind(shape, index), out)
+pub unsafe extern "C" fn sf_param_info(shape: u32, index: i32, out: *mut StParamInfo) -> bool {
+    st_params::c_info(kind(shape, index), out)
 }
 
 /// Parameter `index`'s stable key ("freq"), as a saved state and the Move
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn sf_param_info(shape: u32, index: i32, out: *mut NiParam
 /// `out` is null or has room for `cap` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn sf_param_key(shape: u32, index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(info(shape, index).map(|i| i.key), out, cap)
+    st_params::c_text(info(shape, index).map(|i| i.key), out, cap)
 }
 
 /// Parameter `index`'s display name ("Freq", "Slope"), as `sf_param_key`.
@@ -325,7 +325,7 @@ pub unsafe extern "C" fn sf_param_key(shape: u32, index: i32, out: *mut c_char, 
 /// As `sf_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn sf_param_name(shape: u32, index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(info(shape, index).map(|i| i.name), out, cap)
+    st_params::c_text(info(shape, index).map(|i| i.name), out, cap)
 }
 
 /// Parameter `index`'s unit ("dB", "Hz"; "" for Q and a choice), as
@@ -335,7 +335,7 @@ pub unsafe extern "C" fn sf_param_name(shape: u32, index: i32, out: *mut c_char,
 /// As `sf_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn sf_param_unit(shape: u32, index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(info(shape, index).map(|i| i.unit.map_or("", |u| u.label())), out, cap)
+    st_params::c_text(info(shape, index).map(|i| i.unit.map_or("", |u| u.label())), out, cap)
 }
 
 /// Choice parameter `index`'s label number `option` ("Elliptic",
@@ -346,7 +346,7 @@ pub unsafe extern "C" fn sf_param_unit(shape: u32, index: i32, out: *mut c_char,
 /// As `sf_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn sf_param_label(shape: u32, index: i32, option: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(kind(shape, index).and_then(|k| k.label(option)), out, cap)
+    st_params::c_text(kind(shape, index).and_then(|k| k.label(option)), out, cap)
 }
 
 /// `value` of parameter `index` as every shell prints it ("+3.0 dB",
@@ -356,7 +356,7 @@ pub unsafe extern "C" fn sf_param_label(shape: u32, index: i32, option: i32, out
 /// As `sf_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn sf_param_text(shape: u32, index: i32, value: f64, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_written(param(shape, index).map(|(s, f)| move |w: &mut dyn core::fmt::Write| params::write_value(s, f, w, value)), out, cap)
+    st_params::c_written(param(shape, index).map(|(s, f)| move |w: &mut dyn core::fmt::Write| params::write_value(s, f, w, value)), out, cap)
 }
 
 /// What a user typed, read as parameter `index`'s value into `out`, clamped
@@ -435,14 +435,14 @@ pub extern "C" fn sf_uses(shape: u32, order: i32, family: i32) -> u32 {
 #[no_mangle]
 pub extern "C" fn sf_order_played(shape: u32, family: i32, order: i32) -> i32 {
     let Some(s) = shape_of(shape) else { return 0 };
-    ni_filter_node::design::order_played(s, Family::from_index(family.max(0) as usize), order.max(0) as usize) as i32
+    st_filter_node::design::order_played(s, Family::from_index(family.max(0) as usize), order.max(0) as usize) as i32
 }
 
 /// The Q whose -3 dB edge sits at `edge_hz` for a centre at `freq`: what a
 /// dragged edge sets. Any thread; pure.
 #[no_mangle]
 pub extern "C" fn sf_q_for_edge(freq: f64, edge_hz: f64) -> f64 {
-    ni_filter_node::design::q_for_edge(freq, edge_hz)
+    st_filter_node::design::q_for_edge(freq, edge_hz)
 }
 
 /// THE TAIL of product `shape` at `values` (the host's, `count` of them in

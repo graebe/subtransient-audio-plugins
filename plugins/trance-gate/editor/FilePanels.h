@@ -24,7 +24,7 @@
 #include <optional>
 #include <string>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class FilePanels
@@ -76,4 +76,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (SystemFilePanels)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

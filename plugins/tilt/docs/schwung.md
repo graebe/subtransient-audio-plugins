@@ -14,7 +14,7 @@ through both paths and holds them within a sixteen-bit step and a half.
 ./modules/_shared/install.sh tilt   # onto move.local
 ```
 
-The module id is `ni-tilt`. Put it in a chain's audio effect slot.
+The module id is `st-tilt`. Put it in a chain's audio effect slot.
 
 ## The knobs
 

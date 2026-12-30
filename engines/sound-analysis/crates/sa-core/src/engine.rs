@@ -27,7 +27,7 @@ events first.
 
 use std::time::Instant;
 
-use ni_spectro::{clash_column, db_span_to_byte, db_to_byte, Config};
+use st_spectro::{clash_column, db_span_to_byte, db_to_byte, Config};
 use rtrb::{Consumer, Producer, RingBuffer};
 use triple_buffer::{Input, Output, TripleBuffer};
 
@@ -50,7 +50,7 @@ pub const PROBLEM_RING: usize = 4096;
 pub const CLASH_RING: usize = 512;
 /// A channel's columns the worker keeps from one tick for the clash.
 const FRESH: usize = 64;
-/// The clash picture's two numbers, as NI Spectrogram draws its own: both
+/// The clash picture's two numbers, as Subtransient Spectrogram draws its own: both
 /// sources above this level, dB ...
 pub const CLASH_FLOOR_DB: f32 = -60.0;
 /// ... and within this of each other, dB.
@@ -673,7 +673,7 @@ impl Engine {
     /// has the same axis). Returns how many were written.
     pub fn band_hz(out: &mut [f32]) -> usize {
         let cfg = spectro_config(48_000.0);
-        ni_spectro::centres_for(
+        st_spectro::centres_for(
             out,
             BANDS,
             cfg.fft_size / 2 + 1,
@@ -780,10 +780,10 @@ impl Engine {
         self.settings
     }
 
-    /// Judge loudness against target `i` of ni-loudness's TARGETS (ignored
+    /// Judge loudness against target `i` of st-loudness's TARGETS (ignored
     /// out of range).
     pub fn set_target(&mut self, i: usize) {
-        if i < ni_loudness::TARGETS.len() {
+        if i < st_loudness::TARGETS.len() {
             let s = Settings {
                 target: i,
                 ..self.settings

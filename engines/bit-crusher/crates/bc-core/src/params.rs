@@ -21,7 +21,7 @@ the same number.
 ONE IS THE WINDOW'S. Refresh -- how often the editor's pictures take a new
 look -- changes nothing the engine does. It is in the table so that it is
 declared once, saved with a set like the rest, and marked for a host not to
-automate (`Info::automatable`), as NI Chord-Detector's window settings are.
+automate (`Info::automatable`), as Subtransient Chord-Detector's window settings are.
 
 THE TRAVEL IS THE TABLE'S TOO. Rate runs over more than three decades, and a
 linear knob would spend nine tenths of its turn above 10 kHz, so the table says
@@ -29,7 +29,7 @@ it is logarithmic and `normalise`/`denormalise` are the one mapping every shell
 uses.
 
 THE TEXT IS THE ENGINE'S. `write_value` prints a value the way every shell
-shows it, and `parse_value` reads what a user types, locale-free (ni_dsp::fmt):
+shows it, and `parse_value` reads what a user types, locale-free (st_dsp::fmt):
 "12k" and "12 kHz" are both 12000 Hz.
 
 APPEND ONLY. The index is what a host stores in a session, so inserting a
@@ -37,7 +37,7 @@ parameter would re-point every set saved before it.
 */
 
 use core::fmt::{self, Write};
-use ni_dsp::fmt::{atof, f};
+use st_dsp::fmt::{atof, f};
 
 /// The parameters, in the order the shell declares them: a host index IS this
 /// value.
@@ -128,7 +128,7 @@ impl Unit {
     }
 }
 
-pub use ni_params::{Kind, Travel};
+pub use st_params::{Kind, Travel};
 
 /// What a shell needs to declare one parameter.
 #[derive(Clone, Copy, Debug)]
@@ -137,7 +137,7 @@ pub struct Info {
     pub key: &'static str,
     /// The name a host shows.
     pub name: &'static str,
-    /// What it is (ni-params): a number on its travel and resolution, or a
+    /// What it is (st-params): a number on its travel and resolution, or a
     /// choice of words -- a switch is a choice of two. A choice says whether a
     /// host may automate it: every control of the sound is; Refresh, a
     /// setting of the window, is not.

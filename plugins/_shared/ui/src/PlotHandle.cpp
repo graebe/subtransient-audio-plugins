@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace c = uv::tok::colour;
@@ -212,4 +212,4 @@ std::unique_ptr<juce::AccessibilityHandler> PlotHandle::createAccessibilityHandl
                                                              std::make_unique<HandleValue> (*this) });
 }
 
-} // namespace ni::ui
+} // namespace st::ui

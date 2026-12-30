@@ -80,9 +80,9 @@ int main(void)
     CHECK(lm_param_count() == 9);
     char key[32];
     CHECK(lm_param_key(0, key, sizeof key) > 0 && strcmp(key, "target") == 0);
-    NiParamInfo info;
+    StParamInfo info;
     CHECK(lm_param_info(0, &info));
-    CHECK(info.kind == NiParamKind_Choice);
+    CHECK(info.kind == StParamKind_Choice);
     CHECK(lm_target_count() > 10);
     LmTarget t;
     CHECK(lm_target_info(0, &t) && strcmp(t.name, "EBU R128") == 0 && t.loudness == -23.0);

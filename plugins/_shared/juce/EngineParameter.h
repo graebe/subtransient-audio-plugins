@@ -3,7 +3,7 @@
 
 /*
  * A host parameter declared from an engine's table: the C++ half of
- * ni-params (engines/shared/crates/ni-params), once, for every product whose
+ * st-params (engines/shared/crates/st-params), once, for every product whose
  * C ABI declares its table with it.
  *
  * A product hands over its table as a struct of static functions -- its own
@@ -18,13 +18,13 @@
  *   a choice   of the engine's labels, typing read back by the engine too (a
  *              switch takes its word or a 0 or 1, as the engine's parse
  *              does); a host may automate it only when the table says so
- *              (NiParamInfo::automatable)
+ *              (StParamInfo::automatable)
  *
  * The IDs are the engine's keys, version 1.
  *
  * WHAT A TABLE PROVIDES (all static):
  *
- *   using Info = NiParamInfo;                          the product header's
+ *   using Info = StParamInfo;                          the product header's
  *   bool info (int, Info*);  bool isChoice (const Info&);
  *   int key (int, char*, int);  int name (int, char*, int);
  *   int label (int, int option, char*, int);  int text (int, double, char*, int);
@@ -40,7 +40,7 @@
 
 #include <memory>
 
-namespace ni
+namespace st
 {
 
 /* One of the table's texts: key, name, label or a value's. */
@@ -127,4 +127,4 @@ std::unique_ptr<juce::RangedAudioParameter> engineParameter (int index)
     return std::make_unique<EngineFloat<Table>> (index, key, name, info);
 }
 
-} // namespace ni
+} // namespace st

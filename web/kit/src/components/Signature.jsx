@@ -5,7 +5,7 @@
  * The publisher's signature.
  *
  * Ultraviolet 1.0.0 added this, and its card is exact: "a 6px square lit in
- * `uv` with `glow-led`, then NEON INGVY in 10px mono, weight 500, tracked
+ * `uv` with `glow-led`, then SUBTRANSIENT in 10px mono, weight 500, tracked
  * 0.2em, uppercase, `ink-muted`, 8px apart. Every plugin window carries it
  * exactly once, at the right end of the `Hint` bar, level with the hint text."
  *
@@ -29,9 +29,9 @@ import { infoAttrs } from '../lib/info.js';
 /** The signature, as it appears in a plugin window. */
 export function Signature(props) {
   return (
-    <span class="signature" aria-label="Neon Ingvy" {...infoAttrs(props.info)}>
+    <span class="signature" aria-label="Subtransient" {...infoAttrs(props.info)}>
       <i class="mark" aria-hidden="true" />
-      Neon Ingvy
+      Subtransient
     </span>
   );
 }

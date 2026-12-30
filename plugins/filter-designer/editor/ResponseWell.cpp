@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's response well. ResponseWell.h says what it shows and
+ * Subtransient Filter Designer's response well. ResponseWell.h says what it shows and
  * what the pointer does.
  */
 #include "ResponseWell.h"
@@ -14,7 +14,7 @@
 
 #include <cmath>
 
-namespace ni::fd
+namespace st::fd
 {
 
 namespace
@@ -52,7 +52,7 @@ struct ResponseWell::Drag
 
 ResponseWell::ResponseWell (Model& m) : model (m), values ((size_t) param::count, 0.0)
 {
-    ni::ui::setInfo (*this, info::response);
+    st::ui::setInfo (*this, info::response);
     setWantsKeyboardFocus (true);
     setCaption ("RESPONSE");
     update();
@@ -344,12 +344,12 @@ void ResponseWell::paintPlot (juce::Graphics& g)
     juce::Path zero;
     zero.startNewSubPath (a.getX(), yOf (0.0));
     zero.lineTo (a.getRight(), yOf (0.0));
-    ni::ui::plot::dryLine (g, zero);
+    st::ui::plot::dryLine (g, zero);
 
     g.saveState();
     g.reduceClipRegion (a.toNearestInt().expanded (0, 2));
     for (const auto& p : ghosts)
-        ni::ui::plot::ghost (g, p);
+        st::ui::plot::ghost (g, p);
 
     const bool isoShown = plain (param::isoOn) >= 0.5 || selection == isolator;
     if (isoShown)
@@ -357,7 +357,7 @@ void ResponseWell::paintPlot (juce::Graphics& g)
         const double lo = plain (param::isoLower), hi = std::max (plain (param::isoUpper), lo);
         for (const double f : { lo, hi })
         {
-            ni::ui::plot::rule (g, xOf (f), a.getY(), a.getBottom());
+            st::ui::plot::rule (g, xOf (f), a.getY(), a.getBottom());
             g.setColour (c::inkDim);
             g.fillRect (juce::Rectangle<float> (xOf (f) - 4.0f, a.getY(), 8.0f, 8.0f));
         }
@@ -370,7 +370,7 @@ void ResponseWell::paintPlot (juce::Graphics& g)
         g.setColour (c::ink);
         g.strokePath (own, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved));
     }
-    ni::ui::plot::curve (g, total);
+    st::ui::plot::curve (g, total);
     g.setColour (c::inkDim);
     g.strokePath (widthTicks, juce::PathStrokeType (1.0f));
 
@@ -378,7 +378,7 @@ void ResponseWell::paintPlot (juce::Graphics& g)
     for (int s = 0; s < param::nodes; ++s)
         if (shown.clamped[(size_t) s] && plain (param::node (s, param::on)) >= 0.5 && shown.sampleRate > 0.0)
         {
-            ni::ui::plot::rule (g, xOf (0.49 * shown.sampleRate), a.getY(), a.getBottom(), true);
+            st::ui::plot::rule (g, xOf (0.49 * shown.sampleRate), a.getY(), a.getBottom(), true);
             break;
         }
     g.restoreState();
@@ -425,7 +425,7 @@ void ResponseWell::paintPlot (juce::Graphics& g)
 
     /* THE CAPTION'S RIGHT END: the analyzer's mode and the range, each a
      * click. */
-    const auto band = juce::Rectangle<float> (0.0f, ni::ui::plot::inset - 3.0f, (float) getWidth() - ni::ui::plot::inset, ni::ui::plot::captionH);
+    const auto band = juce::Rectangle<float> (0.0f, st::ui::plot::inset - 3.0f, (float) getWidth() - st::ui::plot::inset, st::ui::plot::captionH);
     g.setFont (uv::type::hint());
     g.setColour (c::inkMuted);
     const auto rangeText = juce::String (juce::CharPointer_UTF8 ("\xc2\xb1")) + juce::String (range) + " dB";
@@ -444,7 +444,7 @@ std::optional<ResponseWell::Hit> ResponseWell::hitAt (juce::Point<float> p) cons
     {
         /* The caption's right end. */
         const auto rangeText = juce::String (juce::CharPointer_UTF8 ("\xc2\xb1")) + juce::String (range) + " dB";
-        const float right = (float) getWidth() - ni::ui::plot::inset;
+        const float right = (float) getWidth() - st::ui::plot::inset;
         const float rangeLeft = right - uv::type::width (uv::type::hint(), rangeText);
         if (p.x >= rangeLeft - 4.0f)
             return Hit { Hit::Kind::range, 0 };
@@ -661,4 +661,4 @@ bool ResponseWell::keyPressed (const juce::KeyPress& key)
     return false;
 }
 
-} // namespace ni::fd
+} // namespace st::fd

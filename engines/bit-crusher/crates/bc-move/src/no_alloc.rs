@@ -25,14 +25,14 @@
 
 use super::*;
 use assert_no_alloc::{assert_no_alloc, violation_count, AllocDisabler};
-use ni_schwung::AudioFxApiV2;
+use st_schwung::AudioFxApiV2;
 use serde_json::Value;
 use std::ffi::{c_char, c_void, CString};
 
 #[global_allocator]
 static ALLOCATOR: AllocDisabler = AllocDisabler;
 
-/// What the shell serves besides the declared keys (ni_schwung); the
+/// What the shell serves besides the declared keys (st_schwung); the
 /// engine serves its parameters and nothing else.
 const READOUTS: [&str; 2] = ["chain_params", "ui_hierarchy"];
 

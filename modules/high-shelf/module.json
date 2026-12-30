@@ -1,12 +1,12 @@
 {
-  "id": "ni-high-shelf",
-  "name": "NI High Shelf",
+  "id": "st-high-shelf",
+  "name": "Subtransient High Shelf",
   "abbrev": "HS",
   "version": "2026.10.18.1",
   "description": "A high shelf: a boost or cut above Freq",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-high-shelf.so",
+  "dsp": "st-high-shelf.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

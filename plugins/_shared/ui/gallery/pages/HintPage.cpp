@@ -18,13 +18,13 @@
 namespace
 {
 
-using ni::ui::Clause;
-using ni::ui::Hint;
+using st::ui::Clause;
+using st::ui::Hint;
 
 const juce::String length = juce::String::fromUTF8 (
     "Length \xe2\x80\x94 1 to 128 steps; holds on bar lengths, Page Up/Down jumps.");
 
-struct HintPage final : public ni::ui::gallery::DisplayPage
+struct HintPage final : public st::ui::gallery::DisplayPage
 {
     static constexpr int width = 680, narrow = 400, step = 52;
 
@@ -58,4 +58,4 @@ struct HintPage final : public ni::ui::gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Hint", [] { return std::make_unique<HintPage>(); });
+ST_GALLERY_PAGE ("Display", "Hint", [] { return std::make_unique<HintPage>(); });

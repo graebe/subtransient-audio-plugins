@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace ni::ui::gallery
+namespace st::ui::gallery
 {
 
 namespace
@@ -167,7 +167,7 @@ void Frame::paint (juce::Graphics& g)
     g.fillRect (list.withLeft (list.getRight() - uv::tok::size::hairline));
 
     const auto& title = uv::tok::type::title;
-    uv::type::draw (g, uv::type::cased (title, "NI UI Gallery"),
+    uv::type::draw (g, uv::type::cased (title, "Subtransient UI Gallery"),
                     { (float) pad, (float) pad, (float) (listWidth - 2 * pad), title.lineHeight },
                     uv::type::font (title), c::inkMuted);
 
@@ -177,7 +177,7 @@ void Frame::paint (juce::Graphics& g)
                     uv::type::font (hint), c::inkDim);
 
     /* A page that is itself Luminous glows on the ground. */
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 
     if (rows.empty())
     {
@@ -260,4 +260,4 @@ bool Frame::keyPressed (const juce::KeyPress& key)
     return false;
 }
 
-} // namespace ni::ui::gallery
+} // namespace st::ui::gallery

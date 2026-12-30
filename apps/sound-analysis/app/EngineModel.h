@@ -18,7 +18,7 @@
 
 struct sa_engine;
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class EngineModel final : public Model
@@ -54,4 +54,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EngineModel)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

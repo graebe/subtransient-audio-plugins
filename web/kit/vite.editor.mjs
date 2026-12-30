@@ -81,7 +81,7 @@ function generatedChainParams(crate) {
 function chainParams(crate) {
   const id = 'virtual:chain-params';
   return {
-    name: 'ni-chain-params',
+    name: 'st-chain-params',
     resolveId: (source) => (source === id ? `\0${id}` : null),
     load: (source) => (source === `\0${id}` ? `export default ${JSON.stringify(readChainParams(crate))};` : null),
   };

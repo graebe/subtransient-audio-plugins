@@ -1,7 +1,7 @@
 # Bravura, as the native editors embed it
 
 The music font of the kit's notation: the clefs, accidentals and noteheads
-`ni::ui::GrandStaff` draws. Bravura is the reference font of SMuFL (Standard
+`st::ui::GrandStaff` draws. Bravura is the reference font of SMuFL (Standard
 Music Font Layout), so every glyph sits at its standard code point
 (`U+E050` the G clef, `U+E262` the sharp, `U+E0A4` a black notehead) and is
 drawn to the staff-space metrics notation engravers use.
@@ -17,11 +17,11 @@ drawn to the staff-space metrics notation engravers use.
 kept as `Bravura-OFL.txt`, so that in a bundle's resources it sits beside
 JetBrains Mono's `OFL.txt` instead of replacing it.
 
-Embedded whole, as BinaryData of `ni_ui_assets`, never asked of the system.
+Embedded whole, as BinaryData of `st_ui_assets`, never asked of the system.
 
 **Licence:** SIL Open Font License 1.1, © 2015 Steinberg Media Technologies
 GmbH, with Reserved Font Name "Bravura". The font is shipped unmodified and
 under its own name, which is what a Reserved Font Name allows; a subset or any
 other change would have to be renamed. The OFL requires its text to travel with
-the font: `NI_UI_MUSIC_FONT_LICENSE` (set by `plugins/_shared/ui/CMakeLists.txt`)
+the font: `ST_UI_MUSIC_FONT_LICENSE` (set by `plugins/_shared/ui/CMakeLists.txt`)
 is the path a plugin build that embeds it copies into its bundle.

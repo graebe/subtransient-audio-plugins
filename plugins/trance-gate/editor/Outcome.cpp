@@ -7,7 +7,7 @@
  */
 #include "Outcome.h"
 
-namespace ni::tg::outcome
+namespace st::tg::outcome
 {
 
 namespace
@@ -21,7 +21,7 @@ std::string reasonOf (const Transfer& t)
 
 std::string fileName (bool bank, int slot)
 {
-    return (bank ? std::string ("NI Trance Gate Bank") : "NI Trance Gate Slot " + std::to_string (slot))
+    return (bank ? std::string ("Subtransient Trance Gate Bank") : "Subtransient Trance Gate Slot " + std::to_string (slot))
          + "." + extension (bank);
 }
 
@@ -115,7 +115,7 @@ std::string noOpenPanel()
     return "Failed to show the open panel.";
 }
 
-ni::ui::Clause clause (const std::string& sentence)
+st::ui::Clause clause (const std::string& sentence)
 {
     const auto text = juce::String::fromUTF8 (sentence.c_str(), (int) sentence.size());
     const int space = text.indexOfChar (' ');
@@ -124,4 +124,4 @@ ni::ui::Clause clause (const std::string& sentence)
     return { text.substring (0, space), text.substring (space + 1) };
 }
 
-} // namespace ni::tg::outcome
+} // namespace st::tg::outcome

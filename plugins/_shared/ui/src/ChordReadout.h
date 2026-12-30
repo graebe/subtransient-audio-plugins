@@ -23,7 +23,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class ChordReadout : public juce::Component
@@ -59,4 +59,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ChordReadout)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

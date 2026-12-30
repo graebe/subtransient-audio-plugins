@@ -14,13 +14,13 @@
 
 #include <cmath>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-constexpr ni::ui::InfoText pictureLine { "Spectrogram — point to read frequency and level; click to select." };
+constexpr st::ui::InfoText pictureLine { "Spectrogram — point to read frequency and level; click to select." };
 
 juce::StringArray noReadout()
 {
@@ -35,9 +35,9 @@ SpectrogramTile::SpectrogramTile (int slot) : slotNumber (slot), readout (noRead
     setOpaque (true);
     addAndMakeVisible (axis);
     addAndMakeVisible (spectrogram);
-    ni::ui::setInfo (spectrogram, pictureLine);
-    spectrogram.setClashStyle (ni::ui::Spectrogram::ClashStyle::amber);
-    spectrogram.onHover = [this] (const std::optional<ni::ui::Spectrogram::Sample>& s) { hover (s); };
+    st::ui::setInfo (spectrogram, pictureLine);
+    spectrogram.setClashStyle (st::ui::Spectrogram::ClashStyle::amber);
+    spectrogram.onHover = [this] (const std::optional<st::ui::Spectrogram::Sample>& s) { hover (s); };
     spectrogram.addMouseListener (&clicks, false);
 }
 
@@ -99,7 +99,7 @@ void SpectrogramTile::push (const std::uint8_t* data, int count, int bands, cons
 {
     if (count <= 0 || bands <= 0)
         return;
-    ni::ui::Spectrogram::Batch batch;
+    st::ui::Spectrogram::Batch batch;
     batch.data = data;
     batch.count = count;
     batch.bands = bands;
@@ -117,7 +117,7 @@ void SpectrogramTile::setPaused (bool on)
     spectrogram.setPaused (on);
 }
 
-void SpectrogramTile::hover (const std::optional<ni::ui::Spectrogram::Sample>& s)
+void SpectrogramTile::hover (const std::optional<st::ui::Spectrogram::Sample>& s)
 {
     juce::StringArray next = noReadout();
     if (s.has_value())
@@ -190,15 +190,15 @@ void SpectrogramTile::paint (juce::Graphics& g)
         x += 80.0f;
     }
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void SpectrogramTile::resized()
 {
     const auto w = well();
     spectrogram.setBounds (w.reduced (1));
-    axis.setBounds (0, w.getY() - ni::ui::FrequencyAxis::overhang, axisW, w.getHeight() + 2 * ni::ui::FrequencyAxis::overhang);
-    axis.setPicture ((float) ni::ui::FrequencyAxis::overhang + 1.0f, (float) w.getHeight() - 2.0f);
+    axis.setBounds (0, w.getY() - st::ui::FrequencyAxis::overhang, axisW, w.getHeight() + 2 * st::ui::FrequencyAxis::overhang);
+    axis.setPicture ((float) st::ui::FrequencyAxis::overhang + 1.0f, (float) w.getHeight() - 2.0f);
 }
 
 /* ---------------------------------------------------------------- area */
@@ -301,4 +301,4 @@ void TileArea::resized()
     }
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

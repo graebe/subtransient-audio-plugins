@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Loudness Meter's editor asks of its plugin (EditorModel.h has the
+ * What Subtransient Loudness Meter's editor asks of its plugin (EditorModel.h has the
  * contract every editor keeps).
  *
  * PLAIN C++, NOT THE ENGINE'S HEADER. The processor reads lm_capi.h's structs
@@ -20,7 +20,7 @@
 #include <limits>
 #include <vector>
 
-namespace ni::loudness_meter
+namespace st::loudness_meter
 {
 
 /* The host parameters, in the engine's table order (lm_param_*). */
@@ -40,10 +40,10 @@ enum Param : int
 
 /* The kit's loudness vocabulary (LoudnessScale.h): the absent reading, the
  * channel count a meter shows and the history's hop. */
-using ni::ui::loudness::none;
-using ni::ui::loudness::maxChannels;
-using ni::ui::loudness::Hop;
-namespace ruler = ni::ui::loudness;
+using st::ui::loudness::none;
+using st::ui::loudness::maxChannels;
+using st::ui::loudness::Hop;
+namespace ruler = st::ui::loudness;
 
 /* What the engine last published. */
 struct Reading
@@ -92,7 +92,7 @@ struct Normalisation
     double truePeakAfter = none;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The latest reading. */
@@ -116,4 +116,4 @@ public:
     virtual juce::StringArray channelNames() const = 0;
 };
 
-} // namespace ni::loudness_meter
+} // namespace st::loudness_meter

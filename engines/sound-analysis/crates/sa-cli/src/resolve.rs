@@ -74,14 +74,14 @@ pub fn resolve_slots(
         let slot = match spec.trim().parse::<u32>() {
             Ok(n) if (1..=sa_core::MAX_CHANNELS as u32).contains(&n) => {
                 if must_exist && !slots.iter().any(|s| s.slot == n && s.exists) {
-                    return Err(format!("slot {n} has no bus: no NI Listen-In sends on it"));
+                    return Err(format!("slot {n} has no bus: no Subtransient Listen-In sends on it"));
                 }
                 n
             }
             _ => pick(spec, &named).map_err(|e| match e {
                 Some(many) => format!("\"{spec}\" is ambiguous: it could be {}", quoted(&many)),
                 None if named.is_empty() => {
-                    format!("no bus is labelled \"{spec}\": no bus has a label (is NI Listen-In running?)")
+                    format!("no bus is labelled \"{spec}\": no bus has a label (is Subtransient Listen-In running?)")
                 }
                 None => format!(
                     "no bus is labelled \"{spec}\"; the labels are {}",
@@ -96,10 +96,10 @@ pub fn resolve_slots(
     Ok(out)
 }
 
-/// The target `spec` names: its index in ni-loudness's TARGETS, or its
+/// The target `spec` names: its index in st-loudness's TARGETS, or its
 /// name (exact, then a unique prefix).
 pub fn resolve_target(spec: &str) -> Result<usize, String> {
-    let targets = &ni_loudness::TARGETS;
+    let targets = &st_loudness::TARGETS;
     if let Ok(i) = spec.trim().parse::<usize>() {
         return if i < targets.len() {
             Ok(i)
@@ -120,7 +120,7 @@ pub fn resolve_target(spec: &str) -> Result<usize, String> {
             "target \"{spec}\" is ambiguous: it could be {}",
             quoted(&many)
         ),
-        None => format!("no target is called \"{spec}\" (`ni-sound-analysis targets` lists them)"),
+        None => format!("no target is called \"{spec}\" (`st-sound-analysis targets` lists them)"),
     })
 }
 

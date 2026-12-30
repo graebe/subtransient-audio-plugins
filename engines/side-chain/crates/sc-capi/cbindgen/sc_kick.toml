@@ -16,7 +16,7 @@ include_guard = "SC_KICK_H"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 
-// sc_kick.h -- the kick behind NI Side-Chain's duck, `sc_kick_*`.
+// sc_kick.h -- the kick behind Subtransient Side-Chain's duck, `sc_kick_*`.
 //
 // GENERATED at build time by cbindgen from
 // engines/side-chain/crates/sc-capi/src/kick.rs, whose doc comments are the

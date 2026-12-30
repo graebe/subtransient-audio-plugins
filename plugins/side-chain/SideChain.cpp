@@ -2,20 +2,20 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain on the JUCE shell. SideChain.h says what it keeps and where.
+ * Subtransient Side-Chain on the JUCE shell. SideChain.h says what it keeps and where.
  */
 #include "SideChain.h"
 
 #include "EngineModel.h"
 #include "PluginEditor.h"
 #include "SideChainEditor.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <cmath>
 #include <cstring>
 #include <string>
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
@@ -28,18 +28,18 @@ juce::StringArray wordsOf (std::string (*word) (int), int count)
     return out;
 }
 
-std::unique_ptr<ni::Parameter> make (int index)
+std::unique_ptr<st::Parameter> make (int index)
 {
     const auto& spec = specOf (index);
     /* Rate's words are the engine's table: a host stores the INDEX, so a list
      * that disagreed with the engine by one entry would re-point every lane. */
     if (index == kRate)
-        return std::make_unique<ni::Parameter> (spec, wordsOf (rateLabel, numRates));
+        return std::make_unique<st::Parameter> (spec, wordsOf (rateLabel, numRates));
     if (index == kNote)
-        return std::make_unique<ni::Parameter> (spec, wordsOf (noteName, 128));
+        return std::make_unique<st::Parameter> (spec, wordsOf (noteName, 128));
     if (spec.kind != ParamSpec::Kind::continuous)
-        return std::make_unique<ni::Parameter> (spec);
-    return std::make_unique<ni::Parameter> (
+        return std::make_unique<st::Parameter> (spec);
+    return std::make_unique<st::Parameter> (
         spec, juce::StringArray(), [index] (double v) { return juce::String (valueText (index, v)); },
         [index] (const juce::String& text) -> std::optional<double>
         {
@@ -57,7 +57,7 @@ bool monoOrStereo (const juce::AudioChannelSet& set)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)
                          /* Off until a host connects a key: a bus nobody
@@ -74,7 +74,7 @@ Processor::Processor()
         addParameter (p.release());
     }
     /* LAST, so its index -- and VST3 ID -- is 15. */
-    auto b = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto b = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = b.get();
     addParameter (b.release());
 
@@ -118,7 +118,7 @@ void Processor::prepare (double rate, int maximumBlock)
  * that moves a value -- the key and the MIDI in, and the main channels ducked,
  * in chunks of what was reserved should a host hand over more.
  */
-void Processor::run (juce::AudioBuffer<float>& buffer, const juce::MidiBuffer& midi, const ni::HostClock& clock,
+void Processor::run (juce::AudioBuffer<float>& buffer, const juce::MidiBuffer& midi, const st::HostClock& clock,
                      bool heard)
 {
     const int frames = buffer.getNumSamples();
@@ -147,15 +147,15 @@ void Processor::run (juce::AudioBuffer<float>& buffer, const juce::MidiBuffer& m
     sc_core_set_key_connected (core, keyL != nullptr ? 1 : 0);
 
     /* What a missing tempo or position means is decided once, for every
-     * shell: a NaN position is none (ni::readClock). */
-    auto host = ni::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
-    const auto loop = ni::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
+     * shell: a NaN position is none (st::readClock). */
+    auto host = st::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
+    const auto loop = st::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
 
     const bool tap = heard && capturing.load (std::memory_order_relaxed);
     const auto block = host;
     /* In chunks of what was reserved, each split again where the host's loop
      * wraps: the frames after its end duck from its start. */
-    ni::wire::for_each_span (frames, cap, host, loop, sampleRate, [&] (int off, int n)
+    st::wire::for_each_span (frames, cap, host, loop, sampleRate, [&] (int off, int n)
     {
         sc_transport_t transport { host.running, host.beats, host.bpm };
         /* The messages that fall in this chunk, at their offset in it; one
@@ -195,7 +195,7 @@ void Processor::run (juce::AudioBuffer<float>& buffer, const juce::MidiBuffer& m
             /* Where this span sounds on the host's timeline -- after a loop
              * wrapped, back at its start -- so a Listen-In's kick that sounded
              * with it is filed here (Kick.h). */
-            const auto at = ni::wire::span_timeline (clock.timeInSamples, block, off, host.beats, sampleRate);
+            const auto at = st::wire::span_timeline (clock.timeInSamples, block, off, host.beats, sampleRate);
             behind.note (sweep.data(), n, clock.timed, at, keyL != nullptr ? keyL + off : nullptr,
                          keyR != nullptr ? keyR + off : nullptr);
         }
@@ -206,7 +206,7 @@ void Processor::run (juce::AudioBuffer<float>& buffer, const juce::MidiBuffer& m
     sc_shell_end (shell.get(), frames);
 }
 
-/* A block heard. A bypassed one is processBypassed's (ni::Processor reads
+/* A block heard. A bypassed one is processBypassed's (st::Processor reads
  * the Bypass). */
 void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
@@ -219,13 +219,13 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& mid
 void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     run (buffer, midi, readClock (getPlayHead()), false);
-    ni::Processor::processBypassed (buffer, midi);
+    st::Processor::processBypassed (buffer, midi);
 }
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<SideChainEditor> (*editorModel),
-                                 ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<SideChainEditor> (*editorModel),
+                                 st::PluginEditor::FollowDesign {});
 }
 
 /* While a window shows it: the capture. */
@@ -281,9 +281,9 @@ bool Processor::readState (const void* data, size_t size)
     return true;
 }
 
-} // namespace ni::sc
+} // namespace st::sc
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::sc::Processor();
+    return new st::sc::Processor();
 }

@@ -24,7 +24,7 @@
 
 #include <vector>
 
-namespace ni::ui::gallery
+namespace st::ui::gallery
 {
 
 class ControlsPage : public juce::Component
@@ -54,7 +54,7 @@ public:
                             { (float) n.at.x, (float) n.at.y, (float) getWidth() - (float) n.at.x, hint.lineHeight },
                             uv::type::font (hint), uv::tok::colour::inkDim);
 
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
 
 private:
@@ -66,4 +66,4 @@ private:
     std::vector<Text> headings, notes;
 };
 
-} // namespace ni::ui::gallery
+} // namespace st::ui::gallery

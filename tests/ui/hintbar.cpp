@@ -17,8 +17,8 @@
 
 #include <doctest.h>
 
-using ni::ui::Clause;
-using ni::ui::Hint;
+using st::ui::Clause;
+using st::ui::Hint;
 namespace c = uv::tok::colour;
 
 namespace
@@ -57,7 +57,7 @@ TEST_CASE ("hint: the rule, the line and the signature where the card puts them"
     Bar bar;
     CHECK (bar.hint.getHeight() == 28);
 
-    const auto img = ni::ui::test::render (bar.hint);
+    const auto img = st::ui::test::render (bar.hint);
     for (int x : { 0, 400, 823 })
         CHECK (img.getPixelAt (x, 0) == c::line100);   // the rule, the full width
 
@@ -81,7 +81,7 @@ TEST_CASE ("hint: the tips take all the room to space-4 before the signature")
         bar.hint.setConventions (clauses);
         const auto tips = bar.hint.tipsBounds();
         CHECK (tips.getRight() + Hint::gap == bar.hint.signature().getX());
-        CHECK (tips.getWidth() > (int) std::ceil (ni::ui::clausesWidth (conventions)));
+        CHECK (tips.getWidth() > (int) std::ceil (st::ui::clausesWidth (conventions)));
     }
 }
 
@@ -110,12 +110,12 @@ TEST_CASE ("hint: in a narrow window the tips give way, never the 16px before th
         const auto tips = bar.hint.tipsBounds();
         const auto sig = bar.hint.signature().getBounds();
         CHECK (sig.getX() - tips.getRight() == 16);
-        CHECK (tips.getWidth() < (int) std::ceil (ni::ui::clausesWidth (conventions)));
+        CHECK (tips.getWidth() < (int) std::ceil (st::ui::clausesWidth (conventions)));
 
         /* No text between the tips' cell and the signature -- only the lit
          * mark's halo reaches there, at about a quarter of the text's
          * brightness: the line is cut inside its cell, with an ellipsis. */
-        const auto img = ni::ui::test::render (bar.hint);
+        const auto img = st::ui::test::render (bar.hint);
         CHECK (brightest (img, tips.getRight() + 1, sig.getX()) < 0.5f);
         CHECK (brightest (img, tips.getX(), tips.getRight()) > 0.85f);
     }
@@ -147,7 +147,7 @@ TEST_CASE ("hint: an outcome first, then the line under the pointer, then the co
 TEST_CASE ("hint: the verb in ink, the rest in ink-muted, an info line laid over the conventions")
 {
     Bar bar;
-    auto img = ni::ui::test::render (bar.hint);
+    auto img = st::ui::test::render (bar.hint);
     /* "click" starts the line: a pixel of it reaches ink. */
     const float verb = brightest (img, 32, 60);
     CHECK (verb > 0.85f);
@@ -155,7 +155,7 @@ TEST_CASE ("hint: the verb in ink, the rest in ink-muted, an info line laid over
     /* With a line on show, the conventions are not drawn: where "shift-click"
      * was, the line's muted rest is. */
     bar.hint.setInfoLine (rate);
-    img = ni::ui::test::render (bar.hint);
+    img = st::ui::test::render (bar.hint);
     CHECK (brightest (img, 32, 52) > 0.85f);                  // "Rate", in ink
     CHECK (brightest (img, 80, 200) < verb);                  // "— the length ...", muted
 }
@@ -175,16 +175,16 @@ TEST_CASE ("hint: a screen reader reads what is on show")
 TEST_CASE ("hint: the bar carries the signature once, and its own lines keep the limit")
 {
     Bar bar;
-    ni::ui::setInfo (bar.hint.signature(), juce::String::fromUTF8 ("Neon Ingvy \xe2\x80\x94 the publisher of this plugin."));
+    st::ui::setInfo (bar.hint.signature(), juce::String::fromUTF8 ("Subtransient \xe2\x80\x94 the publisher of this plugin."));
 
     int signatures = 0;
     for (auto* child : bar.hint.getChildren())
-        signatures += dynamic_cast<ni::ui::Signature*> (child) != nullptr ? 1 : 0;
+        signatures += dynamic_cast<st::ui::Signature*> (child) != nullptr ? 1 : 0;
     CHECK (signatures == 1);
-    NI_CHECK_INFO_LIMIT (bar.hint);
+    ST_CHECK_INFO_LIMIT (bar.hint);
 }
 
-NI_SNAPSHOT_TEST ("hint: conventions, a line, an outcome, and a narrow bar")
+ST_SNAPSHOT_TEST ("hint: conventions, a line, an outcome, and a narrow bar")
 {
-    NI_CHECK_PAGE ("display-hint", "hint-states");
+    ST_CHECK_PAGE ("display-hint", "hint-states");
 }

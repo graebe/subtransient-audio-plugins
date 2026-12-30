@@ -25,7 +25,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 /* ---------------------------------------------------------------- picture */
@@ -216,4 +216,4 @@ juce::String readLevel (int level);
 /* What a readout says with the pointer away: a dash, not a stale number. */
 juce::String noReading();
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

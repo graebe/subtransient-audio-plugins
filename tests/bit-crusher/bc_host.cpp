@@ -2,14 +2,14 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NIBitCrusher.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientBitCrusher.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources.
  *
- *   bc_host <NIBitCrusher.vst3>
+ *   bc_host <SubtransientBitCrusher.vst3>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after bc_processor has held the processor:
  *
- *   the class        one class, NI Bit-Crusher from Neon Ingvy, filed as
+ *   the class        one class, Subtransient Bit-Crusher from Subtransient, filed as
  *                    Fx|Distortion; an effect with a main bus in and out, no
  *                    MIDI either way, and its latency reported
  *   the parameters   through the VST3 controller: the engine's eighteen by
@@ -223,7 +223,7 @@ int main (int argc, char** argv)
 {
     if (argc != 2)
     {
-        std::fprintf (stderr, "usage: bc_host <NIBitCrusher.vst3>\n");
+        std::fprintf (stderr, "usage: bc_host <SubtransientBitCrusher.vst3>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -237,7 +237,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Bit-Crusher" && d.manufacturerName == "Neon Ingvy", "NI Bit-Crusher, from Neon Ingvy",
+    check (d.name == "Subtransient Bit-Crusher" && d.manufacturerName == "Subtransient", "Subtransient Bit-Crusher, from Subtransient",
            d.name + " / " + d.manufacturerName);
 
     checkClass (bundle, d);

@@ -17,8 +17,8 @@
 
 #include <doctest.h>
 
-using ni::ui::ToolColumn;
-using ni::ui::gallery::Pointer;
+using st::ui::ToolColumn;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -46,7 +46,7 @@ TEST_CASE ("tool column: 28px buttons, 12 apart, centred across it")
     }
     CHECK (tools.button (1).getIcon() == "loop");
     CHECK (tools.button (1).getTitle() == "Loop");
-    CHECK (ni::ui::infoOf (tools.button (2)) == juce::String::fromUTF8 ("Link — the third tool."));
+    CHECK (st::ui::infoOf (tools.button (2)) == juce::String::fromUTF8 ("Link — the third tool."));
     CHECK (tools.getTitle() == "Tools");
     ToolColumn none;
     CHECK (none.idealSize().isEmpty());
@@ -90,15 +90,15 @@ TEST_CASE ("tool column: Space and Shift+Space are the host's, a tool focused or
     ToolColumn tools;
     tools.setTools (threeTools());
     tools.setBounds (0, 0, 28, tools.idealSize().getHeight());
-    const auto users = ni::ui::test::spaceUsersAfterClicks (tools);
+    const auto users = st::ui::test::spaceUsersAfterClicks (tools);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }
 
-NI_SNAPSHOT_TEST ("tool column: one lit, a tool hovered, pressed and focused")
+ST_SNAPSHOT_TEST ("tool column: one lit, a tool hovered, pressed and focused")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-tool-column")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-tool-column");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-tool-column");
 }

@@ -37,7 +37,7 @@ The Move module does not use this: Schwung calls its module on one thread.
 */
 
 use crate::ScCore;
-use ni_dsp::ffi::{drop_box, usable_rate};
+use st_dsp::ffi::{drop_box, usable_rate};
 use shell_core::{capi, Bridge, Model, Text};
 use std::ffi::{c_char, c_int, CStr};
 use sc_core::Instance;

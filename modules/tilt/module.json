@@ -1,12 +1,12 @@
 {
-  "id": "ni-tilt",
-  "name": "NI Tilt",
+  "id": "st-tilt",
+  "name": "Subtransient Tilt",
   "abbrev": "TL",
   "version": "2026.10.18.1",
   "description": "A tilt: the spectrum tipped about Freq",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-tilt.so",
+  "dsp": "st-tilt.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

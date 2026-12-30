@@ -8,7 +8,7 @@ last two. Everything a note owns, and nothing the instrument shares.
 The cutoff is modulated in octaves, not in Hz: the envelope adds
 `env_amount * env` octaves to the knob's cutoff, because pitch is heard on a
 log scale and a sweep in Hz spends nearly all its time at the top. The knob's
-own value is glided (ni_dsp's 5 ms one-pole), so turning it is not a staircase;
+own value is glided (st_dsp's 5 ms one-pole), so turning it is not a staircase;
 the envelope already moves smoothly and is applied as it is.
 */
 
@@ -16,7 +16,7 @@ pub mod adsr;
 pub mod alloc;
 pub mod unison;
 
-use ni_dsp::smooth::{coef, glide};
+use st_dsp::smooth::{coef, glide};
 
 use crate::filter::ladder::Ladder;
 use crate::osc::polyblep::PolyBlepSaw;

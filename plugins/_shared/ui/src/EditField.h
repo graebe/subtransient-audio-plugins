@@ -34,7 +34,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class EditField : public juce::TextEditor,
@@ -75,4 +75,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EditField)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

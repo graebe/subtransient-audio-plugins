@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`chain_params` -- how Schwung's knob grid draws NI Bit-Crusher.
+`chain_params` -- how Schwung's knob grid draws Subtransient Bit-Crusher.
 
 THE STRIPPED-DOWN MODULE. Two pages of the 2x4 grid. The first, eight knobs:
 the crusher's two axes (Bits and Rate), what shapes them (Drive, Shape,
@@ -26,7 +26,7 @@ same words (lib.rs), so the knob grid shows what it wrote. 48k is the Move's
 own rate and above: no hold at all.
 
 WRITTEN BY build.rs FROM THE ENGINE'S TABLE (bc_core::Param::info, through
-ni_params::chain), so every range, default, label and unit is the engine's;
+st_params::chain), so every range, default, label and unit is the engine's;
 build.rs says only the grid's order, each knob's step, and the two step
 lists (steps.rs). THE TESTS BELOW still hold the result to the engine: every
 key is one the engine answers to, every range and default the engine's own,

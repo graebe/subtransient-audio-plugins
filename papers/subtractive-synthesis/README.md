@@ -8,7 +8,7 @@ with tested Rust implementations.
 | [paper.md](paper.md) | The paper. Markdown with LaTeX math; renders on GitHub and in the VS Code preview |
 | [references.md](references.md) | The bibliography, with notes on how each entry was verified |
 | [figures/](figures/) | Figures 1–4 (SVG, light and dark) and `results.md`, the measured tables |
-| [code/](code/) | `ni-paper-subsynth`, the crate every listing in the paper comes from |
+| [code/](code/) | `st-paper-subsynth`, the crate every listing in the paper comes from |
 | [tex/](tex/) | The conference edition: `paper.pdf`, two-column (IEEEtran), generated from `paper.md` |
 
 ## Running the code
@@ -16,9 +16,9 @@ with tested Rust implementations.
 From the repository root:
 
 ```sh
-cargo test  -p ni-paper-subsynth                                 # unit, snippet and no-allocation tests
-cargo run   -p ni-paper-subsynth --release --example figures     # regenerate figures/ (about 10 s)
-cargo bench -p ni-paper-subsynth                                 # the cost table, section 4.6
+cargo test  -p st-paper-subsynth                                 # unit, snippet and no-allocation tests
+cargo run   -p st-paper-subsynth --release --example figures     # regenerate figures/ (about 10 s)
+cargo bench -p st-paper-subsynth                                 # the cost table, section 4.6
 ```
 
 `cargo test` includes `tests/snippets.rs`, which fails when a Rust listing in

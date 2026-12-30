@@ -37,7 +37,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::nist
+namespace st::nist
 {
 
 /* The header's version, now the PRODUCT'S STATE VERSION (Layout::version): 1
@@ -90,4 +90,4 @@ std::vector<std::uint8_t> write (const Layout&, const State&);
 /* A state at the layout's defaults, with the required strings empty. */
 State defaults (const Layout&);
 
-} // namespace ni::nist
+} // namespace st::nist

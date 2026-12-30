@@ -15,9 +15,9 @@
 
 #include <doctest.h>
 
-using ni::ui::Tabs;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using st::ui::Tabs;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 
 namespace
 {
@@ -80,7 +80,7 @@ TEST_CASE ("tabs: the arrows move and choose, wrapping; Home and End go to the e
     CHECK (s.asked == std::vector<int> { 1, 2, 0, 2, 0, 2 });
 
     /* Enter on the focused tab chooses it; Space is the host's. */
-    CHECK_FALSE (ni::ui::test::windowUses (s.tabs.getTab (1), ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (s.tabs.getTab (1), st::ui::test::spaceKey));
     CHECK (s.tabs.getActive() == 2);
     CHECK (key (s.tabs.getTab (1), juce::KeyPress::returnKey));
     CHECK (s.tabs.getActive() == 1);
@@ -124,11 +124,11 @@ TEST_CASE ("tabs: a screen reader hears radio buttons, and which one is lit")
     CHECK (second->getCurrentState().isChecked());
 }
 
-NI_SNAPSHOT_TEST ("tabs: strips lit, hovered, focused, and three to a strip")
+ST_SNAPSHOT_TEST ("tabs: strips lit, hovered, focused, and three to a strip")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-tabs")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-tabs");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-tabs");
 }

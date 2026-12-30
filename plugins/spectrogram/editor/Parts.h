@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The pieces of NI Spectrogram's window that are not kit controls: the words
+ * The pieces of Subtransient Spectrogram's window that are not kit controls: the words
  * between the controls, the well the picture sits in, the frequency scale
  * beside it, the time axis under it and the crosshair's readout. The web
  * editor's Display.jsx, SourceStrip.jsx and Toolbar.jsx, less their controls,
@@ -25,7 +25,7 @@
 
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 /*
@@ -86,19 +86,19 @@ public:
  * the part inside itself and hands the rest up.
  */
 class Well final : public juce::Component,
-                   public ni::ui::Luminous
+                   public st::ui::Luminous
 {
 public:
     Well();
 
-    ni::ui::Spectrogram& picture() noexcept { return spectrogram; }
+    st::ui::Spectrogram& picture() noexcept { return spectrogram; }
 
     void paint (juce::Graphics&) override;
     void resized() override;
     void paintLight (juce::Graphics&) override;
 
 private:
-    ni::ui::Spectrogram spectrogram;
+    st::ui::Spectrogram spectrogram;
 };
 
 /*
@@ -179,4 +179,4 @@ private:
     juce::String freq, timeKey { "time" }, time, level;
 };
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

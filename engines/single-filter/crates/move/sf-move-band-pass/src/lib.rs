@@ -2,11 +2,11 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Band Pass on the Move: the single filters' module (sf-move) for this product,
+Subtransient Band Pass on the Move: the single filters' module (sf-move) for this product,
 exported as the one `move_audio_fx_init_v2` its .so carries.
 */
 
-ni_schwung::export_audio_fx!(sf_move::SingleFilter<sf_move::BandPass>);
+st_schwung::export_audio_fx!(sf_move::SingleFilter<sf_move::BandPass>);
 
 #[cfg(test)]
 mod tests {

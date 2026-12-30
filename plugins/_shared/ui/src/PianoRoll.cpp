@@ -12,7 +12,7 @@
 
 #include <algorithm>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -120,4 +120,4 @@ void PianoRoll::paint (juce::Graphics& g)
     paintNow (g);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -14,8 +14,8 @@
 
 #include <doctest.h>
 
-using ni::ui::Slider;
-using ni::ui::gallery::Pointer;
+using st::ui::Slider;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -78,17 +78,17 @@ TEST_CASE ("slider: Shift drags five times finer, from where it was")
 TEST_CASE ("slider: keys step and each is one edit; a double-click resets; Space is the host's")
 {
     Model m;
-    ni::ui::gallery::key (m.slider, juce::KeyPress::rightKey);
+    st::ui::gallery::key (m.slider, juce::KeyPress::rightKey);
     CHECK (m.value == doctest::Approx (0.01f));
-    ni::ui::gallery::key (m.slider, juce::KeyPress::endKey);
+    st::ui::gallery::key (m.slider, juce::KeyPress::endKey);
     CHECK (m.value == doctest::Approx (1.0f));
     CHECK (m.commits == 2);
-    CHECK_FALSE (ni::ui::test::windowUses (m.slider, ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (m.slider, st::ui::test::spaceKey));
     Pointer p;
     p.doubleClick (m.slider, { 30.0f, 12.0f });
     CHECK (m.value == doctest::Approx (0.5f));
     m.slider.setEnabled (false);
-    CHECK_FALSE (ni::ui::gallery::key (m.slider, juce::KeyPress::leftKey));
+    CHECK_FALSE (st::ui::gallery::key (m.slider, juce::KeyPress::leftKey));
 }
 
 TEST_CASE ("slider: vertical runs bottom to top; a screen reader moves it")
@@ -110,7 +110,7 @@ TEST_CASE ("slider: vertical runs bottom to top; a screen reader moves it")
     CHECK (handler->getRole() == juce::AccessibilityRole::slider);
 }
 
-NI_SNAPSHOT_TEST ("slider: every state")
+ST_SNAPSHOT_TEST ("slider: every state")
 {
-    NI_CHECK_PAGE ("Slider", "controls-slider");
+    ST_CHECK_PAGE ("Slider", "controls-slider");
 }

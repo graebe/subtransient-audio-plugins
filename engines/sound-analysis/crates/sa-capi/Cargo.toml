@@ -4,7 +4,7 @@ version = "2026.12.17+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The sa_* C ABI over the NI Sound Analysis engine"
+description = "The sa_* C ABI over the Subtransient Sound Analysis engine"
 publish.workspace = true
 
 [lib]
@@ -17,7 +17,7 @@ crate-type = ["staticlib", "rlib"]
 # The engine: the worker, the channels, the detectors.
 sa-core = { path = "../sa-core" }
 # The targets' table, read by index from C.
-ni-loudness = { path = "../../../shared/crates/ni-loudness" }
+st-loudness = { path = "../../../shared/crates/st-loudness" }
 
 [build-dependencies]
 # The header, written from the Rust it declares (build.rs, through
@@ -25,5 +25,5 @@ ni-loudness = { path = "../../../shared/crates/ni-loudness" }
 cbindgen = { workspace = true }
 
 [dev-dependencies]
-# The tests claim real buses and publish into them, as NI Listen-In does.
+# The tests claim real buses and publish into them, as Subtransient Listen-In does.
 bus-core = { path = "../../../audio-bus/crates/bus-core" }

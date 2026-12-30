@@ -42,7 +42,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class NoteBars : public juce::Component
@@ -138,4 +138,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (NoteBars)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

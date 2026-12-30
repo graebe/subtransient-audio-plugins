@@ -10,7 +10,7 @@
  *   off          nothing
  *   key          the host's sidechain key, already this block's own samples,
  *                filed under the sweep beside the dry and the wet
- *   bus n        NI Listen-In's bus n, from another track: the kick tap
+ *   bus n        Subtransient Listen-In's bus n, from another track: the kick tap
  *                (sc_kick.h) files each of its frames under the sweep this
  *                track had at the same timeline sample, whichever track the
  *                host ran first
@@ -25,7 +25,7 @@
  */
 #pragma once
 
-#include "ni/Band.h"
+#include "st/Band.h"
 #include "sc_kick.h"
 #include "shell_handoff.h"
 
@@ -37,7 +37,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 /* A kick choice as one int: 0 off, -1 the key, 1..16 a bus. */
@@ -57,7 +57,7 @@ class Kick
 public:
     /* The scope's columns (SideChain.h asserts they agree). */
     static constexpr int columns = 512;
-    using Capture = ni::Band<columns>;
+    using Capture = st::Band<columns>;
 
     Kick();
     ~Kick();
@@ -119,4 +119,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Kick)
 };
 
-} // namespace ni::sc
+} // namespace st::sc

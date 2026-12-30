@@ -1,5 +1,5 @@
 ---
-title: NI Trance Gate
+title: Subtransient Trance Gate
 tagline: A tempo-locked step gate, in Live and on the Move, from one Rust engine.
 order: 1
 hosts: [live, move]
@@ -10,7 +10,7 @@ tests: [tg_core, tg_render_ab, tg_curves, tg_envelope, tg_processor, tg_host]
 still: media/trance-gate/live.png
 ---
 
-# NI Trance Gate
+# Subtransient Trance Gate
 
 A tempo-locked step gate: rhythmic chopping locked to song position, per-step
 ADSR, ties, per-step amount, a fade-in that introduces the steps one at a time,

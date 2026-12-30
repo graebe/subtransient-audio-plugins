@@ -13,13 +13,13 @@
 
 #include <cmath>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-namespace kit = ni::ui::loudness;
+namespace kit = st::ui::loudness;
 
 constexpr int pad = 16;
 constexpr int titleH = 32;
@@ -104,7 +104,7 @@ void LoudnessPanel::setState (const State& s)
     const auto& t = state.target;
     const auto range = kit::of (1, t.loudness);
 
-    ni::ui::LoudnessHistory::State g;
+    st::ui::LoudnessHistory::State g;
     g.hops = state.hops;
     g.epoch = state.epoch;
     g.range = range;
@@ -116,7 +116,7 @@ void LoudnessPanel::setState (const State& s)
     g.span = span;
     graph.setState (g);
 
-    ni::ui::LoudnessBars::State b;
+    st::ui::LoudnessBars::State b;
     b.range = range;
     b.target = t.loudness;
     b.tolerance = t.tolerance;
@@ -222,7 +222,7 @@ void LoudnessPanel::paint (juce::Graphics& g)
         uv::type::draw (g, "True peak " + juce::String (r.truePeakMax - state.ceiling, 1) + " dB over the ceiling.",
                         { inner.getX(), y, inner.getWidth(), 16.0f }, hintFont, c::red);
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void LoudnessPanel::resized()
@@ -233,4 +233,4 @@ void LoudnessPanel::resized()
     graph.setBounds (pad, graphTop, getWidth() - 2 * pad, std::max (60, getHeight() - graphTop - pad));
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

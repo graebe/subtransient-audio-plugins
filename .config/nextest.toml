@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Torben Gräber
 #
-# cargo-nextest's settings for this workspace (cmake/NiCargoTest.cmake runs
+# cargo-nextest's settings for this workspace (cmake/StCargoTest.cmake runs
 # the Rust suites through it).
 #
 # THE AUDIO BUS'S TESTS, ONE AT A TIME. The bus has sixteen slots per

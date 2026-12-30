@@ -71,7 +71,7 @@ rather than test the wrong architecture:
   the vtable crate) under `cargo test`: the `chain_params` contract — every
   engine parameter declared, or deliberately absent and named as such; each
   module's `build.rs` writes it from the engine's own table
-  (`ni_params::chain`, Trance Gate's from its schema), so only the grid's
+  (`st_params::chain`, Trance Gate's from its schema), so only the grid's
   order, names and steps and the Move's deliberate differences are its own — the
   host panic, CC 120 or CC 123, which resets the Side-Chain and shuts the
   Trance Gate, whose step under the playhead then strikes again from silence,
@@ -126,11 +126,11 @@ modules/_shared/schwung.sh headers    # vendored headers == the pin's, byte for 
 ```
 
 It fetches the tag once (`git fetch --depth 1`) into a cache outside every
-checkout — `~/Library/Caches/neon-ingvy/schwung/<tag>-<commit>` on macOS,
-`$XDG_CACHE_HOME/neon-ingvy/schwung/…` elsewhere, `NI_SCHWUNG_CACHE` to
+checkout — `~/Library/Caches/subtransient/schwung/<tag>-<commit>` on macOS,
+`$XDG_CACHE_HOME/subtransient/schwung/…` elsewhere, `ST_SCHWUNG_CACHE` to
 override — and **refuses it unless the tag still names the pinned commit**. A
 cached copy is verified locally on every use (HEAD is the commit, `git status`
-is clean), so it works offline once fetched. `NI_SCHWUNG_REMOTE` fetches from a
+is clean), so it works offline once fetched. `ST_SCHWUNG_REMOTE` fetches from a
 mirror or a local clone instead; the commit check is the same, so it can supply
 the pinned Schwung but never another. Exit 1 is a mismatch, 77 (ctest's skip)
 is "not cached and not fetchable".
@@ -146,16 +146,16 @@ Mac side before the container. They used to search for any `schwung/` checkout
 above the repository and test against whatever version it was on.
 
 To move the pin: change all three keys, run `schwung.sh headers` and vendor
-what it reports, then the quick tier — `ni_schwung_abi` says whether the
+what it reports, then the quick tier — `st_schwung_abi` says whether the
 tables still match the Rust (below).
 
 ### The host's tables
 
-`ni-schwung` mirrors `host_api_v1_t` and `audio_fx_api_v2_t` in Rust.
+`st-schwung` mirrors `host_api_v1_t` and `audio_fx_api_v2_t` in Rust.
 Their LP64 offsets, sizes and version numbers are written down once, in
-`engines/shared/crates/ni-schwung/abi/layout.def`, an X-macro both sides read:
-`ni_schwung_abi` compiles every entry as a `_Static_assert` against the
-vendored headers (`engines/trance-gate/include`), and `ni_shared`'s cargo test
+`engines/shared/crates/st-schwung/abi/layout.def`, an X-macro both sides read:
+`st_schwung_abi` compiles every entry as a `_Static_assert` against the
+vendored headers (`engines/trance-gate/include`), and `st_shared`'s cargo test
 holds the Rust mirrors to the same entries — every field, in order, with a
 destructuring that makes a field missing from the list a compile error.
 
@@ -237,7 +237,7 @@ The workflow, in four jobs:
      parser against every product's current tag.) A beta Schwung Manager
      would never offer is refused here (**Betas**, below).
    - **The commit was tested locally**: a passing `scripts/test.sh product
-     <product>` or `full` recorded on it under `refs/notes/ni-tests` and pushed
+     <product>` or `full` recorded on it under `refs/notes/st-tests` and pushed
      before the tag ([Build & CI — Live](ci-live.md), **The order of a
      release**).
    - **The supply chain**: `cargo deny check advisories licenses bans
@@ -380,9 +380,9 @@ ruleset on the default branch:
 ## The upstream catalog entry
 
 `charlesvestal/schwung`'s `module-catalog.json` names this repository for the
-Trance Gate (`github_repo: graebe/neon-ingvy-audio-plugins`, checked
+Trance Gate (`github_repo: graebe/subtransient-audio-plugins`, checked
 2026-10-10), so installing from the catalog resolves against the releases
 here. Its `min_host_version` still says 1.3.0. The module declares 1.5.0
 (`module.json`, see "Host compatibility"), and only the catalog's value is
 enforced, so raising it is a one-line upstream pull request (the owner's
-call). NI Side-Chain is not in the catalog yet.
+call). Subtransient Side-Chain is not in the catalog yet.

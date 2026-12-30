@@ -4,7 +4,7 @@ version = "2026.10.11+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI Bit-Crusher DSP engine: a signal discretised in amplitude and in time"
+description = "Subtransient Bit-Crusher DSP engine: a signal discretised in amplitude and in time"
 publish.workspace = true
 
 [lib]
@@ -12,9 +12,9 @@ crate-type = ["rlib"]
 
 [dependencies]
 # The DSP the products share: the parameter glide and C-compatible text.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # What a parameter is and its arithmetic: the table every product shares.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # The pre-, post- and DC filters: second-order sections, retuned on the audio
 # thread without allocating. No std: it is a no_std crate.
 biquad = { workspace = true }

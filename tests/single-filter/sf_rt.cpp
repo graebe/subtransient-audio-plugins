@@ -51,8 +51,8 @@ int main()
     const juce::ScopedJuceInitialiser_GUI gui;
     std::printf ("sf_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -72,7 +72,7 @@ int main()
 
     for (int shape = 1; shape <= 9; ++shape)
     {
-        ni::sf::Processor processor (shape);
+        st::sf::Processor processor (shape);
         std::printf (" %s\n", processor.productName().toRawUTF8());
         processor.prepareToPlay (sampleRate, blockSize);
 
@@ -155,7 +155,7 @@ int main()
         processor.editorClosed();
         processor.releaseResources();
 
-        ni::sf::Processor mono (shape);
+        st::sf::Processor mono (shape);
         auto layout = mono.getBusesLayout();
         layout.inputBuses.getReference (0) = juce::AudioChannelSet::mono();
         layout.outputBuses.getReference (0) = juce::AudioChannelSet::mono();

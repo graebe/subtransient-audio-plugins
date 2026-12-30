@@ -1,12 +1,12 @@
 {
-  "id": "ni-high-pass",
-  "name": "NI High Pass",
+  "id": "st-high-pass",
+  "name": "Subtransient High Pass",
   "abbrev": "HP",
   "version": "2026.10.18.1",
   "description": "A high-pass filter: everything below Freq taken away",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-high-pass.so",
+  "dsp": "st-high-pass.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

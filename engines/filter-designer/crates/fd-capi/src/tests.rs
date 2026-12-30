@@ -19,12 +19,12 @@ fn idx(node: usize, field: usize) -> i32 {
 #[test]
 fn the_table_crosses_whole() {
     assert_eq!(fd_param_count(), 175);
-    let mut info = NiParamInfo { kind: NiParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
+    let mut info = StParamInfo { kind: StParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
     assert!(unsafe { fd_param_info(idx(2, 4), &mut info) });
     assert!(info.log_travel);
     assert_eq!((info.min, info.max, info.default_value), (10.0, 22_000.0, 70.0));
     assert!(unsafe { fd_param_info(idx(0, 0), &mut info) });
-    assert_eq!((info.kind, info.max), (NiParamKind::Choice, 9.0));
+    assert_eq!((info.kind, info.max), (StParamKind::Choice, 9.0));
     assert!(unsafe { fd_param_info(3, &mut info) });
     assert!(!info.automatable);
     assert!(unsafe { !fd_param_info(175, &mut info) });
@@ -272,7 +272,7 @@ mod picture {
             let p = read(shell, &v, lane);
             for k in (0..FD_POINTS).step_by(17).filter(|&k| p.hz[k] > 20.0 && p.hz[k] < 20_000.0) {
                 let w = 2.0 * std::f64::consts::PI * f64::from(p.hz[k]) / FS;
-                let h = y.iter().enumerate().fold(ni_filter::Complex64::new(0.0, 0.0), |s, (t, x)| s + ni_filter::Complex64::from_polar(*x, -w * t as f64));
+                let h = y.iter().enumerate().fold(st_filter::Complex64::new(0.0, 0.0), |s, (t, x)| s + st_filter::Complex64::from_polar(*x, -w * t as f64));
                 let played = 20.0 * h.norm().log10();
                 if played > -40.0 {
                     let drawn = f64::from(p.total_db[k]);

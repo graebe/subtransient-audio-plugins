@@ -23,10 +23,10 @@
 
 #include "Info.h"
 
-namespace ni::sc::info
+namespace st::sc::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* THE PLOT: the well, and its four handles. Resetting is the conventions'
  * ("double-click to reset"), so no handle's line repeats it; the well's own
@@ -77,6 +77,6 @@ inline constexpr InfoText thresholdValue { "Threshold value — click to type a 
 inline constexpr InfoText lockoutValue { "Lockout value — click to type a time in ms; Enter sets it." };
 
 /* The window's own: the signature in the hint bar. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
-} // namespace ni::sc::info
+} // namespace st::sc::info

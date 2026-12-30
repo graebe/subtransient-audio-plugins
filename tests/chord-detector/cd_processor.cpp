@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's processor on the real engine: what only the shell
+ * Subtransient Chord-Detector's processor on the real engine: what only the shell
  * around it can get wrong.
  *
  *   the chord     a C major triad played into it is named a chord, from the
@@ -25,7 +25,7 @@
 #include <bitset>
 #include <initializer_list>
 
-using ni::chord_detector::ChordDetector;
+using st::chord_detector::ChordDetector;
 
 namespace
 {
@@ -124,13 +124,13 @@ int main (int argc, char** argv)
 
 TEST_CASE ("the state saved at version 1 loads; a newer one is refused; a missing value is its default")
 {
-    ni::test::checkStateFixture (
+    st::test::checkStateFixture (
         [] {
             auto p = std::make_unique<ChordDetector>();
             p->prepareToPlay (48000.0, 512);
             return std::unique_ptr<juce::AudioProcessor> (std::move (p));
         },
-        juce::File (NI_FIXTURES).getChildFile ("chord-detector/v1.state"),
+        juce::File (ST_FIXTURES).getChildFile ("chord-detector/v1.state"),
         { { "tonic", 5.0 }, { "mode", 1.0 }, { "spelling", 2.0 }, { "hold", 1.0 }, { "history_view", 1.0 },
           { "history_span", 3.0 }, { "zoom", 0.0 } });
 }

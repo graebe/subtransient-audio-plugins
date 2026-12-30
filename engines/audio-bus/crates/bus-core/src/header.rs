@@ -19,7 +19,8 @@
 
 use core::sync::atomic::{fence, AtomicI64, AtomicU32, AtomicU64, AtomicU8, Ordering};
 
-/* 'NIB1' -- Neon Ingvy Bus. Written LAST by whoever creates the segment, so a
+/* 'NIB1' -- the bus's mark, from the publisher's former name (Neon Ingvy) and
+ * kept: builds from before and after the rename meet on it. Written LAST by whoever creates the segment, so a
  * reader that sees it knows every other field is already there. A reader that
  * maps a half-initialised segment and trusts `ring_frames` would compute a size
  * from a zero and read the whole thing as silence. */

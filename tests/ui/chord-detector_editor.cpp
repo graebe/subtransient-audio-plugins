@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's editor against a model with nothing behind it: what a
+ * Subtransient Chord-Detector's editor against a model with nothing behind it: what a
  * reading puts on screen, what each control asks of the host, the notes that
  * reach the history, and the window as a picture, playing and held.
  */
@@ -17,8 +17,8 @@
 
 #include <deque>
 
-using namespace ni::chord_detector;
-using ni::ui::gallery::Pointer;
+using namespace st::chord_detector;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -112,7 +112,7 @@ struct FakeModel final : public Model
         now.now = at;
     }
 
-    ni::ui::test::FakeParameters params;
+    st::ui::test::FakeParameters params;
     Reading now;
     std::deque<NoteEvent> notes;
 };
@@ -157,7 +157,7 @@ TEST_CASE ("chord-detector: the window is its design's size, and every line fits
     Editor editor (model);
     CHECK (editor.getWidth() == Editor::width);
     CHECK (editor.getHeight() == Editor::height);
-    NI_CHECK_INFO_LIMIT (editor);
+    ST_CHECK_INFO_LIMIT (editor);
     CHECK (editor.grandStaff().isVisible());
     CHECK_FALSE (editor.pianoRoll().isVisible());
     CHECK (editor.chordReadout().getState().name.isEmpty());
@@ -292,16 +292,16 @@ TEST_CASE ("chord-detector: the key is drawn from the parameters at once")
     CHECK (editor.grandStaff().getSignature() == -1);
 }
 
-NI_SNAPSHOT_TEST ("chord-detector: the window, playing, as notation")
+ST_SNAPSHOT_TEST ("chord-detector: the window, playing, as notation")
 {
     FakeModel model;
     Editor editor (model);
     progression (model, editor);
-    NI_CHECK_INFO_LIMIT (editor);
-    NI_CHECK_SNAPSHOT (editor, "chord-detector-playing");
+    ST_CHECK_INFO_LIMIT (editor);
+    ST_CHECK_SNAPSHOT (editor, "chord-detector-playing");
 }
 
-NI_SNAPSHOT_TEST ("chord-detector: the window, held, as MIDI lines")
+ST_SNAPSHOT_TEST ("chord-detector: the window, held, as MIDI lines")
 {
     FakeModel model;
     Editor editor (model);
@@ -312,7 +312,7 @@ NI_SNAPSHOT_TEST ("chord-detector: the window, held, as MIDI lines")
     model.now.now = 15.75;
     model.now.pedal = 1;
     editor.tick();
-    NI_CHECK_SNAPSHOT (editor, "chord-detector-held-midi");
+    ST_CHECK_SNAPSHOT (editor, "chord-detector-held-midi");
 }
 
 /* ---------------------------------------------------------------- Space -- */
@@ -324,6 +324,6 @@ TEST_CASE ("chord-detector: Space is the host's, wherever a click leaves the key
     FakeModel model;
     Editor editor (model);
     editor.tick();
-    const auto users = ni::ui::test::spaceUsersAfterClicks (editor);
+    const auto users = st::ui::test::spaceUsersAfterClicks (editor);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }

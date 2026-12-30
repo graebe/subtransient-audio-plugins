@@ -32,7 +32,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Toggle : public Pressable
@@ -76,4 +76,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Toggle)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

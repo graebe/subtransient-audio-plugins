@@ -15,13 +15,13 @@
 
 namespace
 {
-using ni::ui::InfoText;
-using ni::ui::Knob;
+using st::ui::InfoText;
+using st::ui::Knob;
 
 constexpr InfoText lengthInfo { "Length — 1 to 128 steps; holds on bar lengths, Page Up/Down jumps." };
 constexpr InfoText typedInfo { "Length value — click to type one; Enter sets it, Escape cancels." };
 
-struct KnobPage final : public ni::ui::gallery::ControlsPage
+struct KnobPage final : public st::ui::gallery::ControlsPage
 {
     KnobPage()
     {
@@ -48,7 +48,7 @@ struct KnobPage final : public ni::ui::gallery::ControlsPage
             auto& k = *row.add (new Knob (states[i].label));
             k.setValue (states[i].value);
             k.setValueText (states[i].text);
-            ni::ui::setInfo (k, lengthInfo);
+            st::ui::setInfo (k, lengthInfo);
             k.setReadoutInfo (typedInfo);
             k.setBounds (x, 24, 96, Knob::cardHeight);
             addAndMakeVisible (k);
@@ -72,4 +72,4 @@ struct KnobPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Knob", [] { return std::make_unique<KnobPage>(); });
+ST_GALLERY_PAGE ("Controls", "Knob", [] { return std::make_unique<KnobPage>(); });

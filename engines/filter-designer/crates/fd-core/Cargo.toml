@@ -4,7 +4,7 @@ version = "2026.10.12+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI Filter Designer DSP engine: sixteen filters in six families, an isolator, one curve"
+description = "Subtransient Filter Designer DSP engine: sixteen filters in six families, an isolator, one curve"
 publish.workspace = true
 
 [lib]
@@ -12,16 +12,16 @@ crate-type = ["rlib"]
 
 [dependencies]
 # The DSP the products share: the parameter glide and C-compatible text.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # What a parameter is, and the arithmetic every shell reads one with.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # The filters: the families, the equaliser's shapes, the sections they run in.
-ni-filter = { path = "../../../shared/crates/ni-filter" }
+st-filter = { path = "../../../shared/crates/st-filter" }
 # One filter as it plays: the types, the design, the node that glides, morphs
 # and fades -- shared with the single-filter products.
-ni-filter-node = { path = "../../../shared/crates/ni-filter-node" }
+st-filter-node = { path = "../../../shared/crates/st-filter-node" }
 # The analyzer's rings, in the lane the editor draws.
-ni-analyzer = { path = "../../../shared/crates/ni-analyzer" }
+st-analyzer = { path = "../../../shared/crates/st-analyzer" }
 # MIDI bytes to messages, for the panic (CC 120/123): core-only.
 wmidi = { workspace = true }
 

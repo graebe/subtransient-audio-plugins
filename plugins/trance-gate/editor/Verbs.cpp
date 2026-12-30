@@ -11,7 +11,7 @@
 
 #include <iterator>
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
@@ -21,7 +21,7 @@ struct Face
 {
     const char* icon;
     const char* title;
-    const ni::ui::InfoText& line;
+    const st::ui::InfoText& line;
 };
 
 const Face faces[] {
@@ -50,9 +50,9 @@ Verbs::Verbs (Model& m, Clipboard& c, FilePanels& f, Report r)
 {
     for (std::size_t i = 0; i < buttons.size(); ++i)
     {
-        auto b = std::make_unique<ni::ui::Button> (juce::String(), faces[i].icon);
+        auto b = std::make_unique<st::ui::Button> (juce::String(), faces[i].icon);
         b->setTitle (faces[i].title);
-        ni::ui::setInfo (*b, faces[i].line);
+        st::ui::setInfo (*b, faces[i].line);
         icons.add (*b);
         buttons[i] = std::move (b);
     }
@@ -156,4 +156,4 @@ void Verbs::randomize()
     model.randomize();
 }
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -61,7 +61,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Ring : public juce::Component,
@@ -181,4 +181,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Ring)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

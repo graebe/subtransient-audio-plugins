@@ -27,8 +27,8 @@
 
 #include <doctest.h>
 
-using namespace ni::tg;
-using namespace ni::tg::test;
+using namespace st::tg;
+using namespace st::tg::test;
 
 namespace
 {
@@ -59,8 +59,8 @@ TEST_CASE ("trance-gate verbs: six icons in the card's order, each named and des
         CHECK (b.getIcon() == icons[i]);
         CHECK (b.getTitle() == titles[i]);
         /* The line names the verb the icon stands for. */
-        CHECK (ni::ui::infoOf (b).startsWith (titles[i]));
-        CHECK (ni::ui::infoOf (b).length() <= ni::ui::infoLimit);
+        CHECK (st::ui::infoOf (b).startsWith (titles[i]));
+        CHECK (st::ui::infoOf (b).length() <= st::ui::infoLimit);
     }
     /* Joined edge to edge, top to bottom for the side column, sharing
      * hairlines: 28 a button, less one each. */
@@ -145,7 +145,7 @@ TEST_CASE ("trance-gate verbs: Export proposes the slot's file in the last folde
     rig.verbs.exportFile (false);
     REQUIRE (rig.panels.asked.has_value());
     CHECK (rig.panels.asked->save);
-    CHECK (rig.panels.asked->name == "NI Trance Gate Slot 3.nitgslot");
+    CHECK (rig.panels.asked->name == "Subtransient Trance Gate Slot 3.nitgslot");
     CHECK (rig.panels.asked->patterns == "*.nitgslot");
     CHECK (rig.panels.asked->folder == testFolder());
     CHECK (rig.said.empty());
@@ -165,7 +165,7 @@ TEST_CASE ("trance-gate verbs: Export all writes the bank under its own name")
     Rig rig;
     rig.verbs.exportFile (true);
     REQUIRE (rig.panels.asked.has_value());
-    CHECK (rig.panels.asked->name == "NI Trance Gate Bank.nitgbank");
+    CHECK (rig.panels.asked->name == "Subtransient Trance Gate Bank.nitgbank");
     CHECK (rig.panels.asked->patterns == "*.nitgbank");
     const auto file = testFolder().getChildFile ("Set.nitgbank");
     rig.panels.answer (file);
@@ -276,7 +276,7 @@ TEST_CASE ("trance-gate verbs: each button does its verb; Randomize asks the eng
     rig.verbs.button (Verbs::Verb::copy).onClick();
     CHECK (rig.last() == "Copied slot 1.");
     rig.verbs.button (Verbs::Verb::exportAll).onClick();
-    CHECK (rig.panels.asked->name == "NI Trance Gate Bank.nitgbank");
+    CHECK (rig.panels.asked->name == "Subtransient Trance Gate Bank.nitgbank");
     rig.panels.cancel();
     rig.said.clear();
     rig.verbs.button (Verbs::Verb::randomize).onClick();

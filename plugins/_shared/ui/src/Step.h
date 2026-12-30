@@ -67,7 +67,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Step : public juce::Component,
@@ -144,4 +144,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Step)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -1,5 +1,5 @@
 ---
-title: NI Filter Designer
+title: Subtransient Filter Designer
 tagline: Sixteen minimum-phase IIR filters on one response curve — six approximations, orders 1 to 8, and a three-band isolator.
 order: 8
 hosts: [live, move]
@@ -9,9 +9,9 @@ crates: [fd-core, fd-capi, fd-move]
 tests: [fd_core_rs, fd_move_rs, fd_core, fd_render_ab, fd_processor, fd_rt, fd_host]
 ---
 
-# NI Filter Designer
+# Subtransient Filter Designer
 
-NI Filter Designer places up to sixteen filters on one magnitude response:
+Subtransient Filter Designer places up to sixteen filters on one magnitude response:
 bell, low shelf, high shelf, high-pass, low-pass, band-pass, notch
 (band-stop), all-pass and tilt. High-pass, low-pass, band-pass and notch are
 designed from the classic analog approximations — Butterworth, Bessel,
@@ -36,7 +36,7 @@ module for the Ableton Move.
 ## How it is built
 
 The engine is Rust (`engines/filter-designer`) on the shared filter crate
-`ni-filter` (`engines/shared/crates/ni-filter`). Every filter is a cascade of
+`st-filter` (`engines/shared/crates/st-filter`). Every filter is a cascade of
 TPT (zero-delay feedback) state-variable sections designed from an analog
 prototype with a single bilinear prewarp per filter; the bell, the shelves
 and the tilt are magnitude-matched to their analog prototypes up to Nyquist.

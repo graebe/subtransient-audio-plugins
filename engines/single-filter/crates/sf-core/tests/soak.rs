@@ -15,7 +15,7 @@
  * ever subnormal. A fast ring -- a first-order cut near 9 kHz falls by 0.3 a
  * sample -- does pass, within one block, through the range below f32's
  * smallest normal on its way to the flush, and a float written there is
- * subnormal. Every shell runs the engine under flush-to-zero (ni::Processor's
+ * subnormal. Every shell runs the engine under flush-to-zero (st::Processor's
  * juce::ScopedNoDenormals; the Move's no_denormals), which writes zero
  * instead; this test runs without it, so it asserts finite output and the
  * empty end.

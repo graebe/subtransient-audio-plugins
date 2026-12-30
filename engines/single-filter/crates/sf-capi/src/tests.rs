@@ -30,7 +30,7 @@ fn each_products_table_crosses_whole() {
     assert_eq!(sf_param_count(0), 0, "Empty is no product");
     assert_eq!(sf_param_count(10), 0);
     assert!(SHAPES.iter().all(|&s| sf_param_count(s) as usize <= SF_PARAM_MAX));
-    let mut info = NiParamInfo { kind: NiParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
+    let mut info = StParamInfo { kind: StParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
     assert!(unsafe { sf_param_info(SF_SHAPE_HIGH_PASS, 0, &mut info) });
     assert!(info.log_travel);
     assert_eq!((info.min, info.max, info.default_value), (10.0, 22_000.0, 100.0));
@@ -132,7 +132,7 @@ proptest::proptest! {
     fn any_bytes_parse_to_a_value_in_range_or_none(bytes in proptest::collection::vec(1u8.., 0..24), shape in 1u32..10, index in 0i32..10) {
         let text = CString::new(bytes).unwrap();
         let mut v = f64::NAN;
-        let mut info = NiParamInfo { kind: NiParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
+        let mut info = StParamInfo { kind: StParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
         if unsafe { sf_param_parse(shape, index, text.as_ptr(), &mut v) } {
             let known = unsafe { sf_param_info(shape, index, &mut info) };
             proptest::prop_assert!(known);
@@ -162,7 +162,7 @@ mod shell {
     fn defaults(shape: u32) -> Vec<f64> {
         (0..sf_param_count(shape))
             .map(|i| {
-                let mut info = NiParamInfo { kind: NiParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
+                let mut info = StParamInfo { kind: StParamKind::Float, min: 0.0, max: 0.0, default_value: 0.0, log_travel: false, bipolar: false, resolution: 0.0, automatable: true };
                 assert!(unsafe { sf_param_info(shape, i, &mut info) });
                 info.default_value
             })
@@ -212,7 +212,7 @@ mod shell {
                 unsafe { sf_shell_destroy(shell) };
                 for k in (0..SF_POINTS).step_by(23).filter(|&k| p.hz[k] > 20.0 && p.hz[k] < 20_000.0) {
                     let w = 2.0 * std::f64::consts::PI * f64::from(p.hz[k]) / FS;
-                    let h = y.iter().enumerate().fold(ni_filter::Complex64::new(0.0, 0.0), |s, (t, x)| s + ni_filter::Complex64::from_polar(*x, -w * t as f64));
+                    let h = y.iter().enumerate().fold(st_filter::Complex64::new(0.0, 0.0), |s, (t, x)| s + st_filter::Complex64::from_polar(*x, -w * t as f64));
                     let played = 20.0 * h.norm().log10();
                     if played > -40.0 {
                         let drawn = f64::from(p.total_db[k]);
@@ -287,7 +287,7 @@ mod shell {
         assert!(p.pre_db[k] <= -6.02 + 0.05 && p.pre_db[k] > -6.02 - 1.43, "a 0.5 sine reads -6 dBFS in the mid: {}", p.pre_db[k]);
         v[2] = 4.0; // Side
         let p = read(shell, &v);
-        assert!(p.pre_db.iter().all(|&d| d == ni_analyzer::FLOOR_DB), "a new lane starts from the floor");
+        assert!(p.pre_db.iter().all(|&d| d == st_analyzer::FLOOR_DB), "a new lane starts from the floor");
         feed(shell, 80, 0.5, 0.5);
         let p = read(shell, &v);
         assert!(p.pre_db[k] < -100.0, "a centred sine has no side: {}", p.pre_db[k]);

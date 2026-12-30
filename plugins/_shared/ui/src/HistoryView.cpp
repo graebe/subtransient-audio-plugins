@@ -10,7 +10,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -67,4 +67,4 @@ void HistoryView::paintNow (juce::Graphics& g) const
     g.fillRect (juce::Rectangle<float> (std::round (xOf (history.clock().now)), plot().getY(), 1.0f, plot().getHeight()));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

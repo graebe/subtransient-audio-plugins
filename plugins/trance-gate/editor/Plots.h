@@ -46,12 +46,12 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::tg
+namespace st::tg
 {
 
 /* ------------------------------------------------------------ envelope -- */
 
-class EnvelopePlot final : public ni::ui::PlotWell
+class EnvelopePlot final : public st::ui::PlotWell
 {
 public:
     /* The settings the axis is worked out from: the stages in % of the
@@ -114,7 +114,7 @@ private:
         float x0, x1;
     };
     std::vector<Letter> letterMarks;
-    ni::ui::plot::Axis axis;
+    st::ui::plot::Axis axis;
 };
 
 /* ------------------------------------------------------------- pattern -- */
@@ -130,7 +130,7 @@ struct StepMarks
     static void numbers (juce::Graphics&, int count, float width, float top);
 };
 
-class PatternPlot final : public ni::ui::PlotWell
+class PatternPlot final : public st::ui::PlotWell
 {
 public:
     PatternPlot();
@@ -169,7 +169,7 @@ private:
  * full scale; the gate's outline over them is a gain and stays on its own
  * scale. The label keeps clear of the tabs the Band lays over the right edge.
  */
-class SignalPlot final : public ni::ui::PlotWell
+class SignalPlot final : public st::ui::PlotWell
 {
 public:
     SignalPlot();
@@ -202,13 +202,13 @@ private:
     bool moving = false;
 
     juce::Path dryBand, wetBand, gateUp, gateDown;
-    ni::ui::plot::Axis axis;
+    st::ui::plot::Axis axis;
 };
 
 /* ---------------------------------------------------------------- band -- */
 
 class Band final : public juce::Component,
-                   public ni::ui::Luminous
+                   public st::ui::Luminous
 {
 public:
     static constexpr int height = 92;
@@ -217,7 +217,7 @@ public:
 
     PatternPlot& pattern() noexcept { return patternPlot; }
     SignalPlot& signal() noexcept { return signalPlot; }
-    ni::ui::Tabs& tabs() noexcept { return strip; }
+    st::ui::Tabs& tabs() noexcept { return strip; }
 
     /* 0 the Pattern, 1 the Signal. */
     void show (int tab);
@@ -230,7 +230,7 @@ public:
 private:
     PatternPlot patternPlot;
     SignalPlot signalPlot;
-    ni::ui::Tabs strip;
+    st::ui::Tabs strip;
 };
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -19,13 +19,13 @@ root="$(cd "$here/../../.." && pwd)"
 source "$root/scripts/timing.sh"
 cd "$here"
 
-ni_time_stage paper-tex-convert -- python3 md2tex.py ../paper.md paper.tex
-ni_time_stage paper-tex-figures -- python3 figures.py ../figures figures
+st_time_stage paper-tex-convert -- python3 md2tex.py ../paper.md paper.tex
+st_time_stage paper-tex-figures -- python3 figures.py ../figures figures
 
 if command -v tectonic >/dev/null; then
-    ni_time_stage paper-tex-compile -- tectonic --keep-logs paper.tex
+    st_time_stage paper-tex-compile -- tectonic --keep-logs paper.tex
 elif command -v latexmk >/dev/null; then
-    ni_time_stage paper-tex-compile -- latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
+    st_time_stage paper-tex-compile -- latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 else
     echo "paper.tex is written; no TeX engine found to compile it (install tectonic, or TeX Live for latexmk)." >&2
     exit 2

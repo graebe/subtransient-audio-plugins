@@ -11,7 +11,7 @@
 #include <cmath>
 #include <cstdlib>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 namespace
@@ -28,10 +28,10 @@ juce::File& outputOverride()
     return f;
 }
 
-/* NI_UPDATE_BASELINES set to anything but "" or "0". */
+/* ST_UPDATE_BASELINES set to anything but "" or "0". */
 bool updating()
 {
-    const char* v = std::getenv ("NI_UPDATE_BASELINES");
+    const char* v = std::getenv ("ST_UPDATE_BASELINES");
     return v != nullptr && *v != '\0' && juce::String (v) != "0";
 }
 
@@ -77,12 +77,12 @@ juce::String platform()
 
 juce::File baselineDir()
 {
-    return baselinesOverride() != juce::File() ? baselinesOverride() : juce::File (NI_UI_BASELINES);
+    return baselinesOverride() != juce::File() ? baselinesOverride() : juce::File (ST_UI_BASELINES);
 }
 
 juce::File outputDir()
 {
-    return outputOverride() != juce::File() ? outputOverride() : juce::File (NI_UI_SNAPSHOT_OUT);
+    return outputOverride() != juce::File() ? outputOverride() : juce::File (ST_UI_SNAPSHOT_OUT);
 }
 
 void setDirsForTesting (const juce::File& baselines, const juce::File& output)
@@ -195,7 +195,7 @@ SnapshotResult compare (const juce::Image& actual, const juce::String& name,
         writePng (actual, actualFile);
         r.message = "no baseline for " + platform() + ": " + baselineFile.getFullPathName()
                   + "\n  the render is at " + actualFile.getFullPathName()
-                  + "\n  look at it, then write it with NI_UPDATE_BASELINES=1";
+                  + "\n  look at it, then write it with ST_UPDATE_BASELINES=1";
         return r;
     }
 
@@ -241,4 +241,4 @@ SnapshotResult snapshot (juce::Component& component, const juce::String& name,
     return compare (render (component, options.scale, options.opaque), name, options);
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

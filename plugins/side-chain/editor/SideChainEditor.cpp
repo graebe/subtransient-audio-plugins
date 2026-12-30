@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's editor. SideChainEditor.h has the layout and the rules.
+ * Subtransient Side-Chain's editor. SideChainEditor.h has the layout and the rules.
  */
 #include "SideChainEditor.h"
 
@@ -15,7 +15,7 @@
 
 #include <algorithm>
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
@@ -32,7 +32,7 @@ const uv::tok::TextStyle headerStyle { uv::tok::type::hint.size, uv::tok::type::
                                        uv::tok::type::hint.weight, 0.08f };
 
 /* The text a choice parameter gives one of its options. */
-juce::String optionText (const ni::ui::ParamBinding& b, int index)
+juce::String optionText (const st::ui::ParamBinding& b, int index)
 {
     const int last = b.steps() - 1;
     return b.textFor (last > 0 ? (float) juce::jlimit (0, last, index) / (float) last : 0.0f);
@@ -91,18 +91,18 @@ private:
 /* The content: lays out nothing itself, and lets its controls' light -- a
  * knob's focus ring at the content's left edge -- reach past it. */
 class SideChainEditor::View final : public juce::Component,
-                                    public ni::ui::Luminous
+                                    public st::ui::Luminous
 {
 public:
-    View() { setTitle ("NI Side-Chain"); }
+    View() { setTitle ("Subtransient Side-Chain"); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* ------------------------------------------------------------- editor -- */
 
-SideChainEditor::SideChainEditor (Model& m, ni::ui::EditorFrame::Clock clock)
+SideChainEditor::SideChainEditor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       view (std::make_unique<View>()),
@@ -115,26 +115,26 @@ SideChainEditor::SideChainEditor (Model& m, ni::ui::EditorFrame::Clock clock)
     view->addAndMakeVisible (*plot);
 
     /* THE KNOBS: the shape's five, then the sources' own. */
-    const auto addKnob = [this] (std::unique_ptr<ni::ui::ParamKnob> k, const juce::String& line,
+    const auto addKnob = [this] (std::unique_ptr<st::ui::ParamKnob> k, const juce::String& line,
                                  const juce::String& readoutLine)
     {
-        ni::ui::setInfo (*k, line);
+        st::ui::setInfo (*k, line);
         k->setReadoutInfo (readoutLine);
         view->addChildComponent (*k);
         knobs.push_back (std::move (k));
     };
     const auto knobFor = [this] (int index, const char* label)
     {
-        return std::make_unique<ni::ui::ParamKnob> (model.parameter (index), label);
+        return std::make_unique<st::ui::ParamKnob> (model.parameter (index), label);
     };
     addKnob (knobFor (param::depth, "Depth"), info::depth, info::depthValue);
     addKnob (knobFor (param::delay, "Delay"), info::delay, info::delayValue);
     addKnob (knobFor (param::attack, "Attack"), info::attack, info::attackValue);
     addKnob (knobFor (param::hold, "Hold"), info::hold, info::holdValue);
     addKnob (knobFor (param::release, "Release"), info::release, info::releaseValue);
-    addKnob (std::make_unique<ni::ui::ParamChoiceKnob> (model.parameter (param::note), "Note"),
+    addKnob (std::make_unique<st::ui::ParamChoiceKnob> (model.parameter (param::note), "Note"),
              info::note, info::noteValue);
-    addKnob (std::make_unique<ni::ui::ParamChoiceKnob> (model.parameter (param::channel), "Channel"),
+    addKnob (std::make_unique<st::ui::ParamChoiceKnob> (model.parameter (param::channel), "Channel"),
              info::channel, info::channelValue);
     addKnob (knobFor (param::velSens, "Velocity"), info::velSens, info::velSensValue);
     addKnob (knobFor (param::threshold, "Threshold"), info::threshold, info::thresholdValue);
@@ -153,33 +153,33 @@ SideChainEditor::SideChainEditor (Model& m, ni::ui::EditorFrame::Clock clock)
                         [this] (int index, const juce::String& typed) { return stageTyped (index, typed); });
 
     /* THE ROWS: the trigger's, then the shape's. */
-    sourceSelect = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::source));
+    sourceSelect = std::make_unique<st::ui::ParamSelect> (model.parameter (param::source));
     /* SOURCE is 46px in the label style; the proposed artboard's 44 would
      * run it into the field. */
     sourceSelect->setLabel ("Source", 52);
     sourceSelect->setFieldWidth (128);   // the canvas's: "Sidechain" whole
-    ni::ui::setInfo (*sourceSelect, info::source);
+    st::ui::setInfo (*sourceSelect, info::source);
 
-    rateSelect = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::rate));
+    rateSelect = std::make_unique<st::ui::ParamSelect> (model.parameter (param::rate));
     rateSelect->setLabel ("Rate", 38);
     rateSelect->setFieldWidth (84);
-    ni::ui::setInfo (*rateSelect, info::rate);
+    st::ui::setInfo (*rateSelect, info::rate);
 
-    gateSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::midiMode), "Gate");
-    ni::ui::setInfo (*gateSwitch, info::gate);
+    gateSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::midiMode), "Gate");
+    st::ui::setInfo (*gateSwitch, info::gate);
 
-    curveSelect = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::curve));
+    curveSelect = std::make_unique<st::ui::ParamSelect> (model.parameter (param::curve));
     curveSelect->setLabel ("Curve", 42);
     /* The canvas's width, which "Exponential" fits; the web editor's 118 cut
      * it in the system's own face. */
     curveSelect->setFieldWidth (136);
-    ni::ui::setInfo (*curveSelect, info::curve);
+    st::ui::setInfo (*curveSelect, info::curve);
 
-    percentSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::timeMode), "% of cycle");
-    ni::ui::setInfo (*percentSwitch, info::percent);
+    percentSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::timeMode), "% of cycle");
+    st::ui::setInfo (*percentSwitch, info::percent);
 
     /* THE KICK: not a parameter, so a plain Select, its options the model's. */
-    kickSelect = std::make_unique<ni::ui::Select>();
+    kickSelect = std::make_unique<st::ui::Select>();
     kickSelect->setLabel ("Kick", 36);
     kickSelect->setFieldWidth (136);
     kickSelect->onChange = [this] (int index)
@@ -187,7 +187,7 @@ SideChainEditor::SideChainEditor (Model& m, ni::ui::EditorFrame::Clock clock)
         if (index >= 0 && index < (int) kickOptions.size())
             model.chooseKick (kickOptions[(size_t) index]);
     };
-    ni::ui::setInfo (*kickSelect, info::kick);
+    st::ui::setInfo (*kickSelect, info::kick);
 
     view->addAndMakeVisible (*sourceSelect);
     view->addChildComponent (*rateSelect);
@@ -220,7 +220,7 @@ juce::Component& SideChainEditor::content() noexcept { return *view; }
 const juce::String& SideChainEditor::stateText() const noexcept { return header->getState(); }
 const juce::String& SideChainEditor::warningText() const noexcept { return header->getWarning(); }
 
-ni::ui::ParamKnob& SideChainEditor::knob (int parameterIndex)
+st::ui::ParamKnob& SideChainEditor::knob (int parameterIndex)
 {
     for (auto& k : knobs)
         if (k->binding().parameter().getParameterIndex() == parameterIndex)
@@ -229,7 +229,7 @@ ni::ui::ParamKnob& SideChainEditor::knob (int parameterIndex)
     return *knobs.front();
 }
 
-ni::ui::ParamSelect& SideChainEditor::select (int parameterIndex)
+st::ui::ParamSelect& SideChainEditor::select (int parameterIndex)
 {
     switch (parameterIndex)
     {
@@ -239,7 +239,7 @@ ni::ui::ParamSelect& SideChainEditor::select (int parameterIndex)
     }
 }
 
-ni::ui::ParamToggle& SideChainEditor::toggle (int parameterIndex)
+st::ui::ParamToggle& SideChainEditor::toggle (int parameterIndex)
 {
     return parameterIndex == param::midiMode ? *gateSwitch : *percentSwitch;
 }
@@ -272,7 +272,7 @@ void SideChainEditor::showSource()
 void SideChainEditor::layoutRows()
 {
     /* The content's width is the design's, whatever has been laid out yet. */
-    const int width = designWidth - 2 * ni::ui::EditorFrame::padding;
+    const int width = designWidth - 2 * st::ui::EditorFrame::padding;
     header->setBounds (0, 0, width, headerH);
     plot->setBounds (0, plotY, width, plotH);
 
@@ -281,7 +281,7 @@ void SideChainEditor::layoutRows()
      * edge is rounded on its own, as a browser snaps a fractional box, so the
      * last card ends on the row's right edge. */
     const auto shown = (int) std::count_if (knobs.begin(), knobs.end(), [] (const auto& k) { return k->isVisible(); });
-    const float cell = shown > 0 ? std::max ((float) ni::ui::Knob::minWidth,
+    const float cell = shown > 0 ? std::max ((float) st::ui::Knob::minWidth,
                                              (float) (width - (shown - 1) * knobGap) / (float) shown)
                                  : 0.0f;
     int i = 0;
@@ -290,7 +290,7 @@ void SideChainEditor::layoutRows()
         {
             const float left = (float) i++ * (cell + (float) knobGap);
             const int l = juce::roundToInt (left);
-            k->setBounds (l, knobsY, juce::roundToInt (left + cell) - l, ni::ui::Knob::cardHeight);
+            k->setBounds (l, knobsY, juce::roundToInt (left + cell) - l, st::ui::Knob::cardHeight);
         }
 
     /* A row, left to right, of what is showing in it. */
@@ -384,7 +384,7 @@ void SideChainEditor::refreshKick()
         if (bus.live || bus.slot == k.choice)
         {
             choices.push_back (bus.slot);
-            names.add (ni::ui::busName (bus));
+            names.add (st::ui::busName (bus));
             listed = listed || bus.slot == k.choice;
         }
     if (! listed)
@@ -407,4 +407,4 @@ void SideChainEditor::resized()
     layoutRows();
 }
 
-} // namespace ni::sc
+} // namespace st::sc

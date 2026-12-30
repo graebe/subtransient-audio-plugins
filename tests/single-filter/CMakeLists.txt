@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Torben Gräber
 #
 # THE SINGLE FILTERS: the engine, the shell and the nine bundles, tested once
-# for the family (cmake/NiTest.cmake): a family test is each product's, so
+# for the family (cmake/StTest.cmake): a family test is each product's, so
 # `scripts/test.sh product high-pass` runs all of them, and each bundle's own
 # host test is its product's.
 #
@@ -18,14 +18,14 @@
 #   sf_rt         its audio callback allocates nothing               (quick)
 #   sf_render_ab  the float and int16 paths within 1.5 LSB, and pinned (full)
 #   sf_soak_rs    nine minutes of noise with NaN, ±Inf and denormals  (full)
-#   sf_host_<p>   the built NI<Name>.vst3 as a DAW hosts it           (full)
+#   sf_host_<p>   the built Subtransient<Name>.vst3 as a DAW hosts it           (full)
 
 set(SF_ENGINE ${CMAKE_SOURCE_DIR}/engines/single-filter)
-set(NI_SF ${CMAKE_SOURCE_DIR}/plugins/_shared/single-filter)
+set(ST_SF ${CMAKE_SOURCE_DIR}/plugins/_shared/single-filter)
 
-ni_cargo_test(sf_core_rs sf-core sf-capi)
+st_cargo_test(sf_core_rs sf-core sf-capi)
 # The Move's module crate and the nine that export it ALONE, as they ship
-# (cmake/NiCargoTest.cmake: a Move crate keeps its own `cargo test`).
+# (cmake/StCargoTest.cmake: a Move crate keeps its own `cargo test`).
 add_test(NAME sf_move_rs
          COMMAND ${RUST_ENV} ${RUST_CARGO} test --manifest-path ${CMAKE_SOURCE_DIR}/Cargo.toml -p sf-move
                  -p sf-move-high-pass -p sf-move-low-pass -p sf-move-band-pass -p sf-move-notch -p sf-move-bell
@@ -45,39 +45,39 @@ endif()
 add_test(NAME sf_core COMMAND sf_core_tests)
 add_test(NAME sf_render_ab COMMAND sf_render_ab)
 
-# What ni_add_juce_plugin gives the plugins' sources: a name and a product.
+# What st_add_juce_plugin gives the plugins' sources: a name and a product.
 # The shell is the nine's; these programs stand in for any of them.
 set(_sf_definitions
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_USE_WEBP=0
-    "JucePlugin_Name=\"NI Single Filter\"" JucePlugin_WantsMidiInput=0
-    "NI_PRODUCT=\"high-pass\"")
+    "JucePlugin_Name=\"Subtransient Single Filter\"" JucePlugin_WantsMidiInput=0
+    "ST_PRODUCT=\"high-pass\"")
 
 juce_add_console_app(sf_processor PRODUCT_NAME sf_processor)
-target_sources(sf_processor PRIVATE sf_processor.cpp ${_ni_shell_sources} ${NI_SF}/SingleFilter.cpp)
-target_include_directories(sf_processor PRIVATE ${NI_SF} ${NI_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
+target_sources(sf_processor PRIVATE sf_processor.cpp ${_st_shell_sources} ${ST_SF}/SingleFilter.cpp)
+target_include_directories(sf_processor PRIVATE ${ST_SF} ${ST_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
 target_include_directories(sf_processor SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/external/doctest)
 target_include_directories(sf_processor PRIVATE ${CMAKE_SOURCE_DIR}/tests)
-target_compile_definitions(sf_processor PRIVATE "NI_FIXTURES=\"${CMAKE_SOURCE_DIR}/tests/fixtures\"")
+target_compile_definitions(sf_processor PRIVATE "ST_FIXTURES=\"${CMAKE_SOURCE_DIR}/tests/fixtures\"")
 target_compile_definitions(sf_processor PRIVATE ${_sf_definitions}
-    JUCE_MODAL_LOOPS_PERMITTED=1 "NI_VERSION_STRING=\"sf_processor\"")
+    JUCE_MODAL_LOOPS_PERMITTED=1 "ST_VERSION_STRING=\"sf_processor\"")
 target_link_libraries(sf_processor PRIVATE
-    sf_engine ni_editor_single_filter juce::juce_audio_processors
+    sf_engine st_editor_single_filter juce::juce_audio_processors
     juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 add_test(NAME sf_processor COMMAND sf_processor)
 
 if (APPLE)
     juce_add_console_app(sf_rt PRODUCT_NAME sf_rt)
-    target_sources(sf_rt PRIVATE sf_rt.cpp ${_ni_shell_sources} ${NI_SF}/SingleFilter.cpp)
-    target_include_directories(sf_rt PRIVATE ${NI_SF} ${NI_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
+    target_sources(sf_rt PRIVATE sf_rt.cpp ${_st_shell_sources} ${ST_SF}/SingleFilter.cpp)
+    target_include_directories(sf_rt PRIVATE ${ST_SF} ${ST_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
     target_compile_definitions(sf_rt PRIVATE ${_sf_definitions}
-        JUCE_MODAL_LOOPS_PERMITTED=1 "NI_VERSION_STRING=\"sf_rt\"")
+        JUCE_MODAL_LOOPS_PERMITTED=1 "ST_VERSION_STRING=\"sf_rt\"")
     target_link_libraries(sf_rt PRIVATE
-        sf_engine ni_editor_single_filter juce::juce_audio_processors
+        sf_engine st_editor_single_filter juce::juce_audio_processors
         juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-    add_dependencies(sf_rt ni_alloc_guard)
+    add_dependencies(sf_rt st_alloc_guard)
     add_test(NAME sf_rt COMMAND sf_rt)
     set_tests_properties(sf_rt PROPERTIES
-        ENVIRONMENT "DYLD_INSERT_LIBRARIES=$<TARGET_FILE:ni_alloc_guard>")
+        ENVIRONMENT "DYLD_INSERT_LIBRARIES=$<TARGET_FILE:st_alloc_guard>")
 endif()
 
 # EACH BUILT BUNDLE, AS A DAW HOSTS IT: one program, a test a bundle.
@@ -89,17 +89,17 @@ target_compile_definitions(sf_host PRIVATE
 target_link_libraries(sf_host PRIVATE
     juce::juce_audio_processors juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 set(_sf_hosts)
-get_property(_ni_juce GLOBAL PROPERTY NI_JUCE_BUNDLES)
-foreach(bundle IN LISTS _ni_juce)
-    get_property(_product GLOBAL PROPERTY NI_JUCE_PRODUCT_${bundle})
-    if (_product IN_LIST NI_SINGLE_FILTERS)
-        get_property(_name GLOBAL PROPERTY NI_JUCE_NAME_${bundle})
-        add_test(NAME sf_host_${_product} COMMAND sf_host ${NI_BUNDLES}/${bundle}.vst3 "${_name}")
+get_property(_st_juce GLOBAL PROPERTY ST_JUCE_BUNDLES)
+foreach(bundle IN LISTS _st_juce)
+    get_property(_product GLOBAL PROPERTY ST_JUCE_PRODUCT_${bundle})
+    if (_product IN_LIST ST_SINGLE_FILTERS)
+        get_property(_name GLOBAL PROPERTY ST_JUCE_NAME_${bundle})
+        add_test(NAME sf_host_${_product} COMMAND sf_host ${ST_BUNDLES}/${bundle}.vst3 "${_name}")
         list(APPEND _sf_hosts PRODUCT ${_product} FULL sf_host_${_product}:host)
     endif()
 endforeach()
 
-ni_test_tiers(
+st_test_tiers(
     PRODUCT single-filter
         PROGRAMS sf_core_tests sf_render_ab sf_processor sf_rt sf_host
         QUICK sf_core_rs sf_move_rs sf_core sf_processor sf_rt

@@ -2,13 +2,13 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Spectrogram's session remembers, and the chunk a set keeps it in.
+ * What Subtransient Spectrogram's session remembers, and the chunk a set keeps it in.
  *
  * NO PARAMETERS. Nothing here changes what comes out of the plugin; what a
  * user sets up -- the buses, the view, the comparison, the clash criteria and
  * the zoom -- is the SESSION, saved with the host's state as the iPlug2 build
  * saved it: tests/fixtures/iplug2/FORMAT.md's Spectrogram, five strings after
- * the "NIst" header (ni::nist, layout()), the first required, the rest each
+ * the "NIst" header (st::nist, layout()), the first required, the rest each
  * optional because they were added one at a time -- and a sixth, the grid,
  * which only the JUCE build writes. A reader that knows five stops there and
  * finds the bypass after the body, as every build since the header does.
@@ -74,7 +74,7 @@ struct Fields
 };
 
 /* FORMAT.md's Spectrogram: no parameters, six strings, the first required. */
-const ni::nist::Layout& layout();
+const st::nist::Layout& layout();
 
 /* The six strings, the first five as the iPlug2 build wrote them: "2,5",
  * "-60.00:12.00", "0,1,2", "1:2:1", "40.00:800.00", then the grid, "3".

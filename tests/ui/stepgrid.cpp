@@ -17,10 +17,10 @@
 
 #include <doctest.h>
 
-using ni::ui::Step;
-using ni::ui::StepGrid;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using st::ui::Step;
+using st::ui::StepGrid;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 
 namespace
 {
@@ -226,14 +226,14 @@ TEST_CASE ("step grid: a group of cells, each named by its owner, pressed by a s
     const auto line = juce::String::fromUTF8 ("Steps — what they do.");
     rig.grid.setStepInfo (line);
     CHECK (rig.grid.step (4).getDescription() == line);
-    CHECK (ni::ui::infoSource (&rig.grid.step (4)) == &rig.grid);
+    CHECK (st::ui::infoSource (&rig.grid.step (4)) == &rig.grid);
 }
 
-NI_SNAPSHOT_TEST ("step grid: every state, and what a fade adds")
+ST_SNAPSHOT_TEST ("step grid: every state, and what a fade adds")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-step-grid")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-step-grid");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-step-grid");
 }

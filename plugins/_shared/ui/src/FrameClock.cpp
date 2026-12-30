@@ -9,7 +9,7 @@
 
 #include <algorithm>
 
-namespace ni::ui
+namespace st::ui
 {
 
 FrameClock::FrameClock (juce::Component& root, Clock now)
@@ -145,4 +145,4 @@ bool FrameClock::Subscription::isActive() const noexcept
     return id != 0 && ! clock.expired();
 }
 
-} // namespace ni::ui
+} // namespace st::ui

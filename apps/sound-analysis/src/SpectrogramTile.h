@@ -38,7 +38,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class SpectrogramTile final : public juce::Component
@@ -68,7 +68,7 @@ public:
     void setClashShown (bool);
     void setPaused (bool);
 
-    ni::ui::Spectrogram& picture() noexcept { return spectrogram; }
+    st::ui::Spectrogram& picture() noexcept { return spectrogram; }
     /* What the footer says: "1.2 kHz", "−0.42 s", "−32.1 dB". */
     const juce::StringArray& crosshair() const noexcept { return readout; }
 
@@ -86,7 +86,7 @@ private:
         SpectrogramTile& tile;
     };
 
-    void hover (const std::optional<ni::ui::Spectrogram::Sample>&);
+    void hover (const std::optional<st::ui::Spectrogram::Sample>&);
     juce::Rectangle<int> well() const;
 
     const int slotNumber;
@@ -96,8 +96,8 @@ private:
     std::vector<float> hz;
     juce::StringArray readout;
 
-    ni::ui::FrequencyAxis axis;
-    ni::ui::Spectrogram spectrogram;
+    st::ui::FrequencyAxis axis;
+    st::ui::Spectrogram spectrogram;
     Clicks clicks { *this };
 
     JUCE_DECLARE_NON_COPYABLE (SpectrogramTile)
@@ -146,4 +146,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (TileArea)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

@@ -21,15 +21,15 @@ goes to it; typing a number goes to that place.
 
 THE TEXT IS THE ENGINE'S. `write_value` prints a value the way every shell
 shows it, and `parse_value` reads what a user types, locale-free
-(ni_dsp::fmt).
+(st_dsp::fmt).
 
 APPEND ONLY. The index is what a host stores in a session, so inserting a
 parameter would re-point every set saved before it.
 */
 
 use core::fmt::{self, Write};
-use ni_dsp::fmt::{atof, f};
-pub use ni_params::{Kind, Travel};
+use st_dsp::fmt::{atof, f};
+pub use st_params::{Kind, Travel};
 
 /// The parameters, in the order the shell declares them: a host index IS this
 /// value.
@@ -104,7 +104,7 @@ impl Unit {
 
 /// What a shell needs to declare one parameter. What it IS -- a number on a
 /// travel or a choice of labels, its range, default and resolution -- is the
-/// shared [`Kind`] (ni-params); what is this product's own is the unit a
+/// shared [`Kind`] (st-params); what is this product's own is the unit a
 /// number is printed and read in.
 #[derive(Clone, Copy, Debug)]
 pub struct Info {
@@ -175,7 +175,7 @@ impl Param {
         self.info().kind.default_value()
     }
 
-    /// The nearest value the parameter can hold (ni-params). NaN is not a
+    /// The nearest value the parameter can hold (st-params). NaN is not a
     /// value; callers drop it first.
     pub fn clamp(self, v: f64) -> f64 {
         self.info().kind.clamp(v)

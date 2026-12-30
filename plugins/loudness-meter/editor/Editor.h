@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Loudness Meter's window, 1000 x 620 at its design size, built from the
+ * Subtransient Loudness Meter's window, 1000 x 620 at its design size, built from the
  * kit.
  *
  *   (24, 24)    the controls: Target, Scale, LUFS / LU, History /
@@ -21,7 +21,7 @@
  * EVERYTHING SHOWN COMES FROM THE MODEL, once a frame. Every control is a
  * host parameter bound through ParamBinding, except Reset, which is an action;
  * the window keeps nothing a session would miss. It draws at its design size:
- * the host's window around it scales it by Zoom (ni::PluginEditor).
+ * the host's window around it scales it by Zoom (st::PluginEditor).
  */
 #pragma once
 
@@ -41,11 +41,11 @@
 #include <array>
 #include <memory>
 
-namespace ni::loudness_meter
+namespace st::loudness_meter
 {
 
 class Editor final : public juce::Component,
-                     public ni::ui::InfoHost
+                     public st::ui::InfoHost
 {
 public:
     static constexpr int width = 1000;
@@ -57,22 +57,22 @@ public:
     /* One frame: what the clock calls, and what a test calls. */
     void tick();
 
-    ni::ui::InfoState& infoState() override { return info; }
+    st::ui::InfoState& infoState() override { return info; }
 
     void paint (juce::Graphics&) override;
     void resized() override;
 
     /* The parts, for the tests. */
-    ni::ui::LoudnessHistory& graph() noexcept { return plot; }
-    ni::ui::LoudnessBars& bars() noexcept { return levels; }
-    ni::ui::Select& targetSelect() noexcept { return targetBox; }
-    ni::ui::Button& resetButton() noexcept { return resetBtn; }
+    st::ui::LoudnessHistory& graph() noexcept { return plot; }
+    st::ui::LoudnessBars& bars() noexcept { return levels; }
+    st::ui::Select& targetSelect() noexcept { return targetBox; }
+    st::ui::Button& resetButton() noexcept { return resetBtn; }
 
 private:
-    ni::ui::ParamBinding& binding (Param p) { return *bindings[(size_t) p]; }
+    st::ui::ParamBinding& binding (Param p) { return *bindings[(size_t) p]; }
     int choiceOf (Param) const;
     void commit (Param, int choice);
-    void bind (ni::ui::Select&, Param);
+    void bind (st::ui::Select&, Param);
     void showParameters();
     const Target& target() const;
 
@@ -80,25 +80,25 @@ private:
 
     Model& model;
 
-    ni::ui::InfoState info;
-    ni::ui::InfoTracker tracker { *this, info };
-    ni::ui::FrameClock clock { *this };
-    ni::ui::FrameClock::Subscription frame;
+    st::ui::InfoState info;
+    st::ui::InfoTracker tracker { *this, info };
+    st::ui::FrameClock clock { *this };
+    st::ui::FrameClock::Subscription frame;
 
-    std::array<std::unique_ptr<ni::ui::ParamBinding>, paramCount> bindings;
+    std::array<std::unique_ptr<st::ui::ParamBinding>, paramCount> bindings;
 
-    ni::ui::Select targetBox, scaleBox, spanBox, zoomBox;
-    std::array<ni::ui::Button, 2> units;
-    ni::ui::ButtonGroup unitGroup;
-    std::array<ni::ui::Button, 2> views;
-    ni::ui::ButtonGroup viewGroup;
-    ni::ui::Button resetBtn;
-    ni::ui::Toggle whilePlaying { "While playing" };
-    ni::ui::Toggle resetOnPlayToggle { "Reset on play" };
-    ni::ui::Toggle dualMono { "Dual mono" };
-    ni::ui::LoudnessHistory plot;
-    ni::ui::LoudnessBars levels;
-    ni::ui::Hint bar;
+    st::ui::Select targetBox, scaleBox, spanBox, zoomBox;
+    std::array<st::ui::Button, 2> units;
+    st::ui::ButtonGroup unitGroup;
+    std::array<st::ui::Button, 2> views;
+    st::ui::ButtonGroup viewGroup;
+    st::ui::Button resetBtn;
+    st::ui::Toggle whilePlaying { "While playing" };
+    st::ui::Toggle resetOnPlayToggle { "Reset on play" };
+    st::ui::Toggle dualMono { "Dual mono" };
+    st::ui::LoudnessHistory plot;
+    st::ui::LoudnessBars levels;
+    st::ui::Hint bar;
 
     Reading shown;
     /* What the readouts last drew, to repaint them only when it changes. */
@@ -112,4 +112,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::loudness_meter
+} // namespace st::loudness_meter

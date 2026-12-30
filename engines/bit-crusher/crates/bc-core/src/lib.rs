@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Bit-Crusher's engine: a continuous signal made discrete, in amplitude and
+Subtransient Bit-Crusher's engine: a continuous signal made discrete, in amplitude and
 in time.
 
 THE SIGNAL, one channel, one sample:
@@ -35,7 +35,7 @@ the raw one and the dry signal are delayed by as much, so Anti-Alias can be
 crossfaded and the Mix stays phase-coherent. A host is told (bc_latency), and
 it never changes.
 
-NOTHING CLICKS WHEN A CONTROL MOVES. Every number glides (ni_dsp::smooth, 5
+NOTHING CLICKS WHEN A CONTROL MOVES. Every number glides (st_dsp::smooth, 5
 ms): the gains linearly, Bits on bits -- already a logarithm of the step --
 and Rate on its logarithm, so a sweep moves evenly in pitch. The switches
 glide too, as crossfades: Mid-Rise between the two grids (and in or out of the
@@ -57,8 +57,8 @@ pub mod quantize;
 use core::fmt::Write;
 use filters::{DcBlock, Lowpass, LowpassCoefficients, PreCoefficients, PreFilter, Tone, ToneCoefficients};
 use hold::{BandLimitedHold, Hold};
-use ni_dsp::fmt::Buf;
-use ni_dsp::smooth::{coef, glide};
+use st_dsp::fmt::Buf;
+use st_dsp::smooth::{coef, glide};
 pub use params::{Info, Kind, Param, Travel, Unit, PARAM_COUNT, REFRESH_LABELS, REFRESH_PERIOD_MS, SLOPE_LABELS, TOGGLE_LABELS};
 use quantize::{Grid, Shape};
 

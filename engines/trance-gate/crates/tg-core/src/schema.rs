@@ -27,9 +27,9 @@ surface's, and stays beside its row here or in that surface's generator.
 
 use core::ffi::CStr;
 
-use ni_params::host::{host, percent, words};
-/* The host column's shape is ni-params', shared with Side-Chain. */
-pub use ni_params::host::{text, Host, HostKind};
+use st_params::host::{host, percent, words};
+/* The host column's shape is st-params', shared with Side-Chain. */
+pub use st_params::host::{text, Host, HostKind};
 
 use crate::params::Param;
 use crate::{rates, MAX_STEPS, SLOTS, STAGE_MAX_PCT};

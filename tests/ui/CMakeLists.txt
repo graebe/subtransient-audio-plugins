@@ -3,9 +3,9 @@
 #
 # The native UI's tests: the kit's, each editor's, and the token guard.
 #
-#   ni_ui_tests                the kit: every tests/ui/*.cpp that is not an
+#   st_ui_tests                the kit: every tests/ui/*.cpp that is not an
 #                              editor's
-#   ni_ui_tests_<product>      one editor, or one application's window
+#   st_ui_tests_<product>      one editor, or one application's window
 #                              (apps/<app>): tests/ui/<product>_*.cpp, with
 #                              <product> as the plugin's directory is named
 #                              (trance-gate_*.cpp, side-chain_*.cpp,
@@ -22,10 +22,10 @@
 # other C++ test here already runs on it (tests/cpp): one framework, one
 # output, one way to filter. A test suite then splits a program into the two
 # tiers without a second program -- a test case in the suite "snapshot"
-# (NI_SNAPSHOT_TEST, snapshot.h) is a golden, and runs in the full tier; the
+# (ST_SNAPSHOT_TEST, snapshot.h) is a golden, and runs in the full tier; the
 # rest are unit tests and run in both.
 
-set(DOCTEST_DIR ${NI_ROOT}/external/doctest)
+set(DOCTEST_DIR ${ST_ROOT}/external/doctest)
 if (NOT EXISTS ${DOCTEST_DIR}/doctest.h)
     message(FATAL_ERROR "external/doctest/doctest.h is missing -- it is vendored, not fetched.")
 endif()
@@ -33,34 +33,34 @@ endif()
 # What every test program has: the main that starts JUCE, the snapshot
 # harness, the fakes, and the gallery's pages (a page is a ready-made scene
 # for a snapshot).
-add_library(ni_ui_test_support INTERFACE)
-target_sources(ni_ui_test_support INTERFACE
+add_library(st_ui_test_support INTERFACE)
+target_sources(st_ui_test_support INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/snapshot.cpp)
-target_include_directories(ni_ui_test_support INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(st_ui_test_support INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 # doctest's header is not held to JUCE's warning flags; the tests are.
-target_include_directories(ni_ui_test_support SYSTEM INTERFACE ${DOCTEST_DIR})
-target_compile_definitions(ni_ui_test_support INTERFACE
+target_include_directories(st_ui_test_support SYSTEM INTERFACE ${DOCTEST_DIR})
+target_compile_definitions(st_ui_test_support INTERFACE
     # A test may run the message loop for a while to let a timer fire
     # (MessageManager::runDispatchLoopUntil). Tests only: the kit itself never
     # runs a modal loop, and a plugin build does not define this.
     JUCE_MODAL_LOOPS_PERMITTED=1
     # Baselines are committed beside the tests; what a failed comparison
     # writes stays in the build tree.
-    "NI_UI_BASELINES=\"${CMAKE_CURRENT_SOURCE_DIR}/baselines\""
-    "NI_UI_SNAPSHOT_OUT=\"${CMAKE_CURRENT_BINARY_DIR}/snapshots\""
-    "NI_ROOT=\"${NI_ROOT}\"")
-target_link_libraries(ni_ui_test_support INTERFACE
-    ni_ui_gallery_pages
+    "ST_UI_BASELINES=\"${CMAKE_CURRENT_SOURCE_DIR}/baselines\""
+    "ST_UI_SNAPSHOT_OUT=\"${CMAKE_CURRENT_BINARY_DIR}/snapshots\""
+    "ST_ROOT=\"${ST_ROOT}\"")
+target_link_libraries(st_ui_test_support INTERFACE
+    st_ui_gallery_pages
     juce::juce_recommended_config_flags
     juce::juce_recommended_warning_flags)
 
-# ni_ui_add_tests(<program> <sources>... [LINK <targets>...])
-function(ni_ui_add_tests program)
+# st_ui_add_tests(<program> <sources>... [LINK <targets>...])
+function(st_ui_add_tests program)
     cmake_parse_arguments(T "" "" "LINK" ${ARGN})
     juce_add_console_app(${program} PRODUCT_NAME ${program})
     target_sources(${program} PRIVATE ${T_UNPARSED_ARGUMENTS})
-    target_link_libraries(${program} PRIVATE ni_ui_test_support ${T_LINK})
+    target_link_libraries(${program} PRIVATE st_ui_test_support ${T_LINK})
     # Two entries, one program: the unit tests in both tiers, the goldens in
     # the full one.
     add_test(NAME ${program}_unit
@@ -76,56 +76,56 @@ list(REMOVE_ITEM _kit
 
 # An editor's program is its product's; the kit's is shared.
 set(_editors)
-foreach(product IN LISTS NI_PRODUCTS)
+foreach(product IN LISTS ST_PRODUCTS)
     string(REPLACE "-" "_" id ${product})
     file(GLOB _mine CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${product}_*.cpp)
     if (_mine)
         list(REMOVE_ITEM _kit ${_mine})
         # An application's window is its views library (apps/<app>), a
         # plugin's its editor's.
-        if (TARGET ni_app_${id})
-            ni_ui_add_tests(ni_ui_tests_${id} ${_mine} LINK ni_app_${id})
+        if (TARGET st_app_${id})
+            st_ui_add_tests(st_ui_tests_${id} ${_mine} LINK st_app_${id})
         else()
-            ni_ui_add_tests(ni_ui_tests_${id} ${_mine} LINK ni_editor_${id})
+            st_ui_add_tests(st_ui_tests_${id} ${_mine} LINK st_editor_${id})
         endif()
     endif()
     # Listed whether or not they exist yet: the tiers allow a listed test that
     # is not registered, and an editor's first test file needs no edit here.
     list(APPEND _editors PRODUCT ${product}
-        PROGRAMS ni_ui_tests_${id}
-        QUICK ni_ui_tests_${id}_unit
-        FULL ni_ui_tests_${id}_snapshots:snapshot)
+        PROGRAMS st_ui_tests_${id}
+        QUICK st_ui_tests_${id}_unit
+        FULL st_ui_tests_${id}_snapshots:snapshot)
 endforeach()
 
-# THE SINGLE FILTERS' EDITOR is the family's (cmake/NiTest.cmake), one for
+# THE SINGLE FILTERS' EDITOR is the family's (cmake/StTest.cmake), one for
 # the nine: single-filter_*.cpp, on its editor library, with the engine its
 # fakes read each product's table and picture from (single-filter_fakes.h).
 file(GLOB _mine CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/single-filter_*.cpp)
 if (_mine)
     list(REMOVE_ITEM _kit ${_mine})
-    ni_ui_add_tests(ni_ui_tests_single_filter ${_mine} LINK ni_editor_single_filter sf_engine)
+    st_ui_add_tests(st_ui_tests_single_filter ${_mine} LINK st_editor_single_filter sf_engine)
 endif()
 list(APPEND _editors PRODUCT single-filter
-    PROGRAMS ni_ui_tests_single_filter
-    QUICK ni_ui_tests_single_filter_unit
-    FULL ni_ui_tests_single_filter_snapshots:snapshot)
+    PROGRAMS st_ui_tests_single_filter
+    QUICK st_ui_tests_single_filter_unit
+    FULL st_ui_tests_single_filter_snapshots:snapshot)
 
-ni_ui_add_tests(ni_ui_tests ${_kit})
+st_ui_add_tests(st_ui_tests ${_kit})
 
 # THE TOKEN GUARD, which needs node and no build: the generated tokens are
 # current, and no kit or editor source spells a colour. Skipped -- never
 # failed -- without node, as the root build skips its JavaScript tests.
-find_program(NI_NODE node)
-if (NI_NODE)
+find_program(ST_NODE node)
+if (ST_NODE)
     add_test(NAME ui_tokens_native
-             COMMAND ${NI_NODE} --test ${NI_ROOT}/tests/ui_tokens_native.test.mjs)
+             COMMAND ${ST_NODE} --test ${ST_ROOT}/tests/ui_tokens_native.test.mjs)
 else()
     message(STATUS "node not found -- the native token guard (ui_tokens_native) is not registered")
 endif()
 
-ni_test_tiers(
+st_test_tiers(
     PRODUCT shared
-        PROGRAMS ni_ui_tests
-        QUICK ni_ui_tests_unit ui_tokens_native
-        FULL ni_ui_tests_snapshots:snapshot
+        PROGRAMS st_ui_tests
+        QUICK st_ui_tests_unit ui_tokens_native
+        FULL st_ui_tests_snapshots:snapshot
     ${_editors})

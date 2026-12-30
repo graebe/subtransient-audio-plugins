@@ -4,7 +4,7 @@ version = "2026.10.9+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The sc_core_* C ABI for the browser: NI Side-Chain's engine behind its web editor's development harness and end-to-end tests"
+description = "The sc_core_* C ABI for the browser: Subtransient Side-Chain's engine behind its web editor's development harness and end-to-end tests"
 publish.workspace = true
 
 [lib]

@@ -25,7 +25,7 @@
 
 use super::*;
 use assert_no_alloc::{assert_no_alloc, violation_count, AllocDisabler};
-use ni_schwung::{AudioFxApiV2, HostApiV1};
+use st_schwung::{AudioFxApiV2, HostApiV1};
 use serde_json::Value;
 use std::ffi::{c_char, c_void, CString};
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -34,7 +34,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 static ALLOCATOR: AllocDisabler = AllocDisabler;
 
 /// What the engine serves besides the declared keys and the feeds they name
-/// (sc_core's Instance::get_param), and the shell's own (ni_schwung).
+/// (sc_core's Instance::get_param), and the shell's own (st_schwung).
 const READOUTS: [&str; 12] = [
     "state", "ms_per_cycle", "fires", "duck", "key_level", "advancing", "dropped", "rate_label",
     "curve_label", "source_label", "chain_params", "ui_hierarchy",
@@ -51,7 +51,7 @@ extern "C" fn beats() -> f64 {
 }
 
 /* The vtable, from the init the device calls, with that clock. The clock is
- * process-wide (ni_schwung's keep_host) and this crate's other tests init with
+ * process-wide (st_schwung's keep_host) and this crate's other tests init with
  * none, on threads of their own, so each block inits again before it runs --
  * outside the measured closure: init is the loader's, not the callback's. A
  * block one of theirs leaves stopped measures the stopped transport instead,

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's window, 888 x 708 at its design size, on Ultraviolet:
+ * Subtransient Filter Designer's window, 888 x 708 at its design size, on Ultraviolet:
  * the board "NI Filter Designer — proposed" on the NI Plugin Layouts canvas
  * (design/designs/FilterDesigner-Proposed.dc.html), built from the kit.
  *
@@ -43,7 +43,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::fd
+namespace st::fd
 {
 
 class Editor final : public juce::Component
@@ -62,7 +62,7 @@ public:
     static constexpr int outputW = 264;
 
     /* `model` must outlive the editor; `clock` is the frame's (EditorFrame). */
-    explicit Editor (Model&, ni::ui::EditorFrame::Clock clock = {});
+    explicit Editor (Model&, st::ui::EditorFrame::Clock clock = {});
     ~Editor() override;
 
     /* One frame: the picture and the controls' states. Public so a test can
@@ -74,19 +74,19 @@ public:
     int selected() const noexcept { return selection; }
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     juce::Component& content() noexcept;
     ResponseWell& well() noexcept { return *response; }
     NodeRow& row() noexcept { return *nodes; }
-    ni::ui::Panel& inspector() noexcept { return *inspectorPanel; }
-    ni::ui::Panel& outputPanel() noexcept { return *outPanel; }
+    st::ui::Panel& inspector() noexcept { return *inspectorPanel; }
+    st::ui::Panel& outputPanel() noexcept { return *outPanel; }
     /* The inspector's knobs and selects, by parameter index; null when the
      * inspector shows none for it. */
-    ni::ui::ParamKnob* knobFor (int parameterIndex);
-    ni::ui::ParamSelect* selectFor (int parameterIndex);
+    st::ui::ParamKnob* knobFor (int parameterIndex);
+    st::ui::ParamSelect* selectFor (int parameterIndex);
     /* A switch by parameter index; -1 is the Bypass, the shell's own. */
-    ni::ui::ParamToggle* toggleFor (int parameterIndex);
+    st::ui::ParamToggle* toggleFor (int parameterIndex);
 
     void resized() override;
 
@@ -99,30 +99,30 @@ private:
     void refreshInspector();
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     std::unique_ptr<ResponseWell> response;
     std::unique_ptr<NodeRow> nodes;
-    std::unique_ptr<ni::ui::Panel> inspectorPanel, outPanel;
+    std::unique_ptr<st::ui::Panel> inspectorPanel, outPanel;
 
     /* The inspector's controls, for the selection now. */
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> knobs;
-    std::vector<std::unique_ptr<ni::ui::ParamSelect>> selects;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> knobs;
+    std::vector<std::unique_ptr<st::ui::ParamSelect>> selects;
     std::vector<std::unique_ptr<Caption>> captions;
-    std::vector<std::unique_ptr<ni::ui::ParamToggle>> toggles;
+    std::vector<std::unique_ptr<st::ui::ParamToggle>> toggles;
     /* Output's, made once. */
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> outKnobs;
-    std::unique_ptr<ni::ui::ParamToggle> adaptive, matched, bypassSwitch;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> outKnobs;
+    std::unique_ptr<st::ui::ParamToggle> adaptive, matched, bypassSwitch;
 
     int selection = 0;
     /* What the inspector last showed for, so it is refreshed only when that
      * moved: type, order, family. */
     std::array<int, 3> shownFor { -1, -1, -1 };
 
-    ni::ui::FixedDesign scaler { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::fd
+} // namespace st::fd

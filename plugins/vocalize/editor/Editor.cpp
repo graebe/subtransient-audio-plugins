@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's window. Editor.h has its layout and its rules.
+ * Subtransient Vocalize's window. Editor.h has its layout and its rules.
  */
 #include "Editor.h"
 
@@ -13,7 +13,7 @@
 #include "Luminous.h"
 #include "UvTokens.h"
 
-namespace ni::vz
+namespace st::vz
 {
 
 namespace
@@ -27,7 +27,7 @@ constexpr int buttonGap = (int) uv::tok::space::space2;
 struct Group
 {
     const char* title;
-    ni::ui::InfoText line;
+    st::ui::InfoText line;
     std::vector<int> knobs;
 };
 
@@ -44,8 +44,8 @@ const std::array<Group, 3>& groups()
 struct Labels
 {
     const char* label;
-    ni::ui::InfoText line;
-    ni::ui::InfoText value;
+    st::ui::InfoText line;
+    st::ui::InfoText value;
 };
 
 Labels labelsOf (int index)
@@ -69,18 +69,18 @@ Labels labelsOf (int index)
 /* The content: lets its controls' light -- a knob's focus ring at a panel's
  * edge -- reach past it. */
 class Editor::View final : public juce::Component,
-                           public ni::ui::Luminous
+                           public st::ui::Luminous
 {
 public:
-    View() { setTitle ("NI Vocalize"); }
+    View() { setTitle ("Subtransient Vocalize"); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* ------------------------------------------------------------- editor -- */
 
-Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
+Editor::Editor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       view (std::make_unique<View>()),
@@ -93,16 +93,16 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     for (size_t p = 0; p < groups().size(); ++p)
     {
         const auto& group = groups()[p];
-        panels[p] = std::make_unique<ni::ui::Panel> (group.title);
+        panels[p] = std::make_unique<st::ui::Panel> (group.title);
         panels[p]->setTitleInfo (group.line);
         view->addAndMakeVisible (*panels[p]);
 
         for (const int index : group.knobs)
         {
             const auto words = labelsOf (index);
-            auto k = std::make_unique<ni::ui::ParamKnob> (model.parameter (index), words.label);
+            auto k = std::make_unique<st::ui::ParamKnob> (model.parameter (index), words.label);
             k->setBipolar (model.bipolar (index));
-            ni::ui::setInfo (*k, words.line);
+            st::ui::setInfo (*k, words.line);
             k->setReadoutInfo (words.value);
             panels[p]->addAndMakeVisible (*k);
             knobs.push_back (std::move (k));
@@ -111,16 +111,16 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     /* The five vowels are where a drag holds: 0 to 4 in quarters. */
     knob (param::vowel).setDetents ({ 0.0, 0.25, 0.5, 0.75, 1.0 });
 
-    mode = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::mode));
+    mode = std::make_unique<st::ui::ParamSelect> (model.parameter (param::mode));
     mode->setLabel ("Mode", 44);
     mode->setFieldWidth (112);   // "Spectral" whole
-    ni::ui::setInfo (*mode, info::mode);
+    st::ui::setInfo (*mode, info::mode);
     panels[1]->addAndMakeVisible (*mode);
 
     /* THE VOICE: captured from a recording the system's panel chooses, or
      * forgotten. */
-    captureVoice = std::make_unique<ni::ui::Button> (juce::String (juce::CharPointer_UTF8 ("Capture…")));
-    ni::ui::setInfo (*captureVoice, info::capture);
+    captureVoice = std::make_unique<st::ui::Button> (juce::String (juce::CharPointer_UTF8 ("Capture…")));
+    st::ui::setInfo (*captureVoice, info::capture);
     captureVoice->onClick = [this]
     {
         if (chooser)
@@ -130,8 +130,8 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
                     model.capture (f);
             });
     };
-    forgetVoice = std::make_unique<ni::ui::Button> ("Forget");
-    ni::ui::setInfo (*forgetVoice, info::forget);
+    forgetVoice = std::make_unique<st::ui::Button> ("Forget");
+    st::ui::setInfo (*forgetVoice, info::forget);
     forgetVoice->onClick = [this]
     {
         if (model.voice().sung)
@@ -143,8 +143,8 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     panels[0]->addAndMakeVisible (*forgetVoice);
 
     /* THE CEILING, a switch under Level's knobs. */
-    ceilingSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::ceiling), "Ceiling");
-    ni::ui::setInfo (*ceilingSwitch, info::ceiling);
+    ceilingSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::ceiling), "Ceiling");
+    st::ui::setInfo (*ceilingSwitch, info::ceiling);
     panels[2]->addAndMakeVisible (*ceilingSwitch);
     chooser = [this] (const juce::String& wildcard, std::function<void (const juce::File&)> answer)
     {
@@ -177,7 +177,7 @@ juce::Component& Editor::content() noexcept
     return *view;
 }
 
-ni::ui::ParamKnob& Editor::knob (int parameterIndex)
+st::ui::ParamKnob& Editor::knob (int parameterIndex)
 {
     for (auto& k : knobs)
         if (k->binding().parameter().getParameterIndex() == parameterIndex)
@@ -204,18 +204,18 @@ void Editor::layout()
         const auto& group = groups()[p];
         for (size_t i = 0; i < group.knobs.size(); ++i)
             knob (group.knobs[i]).setBounds (area.getX() + (int) i * (cell + knobGap), area.getY(), cell,
-                                             ni::ui::Knob::cardHeight);
+                                             st::ui::Knob::cardHeight);
     }
 
     const auto vocal = panels[1]->contentBounds();
-    mode->setBounds (vocal.getX(), vocal.getY() + ni::ui::Knob::cardHeight + rowGap, mode->idealWidth(), rowH);
+    mode->setBounds (vocal.getX(), vocal.getY() + st::ui::Knob::cardHeight + rowGap, mode->idealWidth(), rowH);
 
     const auto level = panels[2]->contentBounds();
-    ceilingSwitch->setBounds (level.getX(), level.getY() + ni::ui::Knob::cardHeight + rowGap, ceilingSwitch->idealWidth(),
+    ceilingSwitch->setBounds (level.getX(), level.getY() + st::ui::Knob::cardHeight + rowGap, ceilingSwitch->idealWidth(),
                               rowH);
 
     const auto vowel = panels[0]->contentBounds();
-    const int y = vowel.getY() + ni::ui::Knob::cardHeight + rowGap;
+    const int y = vowel.getY() + st::ui::Knob::cardHeight + rowGap;
     captureVoice->setBounds (vowel.getX(), y, captureVoice->idealWidth(), rowH);
     forgetVoice->setBounds (captureVoice->getRight() + buttonGap, y, forgetVoice->idealWidth(), rowH);
 }
@@ -285,4 +285,4 @@ void Editor::resized()
     layout();
 }
 
-} // namespace ni::vz
+} // namespace st::vz

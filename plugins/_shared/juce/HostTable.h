@@ -3,19 +3,19 @@
 
 /*
  * A product's host table, read from its engine's schema: the C++ half of
- * ni_params::host (engines/shared/crates/ni-params/src/host.rs), once, for
+ * st_params::host (engines/shared/crates/st-params/src/host.rs), once, for
  * the products that took over an iPlug2 build (Trance Gate, Side-Chain).
  *
  * The engine declares each parameter as the iPlug2 build did -- ID, name,
  * kind, range, default and units, in the HOST's plain values -- and its
- * words one at a time. This reads every row once into the ni::ParamSpec
+ * words one at a time. This reads every row once into the st::ParamSpec
  * table the processor builds its parameters from and the state codec
  * (Nist.h) reads, and keeps each row's conversion,
  * host = engine * scale + offset.
  *
  * A product hands over its two entry points:
  *
- *   bool spec (int index, NiHostParam* out);       the row
+ *   bool spec (int index, StHostParam* out);       the row
  *   const char* option (int index, int option);    a word, or null
  *
  * Plain C++, no JUCE, so a test links it without the plugin. Read once, at
@@ -31,7 +31,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace ni
+namespace st
 {
 
 template <typename Row, std::size_t N>
@@ -88,4 +88,4 @@ private:
     std::array<Scale, N> scales {};
 };
 
-} // namespace ni
+} // namespace st

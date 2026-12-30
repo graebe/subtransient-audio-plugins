@@ -41,7 +41,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::tg
+namespace st::tg
 {
 
 /* The host parameters' indices: tg_param_t's order, so the host index is the
@@ -188,7 +188,7 @@ struct Transfer
     std::string reason;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* ---- snapshots */
@@ -259,4 +259,4 @@ public:
     virtual void setLastFolder (const juce::File&) = 0;
 };
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's two wells, side by side over the panels:
+ * Subtransient Vocalize's two wells, side by side over the panels:
  *
  *   VowelChart    THE VOWEL SPACE, as phoneticians draw it: F2 across, high
  *                 on the left, and F1 down, so the chart is the mouth seen
@@ -39,10 +39,10 @@
 
 #include <vector>
 
-namespace ni::vz
+namespace st::vz
 {
 
-class VowelChart final : public ni::ui::PlotWell
+class VowelChart final : public st::ui::PlotWell
 {
 public:
     /* The chart's ranges, in Hz: F2 from left to right, F1 from top to
@@ -86,7 +86,7 @@ private:
     juce::Point<float> now;
 };
 
-class EnvelopePlot final : public ni::ui::PlotWell
+class EnvelopePlot final : public st::ui::PlotWell
 {
 public:
     static constexpr double lowestHz = 50.0, highestHz = 10000.0;
@@ -113,4 +113,4 @@ private:
     juce::Path inputLine, outputLine;
 };
 
-} // namespace ni::vz
+} // namespace st::vz

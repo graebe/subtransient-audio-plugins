@@ -17,9 +17,9 @@
 
 #include <doctest.h>
 
-using ni::ui::EditField;
-using ni::ui::TextField;
-using ni::ui::gallery::key;
+using st::ui::EditField;
+using st::ui::TextField;
+using st::ui::gallery::key;
 
 namespace
 {
@@ -213,11 +213,11 @@ TEST_CASE ("text field: disabled, no edit begins")
     CHECK_FALSE (n.field.isBeingEdited());
 }
 
-NI_SNAPSHOT_TEST ("text field: its states, and an edit field open")
+ST_SNAPSHOT_TEST ("text field: its states, and an edit field open")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-text-field")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-text-field");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-text-field");
 }

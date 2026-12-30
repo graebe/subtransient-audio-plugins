@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `lm_*` C ABI: NI Loudness Meter's engine as its JUCE shell holds it.
+The `lm_*` C ABI: Subtransient Loudness Meter's engine as its JUCE shell holds it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
-and hand the call to `ni-loudness`. What anything measures is decided there;
+and hand the call to `st-loudness`. What anything measures is decided there;
 the parameter table (`params`) is this product's own.
 
 THE HEADER IS GENERATED. `build.rs` runs cbindgen over this file and writes
@@ -24,7 +24,7 @@ THREE THREADS AND WHAT EACH MAY CALL:
   construction     lm_shell_create, _destroy,
                    lm_shell_post_sample_rate
 
-THE WAY OUT IS TWO PATHS, as NI Chord-Detector's is. The readings are a STATE:
+THE WAY OUT IS TWO PATHS, as Subtransient Chord-Detector's is. The readings are a STATE:
 only the latest matters, so they are a frame in shell-core's triple buffer
 (`LmReading`), published at 100 Hz. The history is a STREAM: every 100 ms hop
 matters, so the hops go through an rtrb ring (`LmTick`) the processor drains
@@ -39,9 +39,9 @@ out of `extern "C"` is undefined.
 use std::os::raw::{c_char, c_int};
 use std::sync::Mutex;
 
-use ni_dsp::ffi::{cstr, drop_box, usable_rate};
-use ni_loudness::meter::db;
-use ni_loudness::{Meter, Speaker, Transport, MAX_CHANNELS, TARGETS};
+use st_dsp::ffi::{cstr, drop_box, usable_rate};
+use st_loudness::meter::db;
+use st_loudness::{Meter, Speaker, Transport, MAX_CHANNELS, TARGETS};
 use shell_core::{capi, Bridge, Model};
 
 pub mod params;
@@ -145,7 +145,7 @@ pub struct LmTick {
 }
 
 /// A loudspeaker position, as the shell reads it from the host's layout; it
-/// decides the channel's BS.1770 weight. The values are ni-loudness's `Speaker`.
+/// decides the channel's BS.1770 weight. The values are st-loudness's `Speaker`.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LmSpeaker {
@@ -507,7 +507,7 @@ pub unsafe extern "C" fn lm_core_reset(core: *mut LmCore) {
 /// The longest target name, with its NUL.
 pub const LM_TARGET_NAME_MAX: usize = 48;
 
-/// One delivery target (ni-loudness's `targets`). `max_short_term` is minus
+/// One delivery target (st-loudness's `targets`). `max_short_term` is minus
 /// infinity for a target without a short-term limit.
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -562,7 +562,7 @@ pub unsafe extern "C" fn lm_target_info(index: i32, out: *mut LmTarget) -> bool 
     true
 }
 
-/// What a playback normaliser would do (ni-loudness's `Target::normalise`).
+/// What a playback normaliser would do (st-loudness's `Target::normalise`).
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct LmNormalisation {
@@ -605,9 +605,9 @@ pub extern "C" fn lm_db(linear: f64) -> f64 {
 
 /* ------------------------------------------------------ the parameter table */
 
-pub use ni_params::{NiParamInfo, NiParamKind};
+pub use st_params::{StParamInfo, StParamKind};
 
-fn kind(index: i32) -> Option<ni_params::Kind> {
+fn kind(index: i32) -> Option<st_params::Kind> {
     Param::from_i32(index).map(|p| p.info().kind)
 }
 
@@ -622,8 +622,8 @@ pub extern "C" fn lm_param_count() -> i32 {
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn lm_param_info(index: i32, out: *mut NiParamInfo) -> bool {
-    ni_params::c_info(kind(index), out)
+pub unsafe extern "C" fn lm_param_info(index: i32, out: *mut StParamInfo) -> bool {
+    st_params::c_info(kind(index), out)
 }
 
 /// Parameter `index`'s stable key into `out`: its length, or -1.
@@ -632,7 +632,7 @@ pub unsafe extern "C" fn lm_param_info(index: i32, out: *mut NiParamInfo) -> boo
 /// `out` is null or has room for `cap` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn lm_param_key(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
 }
 
 /// Parameter `index`'s display name, as `lm_param_key`.
@@ -641,7 +641,7 @@ pub unsafe extern "C" fn lm_param_key(index: i32, out: *mut c_char, cap: c_int) 
 /// As `lm_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn lm_param_name(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
 }
 
 /// The label of option `option` of parameter `index`, as `lm_param_key`.
@@ -655,7 +655,7 @@ pub unsafe extern "C" fn lm_param_label(
     out: *mut c_char,
     cap: c_int,
 ) -> c_int {
-    ni_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
+    st_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
 }
 
 /// `value` of parameter `index` as its label, as `lm_param_key`.
@@ -669,7 +669,7 @@ pub unsafe extern "C" fn lm_param_text(
     out: *mut c_char,
     cap: c_int,
 ) -> c_int {
-    ni_params::c_text(kind(index).and_then(|k| k.choice_text(value)), out, cap)
+    st_params::c_text(kind(index).and_then(|k| k.choice_text(value)), out, cap)
 }
 
 /// What a user typed, read as parameter `index`'s value into `out`.

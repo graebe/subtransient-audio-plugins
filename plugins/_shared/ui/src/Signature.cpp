@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace c = uv::tok::colour;
@@ -27,7 +27,7 @@ juce::String words()
 
 Signature::Signature()
 {
-    /* aria-label="Neon Ingvy": what a screen reader says, whatever the
+    /* aria-label="Subtransient": what a screen reader says, whatever the
      * capitals the eye sees. */
     setTitle (name);
     setSize (preferredWidth(), height);
@@ -70,4 +70,4 @@ std::unique_ptr<juce::AccessibilityHandler> Signature::createAccessibilityHandle
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::staticText);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -29,7 +29,7 @@ The state module says which thread reads what.
 
 pub mod edit;
 pub mod envelope;
-pub use ni_dsp::fmt;
+pub use st_dsp::fmt;
 pub mod mask;
 pub mod params;
 pub mod paste;
@@ -48,7 +48,7 @@ pub use pattern::Pattern;
 
 use envelope::{Env, StageLens};
 use sound::Sound;
-use ni_dsp::phase::PhaseTracker;
+use st_dsp::phase::PhaseTracker;
 
 pub const MAX_STEPS: usize = 128;
 pub const SLOTS: usize = 8;
@@ -108,7 +108,7 @@ impl FadeDir {
     }
 }
 
-pub use ni_dsp::Transport;
+pub use st_dsp::Transport;
 
 /// The playhead and the clock as the last block left them: what a state blob
 /// does not carry. A shell that mirrors the engine off the audio thread copies
@@ -143,7 +143,7 @@ pub struct Instance {
     slot: usize,
 
     /// The current slot's `amount` and `sustain` as the gain law hears them:
-    /// gliding towards its values -- see `ni_dsp::smooth`. Runtime, not saved.
+    /// gliding towards its values -- see `st_dsp::smooth`. Runtime, not saved.
     /// One pair for the instance, which is what makes a slot switch glide.
     amount_s: f32,
     sustain_s: f32,

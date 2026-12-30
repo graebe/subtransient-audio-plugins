@@ -20,7 +20,7 @@
 
 namespace
 {
-using namespace ni::ui;
+using namespace st::ui;
 
 constexpr double beat = 24000.0;
 
@@ -115,4 +115,4 @@ struct NoteEditorPage final : public gallery::DisplayPage
 };
 } // namespace
 
-NI_GALLERY_PAGE ("Music", "Note Editor", [] { return std::make_unique<NoteEditorPage>(); });
+ST_GALLERY_PAGE ("Music", "Note Editor", [] { return std::make_unique<NoteEditorPage>(); });

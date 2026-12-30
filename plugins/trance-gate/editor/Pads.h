@@ -52,11 +52,11 @@
 #include <array>
 #include <memory>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class Pads final : public juce::Component,
-                   public ni::ui::Luminous
+                   public st::ui::Luminous
 {
 public:
     /* The arrival field's size, over a pad's top-left corner. */
@@ -67,13 +67,13 @@ public:
     ~Pads() override;
 
     /* Its height for `count` steps: the grid's. */
-    static int heightFor (int count) { return ni::ui::StepGrid::heightFor (count); }
+    static int heightFor (int count) { return st::ui::StepGrid::heightFor (count); }
 
     /* The pattern, the step being played (-1 for none) and whether the fade
      * is part way in. Repaints only what changed. */
     void show (const Pattern&, int playStep, bool fading);
 
-    ni::ui::StepGrid& grid() noexcept { return steps; }
+    st::ui::StepGrid& grid() noexcept { return steps; }
 
     /* Step `index`'s arrival number as a control, or nullptr while none
      * shows. */
@@ -83,7 +83,7 @@ public:
      * that in it, the caret after it -- or closes it. */
     void editArrival (int index, const juce::String& typed = {});
     int editingArrival() const noexcept { return editing; }
-    ni::ui::EditField& arrivalField() noexcept { return field; }
+    st::ui::EditField& arrivalField() noexcept { return field; }
 
     /* A digit on a focused pad, which its grid passes on. */
     bool keyPressed (const juce::KeyPress&) override;
@@ -98,9 +98,9 @@ private:
     void closeField();
 
     StepEdits& edits;
-    ni::ui::StepGrid steps;
+    st::ui::StepGrid steps;
     std::array<std::unique_ptr<Arrival>, maxSteps> numbers;
-    ni::ui::EditField field { uv::tok::type::hint };
+    st::ui::EditField field { uv::tok::type::hint };
     int editing = -1;
     bool editingFromKeys = false;
 
@@ -112,4 +112,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Pads)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

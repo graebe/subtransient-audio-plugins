@@ -6,7 +6,7 @@
 //! tail.
 
 use super::*;
-use ni_filter_node::design::{design, prototype};
+use st_filter_node::design::{design, prototype};
 
 const FS: f64 = 48_000.0;
 

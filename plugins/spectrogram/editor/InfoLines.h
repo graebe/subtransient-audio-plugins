@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What every control in NI Spectrogram does, in one line each, and the
+ * What every control in Subtransient Spectrogram does, in one line each, and the
  * window's conventions.
  *
  * The hint bar shows a line while the pointer is over its control or the
  * keyboard focus is visibly on it, and each is also the control's accessible
- * description (ni::ui::setInfo). They are here together so they can be read
+ * description (st::ui::setInfo). They are here together so they can be read
  * and edited in one voice. THE FORM: "Name — what it does", at most 72
  * characters, which an InfoText holds at compile time.
  *
@@ -19,10 +19,10 @@
 
 #include "Info.h"
 
-namespace ni::spectrogram::info
+namespace st::spectrogram::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* The first row: how the picture is drawn. */
 inline constexpr InfoText range { "Range — zoom the picture to Full, Sub, Bass, Mid or High." };
@@ -48,4 +48,4 @@ inline constexpr InfoText picture { "Spectrogram — hover, or the arrow keys, t
 inline constexpr InfoText pauseTitle { "Pause the picture" };
 inline constexpr InfoText resumeTitle { "Resume the picture" };
 
-} // namespace ni::spectrogram::info
+} // namespace st::spectrogram::info

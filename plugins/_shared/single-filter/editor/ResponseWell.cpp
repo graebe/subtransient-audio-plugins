@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-namespace ni::sf
+namespace st::sf
 {
 
 namespace
@@ -31,7 +31,7 @@ ResponseWell::ResponseWell (Model& m)
       gainIndex (m.indexOf (field::gain)),
       freq (m.parameter (m.indexOf (field::freq)))
 {
-    ni::ui::setInfo (*this, m.shape() == shape::allPass ? info::phase : info::response);
+    st::ui::setInfo (*this, m.shape() == shape::allPass ? info::phase : info::response);
     withPhaseScale (m.shape() == shape::allPass);
 
     const auto alongFreq = [this] (float hz, float px)
@@ -46,19 +46,19 @@ ResponseWell::ResponseWell (Model& m)
      * on a gain handle is its Q. */
     if (gainIndex >= 0)
     {
-        vertical = std::make_unique<ni::ui::ParamBinding> (m.parameter (gainIndex));
+        vertical = std::make_unique<st::ui::ParamBinding> (m.parameter (gainIndex));
         if (qIndex >= 0)
-            alt = std::make_unique<ni::ui::ParamBinding> (m.parameter (qIndex));
+            alt = std::make_unique<st::ui::ParamBinding> (m.parameter (qIndex));
     }
     else if (qIndex >= 0)
-        vertical = std::make_unique<ni::ui::ParamBinding> (m.parameter (qIndex));
+        vertical = std::make_unique<st::ui::ParamBinding> (m.parameter (qIndex));
 
-    dot = std::make_unique<ni::ui::PlotHandle> (*this, freq, alongFreq, vertical.get(),
-                                                vertical == nullptr ? ni::ui::PlotHandle::Travel {} : gainIndex >= 0 ? ni::ui::PlotHandle::Travel (alongGain) : ni::ui::PlotHandle::Travel (alongQ));
+    dot = std::make_unique<st::ui::PlotHandle> (*this, freq, alongFreq, vertical.get(),
+                                                vertical == nullptr ? st::ui::PlotHandle::Travel {} : gainIndex >= 0 ? st::ui::PlotHandle::Travel (alongGain) : st::ui::PlotHandle::Travel (alongQ));
     if (alt != nullptr)
         dot->setAltY (alt.get(), alongQ);
     dot->setTitle ("Freq and " + juce::String (gainIndex >= 0 ? "Gain" : qIndex >= 0 ? "Q" : ""));
-    ni::ui::setInfo (*dot, info::handle);
+    st::ui::setInfo (*dot, info::handle);
     addAndMakeVisible (*dot);
     setCaption ("RESPONSE");
     update();
@@ -137,7 +137,7 @@ void ResponseWell::rebuild()
             widthTicks.startNewSubPath (xOf (edge), h.y - 6.0f);
             widthTicks.lineTo (xOf (edge), h.y + 6.0f);
         }
-    dot->setBounds (juce::Rectangle<int> (ni::ui::PlotHandle::size, ni::ui::PlotHandle::size).withCentre (h.roundToInt()));
+    dot->setBounds (juce::Rectangle<int> (st::ui::PlotHandle::size, st::ui::PlotHandle::size).withCentre (h.roundToInt()));
 }
 
 void ResponseWell::paintPlot (juce::Graphics& g)
@@ -146,12 +146,12 @@ void ResponseWell::paintPlot (juce::Graphics& g)
     const auto a = plotArea();
     g.saveState();
     g.reduceClipRegion (a.toNearestInt().expanded (0, 2));
-    ni::ui::plot::curve (g, line);
+    st::ui::plot::curve (g, line);
     g.setColour (c::inkDim);
     g.strokePath (widthTicks, juce::PathStrokeType (1.0f));
     /* THE ONE AMBER MARK: where the rate clamps the filter's band. */
     if (shown.clamped && shown.sampleRate > 0.0)
-        ni::ui::plot::rule (g, xOf (0.49 * shown.sampleRate), a.getY(), a.getBottom(), true);
+        st::ui::plot::rule (g, xOf (0.49 * shown.sampleRate), a.getY(), a.getBottom(), true);
     g.restoreState();
     paintCaptionEnd (g);
 }
@@ -217,4 +217,4 @@ void ResponseWell::mouseWheelMove (const juce::MouseEvent&, const juce::MouseWhe
     p.endChangeGesture();
 }
 
-} // namespace ni::sf
+} // namespace st::sf

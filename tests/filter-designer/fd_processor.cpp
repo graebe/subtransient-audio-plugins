@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's processor on the real engine: what only the shell
+ * Subtransient Filter Designer's processor on the real engine: what only the shell
  * around it can get wrong.
  *
  *   the parameters  declared from the engine's table: its keys as IDs, its
@@ -37,9 +37,9 @@
 #include <set>
 #include <utility>
 
-using ni::fd::Processor;
-namespace param = ni::fd::param;
-namespace type = ni::fd::type;
+using st::fd::Processor;
+namespace param = st::fd::param;
+namespace type = st::fd::type;
 
 namespace
 {
@@ -274,11 +274,11 @@ TEST_CASE ("the analyzer's rings are kept only while a window shows the analyzer
     Instance x;
     x.p.editorOpened();
     x.run (1000.0, 20);
-    CHECK (x.p.picture (ni::fd::lane::left).analyzer);
+    CHECK (x.p.picture (st::fd::lane::left).analyzer);
     x.set (param::analyzer, 0.0);
-    x.p.picture (ni::fd::lane::left);
+    x.p.picture (st::fd::lane::left);
     x.run (1000.0, 20);
-    CHECK (! x.p.picture (ni::fd::lane::left).analyzer);
+    CHECK (! x.p.picture (st::fd::lane::left).analyzer);
     x.p.editorClosed();
 }
 
@@ -326,13 +326,13 @@ TEST_CASE ("bypassed past two seconds, the engine idles, and comes back heard")
     /* The analyzer's output over its input at 1 kHz: what the engine did. */
     const auto done = [&x]
     {
-        const auto& pic = x.p.picture (ni::fd::lane::stereo);
+        const auto& pic = x.p.picture (st::fd::lane::stereo);
         const auto k = (size_t) std::distance (pic.hz.begin(),
                                                std::min_element (pic.hz.begin(), pic.hz.end(),
                                                                  [] (float a, float b) { return std::abs (a - 1000.0f) < std::abs (b - 1000.0f); }));
         return pic.post[k] - pic.pre[k];
     };
-    x.p.picture (ni::fd::lane::stereo);
+    x.p.picture (st::fd::lane::stereo);
     x.run (1000.0, 20);
     CHECK (done() == doctest::Approx (12.0).epsilon (0.03));
     /* A second bypassed: the engine still filters a copy. */
@@ -354,7 +354,7 @@ TEST_CASE ("the model's picture is the engine's design of the host's values")
     x.set (param::node (0, param::gain), 9.0);
     x.set (param::node (1, param::type), type::highPass);
     x.set (param::node (1, param::freq), 80.0);
-    const auto& pic = x.p.picture (ni::fd::lane::left);
+    const auto& pic = x.p.picture (st::fd::lane::left);
     CHECK (pic.handleHz[0] == doctest::Approx (1000.0));
     CHECK (pic.handleDb[0] == doctest::Approx (9.0));
     CHECK (pic.handleDb[1] == doctest::Approx (-3.0103).epsilon (0.001));
@@ -363,7 +363,7 @@ TEST_CASE ("the model's picture is the engine's design of the host's values")
     CHECK (pic.edgeHz[0][1] > 1000.0);
     const float peak = *std::max_element (pic.total.begin(), pic.total.end());
     CHECK (peak == doctest::Approx (9.0).epsilon (0.01));
-    CHECK (x.p.typeUses (type::bell, 1) == (ni::fd::uses::gain | ni::fd::uses::q));
+    CHECK (x.p.typeUses (type::bell, 1) == (st::fd::uses::gain | st::fd::uses::q));
     CHECK (x.p.orderPlayed (type::highShelf, 0, 7) == 3);
     CHECK (x.p.orderPlayed (type::lowPass, 5, 2) == 3);
     CHECK (x.p.familyUsesRipple (2));
@@ -375,7 +375,7 @@ TEST_CASE ("the window: its size, and the inspector bound to the selection")
 {
     Instance x;
     x.set (param::node (0, param::type), type::highPass);
-    ni::fd::Editor e (x.p);
+    st::fd::Editor e (x.p);
     CHECK (e.getWidth() == 888);
     CHECK (e.getHeight() == 708);
     e.tick (0.0);
@@ -393,7 +393,7 @@ TEST_CASE ("the window: its size, and the inspector bound to the selection")
     e.select (5);
     CHECK (e.knobFor (param::node (5, param::freq)) != nullptr);
     CHECK (e.knobFor (param::node (0, param::freq)) == nullptr);
-    e.select (ni::fd::ResponseWell::isolator);
+    e.select (st::fd::ResponseWell::isolator);
     CHECK (e.knobFor (param::isoLow) != nullptr);
     CHECK (e.toggleFor (param::isoKillMid) != nullptr);
     /* The well's handle for slot 1 sits where the engine says. */
@@ -415,13 +415,13 @@ int main (int argc, char** argv)
 
 TEST_CASE ("the state saved at version 1 loads; a newer one is refused; a missing value is its default")
 {
-    ni::test::checkStateFixture (
+    st::test::checkStateFixture (
         [] {
             auto p = std::make_unique<Processor>();
             p->prepareToPlay (48000.0, 512);
             return std::unique_ptr<juce::AudioProcessor> (std::move (p));
         },
-        juce::File (NI_FIXTURES).getChildFile ("filter-designer/v1.state"),
+        juce::File (ST_FIXTURES).getChildFile ("filter-designer/v1.state"),
         { { "output", -3.5 }, { "iso_on", 1.0 }, { "iso_freq_lo", 180.0 }, { "n01_type", 1.0 }, { "n01_freq", 1000.0 },
           { "n01_gain", 6.0 }, { "n01_q", 2.0 }, { "n02_type", 5.0 }, { "n02_family", 4.0 }, { "n02_order", 3.0 },
           { "matched_cuts", 1.0 } });

@@ -12,13 +12,13 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-constexpr ni::ui::InfoText tickLine { "Analyse — measure this bus, draw its spectrogram, look for problems." };
+constexpr st::ui::InfoText tickLine { "Analyse — measure this bus, draw its spectrogram, look for problems." };
 } // namespace
 
 SourceList::SourceList()
@@ -33,7 +33,7 @@ SourceList::SourceList()
             if (onToggle)
                 onToggle (slot, on);
         };
-        ni::ui::setInfo (row->tick, tickLine);
+        st::ui::setInfo (row->tick, tickLine);
         addAndMakeVisible (row->tick);
         addAndMakeVisible (row->lamp);
         rows[(size_t) i] = std::move (row);
@@ -43,12 +43,12 @@ SourceList::SourceList()
 
 SourceList::~SourceList() = default;
 
-ni::ui::Toggle& SourceList::toggle (int slot)
+st::ui::Toggle& SourceList::toggle (int slot)
 {
     return rows[(size_t) juce::jlimit (1, maxSlots, slot) - 1]->tick;
 }
 
-ni::ui::Led& SourceList::led (int slot)
+st::ui::Led& SourceList::led (int slot)
 {
     return rows[(size_t) juce::jlimit (1, maxSlots, slot) - 1]->lamp;
 }
@@ -95,7 +95,7 @@ void SourceList::refresh (Row& row)
 {
     row.tick.setOn (row.watched);
     row.tick.setEnabled (row.info.exists || row.watched);
-    row.lamp.setStatus (row.info.live ? ni::ui::Led::Status::on : ni::ui::Led::Status::off);
+    row.lamp.setStatus (row.info.live ? st::ui::Led::Status::on : st::ui::Led::Status::off);
     row.lamp.setVisible (row.info.exists);
     repaint();
 }
@@ -131,7 +131,7 @@ void SourceList::paint (juce::Graphics& g)
         uv::type::draw (g, state, r, hint, c::inkMuted, juce::Justification::centredRight);
     }
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void SourceList::resized()
@@ -140,9 +140,9 @@ void SourceList::resized()
     for (auto& row : rows)
     {
         row->tick.setBounds (inset + 4, y, row->tick.idealWidth(), rowH);
-        row->lamp.setBounds (row->tick.getRight() + 8, y, (int) ni::ui::Led::lensSize, rowH);
+        row->lamp.setBounds (row->tick.getRight() + 8, y, (int) st::ui::Led::lensSize, rowH);
         y += rowH;
     }
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

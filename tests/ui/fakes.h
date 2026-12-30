@@ -25,7 +25,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 class FakeParameters final : private juce::AudioProcessorParameter::Listener
@@ -136,7 +136,7 @@ private:
  * behind them. A product's fake model derives from its Model.h and can hold
  * one of these for the shared part.
  */
-class FakeEditorModel : public ni::ui::EditorModel
+class FakeEditorModel : public st::ui::EditorModel
 {
 public:
     FakeParameters params;
@@ -145,4 +145,4 @@ public:
     juce::RangedAudioParameter& parameter (int index) override { return params[index]; }
 };
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

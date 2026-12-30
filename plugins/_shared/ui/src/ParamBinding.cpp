@@ -6,7 +6,7 @@
  */
 #include "ParamBinding.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 ParamBinding::ParamBinding (juce::RangedAudioParameter& p, std::function<void()> changed)
@@ -55,7 +55,7 @@ int ParamBinding::steps() const
 /*
  * EACH STEP'S OWN TEXT, not getAllValueStrings. That list is a hosting aid a
  * parameter may leave empty while it still has steps -- JUCE's AudioParameterInt,
- * which calls itself continuous, and ni::Parameter's integers (the Trance
+ * which calls itself continuous, and st::Parameter's integers (the Trance
  * Gate's Slot) both do -- and a select given no options shows nothing and
  * cannot open (UT3). Read through textFor at the very values commit() writes
  * and ParamSelect::indexOfValue reads, the options are the plugin's text and
@@ -112,4 +112,4 @@ void ParamBinding::setText (const juce::String& typed)
     commit (param.getValueForText (typed.trim()));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

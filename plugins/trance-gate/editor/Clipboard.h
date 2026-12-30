@@ -22,7 +22,7 @@
 #include <optional>
 #include <string>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class Clipboard
@@ -47,4 +47,4 @@ public:
     bool write (const std::string& text) override;
 };
 
-} // namespace ni::tg
+} // namespace st::tg

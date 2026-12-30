@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Side-Chain's C ABI, in two headers that build.rs writes from this crate.
+Subtransient Side-Chain's C ABI, in two headers that build.rs writes from this crate.
 
   sc_core.h    `sc_core_*`, the engine itself              src/engine.rs
   sc_shell.h   `sc_shell_*`, the engine as a plugin's      src/shell.rs

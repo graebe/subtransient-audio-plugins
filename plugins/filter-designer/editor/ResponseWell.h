@@ -51,10 +51,10 @@
 #include <optional>
 #include <vector>
 
-namespace ni::fd
+namespace st::fd
 {
 
-class ResponseWell final : public ni::ui::PlotWell
+class ResponseWell final : public st::ui::PlotWell
 {
 public:
     /* The selection the well and the row share: a slot, or the isolator. */
@@ -135,4 +135,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ResponseWell)
 };
 
-} // namespace ni::fd
+} // namespace st::fd

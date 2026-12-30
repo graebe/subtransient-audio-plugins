@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's shell. BitCrusher.h says what it does.
+ * Subtransient Bit-Crusher's shell. BitCrusher.h says what it does.
  */
 #include "BitCrusher.h"
 
@@ -13,7 +13,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::bc
+namespace st::bc
 {
 
 namespace
@@ -23,9 +23,9 @@ namespace
  * is a choice of two -- in its labels, Refresh saved but not automated. */
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return bc_param_info (i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return bc_param_key (i, b, n); }
     static int name (int i, char* b, int n) { return bc_param_name (i, b, n); }
     static int label (int i, int option, char* b, int n) { return bc_param_label (i, option, b, n); }
@@ -43,7 +43,7 @@ bool monoOrStereo (const juce::AudioChannelSet& set)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (bc_shell_create (44100.0)),
@@ -52,12 +52,12 @@ Processor::Processor()
     jassert (bc_param_count() == paramCount);
     for (int i = 0; i < paramCount; ++i)
     {
-        auto p = ni::engineParameter<Table> (i);
+        auto p = st::engineParameter<Table> (i);
         params[(size_t) i] = p.get();
         addParameter (p.release());
-        NiParamInfo info {};
+        StParamInfo info {};
         /* Only a number glides across a block; a switch or a choice jumps. */
-        toggles[(size_t) i] = bc_param_info (i, &info) && info.kind == NiParamKind_Choice;
+        toggles[(size_t) i] = bc_param_info (i, &info) && info.kind == StParamKind_Choice;
     }
     /* Constant: Anti-Alias on or off, at any rate (bc_latency). */
     setLatencySamples ((int) bc_latency());
@@ -156,7 +156,7 @@ void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuf
 
 bool Processor::bipolar (int index) const
 {
-    NiParamInfo info {};
+    StParamInfo info {};
     return bc_param_info (index, &info) && info.bipolar;
 }
 
@@ -230,12 +230,12 @@ double Processor::refreshPeriodMs() const
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), st::PluginEditor::FollowDesign {});
 }
 
-} // namespace ni::bc
+} // namespace st::bc
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::bc::Processor();
+    return new st::bc::Processor();
 }

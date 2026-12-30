@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's editor in its main states, as pictures:
+ * Subtransient Trance Gate's editor in its main states, as pictures:
  *
  *   trance-gate-rest       a fresh instance, the transport stopped
  *   trance-gate-playing    a drawn pattern with a tie and two amounts, the
@@ -31,9 +31,9 @@
 
 #include <doctest.h>
 
-using namespace ni::tg;
-using namespace ni::tg::test;
-using ni::ui::gallery::Pointer;
+using namespace st::tg;
+using namespace st::tg::test;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -73,14 +73,14 @@ struct Scene
 };
 } // namespace
 
-NI_SNAPSHOT_TEST ("trance-gate: at rest")
+ST_SNAPSHOT_TEST ("trance-gate: at rest")
 {
     Scene s;
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-rest");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-rest");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: a drawn pattern, playing, the release past the step")
+ST_SNAPSHOT_TEST ("trance-gate: a drawn pattern, playing, the release past the step")
 {
     Scene s;
     s.drawn();
@@ -91,10 +91,10 @@ NI_SNAPSHOT_TEST ("trance-gate: a drawn pattern, playing, the release past the s
     s.model.set (param::decay, 30.0f);
     s.model.engineTransport = { true, 5.4, 125.0 };
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-playing");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-playing");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: Set order part way through, the fade half in, a number being typed")
+ST_SNAPSHOT_TEST ("trance-gate: Set order part way through, the fade half in, a number being typed")
 {
     Scene s;
     s.drawn();
@@ -108,10 +108,10 @@ NI_SNAPSHOT_TEST ("trance-gate: Set order part way through, the fade half in, a 
     REQUIRE (s.editor.pads().arrival (9) != nullptr);
     p.click (*s.editor.pads().arrival (9), { 3.0f, 3.0f });
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-order");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-order");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: Fade Out, Soft, part way: holes still sounding")
+ST_SNAPSHOT_TEST ("trance-gate: Fade Out, Soft, part way: holes still sounding")
 {
     Scene s;
     s.drawn();
@@ -119,10 +119,10 @@ NI_SNAPSHOT_TEST ("trance-gate: Fade Out, Soft, part way: holes still sounding")
     s.model.set (param::fadeSoft, 1.0f);
     s.model.set (param::fade, 40.0f);
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-fade-out");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-fade-out");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: the Signal tab, the sweep writing, an outcome in the bar")
+ST_SNAPSHOT_TEST ("trance-gate: the Signal tab, the sweep writing, an outcome in the bar")
 {
     Scene s;
     s.drawn();
@@ -136,7 +136,7 @@ NI_SNAPSHOT_TEST ("trance-gate: the Signal tab, the sweep writing, an outcome in
         s.frame();
     s.editor.verbs().copy();
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-signal");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-signal");
 }
 
 namespace
@@ -156,23 +156,23 @@ void signalAt (Scene& s, float level)
 }
 } // namespace
 
-NI_SNAPSHOT_TEST ("trance-gate: the Signal tab on a quiet track, -24 dBFS, zoomed to fill the band with 3 dB to spare")
+ST_SNAPSHOT_TEST ("trance-gate: the Signal tab on a quiet track, -24 dBFS, zoomed to fill the band with 3 dB to spare")
 {
     Scene s;
     signalAt (s, 0.063f);
     REQUIRE (s.editor.band().signal().levelRange().label() == juce::String (juce::CharPointer_UTF8 ("\xe2\x88\x92" "21 dB")));
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-quiet");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-quiet");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: the Signal tab on a loud track, 0 dBFS, with 3 dB to spare")
+ST_SNAPSHOT_TEST ("trance-gate: the Signal tab on a loud track, 0 dBFS, with 3 dB to spare")
 {
     Scene s;
     signalAt (s, 1.0f);
     REQUIRE (s.editor.band().signal().levelRange().label() == "+3 dB");
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-loud");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-loud");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: 32 steps, two rows, the window grown")
+ST_SNAPSHOT_TEST ("trance-gate: 32 steps, two rows, the window grown")
 {
     Scene s;
     s.drawn();
@@ -188,10 +188,10 @@ NI_SNAPSHOT_TEST ("trance-gate: 32 steps, two rows, the window grown")
     s.model.set (param::rate, 9.0f);
     s.model.engineTransport = { true, 20.6, 62.5 };
     s.frame();
-    NI_CHECK_SNAPSHOT (s.editor, "trance-gate-32");
+    ST_CHECK_SNAPSHOT (s.editor, "trance-gate-32");
 }
 
-NI_SNAPSHOT_TEST ("trance-gate: the settings row, its selects showing the slot and the curve")
+ST_SNAPSHOT_TEST ("trance-gate: the settings row, its selects showing the slot and the curve")
 {
     Scene s;
     s.model.set (param::slot, 3.0f);
@@ -207,7 +207,7 @@ NI_SNAPSHOT_TEST ("trance-gate: the settings row, its selects showing the slot a
                                 (juce::Component*) &e.select (param::curve),
                                 (juce::Component*) &e.toggle (param::timeMode) })
         row = row.getUnion (e.getLocalArea (c, c->getLocalBounds()));
-    const auto picture = ni::ui::test::render (e).getClippedImage (row.expanded (4));
-    const auto result = ni::ui::test::compare (picture, "trance-gate-settings");
+    const auto picture = st::ui::test::render (e).getClippedImage (row.expanded (4));
+    const auto result = st::ui::test::compare (picture, "trance-gate-settings");
     CHECK_MESSAGE (result.ok, result.message.toStdString());
 }

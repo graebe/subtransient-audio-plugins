@@ -18,8 +18,8 @@ Each threshold is a named constant here, documented in the README. They are
 conservative: a detector is advice, and a rule that cries wolf is ignored.
 */
 
-use ni_loudness::targets::SHORT_TERM_TOLERANCE;
-use ni_loudness::TARGETS;
+use st_loudness::targets::SHORT_TERM_TOLERANCE;
+use st_loudness::TARGETS;
 
 use crate::features::{correlation, Block, BLOCKS_PER_S};
 use crate::{power_db, Kind, Problem, Severity, Sink, BANDS, F_MAX, F_MIN};
@@ -110,7 +110,7 @@ const fn blocks(seconds: f64) -> u32 {
 /// What the owner chose, which every rule reads.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Settings {
-    /// An index into ni-loudness's TARGETS.
+    /// An index into st-loudness's TARGETS.
     pub target: usize,
     pub ceiling_dbtp: f64,
 }
@@ -140,10 +140,10 @@ pub struct Axis {
 }
 
 impl Axis {
-    /// The axis ni-spectro draws at `rate` with `fft_size` points.
+    /// The axis st-spectro draws at `rate` with `fft_size` points.
     pub fn new(rate: f32, fft_size: usize) -> Axis {
         let mut centres = [0.0f32; BANDS];
-        let n = ni_spectro::centres_for(&mut centres, BANDS, fft_size / 2 + 1, rate, F_MIN, F_MAX);
+        let n = st_spectro::centres_for(&mut centres, BANDS, fft_size / 2 + 1, rate, F_MIN, F_MAX);
         debug_assert_eq!(n, BANDS);
         let mut edges = [0.0f32; BANDS + 1];
         for i in 1..BANDS {
@@ -204,7 +204,7 @@ impl Axis {
             if !db.is_finite() {
                 continue;
             }
-            /* A band's value is a level per FFT bin (ni-spectro reduces by
+            /* A band's value is a level per FFT bin (st-spectro reduces by
              * peak), so its energy is that level times its width. */
             let e = 10f64.powf(f64::from(db) / 10.0) * f64::from(self.edges[i + 1] - self.edges[i]);
             match self.range_of(i) {

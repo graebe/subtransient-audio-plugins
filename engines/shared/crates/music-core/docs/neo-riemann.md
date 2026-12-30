@@ -63,8 +63,8 @@ transformation group with it.
 ## Reference
 
 `music-core` lives in this repository, at
-[engines/shared/crates/music-core](https://github.com/graebe/neon-ingvy-audio-plugins/tree/main/engines/shared/crates/music-core),
-with its test suite and the three examples this tutorial follows. NI
+[engines/shared/crates/music-core](https://github.com/graebe/subtransient-audio-plugins/tree/main/engines/shared/crates/music-core),
+with its test suite and the three examples this tutorial follows. Subtransient
 Chord-Detector names chords with it. `neo-riemann` is at
 [codeberg.org/graebe/neo-riemann](https://codeberg.org/graebe/neo-riemann) and
 depends on this repository for `music-core`.

@@ -4,7 +4,7 @@ version = "2026.10.12+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The fd_* C ABI over the NI Filter Designer engine"
+description = "The fd_* C ABI over the Subtransient Filter Designer engine"
 publish.workspace = true
 
 [lib]
@@ -19,22 +19,22 @@ crate-type = ["staticlib", "rlib"]
 # editor and no screen to draw a curve on.
 [features]
 default = ["shell"]
-shell = ["dep:shell-core", "dep:ni-analyzer", "ni-analyzer/spectrum"]
+shell = ["dep:shell-core", "dep:st-analyzer", "st-analyzer/spectrum"]
 
 [dependencies]
 fd-core = { path = "../fd-core" }
 # The command queue and the published snapshot between the plugin's threads.
 shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 # The C-string helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # The parameter table's C struct and the helpers its entry points are made of.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # The curves: every node's design, evaluated where it runs.
-ni-filter = { path = "../../../shared/crates/ni-filter" }
+st-filter = { path = "../../../shared/crates/st-filter" }
 # The analyzer's spectrum, on the editor's thread (the shell's).
-ni-analyzer = { path = "../../../shared/crates/ni-analyzer", optional = true }
+st-analyzer = { path = "../../../shared/crates/st-analyzer", optional = true }
 # The picture's conversions, shared with every equaliser's curve.
-ni-filter-node = { path = "../../../shared/crates/ni-filter-node" }
+st-filter-node = { path = "../../../shared/crates/st-filter-node" }
 
 # fd_core.h and fd_shell.h, generated from src/ by build.rs.
 [build-dependencies]

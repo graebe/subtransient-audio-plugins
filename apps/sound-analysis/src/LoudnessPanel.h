@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The selected channel's loudness, as NI Loudness Meter reads it: every
+ * The selected channel's loudness, as Subtransient Loudness Meter reads it: every
  * number that meter shows that the engine measures for a bus, the target's
  * verdict, the level bars and the short-term history -- the last two the
  * kit's own (LoudnessBars, LoudnessHistory), so the app and the meter draw
@@ -30,7 +30,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class LoudnessPanel final : public juce::Component
@@ -48,7 +48,7 @@ public:
         Reading reading;
         Target target;
         double ceiling = -1.0;
-        const std::vector<ni::ui::loudness::Hop>* hops = nullptr;
+        const std::vector<st::ui::loudness::Hop>* hops = nullptr;
         std::uint32_t epoch = 0;
     };
 
@@ -62,8 +62,8 @@ public:
     /* The verdict's line. */
     juce::String verdict() const;
 
-    ni::ui::LoudnessHistory& history() noexcept { return graph; }
-    ni::ui::LoudnessBars& bars() noexcept { return levels; }
+    st::ui::LoudnessHistory& history() noexcept { return graph; }
+    st::ui::LoudnessBars& bars() noexcept { return levels; }
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -80,10 +80,10 @@ private:
     State state;
     std::vector<juce::String> drawn;
 
-    ni::ui::LoudnessHistory graph;
-    ni::ui::LoudnessBars levels;
+    st::ui::LoudnessHistory graph;
+    st::ui::LoudnessBars levels;
 
     JUCE_DECLARE_NON_COPYABLE (LoudnessPanel)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

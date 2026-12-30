@@ -14,7 +14,7 @@
 
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* A Listen-In bus that exists, sending or not: a muted one is still where the
@@ -43,4 +43,4 @@ juce::String busName (const BusSource&);
 /* A rate as a picker hints it: "44k", "96k". */
 juce::String rateHint (int sampleRate);
 
-} // namespace ni::ui
+} // namespace st::ui

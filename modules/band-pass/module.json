@@ -1,12 +1,12 @@
 {
-  "id": "ni-band-pass",
-  "name": "NI Band Pass",
+  "id": "st-band-pass",
+  "name": "Subtransient Band Pass",
   "abbrev": "BP",
   "version": "2026.10.18.1",
   "description": "A band-pass filter: a band around Freq kept",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-band-pass.so",
+  "dsp": "st-band-pass.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

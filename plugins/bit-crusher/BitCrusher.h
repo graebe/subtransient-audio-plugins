@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher: a continuous signal made discrete, in amplitude and in time.
+ * Subtransient Bit-Crusher: a continuous signal made discrete, in amplitude and in time.
  *
  * THE ENGINE IS RUST (engines/bit-crusher): the steps, the hold, the filters,
  * the parameter table and its text. This file is the shell around it, and
@@ -12,7 +12,7 @@
  *                 each on the travel the table gives it -- Rate in equal
  *                 ratios -- and printed and read in the engine's words; three
  *                 switches. The IDs are the engine's keys, the state the
- *                 default ni::Processor one (every parameter by its ID)
+ *                 default st::Processor one (every parameter by its ID)
  *   the buses     mono in to mono out, or stereo to stereo; no MIDI, no
  *                 sidechain
  *   a block       the shell taken (bc_shell_begin), every parameter pushed in
@@ -42,10 +42,10 @@
 #include <array>
 #include <memory>
 
-namespace ni::bc
+namespace st::bc
 {
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         public Model
 {
 public:
@@ -113,4 +113,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::bc
+} // namespace st::bc

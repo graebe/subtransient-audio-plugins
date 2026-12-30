@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The Schwung shell for NI Side-Chain: its `chain_params` and a [`Module`] impl
+The Schwung shell for Subtransient Side-Chain: its `chain_params` and a [`Module`] impl
 over [`sc_core`]. The vtable, the transport and the entry points are
-`ni_schwung`'s; `sc_render_ab` proves this and the plugin agree.
+`st_schwung`'s; `sc_render_ab` proves this and the plugin agree.
 
 The Move has no sidechain bus -- one interleaved buffer, no aux input -- so
 `chain_params` offers Cycle and MIDI only. MIDI is a trigger source here, and
@@ -15,7 +15,7 @@ the only way a host panic (CC 120/123) reaches the module.
  * references sc-capi and the linker drops its #[no_mangle] symbols. */
 extern crate sc_capi as _sc_capi;
 
-use ni_schwung::Module;
+use st_schwung::Module;
 use sc_core::{Instance, Transport};
 use std::ffi::c_int;
 
@@ -45,7 +45,7 @@ impl Module for Ducker {
     }
 }
 
-ni_schwung::export_audio_fx!(Ducker);
+st_schwung::export_audio_fx!(Ducker);
 
 #[cfg(test)]
 mod no_alloc;
@@ -61,7 +61,7 @@ mod no_alloc;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ni_schwung::AudioFxApiV2;
+    use st_schwung::AudioFxApiV2;
     use serde_json::Value;
     use std::ffi::{c_char, c_void, CString};
 

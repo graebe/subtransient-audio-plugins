@@ -2,11 +2,11 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What every Neon Ingvy plugin's processor is before it is a product: a JUCE
+ * What every Subtransient plugin's processor is before it is a product: a JUCE
  * AudioProcessor with the house's answers to the questions every product
  * would otherwise answer on its own.
  *
- *   identity      the name is the build's (ni_add_juce_plugin: NAME); MIDI
+ *   identity      the name is the build's (st_add_juce_plugin: NAME); MIDI
  *                 in is the build's too (MIDI_IN); no MIDI out, no tail, one
  *                 program
  *   prepare       prepareToPlay is final: it sizes what the shell itself
@@ -57,14 +57,14 @@
 
 #include <vector>
 
-namespace ni
+namespace st
 {
 
 /* The host's transport for one block. `known` is false when the host gave
  * no position at all, which is not the same as a stopped transport; `ppq` is
  * NaN when it gave a position without a musical one. `looping` with the
  * cycle's start and end in beats, as the host reports them; what a cycle
- * that cannot be played means is ni::wire::host_loop's to decide.
+ * that cannot be played means is st::wire::host_loop's to decide.
  * `timeInSamples` is the block's first sample on the host's timeline,
  * meaningful only while `timed`: playing, with a position in samples -- the
  * one clock two tracks' blocks share exactly (the audio bus stamps by it). */
@@ -133,13 +133,15 @@ public:
 
     juce::VST3ClientExtensions* getVST3ClientExtensions() override { return this; }
 
-    /* An ni::PluginEditor opened, or is closing: what a product runs only
+    /* An st::PluginEditor opened, or is closing: what a product runs only
      * while a window shows it (a scope). JUCE's own editorBeingDeleted is
      * not virtual. Message thread. */
     virtual void editorOpened() {}
     virtual void editorClosed() {}
 
-    /* The default state's root tag, and the format it writes. */
+    /* The default state's root tag, and the format it writes. The tag is the
+     * publisher's former name and stays: every set saved so far holds it,
+     * and an older build opens what this one saves (docs/adr/0011). */
     static constexpr const char* stateTag = "NeonIngvy";
     static constexpr int stateFormat = 1;
 
@@ -229,4 +231,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni
+} // namespace st

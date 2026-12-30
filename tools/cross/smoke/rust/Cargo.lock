@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "ni-cross-smoke"
+name = "st-cross-smoke"
 version = "0.0.0"

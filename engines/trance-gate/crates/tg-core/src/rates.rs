@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The rate table: beats per step. The parsing is `ni_dsp::rate`'s; the list is
+The rate table: beats per step. The parsing is `st_dsp::rate`'s; the list is
 this product's, and its order is the wire.
 
 `rate` is declared to the Move's knob grid as an enum whose options are these
@@ -12,7 +12,7 @@ To the plugin's host it is a choice whose words come from
 `tg_core_rate_label`. Bars are excluded: a bar-long step is not a gate.
 */
 
-pub use ni_dsp::rate::Rate;
+pub use st_dsp::rate::Rate;
 
 pub static RATES: &[Rate] = &[
     Rate { label: "1/1T",  beats: 8.0 / 3.0 },
@@ -37,7 +37,7 @@ pub const RATE_DEFAULT: usize = 7;
 
 /// A label, a bare number as an index, or [`RATE_DEFAULT`].
 pub fn index_from(val: &str) -> usize {
-    ni_dsp::rate::index_from(RATES, RATE_DEFAULT, val)
+    st_dsp::rate::index_from(RATES, RATE_DEFAULT, val)
 }
 
 /*

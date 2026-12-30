@@ -12,20 +12,20 @@
 #include "Info.h"
 #include "UvType.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
 {
-ni::ui::Step::Drawn drawnOf (StepMode m)
+st::ui::Step::Drawn drawnOf (StepMode m)
 {
     switch (m)
     {
-        case StepMode::on:  return ni::ui::Step::Drawn::on;
-        case StepMode::tie: return ni::ui::Step::Drawn::tie;
+        case StepMode::on:  return st::ui::Step::Drawn::on;
+        case StepMode::tie: return st::ui::Step::Drawn::tie;
         case StepMode::off: break;
     }
-    return ni::ui::Step::Drawn::off;
+    return st::ui::Step::Drawn::off;
 }
 
 /* Where a Step draws its number, and the box a press on it lands in: the
@@ -46,7 +46,7 @@ class Pads::Arrival final : public juce::Component
 public:
     Arrival (Pads& p, int i) : pads (p), index (i)
     {
-        ni::ui::setInfo (*this, info::arrival);
+        st::ui::setInfo (*this, info::arrival);
         setTitle ("Arrival of step " + juce::String (index + 1));
         setMouseCursor (juce::MouseCursor::IBeamCursor);
     }
@@ -71,7 +71,7 @@ Pads::Pads (StepEdits& e) : edits (e)
     }
     addChildComponent (field);
     field.setTitle ("Arrival");
-    ni::ui::setInfo (field, info::arrival);
+    st::ui::setInfo (field, info::arrival);
 
     steps.describe = [this] (int i)
     {
@@ -118,7 +118,7 @@ void Pads::show (const Pattern& p, int playStep, bool fading)
     {
         const auto at = (std::size_t) i;
         const bool arriving = edits.arriving (i);
-        ni::ui::Step::State s;
+        st::ui::Step::State s;
         s.drawn = drawnOf (p.steps[at]);
         s.amount = p.depths[at];
         s.level = p.levels[at];
@@ -200,7 +200,7 @@ void Pads::closeField()
     const int was = editing;
     editing = -1;
     field.setVisible (false);
-    ni::ui::relight (*this);
+    st::ui::relight (*this);
     /* Opened from the keyboard, the keyboard goes back where it was. */
     if (editingFromKeys && was >= 0)
         steps.moveFocus (was);
@@ -214,12 +214,12 @@ void Pads::resized()
 
 void Pads::paint (juce::Graphics& g)
 {
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void Pads::paintLight (juce::Graphics& g)
 {
-    ni::ui::forwardChildLights (g, *this);
+    st::ui::forwardChildLights (g, *this);
 }
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -4,7 +4,7 @@
 /*
  * The one place an internal URL is spelled.
  *
- * import.meta.env.BASE_URL is "/neon-ingvy-audio-plugins/" in both dev and production,
+ * import.meta.env.BASE_URL is "/subtransient-audio-plugins/" in both dev and production,
  * because Astro applies `base` to the dev server too -- which is the only
  * reason a mistake here is catchable before a deploy.
  */

@@ -4,7 +4,7 @@ version = "2026.10.11+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The bc_* C ABI over the NI Bit-Crusher engine"
+description = "The bc_* C ABI over the Subtransient Bit-Crusher engine"
 publish.workspace = true
 
 [lib]
@@ -25,9 +25,9 @@ bc-core = { path = "../bc-core" }
 # The command queue and the published snapshot between the plugin's threads.
 shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 # The C-string helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
-# NiParamInfo and the table's C helpers, shared with every product.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
+# StParamInfo and the table's C helpers, shared with every product.
+st-params = { path = "../../../shared/crates/st-params" }
 
 # bc_core.h and bc_shell.h, generated from src/ by build.rs.
 [build-dependencies]

@@ -22,8 +22,8 @@
 
 #include <doctest.h>
 
-using ni::ui::RadialMenu;
-using ni::ui::gallery::Pointer;
+using st::ui::RadialMenu;
+using st::ui::gallery::Pointer;
 using Item = RadialMenu::Item;
 
 namespace
@@ -335,7 +335,7 @@ TEST_CASE ("radial menu: a detent holds for 14px; Shift passes it")
     CHECK (r.said()
            == "hint level, begin level, input level 0.450, input level 0.500, input level 0.500, "
               "input level 0.500, input level 0.530, hint , end level");
-    CHECK (ni::ui::detents::dragValue (0.4, 30.0, 200.0, { 0.5 }) == doctest::Approx (0.5));
+    CHECK (st::ui::detents::dragValue (0.4, 30.0, 200.0, { 0.5 }) == doctest::Approx (0.5));
 
     p.down (r.menu.item (2), c, shift);
     p.drag (c - juce::Point<float> (0.0f, 100.0f));
@@ -949,25 +949,25 @@ TEST_CASE ("radial menu, see-through: off again, the plain ring is exactly as it
 
 /* -------------------------------------------------------------- picture */
 
-NI_SNAPSHOT_TEST ("radial menu: at rest, pointed at, focused with one off, at a corner")
+ST_SNAPSHOT_TEST ("radial menu: at rest, pointed at, focused with one off, at a corner")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-radial-menu")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-radial-menu");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-radial-menu");
 }
 
-NI_SNAPSHOT_TEST ("radial menu, see-through: over an object, a value pointed at, seven round a 16px band, at a corner")
+ST_SNAPSHOT_TEST ("radial menu, see-through: over an object, a value pointed at, seven round a 16px band, at a corner")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-radial-menu-see-through")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-radial-menu-see-through");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-radial-menu-see-through");
 }
 
-NI_SNAPSHOT_TEST ("radial menu: a value being dragged, lit in the middle")
+ST_SNAPSHOT_TEST ("radial menu: a value being dragged, lit in the middle")
 {
     Recorded r;
     Pointer p;
@@ -977,6 +977,6 @@ NI_SNAPSHOT_TEST ("radial menu: a value being dragged, lit in the middle")
     items[2].value01 = 0.5;
     items[2].valueText = juce::String::fromUTF8 ("\xe2\x88\x92" "6.0 dB");
     r.menu.setItems (items);
-    NI_CHECK_SNAPSHOT (r.menu, "controls-radial-menu-drag");
+    ST_CHECK_SNAPSHOT (r.menu, "controls-radial-menu-drag");
     p.up();
 }

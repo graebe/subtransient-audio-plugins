@@ -23,7 +23,7 @@
 
 namespace
 {
-using namespace ni::ui;
+using namespace st::ui;
 namespace c = uv::tok::colour;
 
 constexpr InfoText keyInfo { "Key — click a key on the circle, or step it a fifth with the arrows." };
@@ -243,8 +243,8 @@ struct RollPage final : public WellPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Music", "Keyboard", [] { return std::make_unique<KeyboardPage>(); });
-NI_GALLERY_PAGE ("Music", "Circle of Fifths", [] { return std::make_unique<CirclePage>(); });
-NI_GALLERY_PAGE ("Music", "Chord Readout", [] { return std::make_unique<ReadoutPage>(); });
-NI_GALLERY_PAGE ("Music", "Grand Staff", [] { return std::make_unique<StaffPage>(); });
-NI_GALLERY_PAGE ("Music", "Piano Roll", [] { return std::make_unique<RollPage>(); });
+ST_GALLERY_PAGE ("Music", "Keyboard", [] { return std::make_unique<KeyboardPage>(); });
+ST_GALLERY_PAGE ("Music", "Circle of Fifths", [] { return std::make_unique<CirclePage>(); });
+ST_GALLERY_PAGE ("Music", "Chord Readout", [] { return std::make_unique<ReadoutPage>(); });
+ST_GALLERY_PAGE ("Music", "Grand Staff", [] { return std::make_unique<StaffPage>(); });
+ST_GALLERY_PAGE ("Music", "Piano Roll", [] { return std::make_unique<RollPage>(); });

@@ -14,7 +14,7 @@ through both paths and holds them within a sixteen-bit step and a half.
 ./modules/_shared/install.sh band-pass   # onto move.local
 ```
 
-The module id is `ni-band-pass`. Put it in a chain's audio effect slot.
+The module id is `st-band-pass`. Put it in a chain's audio effect slot.
 
 ## The knobs
 

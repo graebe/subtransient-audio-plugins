@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's native editor, held to its manual (plugins/trance-gate/
+ * Subtransient Trance Gate's native editor, held to its manual (plugins/trance-gate/
  * README.md, docs/live.md) and to the web editor it replaces
  * (plugins/trance-gate/ui):
  *
@@ -32,10 +32,10 @@
 
 #include <cmath>
 
-using namespace ni::tg;
-using namespace ni::tg::test;
-using ni::ui::gallery::key;
-using ni::ui::gallery::Pointer;
+using namespace st::tg;
+using namespace st::tg::test;
+using st::ui::gallery::key;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -171,13 +171,13 @@ TEST_CASE ("trance-gate: every knob the same size, the Fade panel's switches and
     Rig rig;
     auto& e = rig.editor;
     const int w = e.knob (param::rate).getWidth();
-    CHECK (w >= ni::ui::Knob::minWidth);
+    CHECK (w >= st::ui::Knob::minWidth);
     for (const int i : { param::length, param::amount, param::width, param::attack, param::decay,
                          param::sustain, param::release, param::fade })
     {
         CAPTURE (i);
         CHECK (std::abs (e.knob (i).getWidth() - w) <= 1);
-        CHECK (e.knob (i).getHeight() == ni::ui::Knob::cardHeight);
+        CHECK (e.knob (i).getHeight() == st::ui::Knob::cardHeight);
     }
     CHECK (e.knob (param::fade).getX() == e.knob (param::rate).getX());
     CHECK (e.knob (param::width).getRight() == e.panel (0).contentBounds().getRight());
@@ -193,7 +193,7 @@ TEST_CASE ("trance-gate: every knob the same size, the Fade panel's switches and
     CHECK (e.shuffleButton().getY() == e.orderButton().getBottom() + 8);
     CHECK (e.orderButton().getRight() <= e.panel (2).contentBounds().getRight());
     /* As wide as the longest it can say, so counting never moves it. */
-    CHECK (e.orderButton().getWidth() >= ni::ui::Button ("Set order 128/128").idealWidth());
+    CHECK (e.orderButton().getWidth() >= st::ui::Button ("Set order 128/128").idealWidth());
 }
 
 TEST_CASE ("trance-gate: the settings row holds the four settings, space-4 apart, inside the content")
@@ -459,9 +459,9 @@ TEST_CASE ("trance-gate: every set of conventions fits the bar whole, before the
 {
     Rig rig;
     const float room = (float) rig.editor.frame().hint().tipsBounds().getWidth();
-    CHECK (ni::ui::clausesWidth (info::conventions()) <= room);
-    CHECK (ni::ui::clausesWidth (info::orderConventions (false)) <= room);
-    CHECK (ni::ui::clausesWidth (info::orderConventions (true)) <= room);
+    CHECK (st::ui::clausesWidth (info::conventions()) <= room);
+    CHECK (st::ui::clausesWidth (info::orderConventions (false)) <= room);
+    CHECK (st::ui::clausesWidth (info::orderConventions (true)) <= room);
 }
 
 TEST_CASE ("trance-gate: an outcome takes the bar's first place for six seconds; Set order clears it")
@@ -487,28 +487,28 @@ TEST_CASE ("trance-gate: every control says what it does, and every line holds t
 {
     Rig rig;
     auto& e = rig.editor;
-    NI_CHECK_INFO_LIMIT (e);
-    CHECK (ni::ui::infoOf (e.knob (param::rate)) == info::rate.str());
-    CHECK (ni::ui::infoOf (e.ring()) == info::ring.str());
-    CHECK (ni::ui::infoOf (e.ring().centre()) == info::steps.str());
-    CHECK (ni::ui::infoOf (e.envelopePlot()) == info::envelopePlot.str());
-    CHECK (ni::ui::infoOf (e.band().pattern()) == info::patternPlot.str());
-    CHECK (ni::ui::infoOf (e.band().signal()) == info::signalPlot.str());
-    CHECK (ni::ui::infoOf (e.pads().grid()) == info::pads.str());
-    CHECK (ni::ui::infoOf (e.orderButton()) == info::order.str());
-    CHECK (ni::ui::infoOf (e.panel (2).titleComponent()) == info::fadePanel.str());
+    ST_CHECK_INFO_LIMIT (e);
+    CHECK (st::ui::infoOf (e.knob (param::rate)) == info::rate.str());
+    CHECK (st::ui::infoOf (e.ring()) == info::ring.str());
+    CHECK (st::ui::infoOf (e.ring().centre()) == info::steps.str());
+    CHECK (st::ui::infoOf (e.envelopePlot()) == info::envelopePlot.str());
+    CHECK (st::ui::infoOf (e.band().pattern()) == info::patternPlot.str());
+    CHECK (st::ui::infoOf (e.band().signal()) == info::signalPlot.str());
+    CHECK (st::ui::infoOf (e.pads().grid()) == info::pads.str());
+    CHECK (st::ui::infoOf (e.orderButton()) == info::order.str());
+    CHECK (st::ui::infoOf (e.panel (2).titleComponent()) == info::fadePanel.str());
 
     /* Set order, with the fade part way in: the pads' line changes, and the
      * arrival numbers show theirs. */
     rig.model.set (param::fade, 50.0f);
     e.orderButton().onClick();
     rig.frame();
-    CHECK (ni::ui::infoOf (e.pads().grid()) == info::padsOrder.str());
+    CHECK (st::ui::infoOf (e.pads().grid()) == info::padsOrder.str());
     REQUIRE (e.pads().arrival (0) != nullptr);
-    CHECK (ni::ui::infoOf (*e.pads().arrival (0)) == info::arrival.str());
-    NI_CHECK_INFO_LIMIT (e);
+    CHECK (st::ui::infoOf (*e.pads().arrival (0)) == info::arrival.str());
+    ST_CHECK_INFO_LIMIT (e);
     for (const auto& c : info::orderConventions (true))
-        CHECK ((c.name + " " + c.rest).length() <= ni::ui::infoLimit);
+        CHECK ((c.name + " " + c.rest).length() <= st::ui::infoLimit);
 }
 
 TEST_CASE ("trance-gate: the playhead is the model's transport, on the ring, the pads and the plot alike")
@@ -562,6 +562,6 @@ TEST_CASE ("trance-gate: Space is the host's, wherever a click leaves the keyboa
 {
     Rig rig;
     rig.frame();
-    const auto users = ni::ui::test::spaceUsersAfterClicks (rig.editor);
+    const auto users = st::ui::test::spaceUsersAfterClicks (rig.editor);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }

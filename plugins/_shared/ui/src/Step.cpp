@@ -11,7 +11,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -190,4 +190,4 @@ void Step::paintLight (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

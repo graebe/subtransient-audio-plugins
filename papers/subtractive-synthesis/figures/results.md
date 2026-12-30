@@ -1,4 +1,4 @@
-<!-- Written by `cargo run --release -p ni-paper-subsynth --example figures`. Do not edit. -->
+<!-- Written by `cargo run --release -p st-paper-subsynth --example figures`. Do not edit. -->
 
 ### Table 1 -- sawtooth signal-to-alias ratio, dB (fs = 48 kHz)
 

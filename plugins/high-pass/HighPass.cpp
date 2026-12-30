@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI High Pass: the single filters' shell (plugins/_shared/single-filter) with
+ * Subtransient High Pass: the single filters' shell (plugins/_shared/single-filter) with
  * a high pass in it.
  */
 #include "SingleFilter.h"
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::sf::Processor (SF_SHAPE_HIGH_PASS);
+    return new st::sf::Processor (SF_SHAPE_HIGH_PASS);
 }

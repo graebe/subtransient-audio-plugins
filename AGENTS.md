@@ -63,7 +63,7 @@ Don't use Workarounds
 
 Design
 - Follow the claude design in the subfolder design
-- Always keep a copy of the current design in vst/neon-ingvy-audio-plugins/design
+- Always keep a copy of the current design in vst/subtransient-audio-plugins/design
   (this said vst-library/design, a name from before the repo was renamed; no such
   directory has ever existed)
 - The design system's copy lives in design/scheme/project and mirrors the
@@ -75,8 +75,10 @@ Design
   VALUES before anything else: if none moved, nothing already built can break.
 
 Branding
-- the publisher is "Neon Ingvy" (my artist name)
-- naming convention for target names NI <plugin-name> (NI for Neon Ingvy)
+- the publisher is "Subtransient" (my artist name)
+- naming convention for target names Subtransient <plugin-name>; `st` is the short
+  prefix in code. Until the rename (docs/adr/0011) the publisher was "Neon Ingvy" and
+  the prefix NI; what saved sets, files and released modules hold keeps the old name
 
 Documentation
 - Documentation in Github Pages

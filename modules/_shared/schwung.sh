@@ -18,13 +18,13 @@
 #       network). ctest's skip: the test did not run, which is not a pass.
 #
 # THE CACHE IS OUTSIDE EVERY CHECKOUT, so the worktrees share one copy and
-# removing one never costs a fetch: ~/Library/Caches/neon-ingvy/schwung on
-# macOS, $XDG_CACHE_HOME/neon-ingvy/schwung (~/.cache by default) elsewhere;
-# NI_SCHWUNG_CACHE names another directory. One checkout per pinned commit.
+# removing one never costs a fetch: ~/Library/Caches/subtransient/schwung on
+# macOS, $XDG_CACHE_HOME/subtransient/schwung (~/.cache by default) elsewhere;
+# ST_SCHWUNG_CACHE names another directory. One checkout per pinned commit.
 #
 # OFFLINE ONCE CACHED. A cached checkout is verified locally -- its HEAD is the
 # pinned commit and `git status` finds nothing changed -- and only a missing
-# one is fetched. NI_SCHWUNG_REMOTE fetches from another URL or a local clone
+# one is fetched. ST_SCHWUNG_REMOTE fetches from another URL or a local clone
 # instead of GitHub; the commit check is the same, so it can supply the pinned
 # Schwung without a network but never a different one.
 #
@@ -53,13 +53,13 @@ case "$COMMIT" in
 esac
 [ "${#COMMIT}" -eq 40 ] || { say "SCHWUNG_COMMIT in $PIN is not a full commit SHA: $COMMIT"; exit 1; }
 
-REMOTE="${NI_SCHWUNG_REMOTE:-https://github.com/$REPO.git}"
-if [ -n "${NI_SCHWUNG_CACHE:-}" ]; then
-    CACHE="$NI_SCHWUNG_CACHE"
+REMOTE="${ST_SCHWUNG_REMOTE:-https://github.com/$REPO.git}"
+if [ -n "${ST_SCHWUNG_CACHE:-}" ]; then
+    CACHE="$ST_SCHWUNG_CACHE"
 elif [ "$(uname -s)" = Darwin ]; then
-    CACHE="$HOME/Library/Caches/neon-ingvy/schwung"
+    CACHE="$HOME/Library/Caches/subtransient/schwung"
 else
-    CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/neon-ingvy/schwung"
+    CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/subtransient/schwung"
 fi
 DIR="$CACHE/$TAG-$COMMIT"
 

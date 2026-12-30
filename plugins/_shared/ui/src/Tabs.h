@@ -32,7 +32,7 @@
 #include <functional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Tabs : public juce::Component,
@@ -78,4 +78,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Tabs)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

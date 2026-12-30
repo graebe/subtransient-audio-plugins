@@ -27,7 +27,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Icon final : public juce::Component
@@ -56,4 +56,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Icon)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

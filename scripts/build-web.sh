@@ -40,9 +40,9 @@ modules=("$@")
 
 for m in "${modules[@]}"; do
     crate=$(wasm_crate "$m")
-    ni_time_stage "web wasm $m" -- \
+    st_time_stage "web wasm $m" -- \
         cargo build --quiet --release --target wasm32-unknown-unknown -p "$crate"
-    ni_time_stage "web build $m" -- \
+    st_time_stage "web build $m" -- \
         npx vite build --config "web/$m/vite.config.js" --logLevel warn
     echo "built build/web/$m/"
 done

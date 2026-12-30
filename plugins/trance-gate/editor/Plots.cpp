@@ -16,13 +16,13 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-namespace plot = ni::ui::plot;
+namespace plot = st::ui::plot;
 
 /* A ruler under a plot: its band, from the content's bottom. */
 constexpr float axisH = 14.0f;
@@ -113,7 +113,7 @@ EnvelopePlot::Span EnvelopePlot::spanOf (const Setting& s)
 
 EnvelopePlot::EnvelopePlot()
 {
-    ni::ui::setInfo (*this, info::envelopePlot);
+    st::ui::setInfo (*this, info::envelopePlot);
 }
 
 void EnvelopePlot::update (const EnvelopeCurves& e, const Setting& s)
@@ -281,7 +281,7 @@ void StepMarks::numbers (juce::Graphics& g, int count, float width, float top)
 PatternPlot::PatternPlot()
 {
     setCaption ("Pattern   one cycle");
-    ni::ui::setInfo (*this, info::patternPlot);
+    st::ui::setInfo (*this, info::patternPlot);
 }
 
 void PatternPlot::update (const GateCurve& g, int steps, float level)
@@ -351,8 +351,8 @@ void PatternPlot::paintPlot (juce::Graphics& g)
 
 SignalPlot::SignalPlot()
 {
-    ni::ui::setInfo (*this, info::signalPlot);
-    enableLevelRange ((float) ni::ui::Tabs::width);
+    st::ui::setInfo (*this, info::signalPlot);
+    enableLevelRange ((float) st::ui::Tabs::width);
 }
 
 float SignalPlot::top() const { return plot::captionH; }
@@ -503,17 +503,17 @@ void Band::resized()
     const auto b = getLocalBounds();
     patternPlot.setBounds (b);
     signalPlot.setBounds (b);
-    strip.setBounds (b.withLeft (b.getRight() - ni::ui::Tabs::width));
+    strip.setBounds (b.withLeft (b.getRight() - st::ui::Tabs::width));
 }
 
 void Band::paint (juce::Graphics& g)
 {
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void Band::paintLight (juce::Graphics& g)
 {
-    ni::ui::forwardChildLights (g, *this);
+    st::ui::forwardChildLights (g, *this);
 }
 
-} // namespace ni::tg
+} // namespace st::tg

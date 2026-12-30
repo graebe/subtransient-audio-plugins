@@ -8,7 +8,7 @@ publish.workspace = true
 
 [lib]
 name = "bus_capi"
-# staticlib for NI Listen-In to link; rlib so a receiving plugin's own archive
+# staticlib for Subtransient Listen-In to link; rlib so a receiving plugin's own archive
 # (sc-capi) carries this surface too, without a second copy of the Rust
 # runtime -- the rule spectro-capi/Cargo.toml states.
 crate-type = ["staticlib", "rlib"]
@@ -20,7 +20,7 @@ bus-core = { path = "../bus-core" }
 # archive per plugin is an invariant here (spectro-capi/Cargo.toml).
 shell-capi = { path = "../../../shell/crates/shell-capi" }
 # The one reading of a C string every engine's entry points share.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 
 # audio_bus.h, generated from src/ by build.rs.
 [build-dependencies]

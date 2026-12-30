@@ -5,20 +5,30 @@
 These are already in the shared plugin shell and reach each plugin with its
 next release; that release's entry lists them and this section goes.
 
+- **The plugins have a new name.** The publisher Neon Ingvy is now
+  **Subtransient**, and every plugin with it: NI Trance Gate is Subtransient
+  Trance Gate, `NITranceGate.vst3` is `SubtransientTranceGate.vst3`. In Live's
+  browser they are under **Subtransient**.
+- **Your sets open as before.** Live finds a plugin by its ID, not its name,
+  and no ID changed; parameters, automation, saved states, slot files and the
+  Listen-In buses are the same.
+- **Delete the old bundles.** With Live closed, remove the `NI….vst3` you had
+  from `~/Library/Audio/Plug-Ins/VST3` when you install its successor: two
+  bundles with one ID confuse Live.
 - **The background is still.** The animated background that pulsed with the
   beat is gone, and the **Motion** switch in the hint bar with it. The window
   ground is the same violet dot paper and grain, always at rest; the hint bar
-  carries the tips and the Neon Ingvy mark.
+  carries the tips and the Subtransient mark.
 - The Motion setting each plugin remembered on your computer is simply ignored
   now; there is nothing to reset.
 
-## Unreleased — NI High Pass, NI Low Pass, NI Band Pass, NI Notch, NI Bell, NI Low Shelf, NI High Shelf, NI Tilt, NI All Pass
+## Unreleased — Subtransient High Pass, Subtransient Low Pass, Subtransient Band Pass, Subtransient Notch, Subtransient Bell, Subtransient Low Shelf, Subtransient High Shelf, Subtransient Tilt, Subtransient All Pass
 
-- **New: nine single filters.** One NI Filter Designer filter each, as a
-  plugin of its own, for dragging just that filter into a chain: **NI High
-  Pass**, **NI Low Pass**, **NI Band Pass**, **NI Notch**, **NI Bell**, **NI
-  Low Shelf**, **NI High Shelf**, **NI Tilt** and **NI All Pass**. Each sounds,
-  sample for sample, as that filter does in NI Filter Designer.
+- **New: nine single filters.** One Subtransient Filter Designer filter each, as a
+  plugin of its own, for dragging just that filter into a chain: **Subtransient High
+  Pass**, **Subtransient Low Pass**, **Subtransient Band Pass**, **Subtransient Notch**, **Subtransient Bell**, **Subtransient
+  Low Shelf**, **Subtransient High Shelf**, **Subtransient Tilt** and **Subtransient All Pass**. Each sounds,
+  sample for sample, as that filter does in Subtransient Filter Designer.
 - **Only the controls a filter has.** A cut has Freq, Q, Slope (6 to 48
   dB/oct), the six approximations with Ripple and Stopband, and Matched; a
   bell Freq, Gain, Q and Adaptive; a shelf Freq, Gain, Q and Slope; a tilt
@@ -26,14 +36,14 @@ next release; that release's entry lists them and this section goes.
   (Stereo, Left, Right, Mid, Side) and Output, always in the same place.
 - **One picture**: the filter's curve over a pre/post analyzer of the lane it
   works on; drag the dot for frequency and gain (or Q), Alt-drag a gain
-  filter's dot for Q, drag a bell's or band's edge for its width. NI All Pass
+  filter's dot for Q, drag a bell's or band's edge for its width. Subtransient All Pass
   draws its phase.
 - **On the Move** too: each a Schwung module with the plugin's parameters on
   one page of knobs, frequency and Q in musical steps, and the panic.
 
-## Unreleased — NI Filter Designer
+## Unreleased — Subtransient Filter Designer
 
-- **New: NI Filter Designer.** Up to sixteen minimum-phase IIR filters on one
+- **New: Subtransient Filter Designer.** Up to sixteen minimum-phase IIR filters on one
   response curve: bell, low shelf, high shelf, high-pass, low-pass,
   band-pass, notch (band-stop), all-pass and tilt. Double-click the curve to
   add a filter, drag its handle for frequency and gain, Alt-drag for Q, Delete
@@ -76,9 +86,9 @@ next release; that release's entry lists them and this section goes.
 - On the Ableton Move as a Schwung module: the isolator, a high-pass and a
   low-pass.
 
-## Unreleased — NI Vocalize
+## Unreleased — Subtransient Vocalize
 
-- **New: NI Vocalize.** Turns any sound, step by step, into a voice singing
+- **New: Subtransient Vocalize.** Turns any sound, step by step, into a voice singing
   A, E, I, O or U. **Vocal** says how far: at 0 % the sound is untouched, at
   100 % it sings the vowel, and everything between is the sound on its way
   there. **Vowel** sweeps smoothly from one vowel to the next, **Size** makes
@@ -96,7 +106,7 @@ next release; that release's entry lists them and this section goes.
 - **Ceiling**, on by default: nothing that leaves Vocalize passes full scale.
 - On the Ableton Move as a Schwung module, with the Time engine.
 
-## Unreleased — NI Spectrogram
+## Unreleased — Subtransient Spectrogram
 
 - **Beat lines.** A new **Grid** select between Span and Pause draws vertical
   lines over the picture at Live's grid: every bar, or every 1/2 down to
@@ -110,7 +120,7 @@ next release; that release's entry lists them and this section goes.
   being cut. The picture grows with it and now holds sixteen seconds instead
   of thirteen.
 
-## Unreleased — NI Bit-Crusher
+## Unreleased — Subtransient Bit-Crusher
 
 - **Amplitude Crush and Time Crush.** The two panels are named for what they
   do: the first makes the signal's amplitude discrete (Bits, Shape, Dither),
@@ -145,9 +155,9 @@ next release; that release's entry lists them and this section goes.
   Live and is saved with the set (it is not automatable). **Pause** holds all
   three still while the sound goes on.
 
-## Unreleased — NI Trance Gate
+## Unreleased — Subtransient Trance Gate
 
-- **NI Trance Gate's editor, in your browser, for the Move.** Open Schwung's
+- **Subtransient Trance Gate's editor, in your browser, for the Move.** Open Schwung's
   web manager (**move.local:7700** › **Remote UI**) and choose the tab of the
   track the Trance Gate is on: the module now shows its own editor there, in
   place of the generic controls — the ring, the pads, the envelope and
@@ -165,12 +175,12 @@ next release; that release's entry lists them and this section goes.
   and the step under the playhead strikes again from silence. Before, the
   module ignored a panic.
 
-## Unreleased — NI Side-Chain
+## Unreleased — Subtransient Side-Chain
 
 - The shape's handles are the plugin family's shared draggable handle now.
   They look and drag exactly as before; the bottom corner, which moves both
   ways, shows a four-way cursor while you hover it.
-- **NI Side-Chain's editor, in your browser, for the Move.** Open Schwung's
+- **Subtransient Side-Chain's editor, in your browser, for the Move.** Open Schwung's
   web manager (**move.local:7700** › **Remote UI**) and choose the tab of the
   track the Side-Chain is on: the module now shows its own editor there —
   the duck shape to drag, the knobs, Source, Rate, Curve and the MIDI trigger,
@@ -181,9 +191,9 @@ next release; that release's entry lists them and this section goes.
 - The Move's editor draws no audio behind the shape (the web manager sends a
   page no audio), and offers Cycle and MIDI, as the Move module does.
 
-## Unreleased — NI Chord-Detector
+## Unreleased — Subtransient Chord-Detector
 
-These are already in the shared plugin shell and reach NI Chord-Detector with its
+These are already in the shared plugin shell and reach Subtransient Chord-Detector with its
 next release; that release's entry lists them and this section goes.
 
 - **Bypass fades.** Switching Bypass on or off crossfades over 10 ms instead

@@ -1,11 +1,11 @@
 ---
-title: NI Spectrogram
+title: Subtransient Spectrogram
 tagline: A rolling STFT analyzer — 10 Hz to 20 kHz, 256 log bands, sixteen seconds.
 order: 2
 hosts: [live]
 formats: [VST3]
 engine: engines/spectro
-crates: [ni-spectro, spectro-capi]
+crates: [st-spectro, spectro-capi]
 tests: [spectro_core, spectro_columns, spectro_ramp, spectro_state, sg_processor, sg_host]
 notOnMove: >-
   Live-only (owner, 2026-10-16): the Spectrogram draws a picture, and the Move
@@ -13,7 +13,7 @@ notOnMove: >-
 still: media/spectrogram/live.png
 ---
 
-# NI Spectrogram
+# Subtransient Spectrogram
 
 A rolling spectrogram: log frequency from **10 Hz to 20 kHz** on the vertical,
 256 bands — about two per semitone — time scrolling right to left, **sixteen
@@ -60,7 +60,7 @@ above background work. So a Spectrogram — even one reading three Listen-In bus
 The analysis keeps running while the window is closed, so a window you open
 mid-song already holds the last sixteen seconds. Nothing allocates once the
 analysis is configured, and a counting allocator in `engines/spectro` and
-`engines/shared/crates/ni-spectro` fails the build if that stops being true.
+`engines/shared/crates/st-spectro` fails the build if that stops being true.
 
 ## The colour is the design system's, extended in one place
 

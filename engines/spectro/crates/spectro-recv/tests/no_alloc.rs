@@ -28,7 +28,7 @@
  */
 
 
-use ni_spectro::Config;
+use st_spectro::Config;
 use spectro_recv::{Receiver, OWN};
 
 use assert_no_alloc::{assert_no_alloc, violation_count, AllocDisabler};

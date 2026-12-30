@@ -7,12 +7,12 @@
 #include "EngineModel.h"
 
 #include "SideChain.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <cmath>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
@@ -33,7 +33,7 @@ std::vector<std::string> fields (const std::string& text)
 int integer (const std::string& s)
 {
     int v = 0;
-    return ni::wire::parse_int (s, v) ? v : 0;
+    return st::wire::parse_int (s, v) ? v : 0;
 }
 
 std::string readout (sc_shell_t* shell, const char* key)
@@ -92,14 +92,14 @@ State EngineModel::state()
     State s;
     s.source = (Source) juce::jlimit (0, 2, integer (f[0]));
     s.rate = integer (f[1]);
-    s.msPerCycle = ni::wire::parse_number (f[2]);
-    s.sweep = ni::wire::parse_number (f[3]);
+    s.msPerCycle = st::wire::parse_number (f[2]);
+    s.sweep = st::wire::parse_number (f[3]);
     s.advancing = f[4] == "1";
-    s.fires = (std::uint32_t) ni::wire::parse_number (f[5]);
-    s.duck = (float) ni::wire::parse_number (f[6]);
-    s.key = (float) ni::wire::parse_number (f[7]);
+    s.fires = (std::uint32_t) st::wire::parse_number (f[5]);
+    s.duck = (float) st::wire::parse_number (f[6]);
+    s.key = (float) st::wire::parse_number (f[7]);
     s.stage = (Stage) juce::jlimit (0, 4, integer (f[9]));
-    s.phase = ni::wire::parse_number (f[10]);
+    s.phase = st::wire::parse_number (f[10]);
     shown = s;
     return shown;
 }
@@ -113,8 +113,8 @@ StageMs EngineModel::stageMs()
     stagesText = std::move (text);
     const auto f = fields (stagesText);
     if (f.size() >= 4)
-        stages = { ni::wire::parse_number (f[0]), ni::wire::parse_number (f[1]), ni::wire::parse_number (f[2]),
-                   ni::wire::parse_number (f[3]) };
+        stages = { st::wire::parse_number (f[0]), st::wire::parse_number (f[1]), st::wire::parse_number (f[2]),
+                   st::wire::parse_number (f[3]) };
     return stages;
 }
 
@@ -202,4 +202,4 @@ ShapeMarks EngineModel::shapeMarks()
     return { m.start, m.bottom, m.hold_end, m.end, m.span, m.floor };
 }
 
-} // namespace ni::sc
+} // namespace st::sc

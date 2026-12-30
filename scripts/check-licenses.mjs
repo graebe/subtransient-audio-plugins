@@ -18,7 +18,7 @@
  *   framework  JUCE, at the submodule's version, and the VST3 SDK JUCE
  *              compiles in, at the version of JUCE's copy
  *   JUCE's     what juce_core and juce_graphics compile in, for the modules
- *              and switches cmake/NiJucePlugin.cmake uses
+ *              and switches cmake/StJucePlugin.cmake uses
  *   allowlist  every licence in those two sections is on deny.toml's
  *              allowlist -- the one policy, which the Rust crates are held to
  *              as well -- but AGPL-3.0, which JUCE alone may carry
@@ -114,7 +114,7 @@ try {
 
 /* ------------------------------------------------------------ JUCE's own */
 /* What juce_core and juce_graphics compile in from JUCE's tree, for the
- * modules and switches cmake/NiJucePlugin.cmake uses. */
+ * modules and switches cmake/StJucePlugin.cmake uses. */
 try {
   const shipped = new Set(JUCE_PLUGINS.length
     ? ['zlib', 'libpng', 'IJG JPEG library', 'HarfBuzz', 'SheenBidi', 'LunaSVG', 'PlutoVG'] : []);

@@ -25,7 +25,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 /*
@@ -106,7 +106,7 @@ juce::String kickClause (const KickView&);
  * themselves in their knobs (Time); the catch's remedy is in the info lines of
  * Source and Threshold, and the header's warning says when it bites.
  */
-std::vector<ni::ui::Clause> conventions();
+std::vector<st::ui::Clause> conventions();
 
 /* Whether the stages read in ms: Time on its first option, and a tempo known
  * -- before one the cycle has no length to read them in. */
@@ -139,4 +139,4 @@ double playheadOf (const State&);
  * when it is not inside the cycle. */
 double landmarkMs (const ShapeMarks&, double msPerCycle);
 
-} // namespace ni::sc
+} // namespace st::sc

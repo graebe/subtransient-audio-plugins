@@ -1,4 +1,4 @@
-<!-- Written by figures/plot.py from data.csv (`cargo run -p ni-loudness --release --example paper_figures`). Do not edit. -->
+<!-- Written by figures/plot.py from data.csv (`cargo run -p st-loudness --release --example paper_figures`). Do not edit. -->
 
 ### Table R1 -- K-weighting coefficients as designed by `kweight.rs`
 

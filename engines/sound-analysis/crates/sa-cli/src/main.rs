@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`ni-sound-analysis`: NI Sound Analysis without its window -- the buses, live
+`st-sound-analysis`: Subtransient Sound Analysis without its window -- the buses, live
 readings, a measurement and its report on the command line, and the same as
 an MCP server for an AI assistant (docs/adr/0010).
 
@@ -41,7 +41,7 @@ fn main() -> ExitCode {
     match run(cli.command) {
         Ok(code) => ExitCode::from(code),
         Err(e) => {
-            eprintln!("ni-sound-analysis: {e}");
+            eprintln!("st-sound-analysis: {e}");
             ExitCode::from(report::EXIT_USAGE)
         }
     }

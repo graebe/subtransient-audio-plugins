@@ -18,7 +18,7 @@
 namespace
 {
 
-struct IconPage final : public ni::ui::gallery::DisplayPage
+struct IconPage final : public st::ui::gallery::DisplayPage
 {
     static constexpr int cell = 80, perRow = 8, rowHeight = 48;
 
@@ -31,9 +31,9 @@ struct IconPage final : public ni::ui::gallery::DisplayPage
         for (int i = 0; i < names.size(); ++i)
         {
             const int x = (i % perRow) * cell, y = (i / perRow) * rowHeight;
-            auto& icon = *icons.emplace_back (std::make_unique<ni::ui::Icon> (names[i]));
+            auto& icon = *icons.emplace_back (std::make_unique<st::ui::Icon> (names[i]));
             addAndMakeVisible (icon);
-            icon.setTopLeftPosition (x + (cell - ni::ui::Icon::size) / 2, y);
+            icon.setTopLeftPosition (x + (cell - st::ui::Icon::size) / 2, y);
         }
     }
 
@@ -46,15 +46,15 @@ struct IconPage final : public ni::ui::gallery::DisplayPage
         {
             const float x = (float) ((i % perRow) * cell), y = (float) ((i / perRow) * rowHeight);
             uv::type::draw (g, uv::type::cased (style, names[i]),
-                            { x, y + (float) ni::ui::Icon::size + 8.0f, (float) cell, style.lineHeight },
+                            { x, y + (float) st::ui::Icon::size + 8.0f, (float) cell, style.lineHeight },
                             uv::type::font (style), uv::tok::colour::inkMuted, juce::Justification::centred);
         }
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
 
-    std::vector<std::unique_ptr<ni::ui::Icon>> icons;
+    std::vector<std::unique_ptr<st::ui::Icon>> icons;
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Icon", [] { return std::make_unique<IconPage>(); });
+ST_GALLERY_PAGE ("Display", "Icon", [] { return std::make_unique<IconPage>(); });

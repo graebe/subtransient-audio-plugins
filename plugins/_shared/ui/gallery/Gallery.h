@@ -7,7 +7,7 @@
  *
  * A PAGE REGISTERS ITSELF. One file in gallery/pages/ per component, and in it
  *
- *   NI_GALLERY_PAGE ("Controls", "Knob", []
+ *   ST_GALLERY_PAGE ("Controls", "Knob", []
  *   {
  *       return std::make_unique<KnobPage>();   // sized in its own constructor
  *   });
@@ -30,7 +30,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui::gallery
+namespace st::ui::gallery
 {
 
 struct Page
@@ -106,12 +106,12 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Frame)
 };
 
-} // namespace ni::ui::gallery
+} // namespace st::ui::gallery
 
-#define NI_GALLERY_CONCAT_(a, b) a##b
-#define NI_GALLERY_CONCAT(a, b) NI_GALLERY_CONCAT_ (a, b)
+#define ST_GALLERY_CONCAT_(a, b) a##b
+#define ST_GALLERY_CONCAT(a, b) ST_GALLERY_CONCAT_ (a, b)
 
-/* NI_GALLERY_PAGE ("Group", "Name", factory): registers a page at start-up. */
-#define NI_GALLERY_PAGE(group, name, ...)                                              \
-    static const bool NI_GALLERY_CONCAT (niGalleryPage_, __LINE__) [[maybe_unused]] =  \
-        ::ni::ui::gallery::add (::ni::ui::gallery::Page { group, name, __VA_ARGS__ })
+/* ST_GALLERY_PAGE ("Group", "Name", factory): registers a page at start-up. */
+#define ST_GALLERY_PAGE(group, name, ...)                                              \
+    static const bool ST_GALLERY_CONCAT (stGalleryPage_, __LINE__) [[maybe_unused]] =  \
+        ::st::ui::gallery::add (::st::ui::gallery::Page { group, name, __VA_ARGS__ })

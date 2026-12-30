@@ -1,8 +1,8 @@
 # Loudness Measurement in Practice
 
-### ITU-R BS.1770, EBU R 128 and true peak: the theory, the standards and a tested real-time implementation for NI Loudness Meter
+### ITU-R BS.1770, EBU R 128 and true peak: the theory, the standards and a tested real-time implementation for Subtransient Loudness Meter
 
-**Torben Gräber** (Neon Ingvy) · version v2026.12.17.1 · December 2026
+**Torben Gräber** (Subtransient) · version v2026.12.17.1 · December 2026
 
 Text © 2026 Torben Gräber. Code (the `paper_figures` example and
 [`figures/plot.py`](figures/plot.py)) GPL-3.0-or-later.
@@ -16,7 +16,7 @@ level; they deliver them at a *loudness*. A single measurement, defined in
 Recommendation ITU-R BS.1770 and made operational by EBU R 128, decides how
 loud a programme is, how much a streaming service will turn it down, and
 whether a broadcaster accepts it. This paper documents that measurement from
-first principles and describes the engine of NI Loudness Meter, a Rust
+first principles and describes the engine of Subtransient Loudness Meter, a Rust
 implementation that runs inside a digital audio workstation.
 
 The paper covers:
@@ -144,8 +144,8 @@ A loudness meter supplies them.
 
 ### 1.5 Scope and contribution
 
-This paper is the design document of the measurement NI Loudness Meter's
-engine is built on, `engines/shared/crates/ni-loudness`. It aims to be complete enough that a
+This paper is the design document of the measurement Subtransient Loudness Meter's
+engine is built on, `engines/shared/crates/st-loudness`. It aims to be complete enough that a
 reader can audit every choice in the code against a standard or a
 measurement. Its contributions are:
 
@@ -177,7 +177,7 @@ measurement. Its contributions are:
 | $L$ | oversampling factor |
 | dBTP | true-peak level, dB relative to full scale |
 
-Code is cited by path relative to `engines/shared/crates/ni-loudness/`.
+Code is cited by path relative to `engines/shared/crates/st-loudness/`.
 
 ---
 
@@ -1025,7 +1025,7 @@ reference value of 0.0 assumes ideal band-limiting.
 
 ### 6.1 Structure
 
-The measurement is a single Rust crate, `ni-loudness`, with no dependencies.
+The measurement is a single Rust crate, `st-loudness`, with no dependencies.
 It has six modules (`src/lib.rs`):
 
 | Module | Contents |
@@ -1382,7 +1382,7 @@ cannot be isolated [11, Table 2].
 
 ### 8.1 Method
 
-**Engine tests.** `cargo test -p ni-loudness --release` runs 50 tests, all
+**Engine tests.** `cargo test -p st-loudness --release` runs 50 tests, all
 passing on 2026-12-17:
 
 - 27 unit tests in the modules;
@@ -1460,7 +1460,7 @@ half its +0.2 dB upper tolerance. The largest consumers are:
 
 The reference commercial meter is Youlean Loudness Meter 2 (v2.5.15, September
 2026), as documented in its manual v2.2.1 and its online documentation [32].
-The table compares its feature set with NI Loudness Meter's:
+The table compares its feature set with Subtransient Loudness Meter's:
 
 - **implemented** — the engine computes it and the plug-in exposes it;
 - **planned** — on the roadmap, not in this release;
@@ -1469,7 +1469,7 @@ The table compares its feature set with NI Loudness Meter's:
 The plug-in's editor is being built alongside this paper, so user-interface
 features are described at feature level only.
 
-| Feature (reference meter) | NI Loudness Meter | Notes |
+| Feature (reference meter) | Subtransient Loudness Meter | Notes |
 |---|---|---|
 | Momentary, short-term, integrated loudness | implemented | §4.6; 10 ms update |
 | Loudness range (LRA) | implemented | §4.7, §6.5 |
@@ -1584,7 +1584,7 @@ After the engine and the plugin were written, they were reviewed by a senior
 DSP engineer against this question: *what concrete implementation issues could
 there be, and do we need anti-aliasing, oversampling or any other method?* The
 review measured rather than reasoned wherever it could, with throwaway programs
-against `ni-loudness`. Every finding below was mitigated, and each mitigation is
+against `st-loudness`. Every finding below was mitigated, and each mitigation is
 held by a test that fails without it.
 
 **Verdict.** The measurement itself was sound: per-rate K-weighting in double
@@ -1687,7 +1687,7 @@ on details the standards leave open.
   half a dB.** 8× with parabolic crest refinement reads to within a few thousandths of a dB
   for little more cost.
 
-NI Loudness Meter's engine implements each of these and passes every
+Subtransient Loudness Meter's engine implements each of these and passes every
 synthesisable EBU conformance case with most of its tolerance unused. Section
 10 states what it does not yet do, and seven inaccuracies its maintainers
 should correct.
@@ -1700,8 +1700,8 @@ From the repository root:
 
 ```sh
 . scripts/rust-env.sh
-cargo test -p ni-loudness --release                               # 50 tests
-cargo run  -p ni-loudness --release --example paper_figures \
+cargo test -p st-loudness --release                               # 50 tests
+cargo run  -p st-loudness --release --example paper_figures \
     > papers/loudness-measurement/figures/data.csv                # about 15 s
 python3 papers/loudness-measurement/figures/plot.py              # figures + results.md
 ```
@@ -1730,7 +1730,7 @@ the machine; every other number is deterministic.
 
 The text is © 2026 Torben Gräber. The example program and `plot.py` are
 GPL-3.0-or-later, like the rest of the repository. They use only the Rust and
-Python standard libraries and `ni-loudness`.
+Python standard libraries and `st-loudness`.
 
 The standards were read from their published texts (Section References). No
 code was taken from any other meter. The K-weighting prototype parameters are

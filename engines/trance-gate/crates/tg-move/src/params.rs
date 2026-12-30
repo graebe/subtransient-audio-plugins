@@ -37,7 +37,7 @@ deliberately -- "Roll" carries no number, so the engine walks its own generator
 and successive rolls differ, where index 1 would pin the seed to 1 and hand back
 the same pattern every time.
 
-THE EDITOR'S FEED IS THE LAST ENTRY, `web_ui` (ni_schwung::WEB_UI_KEY). Its
+THE EDITOR'S FEED IS THE LAST ENTRY, `web_ui` (st_schwung::WEB_UI_KEY). Its
 `extra_keys` are what the module's page in Schwung's web manager is drawn from,
 and the manager pushes them live because none of them is a declared param:
 `ui` (the pattern and the playhead), `params` (the sound at full precision,

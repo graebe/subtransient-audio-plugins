@@ -33,7 +33,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Meter final : public juce::Component, public Luminous
@@ -71,4 +71,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Meter)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

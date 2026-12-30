@@ -44,7 +44,7 @@ why `ui` is a feed and no longer a declared read-only parameter.
 | Trance Gate | `ui`, `params`, `state` | the pattern and the playhead; the sound at full precision and the Length detents; the patch, for the curves |
 | Side-Chain | `ui`, `params`, `stage_ms` | the trigger, the sweep and the stage; the engine's values in their own units; each stage in ms |
 
-`ni-schwung` answers `web_ui` (`WEB_UI_KEY`) with the contract's version. Each
+`st-schwung` answers `web_ui` (`WEB_UI_KEY`) with the contract's version. Each
 module's tests check that `web_ui` is the last declaration, is read-only, and
 names at most four feeds, none of them declared and all of them answered.
 

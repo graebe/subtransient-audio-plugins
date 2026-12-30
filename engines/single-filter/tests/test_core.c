@@ -32,7 +32,7 @@ static const int counts[9] = { 10, 10, 9, 9, 7, 7, 7, 5, 6 };
 int main (void)
 {
     char buf[64];
-    NiParamInfo info;
+    StParamInfo info;
 
     /* Every product's table. */
     for (int k = 0; k < 9; ++k)

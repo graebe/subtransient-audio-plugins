@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Chord-Detector's editor asks of its plugin (EditorModel.h has the
+ * What Subtransient Chord-Detector's editor asks of its plugin (EditorModel.h has the
  * contract every editor keeps).
  *
  * PLAIN C++, NOT THE ENGINE'S HEADER. The processor reads the engine's
@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace ni::chord_detector
+namespace st::chord_detector
 {
 
 /* The host parameters, in the engine's table order (cd_param_*), which is
@@ -54,7 +54,7 @@ struct Reading
     std::uint16_t pitchClasses = 0;
     /* The notes it was read from, and the notes sounding now: under Hold,
      * after release, the first are the held chord's and the second empty. */
-    ni::ui::music::NoteSet notes, sounding;
+    st::ui::music::NoteSet notes, sounding;
     juce::String name, description, degree, notesText;
     juce::StringArray alternatives;
     /* The history's clock: now, its tempo, a bar's length and a point where a
@@ -87,7 +87,7 @@ struct KeyInfo
     int signature = 0;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The latest reading the engine published. */
@@ -108,4 +108,4 @@ public:
     virtual KeyInfo key() const = 0;
 };
 
-} // namespace ni::chord_detector
+} // namespace st::chord_detector

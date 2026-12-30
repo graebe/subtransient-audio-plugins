@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Listen-In's editor needs from its plugin, and all it may ask.
+ * What Subtransient Listen-In's editor needs from its plugin, and all it may ask.
  *
  * The web editor was fed through two message tags (ui/src/lib/msg.js):
  * kMsgState, "<slot>:<status>:<peak>" every idle tick, and kMsgLabel, the bus
@@ -33,7 +33,7 @@
 
 #include "EditorModel.h"
 
-namespace ni::li
+namespace st::li
 {
 
 /* The host parameters' indices: the iPlug2 order (State.h's EParams), which
@@ -61,11 +61,11 @@ enum class Status : int
 {
     idle = 0,          // no slot claimed yet: the host has not started audio
     live = 1,          // publishing on the bus
-    taken = 2,         // another NI Listen-In holds this bus
+    taken = 2,         // another Subtransient Listen-In holds this bus
     unavailable = 3,   // the bus could not be made or mapped (a sandboxed host)
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The bus's state, as the plugin last decided it. */
@@ -85,4 +85,4 @@ public:
     virtual void setLabel (const juce::String& typed) = 0;
 };
 
-} // namespace ni::li
+} // namespace st::li

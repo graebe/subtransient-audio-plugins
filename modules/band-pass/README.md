@@ -1,4 +1,4 @@
-# NI Band Pass, on the Move
+# Subtransient Band Pass, on the Move
 
 The Schwung build of the same Rust engine the Live plugin uses
 (engines/single-filter), as every single filter's module is: the shared

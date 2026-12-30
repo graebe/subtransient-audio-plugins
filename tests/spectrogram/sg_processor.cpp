@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram on the JUCE shell, its processor in the program: the one
+ * Subtransient Spectrogram on the JUCE shell, its processor in the program: the one
  * parameter a host sees, the session a set keeps, the receiver's life, the
  * editor's model on the real analyzer, a real Listen-In bus, and the native
  * editor driven by that model.
@@ -63,13 +63,13 @@
 extern char** environ;
 #endif
 
-using namespace ni::spectrogram;
+using namespace st::spectrogram;
 using Bytes = std::vector<std::uint8_t>;
 namespace st = spectro::state;
 
 namespace
 {
-const juce::File fixtures = juce::File (NI_FIXTURES).getChildFile ("NISpectrogram");
+const juce::File fixtures = juce::File (ST_FIXTURES).getChildFile ("NISpectrogram");
 
 Bytes fixture (const juce::String& scenario)
 {
@@ -319,7 +319,7 @@ TEST_CASE ("a set saved bypassed reopens bypassed, and saves so again")
 
 /* What no build wrote is refused and changes nothing that plays -- and is
  * not lost by a save either: the bytes go back as they came, until the user
- * edits (ni::Processor::stateUnread). */
+ * edits (st::Processor::stateUnread). */
 TEST_CASE ("what no build wrote is refused, and changes nothing")
 {
     Instance a;
@@ -537,9 +537,9 @@ struct Sender
     Sender (int slot, double hz, const char* label)
     {
         const auto s = std::to_string (slot), f = std::to_string (hz);
-        char* argv[] = { (char*) NI_BUS_SENDER, (char*) s.c_str(), (char*) f.c_str(), (char*) "30",
+        char* argv[] = { (char*) ST_BUS_SENDER, (char*) s.c_str(), (char*) f.c_str(), (char*) "30",
                          (char*) label, nullptr };
-        if (posix_spawn (&pid, NI_BUS_SENDER, nullptr, nullptr, argv, environ) != 0)
+        if (posix_spawn (&pid, ST_BUS_SENDER, nullptr, nullptr, argv, environ) != 0)
             pid = -1;
     }
     ~Sender()
@@ -612,7 +612,7 @@ TEST_CASE ("the editor on the real model: live, drawing the tone, and following 
     CHECK (a.p.editorOpen());
     CHECK (window->getWidth() == SpectrogramEditor::designWidth);
     CHECK (window->getHeight() == SpectrogramEditor::designHeight);
-    auto* editor = dynamic_cast<SpectrogramEditor*> (&dynamic_cast<ni::PluginEditor&> (*window).getDesign());
+    auto* editor = dynamic_cast<SpectrogramEditor*> (&dynamic_cast<st::PluginEditor&> (*window).getDesign());
     REQUIRE (editor != nullptr);
     auto& view = editor->view();
 
@@ -631,7 +631,7 @@ TEST_CASE ("the editor on the real model: live, drawing the tone, and following 
     bool lit = false;
     for (int c = 0; c < picture.getColumns() && ! lit; ++c)
         for (int b = 0; b < picture.getBands() && ! lit; ++b)
-            lit = picture.levelAt (ni::ui::Spectrogram::View::scroll, c, b) > 128;
+            lit = picture.levelAt (st::ui::Spectrogram::View::scroll, c, b) > 128;
     CHECK (lit);
 
     /* A set loaded by the host on its own thread while the window is open:

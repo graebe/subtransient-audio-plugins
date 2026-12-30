@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate on the JUCE shell: the iPlug2 build's identity, parameters
+ * Subtransient Trance Gate on the JUCE shell: the iPlug2 build's identity, parameters
  * and saved state, around the same Rust engine, with the native editor.
  *
  * WHAT CARRIES A LIVE SET ACROSS FROM THE iPlug2 BUILD, each in its place:
@@ -10,15 +10,15 @@
  *   the class        the iPlug2 class ID itself (CMakeLists.txt: IPLUG2_CLASS,
  *                    JUCE_VST3_COMPONENT_CLASS), so a set finds this build as
  *                    it found the old one -- proven in Live (UT2)
- *   the bundle       NITranceGate.vst3, the old bundle's name, so installing
+ *   the bundle       SubtransientTranceGate.vst3, the old bundle's name, so installing
  *                    this one replaces it instead of standing beside it with
  *                    the same class
  *   the parameters   the same fifteen at the same IDs (Params.h, legacy
  *                    parameter IDs), holding plain values exactly
- *                    (ni::Parameter); Bypass is the host's, ID 15 here and
+ *                    (st::Parameter); Bypass is the host's, ID 15 here and
  *                    65536 there, which Live maps by its flag
  *   the state        the iPlug2 chunk, read in every layout it ever had and
- *                    written as the last one wrote it (ni::nist, Params.h's
+ *                    written as the last one wrote it (st::nist, Params.h's
  *                    layout); the bypass it carries is restored too, which
  *                    iPlug2 left in its controller
  *
@@ -41,7 +41,7 @@
 #include "Parameter.h"
 #include "Params.h"
 #include "Processor.h"
-#include "ni/Scope.h"
+#include "st/Scope.h"
 #include "tg_shell.h"
 
 #include <array>
@@ -49,18 +49,18 @@
 #include <memory>
 #include <vector>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class EngineModel;
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         private juce::Timer
 {
 public:
     /* The Signal capture's columns: column k is pattern phase k / columns. */
     static constexpr int scopeColumns = 256;
-    using Scope = ni::Scope<scopeColumns>;
+    using Scope = st::Scope<scopeColumns>;
 
     Processor();
     ~Processor() override;
@@ -79,7 +79,7 @@ public:
     /* ---- what the model and the tests reach */
 
     tg_shell_t* engine() const noexcept { return shell.get(); }
-    ni::Parameter& parameter (int index) const noexcept { return *params[(std::size_t) index]; }
+    st::Parameter& parameter (int index) const noexcept { return *params[(std::size_t) index]; }
     /* Every host value on the engine's numeric wire, in tg_param_t order: what
      * a block pushes, and what a save or an export is made with. Any thread. */
     void engineValues (double (&out)[kNumParams]) const noexcept;
@@ -111,7 +111,7 @@ private:
      * switch and step of the transport, or a set saved while bypassed is not
      * the one its host shows and the gate comes back out of time. The scope
      * shows what is heard: the gated signal, or bypassed the dry one. */
-    void run (juce::AudioBuffer<float>&, const ni::HostClock&, bool heard);
+    void run (juce::AudioBuffer<float>&, const st::HostClock&, bool heard);
 
     struct ShellDeleter
     {
@@ -119,8 +119,8 @@ private:
     };
     std::unique_ptr<tg_shell_t, ShellDeleter> shell;
 
-    std::array<ni::Parameter*, kNumParams> params {};
-    ni::Parameter* bypass = nullptr;
+    std::array<st::Parameter*, kNumParams> params {};
+    st::Parameter* bypass = nullptr;
 
     Scope capture;
     std::atomic<bool> capturing { false };
@@ -135,4 +135,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

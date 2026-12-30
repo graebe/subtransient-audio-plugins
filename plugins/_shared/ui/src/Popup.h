@@ -28,7 +28,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* The window `c` is in: the nearest InfoHost above it -- an editor's root --
@@ -65,4 +65,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Popup)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

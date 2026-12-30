@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's C ABI from C: compiled against both headers cbindgen
+ * Subtransient Filter Designer's C ABI from C: compiled against both headers cbindgen
  * writes (fd-capi/build.rs) and linked to the plugin's real archive. What the
  * shell and the Move module reach: the table, an instance, the panic and the
  * picture.
@@ -30,14 +30,14 @@ static int node (int n, int field) { return FD_NODE_BASE + FD_NODE_FIELDS * n + 
 int main (void)
 {
     char buf[64];
-    NiParamInfo info;
+    StParamInfo info;
 
     /* The table. */
     CHECK (fd_param_count() == FD_PARAM_COUNT);
     CHECK (fd_param_count() == 175);
     CHECK (fd_param_key (node (0, 4), buf, sizeof buf) > 0 && strcmp (buf, "n01_freq") == 0);
     CHECK (fd_param_name (node (15, 9), buf, sizeof buf) > 0 && strcmp (buf, "Filter 16 Channel") == 0);
-    CHECK (fd_param_info (node (0, 0), &info) && info.kind == NiParamKind_Choice && info.max == 9.0);
+    CHECK (fd_param_info (node (0, 0), &info) && info.kind == StParamKind_Choice && info.max == 9.0);
     CHECK (fd_param_info (3, &info) && ! info.automatable);
     CHECK (fd_param_label (node (0, 2), 4, buf, sizeof buf) > 0 && strcmp (buf, "Elliptic") == 0);
     CHECK (fd_param_text (node (0, 4), 2500.0, buf, sizeof buf) > 0 && strcmp (buf, "2.50 kHz") == 0);

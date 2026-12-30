@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (ni_params::chain). This
- * says how the grid draws NI Filter Designer -- two pages, the grid's names
+ * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (st_params::chain). This
+ * says how the grid draws Subtransient Filter Designer -- two pages, the grid's names
  * and each knob's step -- and every way the Move differs from the plugin:
  * the frequencies as the Move's own steps (src/steps.rs), sent by name; the
  * two Q knobs on a narrower range; and the defaults the module starts at
@@ -11,7 +11,7 @@
  */
 
 use fd_core::{Field, Param, Unit};
-use ni_params::chain::{self, Entry, Knob, Wire};
+use st_params::chain::{self, Entry, Knob, Wire};
 
 #[path = "src/setup.rs"]
 mod setup;

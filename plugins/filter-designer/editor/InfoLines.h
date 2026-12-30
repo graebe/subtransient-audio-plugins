@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The words NI Filter Designer's window writes: what every control does, the
+ * The words Subtransient Filter Designer's window writes: what every control does, the
  * picture, the panels and the hint bar's conventions -- together, so they can
  * be read, reviewed and edited in one place, in one voice.
  *
@@ -15,10 +15,10 @@
 
 #include "Info.h"
 
-namespace ni::fd::info
+namespace st::fd::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* THE PICTURE AND THE ROW. */
 inline constexpr InfoText response { "Response — magnitude in dB over log frequency; double-click adds one." };
@@ -63,6 +63,6 @@ inline constexpr InfoText dbValue { "Value — click to type a level in dB, such
 inline constexpr InfoText plainValue { "Value — click to type a number; Enter sets it." };
 
 /* The window's own. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
-} // namespace ni::fd::info
+} // namespace st::fd::info

@@ -22,7 +22,7 @@ A host that reports no tempo is at the shells' default, 120 (`DEFAULT_BPM`).
 */
 
 /// The tempo a host that reports none (or nonsense) is taken to be at --
-/// the same default `ni::wire::host_transport` gives the engines.
+/// the same default `st::wire::host_transport` gives the engines.
 pub const DEFAULT_BPM: f64 = 120.0;
 
 /// The host's clock for one block.

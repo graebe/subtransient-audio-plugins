@@ -11,7 +11,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace c = uv::tok::colour;
@@ -221,4 +221,4 @@ std::unique_ptr<juce::AccessibilityHandler> Readout::createAccessibilityHandler(
     return std::make_unique<ReadoutAccessibility> (*this);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

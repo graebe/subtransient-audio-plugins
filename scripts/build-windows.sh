@@ -30,22 +30,22 @@ set -euo pipefail
 
 # shellcheck source=scripts/cross-common.sh
 . "$(dirname "$0")/cross-common.sh"
-ni_parse_args "$@"
+st_parse_args "$@"
 PLATFORM=linux/amd64
-BUILD="$NI_PROJECT/build-windows-x64"
+BUILD="$ST_PROJECT/build-windows-x64"
 
 # ---------------------------------------------------------------- on the host
-if [ "${NI_INSIDE:-}" != 1 ]; then
+if [ "${ST_INSIDE:-}" != 1 ]; then
     start=$SECONDS
-    ni_result_begin "$BUILD"
-    ni_stage linux-image ni_image ni-cross-linux "$PLATFORM" "$NI_ROOT/tools/docker/linux" || exit 1
-    base=$NI_IMAGE
-    windows_dir="$NI_ROOT/tools/docker/windows"
-    ni_image_tag ni-cross-windows "$PLATFORM" "$windows_dir" --build-arg "BASE_IMAGE=$base"
-    if ! ni_image_exists "$NI_IMAGE"; then
+    st_result_begin "$BUILD"
+    st_stage linux-image st_image st-cross-linux "$PLATFORM" "$ST_ROOT/tools/docker/linux" || exit 1
+    base=$ST_IMAGE
+    windows_dir="$ST_ROOT/tools/docker/windows"
+    st_image_tag st-cross-windows "$PLATFORM" "$windows_dir" --build-arg "BASE_IMAGE=$base"
+    if ! st_image_exists "$ST_IMAGE"; then
         if [ "${XWIN_ACCEPT_LICENSE:-}" != yes ]; then
-            ni_record stage licence FAILED 0
-            ni_record note "Microsoft's CRT/SDK licence not accepted: XWIN_ACCEPT_LICENSE=yes (tools/docker/windows/README.md)"
+            st_record stage licence FAILED 0
+            st_record note "Microsoft's CRT/SDK licence not accepted: XWIN_ACCEPT_LICENSE=yes (tools/docker/windows/README.md)"
             {
                 echo "The Windows image is not built yet, and building it downloads Microsoft's"
                 echo "C runtime and Windows SDK, whose licence only the owner can accept."
@@ -54,38 +54,38 @@ if [ "${NI_INSIDE:-}" != 1 ]; then
             } >&2
             exit 1
         fi
-        ni_stage windows-image docker build --platform "$PLATFORM" --progress=plain --target sdk \
-            -t "$NI_IMAGE" --build-arg "BASE_IMAGE=$base" --build-arg XWIN_ACCEPT_LICENSE=yes \
+        st_stage windows-image docker build --platform "$PLATFORM" --progress=plain --target sdk \
+            -t "$ST_IMAGE" --build-arg "BASE_IMAGE=$base" --build-arg XWIN_ACCEPT_LICENSE=yes \
             -f "$windows_dir/Dockerfile" "$windows_dir" || exit 1
     fi
-    ni_claim_build_dir "$BUILD"
-    ni_ctest_forward
+    st_claim_build_dir "$BUILD"
+    st_ctest_forward
     status=0
-    ni_docker_run "$NI_IMAGE" "$PLATFORM" "$BUILD" \
-        scripts/build-windows.sh --juce /juce "$NI_MOUNT/$NI_PROJECT_REL" \
-        ${NI_CTEST_FORWARD[@]+"${NI_CTEST_FORWARD[@]}"} || status=$?
-    ni_record time total "$((SECONDS - start))"
+    st_docker_run "$ST_IMAGE" "$PLATFORM" "$BUILD" \
+        scripts/build-windows.sh --juce /juce "$ST_MOUNT/$ST_PROJECT_REL" \
+        ${ST_CTEST_FORWARD[@]+"${ST_CTEST_FORWARD[@]}"} || status=$?
+    st_record time total "$((SECONDS - start))"
     exit "$status"
 fi
 
 # ----------------------------------------------------- inside the container
-NI_RESULT="$BUILD/cross-result.tsv"
+ST_RESULT="$BUILD/cross-result.tsv"
 
 # A Wine prefix of the build's own, made once: every later Wine start --
 # ctest's, pluginval's -- then takes seconds rather than half a minute.
 export WINEPREFIX="$BUILD/wine"
 if [ ! -f "$WINEPREFIX/system.reg" ]; then
-    ni_stage wine-prefix wineboot --init || { ni_finish; exit 1; }
+    st_stage wine-prefix wineboot --init || { st_finish; exit 1; }
 fi
 
 # pluginval.exe takes a Windows path: the bundle as Wine's Z: drive sees it.
 windows_path() { winepath -w "$1"; }
 
-if ni_build_and_test "$BUILD" \
-        -DCMAKE_TOOLCHAIN_FILE="$NI_MOUNT/tools/cross/windows-clang-cl.cmake" \
+if st_build_and_test "$BUILD" \
+        -DCMAKE_TOOLCHAIN_FILE="$ST_MOUNT/tools/cross/windows-clang-cl.cmake" \
         -DCMAKE_CROSSCOMPILING_EMULATOR=wine; then
-    NI_PLUGINVAL_PATH=windows_path
-    ni_validate "$BUILD" ", editor tests included, under Wine + Xvfb" \
+    ST_PLUGINVAL_PATH=windows_path
+    st_validate "$BUILD" ", editor tests included, under Wine + Xvfb" \
         xvfb-run -a -s "-screen 0 1920x1080x24" wine /opt/pluginval/pluginval.exe || true
 fi
-ni_finish
+st_finish

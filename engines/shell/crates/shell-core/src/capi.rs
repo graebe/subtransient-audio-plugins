@@ -24,7 +24,7 @@ pub fn create<M: Model>(engine: M, sample_rate: f64, queue: usize) -> Bridge<M> 
 /// following it. A rate that is not a positive number -- NaN, a host that has
 /// not said -- is ignored. Not the audio thread.
 pub fn post_sample_rate<M: Model>(bridge: &Bridge<M>, sample_rate: f64, command: impl FnOnce(f64) -> M::Command) {
-    if let Some(rate) = ni_dsp::ffi::usable_rate(sample_rate) {
+    if let Some(rate) = st_dsp::ffi::usable_rate(sample_rate) {
         bridge.post(command(rate));
         bridge.set_publish_every(publish_every(rate));
     }

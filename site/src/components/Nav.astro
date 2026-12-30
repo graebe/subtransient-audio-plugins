@@ -16,7 +16,7 @@ const on = (p) => here.startsWith(url(p)) ? 'page' : undefined;
 ---
 <header class="bar">
   <div class="wrap row">
-    <a class="mark" href={url()}>neon-ingvy<span>-audio-plugins</span></a>
+    <a class="mark" href={url()}>subtransient<span>-audio-plugins</span></a>
     <nav aria-label="Sections">
       {plugins.map((p) => (
         <a href={url(`plugins/${p.id}/`)} aria-current={on(`plugins/${p.id}/`)}>{p.data.title}</a>

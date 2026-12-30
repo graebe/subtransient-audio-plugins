@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 using loudness::Hop;
@@ -303,4 +303,4 @@ void LoudnessHistory::paintDistribution (juce::Graphics& g, juce::Rectangle<floa
         }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

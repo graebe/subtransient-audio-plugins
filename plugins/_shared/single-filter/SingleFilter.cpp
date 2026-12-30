@@ -14,7 +14,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::sf
+namespace st::sf
 {
 
 namespace
@@ -23,9 +23,9 @@ namespace
 template <int S>
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return sf_param_info (S, i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return sf_param_key (S, i, b, n); }
     static int name (int i, char* b, int n) { return sf_param_name (S, i, b, n); }
     static int label (int i, int option, char* b, int n) { return sf_param_label (S, i, option, b, n); }
@@ -39,7 +39,7 @@ struct Table
 template <int S>
 std::unique_ptr<juce::RangedAudioParameter> make (int index)
 {
-    return ni::engineParameter<Table<S>> (index);
+    return st::engineParameter<Table<S>> (index);
 }
 
 /* Each product's maker, by its shape. */
@@ -58,7 +58,7 @@ static_assert (uses::q == SF_USES_Q && uses::ripple == SF_USES_RIPPLE && uses::s
 } // namespace
 
 Processor::Processor (int s)
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       product (s),
@@ -74,7 +74,7 @@ Processor::Processor (int s)
         addParameter (p.release());
     }
     /* LAST, so the engine's keep their indices and IDs. */
-    auto b = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto b = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = b.get();
     addParameter (b.release());
     sf_picture_init (published.get());
@@ -188,7 +188,7 @@ void Processor::run (juce::AudioBuffer<float>& buffer, bool heard)
 void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     run (buffer, false);
-    ni::Processor::processBypassed (buffer, midi);
+    st::Processor::processBypassed (buffer, midi);
 }
 
 /* Only what moved: a parameter's 0..1 value is one atomic read, the engine's
@@ -210,7 +210,7 @@ void Processor::push (SfCore* core)
 
 bool Processor::bipolar (int index) const
 {
-    NiParamInfo info {};
+    StParamInfo info {};
     return sf_param_info ((uint32_t) product, index, &info) && info.bipolar;
 }
 
@@ -271,7 +271,7 @@ double Processor::qForEdge (double freq, double edgeHz) const
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), st::PluginEditor::FollowDesign {});
 }
 
 void Processor::editorOpened()
@@ -286,4 +286,4 @@ void Processor::editorClosed()
     watch();
 }
 
-} // namespace ni::sf
+} // namespace st::sf

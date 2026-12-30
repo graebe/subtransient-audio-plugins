@@ -8,7 +8,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 float fitScale (float viewportWidth, float designWidth)
@@ -79,4 +79,4 @@ void FixedDesign::resized()
     design.setTransform (juce::AffineTransform::scale (scale));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

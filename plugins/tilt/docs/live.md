@@ -9,7 +9,7 @@ The window is one picture over one panel.
   becomes -- over the spectrum of the signal.
 - **Tilt**: every control the filter has, and **Bypass**.
 
-## Part 1 — what NI Tilt does
+## Part 1 — what Subtransient Tilt does
 
 **Freq** is the pivot, which stays where it is. **Gain** is how far the
 seesaw tips: the top rises by half of it and the bottom falls by half
@@ -67,7 +67,7 @@ where the sample rate limits the filter (near Nyquist).
 The plugin adds no latency. Live receives the filter's tail -- how long it
 rings after the input stops -- when it sets the device up, and automation
 lands once per audio block: both are limits of the plugin framework, as
-NI Filter Designer's manual explains.
+Subtransient Filter Designer's manual explains.
 
 ## Examples
 

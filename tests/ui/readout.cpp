@@ -20,9 +20,9 @@
 
 #include <doctest.h>
 
-using ni::ui::Readout;
-using ni::ui::test::centreOf;
-using ni::ui::test::settle;
+using st::ui::Readout;
+using st::ui::test::centreOf;
+using st::ui::test::settle;
 namespace c = uv::tok::colour;
 
 /*
@@ -77,7 +77,7 @@ TEST_CASE ("readout: the plugin's text, number in ink and unit in ink-muted")
     r.setValueText ("32 ms");
     CHECK (r.getValueText() == "32 ms");
 
-    const auto img = ni::ui::test::render (r);
+    const auto img = st::ui::test::render (r);
     CHECK (img.getPixelAt (0, 14) == c::line200);   // the hairline
     CHECK (img.getPixelAt (4, 14) == c::bg000);     // the well
 
@@ -95,13 +95,13 @@ TEST_CASE ("readout: the plugin's text, number in ink and unit in ink-muted")
 
     /* Disabled: the hairline drops to line-100. */
     r.setEnabled (false);
-    CHECK (ni::ui::test::render (r).getPixelAt (0, 14) == c::line100);
+    CHECK (st::ui::test::render (r).getPixelAt (0, 14) == c::line100);
 }
 
 TEST_CASE ("readout: one click opens the field with the whole value selected")
 {
     Typed t;
-    ni::ui::test::click (t.readout, centreOf (t.readout));
+    st::ui::test::click (t.readout, centreOf (t.readout));
     REQUIRE (t.readout.isBeingEdited());
     CHECK (t.field().getText() == "32 ms");
     CHECK (t.field().getHighlightedRegion() == juce::Range<int> (0, 5));
@@ -111,7 +111,7 @@ TEST_CASE ("readout: one click opens the field with the whole value selected")
     /* A drag across it is not a click. */
     Typed dragged;
     const auto at = centreOf (dragged.readout);
-    dragged.readout.mouseUp (ni::ui::test::mouseAt (dragged.readout, at, {}, 1, at.translated (0.0f, -12.0f), true));
+    dragged.readout.mouseUp (st::ui::test::mouseAt (dragged.readout, at, {}, 1, at.translated (0.0f, -12.0f), true));
     CHECK_FALSE (dragged.readout.isBeingEdited());
 }
 
@@ -214,7 +214,7 @@ TEST_CASE ("readout: disabled, a click does nothing, and disabling abandons the 
 {
     Typed t;
     t.readout.setEnabled (false);
-    ni::ui::test::click (t.readout, centreOf (t.readout));
+    st::ui::test::click (t.readout, centreOf (t.readout));
     CHECK_FALSE (t.readout.isBeingEdited());
 
     t.readout.setEnabled (true);
@@ -244,7 +244,7 @@ TEST_CASE ("readout: assistive technology reads the value and presses to type")
     CHECK (r.isBeingEdited());
 
     const auto line = juce::String::fromUTF8 ("Rate value \xe2\x80\x94 click to type a division, such as 1/16 or 1/8T.");
-    ni::ui::setInfo (r, line);
+    st::ui::setInfo (r, line);
     CHECK (r.getDescription() == line);
 }
 
@@ -252,13 +252,13 @@ TEST_CASE ("readout: typed text reaches the plugin as one gesture, in the plugin
 {
     /* The binding a knob makes, here with only its readout: the plugin
      * formats and parses, the readout carries text both ways. */
-    ni::ui::test::FakeParameters params;
+    st::ui::test::FakeParameters params;
     params.addFloat ("attack", "Attack", { 0.0f, 500.0f }, 32.0f,
                      [] (float v) { return juce::String (juce::roundToInt (v)) + " ms"; },
                      [] (const juce::String& s) { return s.getFloatValue(); });
 
     Readout r;
-    ni::ui::ParamBinding binding (params[0], [&] { r.setValueText (binding.text()); });
+    st::ui::ParamBinding binding (params[0], [&] { r.setValueText (binding.text()); });
     r.setValueText (binding.text());
     r.onCommit = [&] (const juce::String& typed) { binding.setText (typed); };
     CHECK (r.getValueText() == "32 ms");
@@ -280,7 +280,7 @@ TEST_CASE ("readout: typed text reaches the plugin as one gesture, in the plugin
     CHECK (params.log().isEmpty());
 }
 
-NI_SNAPSHOT_TEST ("readout: rest, unitless, editing, disabled, and the readout style")
+ST_SNAPSHOT_TEST ("readout: rest, unitless, editing, disabled, and the readout style")
 {
-    NI_CHECK_PAGE ("display-readout", "readout-states");
+    ST_CHECK_PAGE ("display-readout", "readout-states");
 }

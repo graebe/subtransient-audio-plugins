@@ -6,9 +6,9 @@
  */
 #include "Music.h"
 
-#include <NiUiAssets.h>
+#include <StUiAssets.h>
 
-namespace ni::ui::music
+namespace st::ui::music
 {
 
 namespace
@@ -18,8 +18,8 @@ class BravuraStore final : private juce::DeletedAtShutdown
 public:
     BravuraStore()
     {
-        face = juce::Typeface::createSystemTypefaceFor (ni_ui_assets::Bravura_otf,
-                                                       (size_t) ni_ui_assets::Bravura_otfSize);
+        face = juce::Typeface::createSystemTypefaceFor (st_ui_assets::Bravura_otf,
+                                                       (size_t) st_ui_assets::Bravura_otfSize);
         /* In this binary; a null is a platform refusing a valid OpenType
          * file, and the staff would draw nothing. */
         jassert (face != nullptr);
@@ -71,4 +71,4 @@ float glyphWidth (juce::juce_wchar c, float space)
     return glyphs.getBoundingBox (0, -1, true).getWidth();
 }
 
-} // namespace ni::ui::music
+} // namespace st::ui::music

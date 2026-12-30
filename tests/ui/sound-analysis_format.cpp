@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Sound Analysis's numbers and words (apps/sound-analysis/src/Format.h):
+ * Subtransient Sound Analysis's numbers and words (apps/sound-analysis/src/Format.h):
  * the readouts' dashes, the clock, the crosshair, the problem list's
  * columns and what an event is explained as -- and the kit's FrequencyAxis,
  * whose marks the tiles draw.
@@ -16,7 +16,7 @@
 #include <cmath>
 #include <limits>
 
-using namespace ni::sound_analysis;
+using namespace st::sound_analysis;
 
 namespace
 {
@@ -45,7 +45,7 @@ TEST_CASE ("sound-analysis: an absent reading is a dash, never -inf or nan")
     CHECK (format::sampleRate (0) == dash);
 }
 
-TEST_CASE ("sound-analysis: readings are written as NI Loudness Meter writes them")
+TEST_CASE ("sound-analysis: readings are written as Subtransient Loudness Meter writes them")
 {
     CHECK (format::lufs (-23.04) == "-23.0 LUFS");
     CHECK (format::lu (6.13) == "6.1 LU");
@@ -139,7 +139,7 @@ TEST_CASE ("sound-analysis: every kind has a name, and an explanation quotes its
 TEST_CASE ("kit: the frequency axis places the decades by the band centres")
 {
     const auto hz = logBands (256, 20.0, 20000.0);
-    const auto marks = ni::ui::FrequencyAxis::marks (hz, 256.0f);
+    const auto marks = st::ui::FrequencyAxis::marks (hz, 256.0f);
     REQUIRE (! marks.empty());
     /* Lowest at the bottom: the list runs bottom to top. */
     for (size_t i = 1; i < marks.size(); ++i)
@@ -150,12 +150,12 @@ TEST_CASE ("kit: the frequency axis places the decades by the band centres")
     CHECK (sawK);
 
     /* A short picture keeps the decades and drops what would touch. */
-    const auto shortMarks = ni::ui::FrequencyAxis::marks (hz, 60.0f);
+    const auto shortMarks = st::ui::FrequencyAxis::marks (hz, 60.0f);
     CHECK (shortMarks.size() < marks.size());
     for (size_t i = 1; i < shortMarks.size(); ++i)
         CHECK (shortMarks[i - 1].y - shortMarks[i].y >= uv::tok::type::label.lineHeight - 1e-3f);
 
-    CHECK (ni::ui::FrequencyAxis::marks ({ 100.0f }, 100.0f).empty());
-    CHECK (ni::ui::FrequencyAxis::asHz (999.6) == "1000 Hz");
-    CHECK (ni::ui::FrequencyAxis::asHz (1500.0) == "1.5 kHz");
+    CHECK (st::ui::FrequencyAxis::marks ({ 100.0f }, 100.0f).empty());
+    CHECK (st::ui::FrequencyAxis::asHz (999.6) == "1000 Hz");
+    CHECK (st::ui::FrequencyAxis::asHz (1500.0) == "1.5 kHz");
 }

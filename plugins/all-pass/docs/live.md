@@ -9,7 +9,7 @@ The window is one picture over one panel.
   becomes -- over the spectrum of the signal.
 - **All Pass**: every control the filter has, and **Bypass**.
 
-## Part 1 — what NI All Pass does
+## Part 1 — what Subtransient All Pass does
 
 Because the level does not change, the picture draws the **phase** instead:
 0° at the bottom of the spectrum, turning through the scale at the right
@@ -72,7 +72,7 @@ where the sample rate limits the filter (near Nyquist).
 The plugin adds no latency. Live receives the filter's tail -- how long it
 rings after the input stops -- when it sets the device up, and automation
 lands once per audio block: both are limits of the plugin framework, as
-NI Filter Designer's manual explains.
+Subtransient Filter Designer's manual explains.
 
 ## Examples
 
@@ -88,5 +88,5 @@ out and the level reads lower, while it sounds the same.
 
 ### Hear the phase
 
-Put NI All Pass on a copy of a track, **Freq** 500 Hz, and mix it with the
+Put Subtransient All Pass on a copy of a track, **Freq** 500 Hz, and mix it with the
 original: the band where they cancel moves with Freq -- a phaser by hand.

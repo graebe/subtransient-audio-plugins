@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's page in a real browser, at the two widths the manager gives
+ * Subtransient Side-Chain's page in a real browser, at the two widths the manager gives
  * it: a desktop's 760 -- the window's own design width -- and a phone's 400,
  * where the window is scaled to fit.
  *

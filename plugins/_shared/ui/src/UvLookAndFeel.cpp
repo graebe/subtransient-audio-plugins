@@ -124,7 +124,7 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     /* THE KNOB IS ITS SIZE, WHATEVER BOX IT IS GIVEN: "controls have one size
      * each; do not scale controls to fill a window". */
     const float d = juce::jmin (box.getWidth(), box.getHeight(),
-                                s.getProperties()["ni.large"] ? tok::size::knobLg : tok::size::knob);
+                                s.getProperties()["st.large"] ? tok::size::knobLg : tok::size::knob);
     const auto centre = box.getCentre();
     const float unit = d / tok::size::knob;
 
@@ -154,7 +154,7 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     g.fillPath (arc (startAngle, endAngle));
 
     const float angle = startAngle + pos * (endAngle - startAngle);
-    const bool bipolar = (bool) s.getProperties()["ni.bipolar"];
+    const bool bipolar = (bool) s.getProperties()["st.bipolar"];
     const float from = bipolar ? (startAngle + endAngle) * 0.5f : startAngle;
 
     if (std::abs (angle - from) > 0.0001f)
@@ -173,7 +173,7 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     g.strokePath (ptr, juce::PathStrokeType (stroke, juce::PathStrokeType::mitered,
                                              juce::PathStrokeType::butt));
 
-    if (ni::ui::isFocusVisible (s))
+    if (st::ui::isFocusVisible (s))
         light::glowFocus (g, juce::Rectangle<float> (rDisc * 2.0f, rDisc * 2.0f).withCentre (centre), rDisc);
 }
 
@@ -245,14 +245,14 @@ juce::Font LookAndFeel::getTextButtonFont (juce::TextButton&, int)
  * .btn in components.css: a bg-200 well on a line-200 hairline; under the
  * pointer bg-300 with an ink-dim border; pressed or on, uv with on-uv text
  * ("selected is uv"); disabled bg-100 on line-100 with ink-dim text. A
- * button whose property "ni.primary" is true is the window's one primary
+ * button whose property "st.primary" is true is the window's one primary
  * action: always lit, with glow-led.
  */
 void LookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, const juce::Colour&,
                                         bool highlighted, bool down)
 {
     const auto r = b.getLocalBounds().toFloat();
-    const bool primary = (bool) b.getProperties()["ni.primary"];
+    const bool primary = (bool) b.getProperties()["st.primary"];
     const bool lit = b.isEnabled() && (down || b.getToggleState() || primary);
 
     auto fill = c::bg200;
@@ -263,7 +263,7 @@ void LookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, cons
 
     if (primary && b.isEnabled())
         light::glowLed (g, r);
-    if (ni::ui::isFocusVisible (b))
+    if (st::ui::isFocusVisible (b))
         light::glowFocus (g, r);
 
     g.setColour (fill);
@@ -273,7 +273,7 @@ void LookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, cons
 
 void LookAndFeel::drawButtonText (juce::Graphics& g, juce::TextButton& b, bool, bool down)
 {
-    const bool lit = b.isEnabled() && (down || b.getToggleState() || (bool) b.getProperties()["ni.primary"]);
+    const bool lit = b.isEnabled() && (down || b.getToggleState() || (bool) b.getProperties()["st.primary"]);
     const auto colour = ! b.isEnabled() ? c::inkDim : lit ? c::onUv : c::ink;
     /* padding: 0 var(--s3) */
     type::draw (g, b.getButtonText(), b.getLocalBounds().toFloat().reduced (tok::space::space3, 0.0f),
@@ -302,7 +302,7 @@ void LookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButton& b, bo
     const juce::Rectangle<float> square (housing.getX() + (on ? 16.0f : 2.0f) + hair,
                                          housing.getY() + 2.0f + hair, 8.0f, 8.0f);
 
-    if (ni::ui::isFocusVisible (b))
+    if (st::ui::isFocusVisible (b))
         light::glowFocus (g, housing);
 
     if (live)
@@ -340,7 +340,7 @@ void LookAndFeel::drawComboBox (juce::Graphics& g, int w, int h, bool, int, int,
     const auto r = juce::Rectangle<int> (0, 0, w, h).toFloat();
     const bool live = box.isEnabled();
 
-    if (ni::ui::isFocusVisible (box))
+    if (st::ui::isFocusVisible (box))
         light::glowFocus (g, r);
 
     g.setColour (! live ? c::bg100 : (box.isMouseOver (true) ? c::bg300 : c::bg200));

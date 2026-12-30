@@ -8,7 +8,7 @@
 
 #include "UvTokens.h"
 
-#include <NiUiAssets.h>
+#include <StUiAssets.h>
 
 #include <cmath>
 
@@ -34,8 +34,8 @@ float dotCoverage (float distance)
 
 juce::Image build()
 {
-    const auto grain = juce::ImageFileFormat::loadFrom (ni_ui_assets::groundgrain_png,
-                                                        (size_t) ni_ui_assets::groundgrain_pngSize);
+    const auto grain = juce::ImageFileFormat::loadFrom (st_ui_assets::groundgrain_png,
+                                                        (size_t) st_ui_assets::groundgrain_pngSize);
     /* scripts/gen-tokens.mjs refuses any other size. */
     jassert (grain.getWidth() == tileSize && grain.getHeight() == tileSize);
 

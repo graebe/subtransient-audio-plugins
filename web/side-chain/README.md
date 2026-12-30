@@ -1,6 +1,6 @@
-# NI Side-Chain on the Move: the web editor
+# Subtransient Side-Chain on the Move: the web editor
 
-When NI Side-Chain runs on an Ableton Move, Schwung's web manager can show it
+When Subtransient Side-Chain runs on an Ableton Move, Schwung's web manager can show it
 with the same window the plugin has in Live: the duck you drag, the knobs under
 it, the trigger's state above it. This folder is that page, `web_ui.html`, a
 [Solid](https://solidjs.com) app that the module ships beside its DSP.
@@ -22,7 +22,7 @@ design. Every colour, space and size comes from the Ultraviolet kit
    `package.sh` takes the page from `build/web/side-chain`. If you have not
    built it, the module is packaged without one, and it tells you so.
 
-2. Load **NI Side-Chain** as an audio effect on a track.
+2. Load **Subtransient Side-Chain** as an audio effect on a track.
 3. On a computer or phone on the same network, open the manager's Remote UI at
    `http://move.local:7700/remote-ui` and pick that track. The editor appears in
    the effect's own section. **Pop out ↗** opens it in a window of its own.

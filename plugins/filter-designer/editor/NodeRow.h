@@ -24,7 +24,7 @@
 #include <functional>
 #include <memory>
 
-namespace ni::fd
+namespace st::fd
 {
 
 /* The glyph of a type (type::*), in a 16px box; empty for Empty. */
@@ -60,4 +60,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (NodeRow)
 };
 
-} // namespace ni::fd
+} // namespace st::fd

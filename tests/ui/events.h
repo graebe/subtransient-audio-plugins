@@ -17,7 +17,7 @@
 
 #include <optional>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 /* A pointer event at `at` (c's coordinates), with the button and keys in
@@ -50,4 +50,4 @@ inline juce::Point<float> centreOf (const juce::Component& c)
     return c.getLocalBounds().toFloat().getCentre();
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

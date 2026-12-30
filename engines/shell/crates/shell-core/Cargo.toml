@@ -20,7 +20,7 @@ triple_buffer = { workspace = true }
 # (src/reclaim.rs). No features to choose: the crate is no_std with alloc.
 basedrop = { workspace = true }
 # The one reading of a host's sample rate every C ABI shares (src/capi.rs).
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 
 # Test-only: built for the tests, shipped in nothing.
 [dev-dependencies]

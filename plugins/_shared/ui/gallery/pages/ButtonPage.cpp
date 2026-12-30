@@ -14,9 +14,9 @@
 
 namespace
 {
-using ni::ui::Button;
-using ni::ui::ButtonGroup;
-using ni::ui::InfoText;
+using st::ui::Button;
+using st::ui::ButtonGroup;
+using st::ui::InfoText;
 
 constexpr InfoText copyInfo { "Copy slot — put this slot, pattern and sound, on the clipboard." };
 constexpr InfoText pasteInfo { "Paste slot — replace this slot with the one on the clipboard." };
@@ -44,11 +44,11 @@ const Verb verbs[] = {
     { "import", "Import", "Import", &importInfo },
 };
 
-struct ButtonPage final : public ni::ui::gallery::ControlsPage
+struct ButtonPage final : public st::ui::gallery::ControlsPage
 {
     ButtonPage()
     {
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
 
         /* ---- a word, led by a glyph or not: rest, hover, pressed, on;
          * then primary, disabled and focused */
@@ -62,7 +62,7 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
             if (i == 4)
                 x = 0;
             auto& b = *text.add (new Button (words[i], glyphs[i]));
-            ni::ui::setInfo (b, i == 3 ? orderInfo.str() : randomInfo.str());
+            st::ui::setInfo (b, i == 3 ? orderInfo.str() : randomInfo.str());
             b.setBounds (x, i < 4 ? 24 : 96, b.idealWidth(), (int) uv::tok::size::controlH);
             addAndMakeVisible (b);
             x += b.idealWidth() + 16;
@@ -82,11 +82,11 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
         {
             auto& b = *square.add (new Button ({}, icons[i]));
             b.setTitle (icons[i]);
-            ni::ui::setInfo (b, pauseInfo);
+            st::ui::setInfo (b, pauseInfo);
             b.setBounds (i * 48, 168, b.idealWidth(), (int) uv::tok::size::controlH);
             addAndMakeVisible (b);
         }
-        ni::ui::gallery::Pointer second;
+        st::ui::gallery::Pointer second;
         second.enter (*square[1]);
         second.down (*square[2], { 4.0f, 4.0f });
         square[3]->setOn (true);
@@ -94,7 +94,7 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
         showFocus (*square[5]);
         auto& record = *square.add (new Button ({}, "record"));
         record.setTitle ("record");
-        ni::ui::setInfo (record, recordInfo);
+        st::ui::setInfo (record, recordInfo);
         record.setRecord (true);
         record.setOn (true);
         record.setBounds (6 * 48, 168, record.idealWidth(), (int) uv::tok::size::controlH);
@@ -107,12 +107,12 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
         {
             auto& b = *joinedButtons.add (new Button ({}, v.icon));
             b.setTitle (v.title);
-            ni::ui::setInfo (b, *v.info);
+            st::ui::setInfo (b, *v.info);
             joined.add (b);
         }
         joined.setBounds (joined.idealSize().withPosition (0, 240));
         addAndMakeVisible (joined);
-        ni::ui::gallery::Pointer third;
+        st::ui::gallery::Pointer third;
         third.enter (*joinedButtons[1]);
 
         /* ... and focused: export's ring falls over its neighbours. */
@@ -120,7 +120,7 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
         {
             auto& b = *focusedButtons.add (new Button ({}, v.icon));
             b.setTitle (v.title);
-            ni::ui::setInfo (b, *v.info);
+            st::ui::setInfo (b, *v.info);
             focused.add (b);
         }
         focused.setBounds (focused.idealSize().withPosition (0, 296));
@@ -133,7 +133,7 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
         for (const auto& v : verbs)
         {
             auto& b = *stackButtons.add (new Button (v.text, v.icon));
-            ni::ui::setInfo (b, *v.info);
+            st::ui::setInfo (b, *v.info);
             stack.add (b);
         }
         stack.setBounds (stack.idealSize().withPosition (440, 240));
@@ -150,4 +150,4 @@ struct ButtonPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Button", [] { return std::make_unique<ButtonPage>(); });
+ST_GALLERY_PAGE ("Controls", "Button", [] { return std::make_unique<ButtonPage>(); });

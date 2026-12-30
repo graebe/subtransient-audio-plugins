@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's shell. ChordDetector.h says what it does.
+ * Subtransient Chord-Detector's shell. ChordDetector.h says what it does.
  */
 #include "ChordDetector.h"
 
@@ -10,7 +10,7 @@
 #include "EngineParameter.h"
 #include "PluginEditor.h"
 
-namespace ni::chord_detector
+namespace st::chord_detector
 {
 
 namespace
@@ -18,9 +18,9 @@ namespace
 /* The engine's table, as the shared adapter reads it (EngineParameter.h). */
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return cd_param_info (i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return cd_param_key (i, b, n); }
     static int name (int i, char* b, int n) { return cd_param_name (i, b, n); }
     static int label (int i, int option, char* b, int n) { return cd_param_label (i, option, b, n); }
@@ -33,13 +33,13 @@ struct Table
 } // namespace
 
 ChordDetector::ChordDetector()
-    : ni::Processor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
+    : st::Processor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (cd_shell_create (44100.0))
 {
     jassert (cd_param_count() == paramCount);
     for (int i = 0; i < paramCount; ++i)
     {
-        auto p = ni::engineParameter<Table> (i);
+        auto p = st::engineParameter<Table> (i);
         params[(size_t) i] = dynamic_cast<juce::AudioParameterChoice*> (p.get());
         jassert (params[(size_t) i] != nullptr);
         addParameter (p.release());
@@ -76,7 +76,7 @@ int ChordDetector::choice (int index) const
 void ChordDetector::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     const auto frames = (uint32_t) buffer.getNumSamples();
-    const auto clock = ni::readClock (getPlayHead());
+    const auto clock = st::readClock (getPlayHead());
 
     CdCore* core = cd_shell_begin (shell.get());
     cd_core_begin_block (core, clock.known ? 1 : 0, clock.ppq, clock.bpm, clock.numerator, clock.denominator,
@@ -98,9 +98,9 @@ void ChordDetector::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&
 namespace
 {
 /* The engine's 128-bit note set: note n at bit n % 64 of word n / 64. */
-ni::ui::music::NoteSet noteSet (const uint64_t (&words)[2])
+st::ui::music::NoteSet noteSet (const uint64_t (&words)[2])
 {
-    ni::ui::music::NoteSet set;
+    st::ui::music::NoteSet set;
     for (int n = 0; n < 128; ++n)
         set[(size_t) n] = ((words[n / 64] >> (n % 64)) & 1u) != 0;
     return set;
@@ -162,13 +162,13 @@ KeyInfo ChordDetector::key() const
 
 juce::AudioProcessorEditor* ChordDetector::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), Editor::width, Editor::height,
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), Editor::width, Editor::height,
                                  params[Param::zoom], zoomScales());
 }
 
-} // namespace ni::chord_detector
+} // namespace st::chord_detector
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::chord_detector::ChordDetector();
+    return new st::chord_detector::ChordDetector();
 }

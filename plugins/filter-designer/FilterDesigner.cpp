@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's shell. FilterDesigner.h says what it does.
+ * Subtransient Filter Designer's shell. FilterDesigner.h says what it does.
  */
 #include "FilterDesigner.h"
 
@@ -14,7 +14,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::fd
+namespace st::fd
 {
 
 namespace
@@ -22,9 +22,9 @@ namespace
 /* The engine's table, as the shared adapter reads it (EngineParameter.h). */
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return fd_param_info (i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return fd_param_key (i, b, n); }
     static int name (int i, char* b, int n) { return fd_param_name (i, b, n); }
     static int label (int i, int option, char* b, int n) { return fd_param_label (i, option, b, n); }
@@ -48,7 +48,7 @@ static_assert (lane::left == FD_LANE_LEFT && lane::right == FD_LANE_RIGHT && lan
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (fd_shell_create (44100.0)),
@@ -57,12 +57,12 @@ Processor::Processor()
     jassert (fd_param_count() == paramCount);
     for (int i = 0; i < paramCount; ++i)
     {
-        auto p = ni::engineParameter<Table> (i);
+        auto p = st::engineParameter<Table> (i);
         params[(size_t) i] = p.get();
         addParameter (p.release());
     }
     /* LAST, so the engine's 175 keep their indices and IDs. */
-    auto b = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto b = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = b.get();
     addParameter (b.release());
     fd_picture_init (published.get());
@@ -159,7 +159,7 @@ void Processor::run (juce::AudioBuffer<float>& buffer, bool heard)
 void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     run (buffer, false);
-    ni::Processor::processBypassed (buffer, midi);
+    st::Processor::processBypassed (buffer, midi);
 }
 
 /* Only what moved: a parameter's 0..1 value is one atomic read, the engine's
@@ -181,7 +181,7 @@ void Processor::push (FdCore* core)
 
 bool Processor::bipolar (int index) const
 {
-    NiParamInfo info {};
+    StParamInfo info {};
     return fd_param_info (index, &info) && info.bipolar;
 }
 
@@ -265,7 +265,7 @@ int Processor::typeForNew (double hz) const
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), st::PluginEditor::FollowDesign {});
 }
 
 void Processor::editorOpened()
@@ -280,9 +280,9 @@ void Processor::editorClosed()
     watch();
 }
 
-} // namespace ni::fd
+} // namespace st::fd
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::fd::Processor();
+    return new st::fd::Processor();
 }

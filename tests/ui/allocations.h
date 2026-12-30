@@ -6,9 +6,9 @@
  * claim is that something allocates NOTHING -- the Spectrogram writing a
  * column -- so the claim is measured rather than read off the code.
  *
- *   const auto before = ni::ui::test::allocations();
+ *   const auto before = st::ui::test::allocations();
  *   ... the work ...
- *   const auto after = ni::ui::test::allocations();
+ *   const auto after = st::ui::test::allocations();
  *   CHECK (after - before == 0);            // never inside CHECK: it allocates
  *
  * allocations.cpp replaces the global operator new for the whole program
@@ -19,9 +19,9 @@
  */
 #pragma once
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 long long allocations() noexcept;
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

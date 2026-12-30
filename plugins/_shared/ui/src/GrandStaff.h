@@ -32,7 +32,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class GrandStaff : public HistoryView
@@ -76,4 +76,4 @@ private:
     int signature = 0;
 };
 
-} // namespace ni::ui
+} // namespace st::ui

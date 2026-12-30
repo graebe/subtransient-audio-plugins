@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's window. ListenInEditor.h has the layout and the rules.
+ * Subtransient Listen-In's window. ListenInEditor.h has the layout and the rules.
  */
 #include "ListenInEditor.h"
 
@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-namespace ni::li
+namespace st::li
 {
 
 namespace
@@ -39,16 +39,16 @@ float meterFraction (float peak)
     return 1.0f - db / meterFloorDb;
 }
 
-ni::ui::Led::Status ledStatus (Status s)
+st::ui::Led::Status ledStatus (Status s)
 {
     switch (s)
     {
-        case Status::live:        return ni::ui::Led::Status::on;
-        case Status::taken:       return ni::ui::Led::Status::warn;
-        case Status::unavailable: return ni::ui::Led::Status::clip;
+        case Status::live:        return st::ui::Led::Status::on;
+        case Status::taken:       return st::ui::Led::Status::warn;
+        case Status::unavailable: return st::ui::Led::Status::clip;
         case Status::idle:        break;
     }
-    return ni::ui::Led::Status::off;
+    return st::ui::Led::Status::off;
 }
 
 /* ============================================================= content == */
@@ -58,23 +58,23 @@ ListenInEditor::Content::Content (Model& m)
 {
     bus.setLabel ("Bus", busLabelWidth);
     bus.setFieldWidth (busFieldWidth);
-    ni::ui::setInfo (bus, info::bus);
+    st::ui::setInfo (bus, info::bus);
 
     name.setPlaceholder ("name this bus");
     name.setMaxLength (maxLabelBytes);
     name.setTitle ("Bus name");
-    ni::ui::setInfo (name, info::name);
+    st::ui::setInfo (name, info::name);
 
     level.setTitle ("Input level");
     /* A display, but one with a line: the pointer finds it (Meter.h takes
      * none of its own). */
     level.setInterceptsMouseClicks (true, false);
-    ni::ui::setInfo (level, info::level);
+    st::ui::setInfo (level, info::level);
 
     /* The LED's cell is as wide as its longest word, so the meter beside it
      * does not move when the status changes. */
     for (auto s : { Status::idle, Status::live, Status::taken, Status::unavailable })
-        statusWidth = juce::jmax (statusWidth, ni::ui::Led::idealWidthFor (info::statusText (s)));
+        statusWidth = juce::jmax (statusWidth, st::ui::Led::idealWidthFor (info::statusText (s)));
 
     /* Tab goes Bus, then Name. */
     bus.setExplicitFocusOrder (1);
@@ -86,12 +86,12 @@ ListenInEditor::Content::Content (Model& m)
 
 void ListenInEditor::Content::paint (juce::Graphics& g)
 {
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void ListenInEditor::Content::paintLight (juce::Graphics& g)
 {
-    ni::ui::forwardChildLights (g, *this);
+    st::ui::forwardChildLights (g, *this);
 }
 
 void ListenInEditor::Content::resized()
@@ -107,12 +107,12 @@ void ListenInEditor::Content::resized()
     auto second = area.removeFromTop (rowH);
     status.setBounds (second.removeFromLeft (statusWidth));
     second.removeFromLeft ((int) sp::space4);
-    level.setBounds (second.withSizeKeepingCentre (second.getWidth(), ni::ui::Meter::height));
+    level.setBounds (second.withSizeKeepingCentre (second.getWidth(), st::ui::Meter::height));
 }
 
 /* ============================================================== editor == */
 
-ListenInEditor::ListenInEditor (Model& m, ni::ui::EditorFrame::Clock clock)
+ListenInEditor::ListenInEditor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       content (m),
@@ -156,8 +156,8 @@ void ListenInEditor::refresh()
     content.status.setLabel (info::statusText (s));
 
     const auto line = info::statusLine (s, model.parameter (param::bus).getCurrentValueAsText(), label);
-    if (line != ni::ui::infoOf (content.status))
-        ni::ui::setInfo (content.status, line);
+    if (line != st::ui::infoOf (content.status))
+        st::ui::setInfo (content.status, line);
 
     content.level.setLevel (meterFraction (model.peak()));
     content.level.setLive (s == Status::live);
@@ -170,7 +170,7 @@ void ListenInEditor::refresh()
 
 void ListenInEditor::constrain (juce::ComponentBoundsConstrainer& c)
 {
-    ni::ui::constrainToDesign (c, designWidth, designHeight);
+    st::ui::constrainToDesign (c, designWidth, designHeight);
 }
 
 void ListenInEditor::resized()
@@ -178,4 +178,4 @@ void ListenInEditor::resized()
     fit.setBounds (getLocalBounds());
 }
 
-} // namespace ni::li
+} // namespace st::li

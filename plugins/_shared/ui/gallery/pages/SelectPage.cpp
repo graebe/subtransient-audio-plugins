@@ -15,15 +15,15 @@
 
 namespace
 {
-using ni::ui::InfoText;
-using ni::ui::Select;
+using st::ui::InfoText;
+using st::ui::Select;
 
 constexpr InfoText curveInfo { "Curve — the shape of each stage: linear, exponential or an S." };
 constexpr InfoText timeInfo { "Time — the stages in milliseconds or in percent of a step." };
 constexpr InfoText rateInfo { "Rate — the length of one step, synced to the song tempo." };
 constexpr InfoText slotInfo { "Slot — which of the eight patterns plays; each keeps its sound." };
 
-struct SelectPage final : public ni::ui::gallery::ControlsPage
+struct SelectPage final : public st::ui::gallery::ControlsPage
 {
     SelectPage()
     {
@@ -37,7 +37,7 @@ struct SelectPage final : public ni::ui::gallery::ControlsPage
         add (slot, {}, 0, 80, { "1", "2", "3", "4", "5", "6", "7", "8" }, 0, slotInfo, 192, 72);
         slot.setTitle ("Slot");
 
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (time, time.field().getCentre().toFloat());
         showFocus (dir);
         rate.setEnabled (false);
@@ -63,7 +63,7 @@ struct SelectPage final : public ni::ui::gallery::ControlsPage
         if (label.isNotEmpty())
             s.setLabel (label, labelWidth);
         s.setFieldWidth (width);
-        ni::ui::setInfo (s, info);
+        st::ui::setInfo (s, info);
         s.setBounds (x, y, s.idealWidth(), (int) uv::tok::size::controlH);
         addAndMakeVisible (s);
     }
@@ -73,4 +73,4 @@ struct SelectPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Select", [] { return std::make_unique<SelectPage>(); });
+ST_GALLERY_PAGE ("Controls", "Select", [] { return std::make_unique<SelectPage>(); });

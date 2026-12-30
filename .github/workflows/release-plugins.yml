@@ -11,7 +11,7 @@
 # product's failing test blocked every release. It runs `scripts/test.sh
 # product <product>` instead: that product's bundle and test programs and the
 # shared ones, and only the tests labelled product:<product> or
-# product:shared (cmake/NiTest.cmake). The full tier stays the local gate.
+# product:shared (cmake/StTest.cmake). The full tier stays the local gate.
 #
 # MACOS ONLY, FOR NOW. The owner's decision of 2026-10-08: releases are VST3
 # for macOS, and Linux and Windows rejoin later, only as part of the full
@@ -21,7 +21,7 @@
 # GITHUB ACTIONS IS FOR PUBLISHING ONLY: everything here is built and tested
 # locally first (scripts/test.sh), and the tag's commit has to say so. A
 # passing `scripts/test.sh product <product>` or `full` leaves a note on the
-# commit it tested (refs/notes/ni-tests), pushed before the tag; without one
+# commit it tested (refs/notes/st-tests), pushed before the tag; without one
 # for this product the run stops before it builds anything.
 #
 # AND THE SITE FOLLOWS: the last job calls pages.yml, because a release
@@ -121,8 +121,8 @@ jobs:
       # tag costs seconds rather than a build.
       - name: Was this commit tested?
         run: |
-          git fetch --no-tags origin '+refs/notes/ni-tests:refs/notes/ni-tests' || {
-            echo "::error::origin has no refs/notes/ni-tests: run scripts/test.sh, then git push origin refs/notes/ni-tests (docs/tech/ci-live.md)"; exit 1; }
+          git fetch --no-tags origin '+refs/notes/st-tests:refs/notes/st-tests' || {
+            echo "::error::origin has no refs/notes/st-tests: run scripts/test.sh, then git push origin refs/notes/st-tests (docs/tech/ci-live.md)"; exit 1; }
           node scripts/release.mjs attested "$GITHUB_REF_NAME"
 
       - name: Ninja

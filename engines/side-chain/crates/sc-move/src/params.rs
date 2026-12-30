@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`chain_params` -- how Schwung's knob grid draws NI Side-Chain.
+`chain_params` -- how Schwung's knob grid draws Subtransient Side-Chain.
 
 WRITTEN BY build.rs FROM THE ENGINE'S SCHEMA (sc_core::schema, through
-ni_params::chain), so every range, default and option is the engine's own;
+st_params::chain), so every range, default and option is the engine's own;
 build.rs says only how the grid draws each knob (its name, short name, step,
 unit and envelope grouping) and declares the Move-only controls. The Rust
 tests in `sc-move/src/lib.rs` hold the result to the module that serves it:
@@ -39,7 +39,7 @@ declared `default` verbatim. `trigger_note` used to declare `"C1"` there with no
 moved to C-2. Declared, every write path and the read agree; the engine still
 accepts the label, for a patch written by hand.
 
-THE EDITOR'S FEED IS THE LAST ENTRY, `web_ui` (ni_schwung::WEB_UI_KEY). Its
+THE EDITOR'S FEED IS THE LAST ENTRY, `web_ui` (st_schwung::WEB_UI_KEY). Its
 `extra_keys` are what the module's page in Schwung's web manager is drawn from,
 pushed live because none of them is a declared param: `ui` (the trigger, the
 sweep and the stage), `params` (the engine's values in their own units) and
@@ -147,10 +147,10 @@ mod tests {
             if ty == "canvas" {
                 continue;
             }
-            /* THE EDITOR'S FEED IS THE SHELL'S, not the engine's: ni_schwung
+            /* THE EDITOR'S FEED IS THE SHELL'S, not the engine's: st_schwung
              * answers it for every module (tested there), so the engine is
              * right not to know it. */
-            if k == ni_schwung::WEB_UI_KEY {
+            if k == st_schwung::WEB_UI_KEY {
                 continue;
             }
             /* Read-only entries are served by get_param, the rest by set_param.
@@ -183,7 +183,7 @@ mod tests {
     fn the_web_editor_feed_is_last_and_every_key_it_names_is_live() {
         let declared = declared();
         let last = declared.last().expect("empty declaration");
-        assert_eq!(last.get("key").and_then(Value::as_str), Some(ni_schwung::WEB_UI_KEY));
+        assert_eq!(last.get("key").and_then(Value::as_str), Some(st_schwung::WEB_UI_KEY));
         assert_eq!(last.get("access").and_then(Value::as_str), Some("read"));
         let feeds: Vec<String> = last["extra_keys"]
             .as_array()

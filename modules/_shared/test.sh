@@ -27,7 +27,7 @@
 # Before the container, on this side: THE PINNED SCHWUNG. Every module is
 # tested against the version modules/_shared/schwung.version names, and its
 # vtable is built on the host headers vendored in engines/trance-gate/include
-# (ni-schwung mirrors them for every module). modules/_shared/schwung.sh
+# (st-schwung mirrors them for every module). modules/_shared/schwung.sh
 # fetches that version once, verifies it, and holds the vendored headers to
 # it byte for byte. Here, not in the container, because the image has no git
 # to verify a checkout with; and it fails rather than skips -- this is the
@@ -57,9 +57,9 @@ fi
 # shellcheck source=./container.sh
 . "$SHARED_DIR/container.sh"
 
-if ! ni_in_module_container; then
+if ! st_in_module_container; then
     status=0
-    ni_time_stage "schwung pin" -- "$SHARED_DIR/schwung.sh" headers || status=$?
+    st_time_stage "schwung pin" -- "$SHARED_DIR/schwung.sh" headers || status=$?
     if [ "$status" -eq 77 ]; then
         echo "FAIL: the pinned Schwung ($SHARED_DIR/schwung.version) is not cached and could not be fetched;" \
              "the modules cannot be verified against the host they are tested against" >&2
@@ -67,7 +67,7 @@ if ! ni_in_module_container; then
     elif [ "$status" -ne 0 ]; then
         exit "$status"
     fi
-    ni_module_container "test $MODULE" modules/_shared/test.sh "$MODULE"
+    st_module_container "test $MODULE" modules/_shared/test.sh "$MODULE"
     exit 0
 fi
 

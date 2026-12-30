@@ -21,7 +21,7 @@
 
 #include <bitset>
 
-namespace ni::ui::music
+namespace st::ui::music
 {
 
 /* MIDI notes 0 to 127, one bit each. */
@@ -63,4 +63,4 @@ void drawGlyph (juce::Graphics&, juce::juce_wchar, juce::Point<float> origin, fl
 /* A glyph's advance width at `space`. */
 float glyphWidth (juce::juce_wchar, float space);
 
-} // namespace ni::ui::music
+} // namespace st::ui::music

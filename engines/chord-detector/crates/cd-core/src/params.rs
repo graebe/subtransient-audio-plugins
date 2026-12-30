@@ -4,7 +4,7 @@
 /*!
 The parameters, all of them choices: one table the shell declares from.
 
-EVERY PARAMETER IS A LIST OF NAMED CHOICES (an ni_params::Kind::Choice), so a
+EVERY PARAMETER IS A LIST OF NAMED CHOICES (an st_params::Kind::Choice), so a
 value is an index and there is nothing to parse, clamp or round on the audio
 thread. The shell declares each from this table through the shared adapter
 (plugins/_shared/juce/EngineParameter.h); the host stores the index.
@@ -45,7 +45,7 @@ pub enum Param {
 /// How many parameters there are.
 pub const PARAM_COUNT: usize = 7;
 
-pub use ni_params::Kind;
+pub use st_params::Kind;
 
 /// What a shell needs to declare one parameter.
 #[derive(Clone, Copy, Debug)]

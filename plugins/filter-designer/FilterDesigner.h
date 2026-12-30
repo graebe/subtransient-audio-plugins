@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer: a filter design tool you play as an equaliser.
+ * Subtransient Filter Designer: a filter design tool you play as an equaliser.
  *
  * THE ENGINE IS RUST (engines/filter-designer): the sixteen nodes, the
  * isolator, the parameter table and its text, and the picture the editor
@@ -11,9 +11,9 @@
  *   parameters    declared from the engine's table (fd_param_*): 175 of them,
  *                 numbers printed and read in the engine's words, choices of
  *                 its labels. The IDs are the engine's keys, the state the
- *                 default ni::Processor one (every parameter by its ID)
- *   the bypass    the shared Bypass (ni::bypassSpec), the host's own: the
- *                 shell crossfades it over 10 ms (ni::Processor). For the
+ *                 default st::Processor one (every parameter by its ID)
+ *   the bypass    the shared Bypass (st::bypassSpec), the host's own: the
+ *                 shell crossfades it over 10 ms (st::Processor). For the
  *                 first two seconds bypassed the engine keeps filtering a
  *                 copy of the input, so a bypass flicked off and on again
  *                 comes back with its filters' state current; after that it
@@ -58,10 +58,10 @@
 #include <cstdint>
 #include <memory>
 
-namespace ni::fd
+namespace st::fd
 {
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         public Model
 {
 public:
@@ -99,7 +99,7 @@ public:
     int typeForNew (double hz) const override;
 
 protected:
-    /* The shell's prepareToPlay calls this first (ni::Processor). */
+    /* The shell's prepareToPlay calls this first (st::Processor). */
     void prepare (double sampleRate, int maximumBlockSize) override;
     void process (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
     /* Bypassed: JUCE's own pass-through, the engine running on a copy. */
@@ -122,7 +122,7 @@ private:
     };
     std::unique_ptr<FdShell, ShellDeleter> shell;
     std::array<juce::RangedAudioParameter*, paramCount> params {};
-    ni::Parameter* bypass = nullptr;
+    st::Parameter* bypass = nullptr;
     /* The bypassed input's copy, sized in prepare. */
     std::array<std::vector<float>, 2> listening;
     /* The rate prepare was given, for the tail; 0 before. */
@@ -145,4 +145,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::fd
+} // namespace st::fd

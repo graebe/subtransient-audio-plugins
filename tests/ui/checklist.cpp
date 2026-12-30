@@ -19,18 +19,18 @@
 
 #include <doctest.h>
 
-using ni::ui::CheckList;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using st::ui::CheckList;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 
 namespace
 {
 /* An editor's root: the window the panel opens in. */
-struct Window final : public juce::Component, public ni::ui::InfoHost
+struct Window final : public juce::Component, public st::ui::InfoHost
 {
     explicit Window (int w = 400, int h = 300) { setSize (w, h); }
-    ni::ui::InfoState& infoState() override { return state; }
-    ni::ui::InfoState state;
+    st::ui::InfoState& infoState() override { return state; }
+    st::ui::InfoState state;
 };
 
 /* The Spectrogram's view: a labelled CheckList at (200, 20), whose owner
@@ -146,7 +146,7 @@ TEST_CASE ("check list: a press elsewhere closes it; on the panel or the face it
 TEST_CASE ("check list: Enter opens it, the arrows go through the switches past refused ones, Escape closes")
 {
     Fixture f;
-    CHECK_FALSE (ni::ui::test::windowUses (f.face(), ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (f.face(), st::ui::test::spaceKey));
     CHECK_FALSE (f.list.isOpen());
     CHECK (key (f.face(), juce::KeyPress::returnKey));
     CHECK (f.list.isOpen());
@@ -237,11 +237,11 @@ TEST_CASE ("check list: a screen reader hears a group named by its label, and a 
     CHECK (f.list.isOpen());
 }
 
-NI_SNAPSHOT_TEST ("check list: its states, open with a refused row, and open with nothing")
+ST_SNAPSHOT_TEST ("check list: its states, open with a refused row, and open with nothing")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-check-list")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-check-list");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-check-list");
 }

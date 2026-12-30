@@ -5,8 +5,8 @@
 The parameters: one table per product, every shell declares from it.
 
 ONE FIELD LIST, NINE LAYOUTS. A single filter has at most the fields of one
-NI Filter Designer node and the levels around it ([`Field`]). Each product
-declares only the ones its type uses -- NI High Pass has no Gain, NI Tilt no
+Subtransient Filter Designer node and the levels around it ([`Field`]). Each product
+declares only the ones its type uses -- Subtransient High Pass has no Gain, Subtransient Tilt no
 Q -- in the order of its layout ([`layout`]), and the host index is the
 position there:
 
@@ -29,13 +29,13 @@ the node it was. What differs: Freq's default is the product's
 Linkwitz-Riley band-pass plays as a Butterworth; a shelf's slopes stop at
 24 dB/oct; an All Pass has orders, not slopes.
 
-THE CHOICES' LABELS ARE FROZEN (ni_filter_node::words).
+THE CHOICES' LABELS ARE FROZEN (st_filter_node::words).
 */
 
 use core::fmt;
-use ni_filter_node::words::{self, Unit, ANALYZER_LABELS, CHANNEL_LABELS, FAMILY_LABELS, ORDER_LABELS, SWITCH_LABELS};
-use ni_filter_node::Shape;
-pub use ni_params::{Kind, Travel};
+use st_filter_node::words::{self, Unit, ANALYZER_LABELS, CHANNEL_LABELS, FAMILY_LABELS, ORDER_LABELS, SWITCH_LABELS};
+use st_filter_node::Shape;
+pub use st_params::{Kind, Travel};
 
 /// A single filter's fields: every one any product has.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

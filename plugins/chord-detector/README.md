@@ -1,12 +1,12 @@
 ---
-title: NI Chord-Detector
+title: Subtransient Chord-Detector
 tagline: Names the note or chord a MIDI lane is playing — on a circle of fifths, a keyboard and a scrolling staff.
 order: 5
 hosts: [live]
 formats: [VST3]
 engine: engines/chord-detector
 crates: [cd-core, cd-capi, music-core]
-tests: [cd_core_rs, cd_core, music_core_rs, music_core_no_std, juce_host_NIChordDetector, codesign_NIChordDetector]
+tests: [cd_core_rs, cd_core, music_core_rs, music_core_no_std, juce_host_SubtransientChordDetector, codesign_SubtransientChordDetector]
 still: media/chord-detector/live.png
 notOnMove: >-
   Live-only for now (owner, 2026-10-16): there is no UI concept for the Move
@@ -14,7 +14,7 @@ notOnMove: >-
   depends on nothing a module could not carry.
 ---
 
-# NI Chord-Detector
+# Subtransient Chord-Detector
 
 Put it on a MIDI track and play. It tells you what you are playing: the chord
 by name, its roman numeral in your key, the notes, and the other names the same
@@ -24,7 +24,7 @@ you play.
 It makes **no sound**. It is an instrument only because that is how Live hands
 a plugin the notes of a MIDI lane.
 
-![NI Chord-Detector naming C major 7, with four bars of history on a grand staff](../../docs/media/chord-detector/live.png)
+![Subtransient Chord-Detector naming C major 7, with four bars of history on a grand staff](../../docs/media/chord-detector/live.png)
 
 ## What it names
 
@@ -118,4 +118,4 @@ music theory library. The plugin around it is a JUCE 9 VST3 for macOS (Linux
 and Windows follow), its window built from the native Ultraviolet kit. Nothing on the audio thread allocates, and a panic
 (All Notes Off) clears everything at once.
 
-See [NI Chord-Detector in Ableton Live](docs/live.md) for setting it up.
+See [Subtransient Chord-Detector in Ableton Live](docs/live.md) for setting it up.

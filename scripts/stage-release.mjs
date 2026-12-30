@@ -9,7 +9,7 @@
  *   node scripts/stage-release.mjs <product> <bundle-dir> --dry-run [--os ...]
  *
  * For each format the product builds -- a VST3, the only one any product
- * builds (cmake/NiJucePlugin.cmake) -- the bundle in <bundle-dir> must be
+ * builds (cmake/StJucePlugin.cmake) -- the bundle in <bundle-dir> must be
  * there, must hold its binary where a host on that OS looks for it (a
  * universal arm64 + x86_64 one on macOS), and must carry the notices its
  * build puts in Contents/Resources: LICENSE, THIRD_PARTY_LICENSES.md, the
@@ -55,7 +55,7 @@ export const binaryOf = (bundle, os) => ({
  */
 export function plan(product, bundles, { os = HOST_OS, root = ROOT, archs = lipoArchs, universal = os === 'macos' } = {}) {
   const p = juceProducts(root).find((x) => x.dir === product);
-  if (!p) return { problems: [`${product} builds no plugin (no ni_add_juce_plugin in plugins/${product})`] };
+  if (!p) return { problems: [`${product} builds no plugin (no st_add_juce_plugin in plugins/${product})`] };
   if (!os) return { problems: [`no release is staged on ${process.platform}`] };
 
   const problems = [];

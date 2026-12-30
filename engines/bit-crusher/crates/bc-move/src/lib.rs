@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The Schwung shell for NI Bit-Crusher: its `chain_params` and a [`Module`] impl
+The Schwung shell for Subtransient Bit-Crusher: its `chain_params` and a [`Module`] impl
 over [`bc_core`]. The vtable, the transport and the entry points are
-`ni_schwung`'s; `bc_render_ab` proves this path and the plugin's agree.
+`st_schwung`'s; `bc_render_ab` proves this path and the plugin's agree.
 
 THE PANIC. The v2 vtable has no reset hook, so a host panic reaches a module
 only as CC 120 (All Sound Off) or CC 123 (All Notes Off) through on_midi. The
@@ -24,9 +24,9 @@ extern crate bc_capi as _bc_capi;
 
 use bc_core::{Engine, Param, SLOPE_LABELS};
 use core::fmt::Write;
-use ni_dsp::fmt::Buf;
-use ni_dsp::Transport;
-use ni_schwung::Module;
+use st_dsp::fmt::Buf;
+use st_dsp::Transport;
+use st_schwung::Module;
 use std::ffi::c_int;
 
 mod params;
@@ -75,7 +75,7 @@ fn cutoff_label(hz: f64) -> Option<&'static str> {
     params::CUTOFF_LABELS.into_iter().find(|l| Param::Cutoff.parse_value(l) == Some(hz))
 }
 
-ni_schwung::export_audio_fx!(Crusher);
+st_schwung::export_audio_fx!(Crusher);
 
 #[cfg(test)]
 mod no_alloc;
@@ -89,7 +89,7 @@ mod no_alloc;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ni_schwung::AudioFxApiV2;
+    use st_schwung::AudioFxApiV2;
     use serde_json::Value;
     use std::ffi::{c_char, c_void, CString};
 

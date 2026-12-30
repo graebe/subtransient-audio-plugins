@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's host parameter, its saved state, and the bus name between
+ * Subtransient Listen-In's host parameter, its saved state, and the bus name between
  * threads: plain C++, no JUCE, so the state's tests link it on its own.
  *
  * ONE PARAMETER, AND IT EARNS ITS PLACE. The audio is passed through bit for
@@ -24,7 +24,7 @@
 #include <mutex>
 #include <string>
 
-namespace ni::li
+namespace st::li
 {
 
 enum Param : int
@@ -82,4 +82,4 @@ private:
     bool loaded = false;  /* under lock */
 };
 
-} // namespace ni::li
+} // namespace st::li

@@ -19,15 +19,15 @@ set -euo pipefail
 
 # shellcheck source=scripts/cross-common.sh
 . "$(dirname "$0")/cross-common.sh"
-ni_parse_args "$@"
-[ "$(uname -s)" = Darwin ] || ni_die "build-macos.sh builds on macOS"
-BUILD="$NI_PROJECT/build-macos-universal"
+st_parse_args "$@"
+[ "$(uname -s)" = Darwin ] || st_die "build-macos.sh builds on macOS"
+BUILD="$ST_PROJECT/build-macos-universal"
 
-pin() { sed -n "s/^$1=//p" "$NI_ROOT/scripts/validate-plugins.sh"; }
+pin() { sed -n "s/^$1=//p" "$ST_ROOT/scripts/validate-plugins.sh"; }
 PLUGINVAL_VERSION=$(pin PLUGINVAL_VERSION)
 PLUGINVAL_SHA256=$(pin PLUGINVAL_SHA256_MACOS)
 [ -n "$PLUGINVAL_VERSION" ] && [ -n "$PLUGINVAL_SHA256" ] \
-    || ni_die "no PLUGINVAL_VERSION and PLUGINVAL_SHA256_MACOS pins in scripts/validate-plugins.sh"
+    || st_die "no PLUGINVAL_VERSION and PLUGINVAL_SHA256_MACOS pins in scripts/validate-plugins.sh"
 # One directory per pinned release, so a build directory that already holds
 # pluginval fetches the new one when the pin moves.
 TOOLS="$BUILD/tools/pluginval-$PLUGINVAL_VERSION-${PLUGINVAL_SHA256:0:12}"
@@ -47,8 +47,8 @@ fetch_pluginval() {
 # assumed from what CMake was asked for.
 check_universal() {
     local bundle binary archs
-    ni_bundles "$BUILD" || return 1
-    for bundle in "${NI_BUNDLES[@]}"; do
+    st_bundles "$BUILD" || return 1
+    for bundle in "${ST_BUNDLES[@]}"; do
         binary="$bundle/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$bundle/Contents/Info.plist")"
         archs=$(lipo -archs "$binary")
         echo "$(basename "$bundle"): $archs"
@@ -63,8 +63,8 @@ check_universal() {
 # resource is missing or invalid"). The project must sign last.
 check_signatures() {
     local bundle failed=0
-    ni_bundles "$BUILD" || return 1
-    for bundle in "${NI_BUNDLES[@]}"; do
+    st_bundles "$BUILD" || return 1
+    for bundle in "${ST_BUNDLES[@]}"; do
         if codesign --verify --deep --strict "$bundle"; then
             echo "$(basename "$bundle"): signature valid"
         else
@@ -75,13 +75,13 @@ check_signatures() {
 }
 
 start=$SECONDS
-ni_result_begin "$BUILD"
-if ni_build_and_test "$BUILD" -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"; then
-    ni_stage universal check_universal || true
-    ni_stage codesign check_signatures || true
-    if ni_stage pluginval-fetch fetch_pluginval; then
-        ni_validate "$BUILD" ", editor tests included" "$PLUGINVAL" || true
+st_result_begin "$BUILD"
+if st_build_and_test "$BUILD" -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"; then
+    st_stage universal check_universal || true
+    st_stage codesign check_signatures || true
+    if st_stage pluginval-fetch fetch_pluginval; then
+        st_validate "$BUILD" ", editor tests included" "$PLUGINVAL" || true
     fi
 fi
-ni_record time total "$((SECONDS - start))"
-ni_finish
+st_record time total "$((SECONDS - start))"
+st_finish

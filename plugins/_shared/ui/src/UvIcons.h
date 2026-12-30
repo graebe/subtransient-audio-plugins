@@ -6,7 +6,7 @@
  * juce::Drawables in a colour.
  *
  * NOT COPIED, EMBEDDED. The SVGs are the design mirror's own files
- * (design/scheme/project/assets/Icons), compiled into ni_ui_assets as they
+ * (design/scheme/project/assets/Icons), compiled into st_ui_assets as they
  * are; a re-synced icon arrives with the next build. The README there: a 16px
  * grid, a 1.5px stroke with square caps and mitred joins, single-ink, and
  * `play` and `record` filled where the rest are stroke only.
@@ -24,7 +24,7 @@
  * A PRODUCT'S OWN GLYPHS. A product whose controls name things the system has
  * no glyph for -- a note editor's tools -- draws its own to the same rules
  * and keeps them with its own design (design/<product>/icons), never in the
- * system's set. ni_ui_add_editor embeds that directory beside the editor, and
+ * system's set. st_ui_add_editor embeds that directory beside the editor, and
  * the editor hands its files to addIcons() before it draws one. A name is
  * looked up in the system's set first, then in each product's set in the
  * order they were added; a product glyph named as a system one is a

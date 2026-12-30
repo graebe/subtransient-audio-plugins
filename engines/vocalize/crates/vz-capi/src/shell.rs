@@ -33,7 +33,7 @@ the host's side.
 */
 
 use crate::{VzCore, VzVoice};
-use ni_dsp::ffi::drop_box;
+use st_dsp::ffi::drop_box;
 use shell_core::{capi, Bridge, Model};
 use vz_core::model::VowelTable;
 use vz_core::Mode;
@@ -66,7 +66,7 @@ pub struct VzPicture {
 
 /// The picture's frequencies: equally spaced in pitch.
 fn frequencies() -> [f64; VZ_POINTS] {
-    ni_dsp::axis::log_points(VZ_LOWEST_HZ, VZ_HIGHEST_HZ)
+    st_dsp::axis::log_points(VZ_LOWEST_HZ, VZ_HIGHEST_HZ)
 }
 
 impl VzPicture {

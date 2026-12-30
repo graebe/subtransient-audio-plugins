@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's fifteen host parameters: their table, their text, and the
+ * Subtransient Side-Chain's fifteen host parameters: their table, their text, and the
  * conversion from a host value to the engine's.
  *
  * THE SAME FIFTEEN AS THE iPlug2 BUILD, OR ITS SETS DO NOT OPEN. A host keeps
@@ -30,7 +30,7 @@
 
 #include <string>
 
-namespace ni::sc
+namespace st::sc
 {
 
 enum Param : int
@@ -96,4 +96,4 @@ std::string valueText (int index, double plain);
  * bottom. False for text that is no number, which leaves the value alone. */
 bool parseValue (int index, const std::string& text, double& plain);
 
-} // namespace ni::sc
+} // namespace st::sc

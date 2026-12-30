@@ -164,7 +164,7 @@ fn a_parameters_index_is_its_place_in_the_list_and_its_key_finds_it() {
  *
  * The round trips above prove the two doors agree with each other; these pin
  * what they SAY. Every string below is the engine's own output, recorded, so
- * a change to the parsing or the formatting -- here, or in ni-dsp's
+ * a change to the parsing or the formatting -- here, or in st-dsp's
  * C-compatible fmt underneath -- that a host would notice fails here first.
  */
 

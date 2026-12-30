@@ -1,12 +1,12 @@
 {
-  "id": "ni-vocalize",
-  "name": "NI Vocalize",
+  "id": "st-vocalize",
+  "name": "Subtransient Vocalize",
   "abbrev": "VZ",
   "version": "2026.10.11.1",
   "description": "Any sound, more and more a voice singing A, E, I, O or U",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-vocalize.so",
+  "dsp": "st-vocalize.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

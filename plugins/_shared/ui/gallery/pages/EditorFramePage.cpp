@@ -19,7 +19,7 @@
 namespace
 {
 
-using namespace ni::ui;
+using namespace st::ui;
 
 constexpr int wide = 640, tall = 200;
 
@@ -58,4 +58,4 @@ struct EditorFramePage final : public gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Editor frame", [] { return std::make_unique<EditorFramePage>(); });
+ST_GALLERY_PAGE ("Display", "Editor frame", [] { return std::make_unique<EditorFramePage>(); });

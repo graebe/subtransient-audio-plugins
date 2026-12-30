@@ -5,7 +5,7 @@
 // links, called the way its processBlock calls it. A Windows build runs this
 // under Wine (CMAKE_CROSSCOMPILING_EMULATOR).
 
-#include "ni_smoke.h"
+#include "st_smoke.h"
 
 #include <cstdio>
 
@@ -14,7 +14,7 @@ int main()
     float block[] = { 1.0f, -0.5f, 0.25f, 0.0f };
     const float expected[] = { 0.5f, -0.25f, 0.125f, 0.0f };
 
-    ni_smoke_apply_gain (block, 4, 0.5f);
+    st_smoke_apply_gain (block, 4, 0.5f);
     for (int i = 0; i < 4; ++i)
     {
         if (block[i] != expected[i])
@@ -24,7 +24,7 @@ int main()
         }
     }
 
-    ni_smoke_apply_gain (nullptr, 4, 0.5f);
-    std::puts ("ni_smoke_apply_gain: ok");
+    st_smoke_apply_gain (nullptr, 4, 0.5f);
+    std::puts ("st_smoke_apply_gain: ok");
     return 0;
 }

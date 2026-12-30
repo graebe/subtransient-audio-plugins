@@ -6,7 +6,7 @@
  * show. One program for the nine, run on each bundle with its product's
  * name.
  *
- *   the class        one class, NI <Name> from Neon Ingvy, filed as a
+ *   the class        one class, Subtransient <Name> from Subtransient, filed as a
  *                    filter or an EQ effect, no latency
  *   the parameters   through the VST3 controller: the product's own and the
  *                    host's Bypass; typing read by the engine
@@ -92,15 +92,15 @@ struct Expect
 };
 
 const Expect expectations[] = {
-    { "NI High Pass", 10, "Filter", { { "Freq", "1000" }, { "Slope", "24 dB/oct" } }, 250.0, -48.0, 1.0 },
-    { "NI Low Pass", 10, "Filter", { { "Freq", "1000" }, { "Slope", "24 dB/oct" } }, 4000.0, -48.0, 1.0 },
-    { "NI Band Pass", 9, "Filter", { { "Freq", "1000" }, { "Q", "4" } }, 1000.0, 0.0, 0.1 },
-    { "NI Notch", 9, "Filter", { { "Freq", "1000" }, { "Q", "2" } }, 1000.0, -60.0, 20.0 },
-    { "NI Bell", 7, "EQ", { { "Gain", "6" } }, 1000.0, 6.0, 0.1 },
-    { "NI Low Shelf", 7, "EQ", { { "Gain", "-6" } }, 40.0, -6.0, 0.2 },
-    { "NI High Shelf", 7, "EQ", { { "Gain", "6" } }, 18000.0, 6.0, 0.3 },
-    { "NI Tilt", 5, "EQ", { { "Gain", "6" } }, 1000.0, 0.0, 0.1 },
-    { "NI All Pass", 6, "Filter", { { "Order", "4th order" } }, 1000.0, 0.0, 0.05 },
+    { "Subtransient High Pass", 10, "Filter", { { "Freq", "1000" }, { "Slope", "24 dB/oct" } }, 250.0, -48.0, 1.0 },
+    { "Subtransient Low Pass", 10, "Filter", { { "Freq", "1000" }, { "Slope", "24 dB/oct" } }, 4000.0, -48.0, 1.0 },
+    { "Subtransient Band Pass", 9, "Filter", { { "Freq", "1000" }, { "Q", "4" } }, 1000.0, 0.0, 0.1 },
+    { "Subtransient Notch", 9, "Filter", { { "Freq", "1000" }, { "Q", "2" } }, 1000.0, -60.0, 20.0 },
+    { "Subtransient Bell", 7, "EQ", { { "Gain", "6" } }, 1000.0, 6.0, 0.1 },
+    { "Subtransient Low Shelf", 7, "EQ", { { "Gain", "-6" } }, 40.0, -6.0, 0.2 },
+    { "Subtransient High Shelf", 7, "EQ", { { "Gain", "6" } }, 18000.0, 6.0, 0.3 },
+    { "Subtransient Tilt", 5, "EQ", { { "Gain", "6" } }, 1000.0, 0.0, 0.1 },
+    { "Subtransient All Pass", 6, "Filter", { { "Order", "4th order" } }, 1000.0, 0.0, 0.05 },
 };
 } // namespace
 
@@ -108,7 +108,7 @@ int main (int argc, char** argv)
 {
     if (argc != 3)
     {
-        std::fprintf (stderr, "usage: sf_host <NI<Name>.vst3> \"NI <Name>\"\n");
+        std::fprintf (stderr, "usage: sf_host <Subtransient<Name>.vst3> \"Subtransient <Name>\"\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -132,7 +132,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == want && d.manufacturerName == "Neon Ingvy", want + ", from Neon Ingvy", d.name + " / " + d.manufacturerName);
+    check (d.name == want && d.manufacturerName == "Subtransient", want + ", from Subtransient", d.name + " / " + d.manufacturerName);
     check (d.category.contains (e->category), String ("filed as ") + e->category, d.category);
     check (! d.isInstrument, "an effect");
 

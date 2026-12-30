@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * A FREQUENCY RESPONSE WELL: the picture an equaliser is drawn on -- NI
+ * A FREQUENCY RESPONSE WELL: the picture an equaliser is drawn on -- Subtransient
  * Filter Designer's ResponseWell, as the kit's. 10 Hz to 22 kHz in equal
  * steps of pitch across, a dB range up (±6, ±12, ±18 or ±30, clicked in the
  * caption), and, behind it all, an analyzer.
@@ -36,7 +36,7 @@
 
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class FrequencyResponse : public PlotWell
@@ -121,4 +121,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FrequencyResponse)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

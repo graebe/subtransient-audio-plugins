@@ -2,11 +2,11 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI High Pass on the Move: the single filters' module (sf-move) for this product,
+Subtransient High Pass on the Move: the single filters' module (sf-move) for this product,
 exported as the one `move_audio_fx_init_v2` its .so carries.
 */
 
-ni_schwung::export_audio_fx!(sf_move::SingleFilter<sf_move::HighPass>);
+st_schwung::export_audio_fx!(sf_move::SingleFilter<sf_move::HighPass>);
 
 #[cfg(test)]
 mod tests {

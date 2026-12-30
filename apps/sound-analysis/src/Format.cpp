@@ -9,12 +9,12 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::sound_analysis::format
+namespace st::sound_analysis::format
 {
 
 namespace
 {
-namespace kit = ni::ui::loudness;
+namespace kit = st::ui::loudness;
 
 const juce::String minus = juce::String::fromUTF8 ("\xe2\x88\x92");
 const juce::String enDash = juce::String::fromUTF8 ("\xe2\x80\x93");
@@ -239,4 +239,4 @@ juce::String explain (const Problem& p, const juce::String& who, double ceiling,
     return kindName (p.kind) + " on " + who + ", " + at + ". " + why;
 }
 
-} // namespace ni::sound_analysis::format
+} // namespace st::sound_analysis::format

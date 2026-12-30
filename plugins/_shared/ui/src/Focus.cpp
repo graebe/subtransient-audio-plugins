@@ -8,7 +8,7 @@
 
 #include "Info.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 bool isFocusVisible (const juce::Component& c)
@@ -80,4 +80,4 @@ void FocusVisibility::set (bool shouldBeVisible)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

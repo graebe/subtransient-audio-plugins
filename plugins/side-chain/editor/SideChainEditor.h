@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's editor: the web editor's App.jsx, natively, on Ultraviolet,
- * laid out as the layout canvas's "NI Side-Chain -- as built" artboard
+ * Subtransient Side-Chain's editor: the web editor's App.jsx, natively, on Ultraviolet,
+ * laid out as the layout canvas's "Subtransient Side-Chain -- as built" artboard
  * (design/designs/SideChain.dc.html), 760 x 604.
  *
  * ONE ALIGNMENT IS LOAD-BEARING: the shape you drag sits directly above the
@@ -82,7 +82,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 class SideChainEditor final : public juce::Component
@@ -96,11 +96,11 @@ public:
     static constexpr int plotY = headerH + 8;
     static constexpr int plotH = 260;
     static constexpr int knobsY = plotY + plotH + 24;
-    static constexpr int triggerRowY = knobsY + ni::ui::Knob::cardHeight + 18;
+    static constexpr int triggerRowY = knobsY + st::ui::Knob::cardHeight + 18;
     static constexpr int shapeRowY = triggerRowY + 28 + 8;
 
     /* `model` must outlive the editor; `clock` is the frame's (EditorFrame). */
-    explicit SideChainEditor (Model&, ni::ui::EditorFrame::Clock clock = {});
+    explicit SideChainEditor (Model&, st::ui::EditorFrame::Clock clock = {});
     ~SideChainEditor() override;
 
     /* One frame: the model's snapshots into the picture. The FrameClock's
@@ -108,8 +108,8 @@ public:
     void tick (double nowMs);
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     Shaper& shaper() noexcept { return *plot; }
     juce::Component& content() noexcept;
 
@@ -117,12 +117,12 @@ public:
     const juce::String& stateText() const noexcept;
     const juce::String& warningText() const noexcept;
 
-    ni::ui::ParamKnob& knob (int parameterIndex);
-    ni::ui::ParamSelect& select (int parameterIndex);
-    ni::ui::ParamToggle& toggle (int parameterIndex);
+    st::ui::ParamKnob& knob (int parameterIndex);
+    st::ui::ParamSelect& select (int parameterIndex);
+    st::ui::ParamToggle& toggle (int parameterIndex);
     /* The Kick picker, and the choice each of its options stands for
      * (Model.h: kickOff, kickKey, a bus's slot). */
-    ni::ui::Select& kickPicker() noexcept { return *kickSelect; }
+    st::ui::Select& kickPicker() noexcept { return *kickSelect; }
     const std::vector<int>& kickChoices() const noexcept { return kickOptions; }
 
     void resized() override;
@@ -144,30 +144,30 @@ private:
     std::optional<float> stageTyped (int parameterIndex, const juce::String& typed);
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     std::unique_ptr<Header> header;
     std::unique_ptr<Shaper> plot;
 
     /* Every control, by its parameter. */
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> knobs;
-    std::unique_ptr<ni::ui::ParamSelect> sourceSelect, rateSelect, curveSelect;
-    std::unique_ptr<ni::ui::ParamToggle> gateSwitch, percentSwitch;
-    std::unique_ptr<ni::ui::Select> kickSelect;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> knobs;
+    std::unique_ptr<st::ui::ParamSelect> sourceSelect, rateSelect, curveSelect;
+    std::unique_ptr<st::ui::ParamToggle> gateSwitch, percentSwitch;
+    std::unique_ptr<st::ui::Select> kickSelect;
     std::vector<int> kickOptions;
 
     /* What says which source's controls show, and the hint's unit. */
-    ni::ui::ParamBinding sourceParam, timeParam;
+    st::ui::ParamBinding sourceParam, timeParam;
 
     /* The latest snapshots, which the stages' readouts read in ms. */
     State lastState;
     StageMs lastStages;
 
     TriggerWatch watch;
-    ni::ui::FixedDesign scaler { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (SideChainEditor)
 };
 
-} // namespace ni::sc
+} // namespace st::sc

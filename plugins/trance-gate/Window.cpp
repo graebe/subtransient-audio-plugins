@@ -6,12 +6,12 @@
  */
 #include "Window.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 Window::Window (Model& model) : gate (model, clipboard, panels)
 {
-    setTitle ("NI Trance Gate");
+    setTitle ("Subtransient Trance Gate");
     addAndMakeVisible (gate);
     setSize (gate.getWidth(), gate.getHeight());
 }
@@ -24,4 +24,4 @@ void Window::childBoundsChanged (juce::Component* child)
         setSize (gate.getWidth(), gate.getHeight());
 }
 
-} // namespace ni::tg
+} // namespace st::tg

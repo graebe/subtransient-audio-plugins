@@ -14,14 +14,14 @@
 
 #include <doctest.h>
 
-using ni::ui::Panel;
+using st::ui::Panel;
 namespace c = uv::tok::colour;
 
 TEST_CASE ("panel: bg-100 inside a line-100 hairline")
 {
     Panel p ("Gate");
     p.setSize (200, 90);
-    const auto img = ni::ui::test::render (p);
+    const auto img = st::ui::test::render (p);
     CHECK (img.getPixelAt (0, 50) == c::line100);
     CHECK (img.getPixelAt (199, 50) == c::line100);
     CHECK (img.getPixelAt (100, 89) == c::line100);
@@ -37,7 +37,7 @@ TEST_CASE ("panel: standard, the title over the controls")
     CHECK (p.contentBounds() == juce::Rectangle<int> (17, 45, 224, 28));
 
     /* The title is drawn: ink-muted pixels in its line, none under it. */
-    const auto img = ni::ui::test::render (p);
+    const auto img = st::ui::test::render (p);
     float lit = 0.0f;
     for (int x = 17; x < 60; ++x)
         lit = juce::jmax (lit, img.getPixelAt (x, 25).getBrightness());
@@ -68,10 +68,10 @@ TEST_CASE ("panel: the title carries the panel's line; the panel is a named grou
     const auto line = juce::String::fromUTF8 ("Gate \xe2\x80\x94 when the steps fall and how much of each one sounds.");
     p.setTitleInfo (line);
 
-    CHECK (ni::ui::infoOf (p.titleComponent()) == line);
-    CHECK (ni::ui::infoSource (&p.titleComponent()) == &p.titleComponent());
+    CHECK (st::ui::infoOf (p.titleComponent()) == line);
+    CHECK (st::ui::infoSource (&p.titleComponent()) == &p.titleComponent());
     CHECK (p.getDescription() == line);
-    CHECK (ni::ui::collectInfo (p) == std::vector<juce::String> { line });
+    CHECK (st::ui::collectInfo (p) == std::vector<juce::String> { line });
 
     const auto handler = p.createAccessibilityHandler();
     CHECK (handler->getRole() == juce::AccessibilityRole::group);
@@ -82,7 +82,7 @@ TEST_CASE ("panel: the title carries the panel's line; the panel is a named grou
     CHECK (p.getTitle() == "Fade");
 }
 
-NI_SNAPSHOT_TEST ("panel: standard and compact")
+ST_SNAPSHOT_TEST ("panel: standard and compact")
 {
-    NI_CHECK_PAGE ("display-panel", "panel-forms");
+    ST_CHECK_PAGE ("display-panel", "panel-forms");
 }

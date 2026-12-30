@@ -7,11 +7,11 @@ latest second, averaged, reduced to the 31 third-octave bands of IEC 61260
 (20 Hz to 20 kHz), with the loudest of them and the low-end balance the
 low-end rule judges.
 
-THE COLUMNS ARE THE SPECTROGRAM'S BYTES, linear in dB between ni-spectro's
+THE COLUMNS ARE THE SPECTROGRAM'S BYTES, linear in dB between st-spectro's
 floor and ceiling; a byte of 0 is "at or below the floor", which is silence
 here and adds no power. Averaging is in power, over the columns and then over
 the engine's bands inside each third -- each band level is a level per FFT
-bin (ni-spectro reduces a band by its peak bin), so the mean of those is the
+bin (st-spectro reduces a band by its peak bin), so the mean of those is the
 third's level per bin too, comparable from band to band. The low-end figure
 is sa-core's own (`Axis::low_end_excess`), so it is the number the rule
 fires on, not a second opinion.
@@ -76,7 +76,7 @@ pub fn average_columns<'a>(columns: impl Iterator<Item = &'a [u8; BANDS]>) -> Op
     for col in columns {
         n += 1;
         for (s, &b) in sum.iter_mut().zip(col.iter()) {
-            let db = ni_spectro::byte_to_db(b, cfg.db_floor, cfg.db_ceil);
+            let db = st_spectro::byte_to_db(b, cfg.db_floor, cfg.db_ceil);
             if db.is_finite() {
                 *s += 10f64.powf(f64::from(db) / 10.0);
             }

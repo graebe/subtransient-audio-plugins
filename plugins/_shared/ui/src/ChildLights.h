@@ -28,7 +28,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* The part of the light of `container`'s children that falls outside
@@ -51,4 +51,4 @@ void excludeOwnBounds (juce::Graphics&, const juce::Component& c);
  */
 void relight (juce::Component& c);
 
-} // namespace ni::ui
+} // namespace st::ui

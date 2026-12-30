@@ -33,7 +33,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 class Processor;
@@ -66,10 +66,10 @@ private:
     static constexpr std::uint32_t pollMs = 500;
     /* The Listen-In buses, probed every pollMs: sixteen system calls are not a frame's
      * work. */
-    std::vector<ni::ui::BusSource> listenIns;
+    std::vector<st::ui::BusSource> listenIns;
     std::uint32_t polled = 0;
 
     JUCE_DECLARE_NON_COPYABLE (EngineModel)
 };
 
-} // namespace ni::sc
+} // namespace st::sc

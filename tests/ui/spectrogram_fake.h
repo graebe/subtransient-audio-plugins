@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's model, faked: what the plugin would hold, set directly by
+ * Subtransient Spectrogram's model, faked: what the plugin would hold, set directly by
  * a test, and every command recorded. The plugin's own Session semantics --
  * an edit is in the session the moment it returns, an empty view is the own
  * channel -- are kept, so the editor is tested against the contract it will
@@ -18,7 +18,7 @@
 #include <deque>
 #include <vector>
 
-namespace ni::spectrogram::test
+namespace st::spectrogram::test
 {
 
 class FakeModel final : public Model
@@ -35,7 +35,7 @@ public:
     }
 
     /* ---- what the plugin holds */
-    ni::ui::test::FakeEditorModel base;
+    st::ui::test::FakeEditorModel base;
     std::vector<float> hz;
     Transport clock;
     std::vector<Source> buses;
@@ -137,4 +137,4 @@ public:
     }
 };
 
-} // namespace ni::spectrogram::test
+} // namespace st::spectrogram::test

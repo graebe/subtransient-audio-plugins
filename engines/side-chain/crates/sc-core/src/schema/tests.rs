@@ -7,7 +7,7 @@
 use super::*;
 use crate::shape::Curve;
 use crate::Instance;
-use ni_params::host::text;
+use st_params::host::text;
 
 #[test]
 fn the_table_is_in_abi_order_with_one_spelling_each() {

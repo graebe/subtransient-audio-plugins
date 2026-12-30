@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In with nothing behind it: the Bus parameter as the iPlug2 build
+ * Subtransient Listen-In with nothing behind it: the Bus parameter as the iPlug2 build
  * exposes it, and a bus whose status, peak and name a test sets.
  *
  * THE PARAMETER IS THE PLUGIN'S ONE, AS THE HOST SEES IT: index 0, "Bus", a
@@ -22,7 +22,7 @@
 
 #include <string>
 
-namespace ni::li::test
+namespace st::li::test
 {
 
 /* listenin::wire::parse_label, over a juce::String. */
@@ -94,7 +94,7 @@ public:
         return (int) params[param::bus].convertFrom0to1 (params[param::bus].getValue());
     }
 
-    ni::ui::test::FakeParameters params;
+    st::ui::test::FakeParameters params;
     Status state = Status::idle;
     float level = 0.0f;
     juce::String name;
@@ -103,4 +103,4 @@ public:
     juce::StringArray typedLabels;
 };
 
-} // namespace ni::li::test
+} // namespace st::li::test

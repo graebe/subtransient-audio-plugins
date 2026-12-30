@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Side-Chain's C ABI, built for the browser (wasm32-unknown-unknown).
+Subtransient Side-Chain's C ABI, built for the browser (wasm32-unknown-unknown).
 
 The web editor itself needs no engine: it draws the duck from the module's
 `params` readout with the kit's curve. What runs this one is the editor's

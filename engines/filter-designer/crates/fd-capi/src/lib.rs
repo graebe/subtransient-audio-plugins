@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `fd_*` C ABI: NI Filter Designer's engine as its shells hold it.
+The `fd_*` C ABI: Subtransient Filter Designer's engine as its shells hold it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
 and hand the call to `fd-core`. What a filter is is decided there -- the

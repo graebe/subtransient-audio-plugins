@@ -22,7 +22,7 @@ Two cycles are rendered and the first discarded, so step 0 inherits the tail of
 the last step rather than silence.
 */
 
-use ni_dsp::Transport;
+use st_dsp::Transport;
 use tg_core::Instance;
 
 const BPM: f32 = 120.0;

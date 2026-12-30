@@ -23,7 +23,7 @@ publishes only what it alone has -- its rate and, while a window shows the
 analyzer, the last [`RING`] samples in and out -- about a hundred times a
 second (shell-core's cadence). `sf_shell_read` then designs the filter from
 the values the HOST holds, with the function the engine runs
-(ni_filter_node::design), and evaluates its response at [`SF_POINTS`]
+(st_filter_node::design), and evaluates its response at [`SF_POINTS`]
 frequencies, 10 Hz to 22 kHz in equal steps of pitch: what is drawn is the
 filter that plays, and a handle dragged moves its curve in the same frame.
 
@@ -31,16 +31,16 @@ ONE FILTER, ONE LANE. The picture is of the half the filter works on: a
 Left filter's in the left, a Mid filter's in the mid, a Stereo one's in the
 mid (what a centred source hears). In its own lane a filter is its own
 transfer, so the curve is exact there, and the analyzer reads the same lane
--- the input and output of what is filtered (ni_analyzer::Analyzer).
+-- the input and output of what is filtered (st_analyzer::Analyzer).
 */
 
 use crate::engine::{shape_of, values_of};
 use crate::SfCore;
-use ni_analyzer::{Analyzer, FLOOR_DB};
-use ni_dsp::ffi::drop_box;
-use ni_filter_node::design::{design, edges, handle};
-use ni_filter_node::picture::{angle, decibels};
-use ni_filter_node::{Channel, Globals, Settings};
+use st_analyzer::{Analyzer, FLOOR_DB};
+use st_dsp::ffi::drop_box;
+use st_filter_node::design::{design, edges, handle};
+use st_filter_node::picture::{angle, decibels};
+use st_filter_node::{Channel, Globals, Settings};
 use sf_core::params::{self, Field};
 use sf_core::{target_of, Lane, Shape, RING};
 use shell_core::{capi, Bridge, Model};
@@ -120,7 +120,7 @@ impl SfPicture {
 
 /// The picture's frequencies: equally spaced in pitch.
 fn frequencies() -> [f64; SF_POINTS] {
-    ni_dsp::axis::log_points(SF_LOWEST_HZ, SF_HIGHEST_HZ)
+    st_dsp::axis::log_points(SF_LOWEST_HZ, SF_HIGHEST_HZ)
 }
 
 /* ------------------------------------------------- the published frame -- */

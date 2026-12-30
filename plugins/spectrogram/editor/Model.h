@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Spectrogram's editor needs from its plugin, and all it may ask of
+ * What Subtransient Spectrogram's editor needs from its plugin, and all it may ask of
  * it: the picture's columns as the analyzer finishes them, the axis they were
  * measured on, the host's clock, the Listen-In buses that exist, and the
  * session -- what the window is looking at -- with the commands that change it.
@@ -47,7 +47,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 /* The host's clock, as the plugin last saw it on the audio thread. */
@@ -78,7 +78,7 @@ struct Transport
 };
 
 /* A Listen-In bus that exists, sending or not: the kit's (BusSource.h). */
-using Source = ni::ui::BusSource;
+using Source = st::ui::BusSource;
 
 /*
  * What the session is looking at. A CHANNEL is an index into the editor's
@@ -106,7 +106,7 @@ struct Session
     int grid = 0;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The most columns one takeColumns hands over: the plugin's catch-up
@@ -157,4 +157,4 @@ public:
     virtual void setGrid (int grid) = 0;
 };
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

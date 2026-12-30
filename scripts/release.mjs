@@ -14,14 +14,14 @@
  *       Records a published Schwung module release in release.json.
  *
  *   node scripts/release.mjs bundle <product>
- *       Prints the bundle a product ships (NITranceGate for trance-gate), as
+ *       Prints the bundle a product ships (SubtransientTranceGate for trance-gate), as
  *       `scripts/test.sh product` builds and validates it. Exits non-zero for
  *       a product with no plugin.
  *
  *   node scripts/release.mjs attest --tier full|product [--product <p>]...
  *                                   [--expect-sha <sha>] [--result k=v]...
  *       Records that a tier passed on HEAD, as a git note under
- *       refs/notes/ni-tests. scripts/test.sh runs it when `full` or
+ *       refs/notes/st-tests. scripts/test.sh runs it when `full` or
  *       `product <p>` passes. Refuses a tree with uncommitted changes, or a
  *       HEAD other than the one the run started on: a pass on either is a
  *       pass for something no commit holds.
@@ -40,7 +40,7 @@
  * TAG = <product>-<version as versions.json spells it>, e.g.
  * trance-gate-v2026.09.29.3. The product is a key of versions.json; a product
  * with a plugin ships its VST3 (bundleOf: the TARGET of its
- * ni_add_juce_plugin), as a macOS zip, and one with modules/<product>/module.env
+ * st_add_juce_plugin), as a macOS zip, and one with modules/<product>/module.env
  * ships a Schwung module; a tag releases both when it has both -- they are
  * one product in two shells.
  */
@@ -54,16 +54,16 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /*
  * THE BUNDLE A PRODUCT SHIPS, or nothing for a product with no plugin: the
- * TARGET its CMakeLists.txt gives ni_add_juce_plugin. Throws for a call
+ * TARGET its CMakeLists.txt gives st_add_juce_plugin. Throws for a call
  * without one, which is a plugin that cannot be named.
  */
 export function bundleOf(root, product) {
   const cmake = join(root, 'plugins', product, 'CMakeLists.txt');
   if (!existsSync(cmake)) return null;
   const text = readFileSync(cmake, 'utf8');
-  if (!/ni_add_juce_plugin\s*\(/.test(text)) return null;
+  if (!/st_add_juce_plugin\s*\(/.test(text)) return null;
   const bundle = /\bTARGET\s+(\S+)/.exec(text)?.[1];
-  if (!bundle) throw new Error(`plugins/${product}/CMakeLists.txt calls ni_add_juce_plugin with no TARGET`);
+  if (!bundle) throw new Error(`plugins/${product}/CMakeLists.txt calls st_add_juce_plugin with no TARGET`);
   return bundle;
 }
 
@@ -88,7 +88,7 @@ export const schwungVersion = (v) => v.replace(/^v/, '');
  *   v2026.10.10.1-beta.1 < v2026.10.10.1-beta.2 < v2026.10.10.1 < v2026.10.10.2-beta.1
  *
  * tests/versions.test.mjs derives every other spelling from the same pattern,
- * and cmake/NiJucePlugin.cmake accepts the same two forms.
+ * and cmake/StJucePlugin.cmake accepts the same two forms.
  */
 export const VERSION_RE = /^v(\d{4})\.(\d{2})\.(\d{2})\.(\d+)(?:-beta\.([1-9]\d*))?$/;
 export const isPrerelease = (v) => /-beta\./.test(v);
@@ -305,7 +305,7 @@ export function latestStableRelease(product, releases, ceiling, needs = []) {
 }
 
 /*
- * WHAT HAS BEEN RELEASED. On the Pages runner, NI_RELEASES names the JSON
+ * WHAT HAS BEEN RELEASED. On the Pages runner, ST_RELEASES names the JSON
  * pages.yml wrote from GitHub's releases API: [{ tagName, isPrerelease,
  * isDraft, assets: [name] }], an asset listed once its upload finished. The
  * releases as GitHub publishes them, so a tag whose release failed is not
@@ -313,8 +313,8 @@ export function latestStableRelease(product, releases, ceiling, needs = []) {
  * -- the checkout's tags, a beta being one by its name, and no assets known.
  */
 export function publishedReleases({ env = process.env, cwd = process.cwd() } = {}) {
-  if (env.NI_RELEASES) {
-    return JSON.parse(readFileSync(env.NI_RELEASES, 'utf8'))
+  if (env.ST_RELEASES) {
+    return JSON.parse(readFileSync(env.ST_RELEASES, 'utf8'))
       .filter((r) => !r.isDraft)
       .map((r) => ({ tag: r.tagName, prerelease: Boolean(r.isPrerelease), assets: r.assets ?? [] }));
   }
@@ -342,7 +342,7 @@ export function publishedReleases({ env = process.env, cwd = process.cwd() } = {
  * One line per run, appended, so `git notes merge -s cat_sort_uniq` joins
  * two machines' notes without a conflict.
  */
-export const NOTES_REF = 'refs/notes/ni-tests';
+export const NOTES_REF = 'refs/notes/st-tests';
 export const TIERS = ['full', 'product'];
 
 const git = (cwd, ...args) => execFileSync('git', args,

@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Vocalize's engine as a plugin shell holds it, `vz_shell_*`.
+// Subtransient Vocalize's engine as a plugin shell holds it, `vz_shell_*`.
 // GENERATED at build time by cbindgen from
 // engines/vocalize/crates/vz-capi/src/shell.rs -- edit that, never this."""
 include_guard = "VZ_SHELL_H"

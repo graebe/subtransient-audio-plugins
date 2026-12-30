@@ -22,38 +22,38 @@ set -euo pipefail
 
 # shellcheck source=scripts/cross-common.sh
 . "$(dirname "$0")/cross-common.sh"
-NI_ARCHES="amd64 arm64"
-NI_ARCH=amd64
-ni_parse_args "$@"
-PLATFORM="linux/$NI_ARCH"
-BUILD="$NI_PROJECT/build-linux-$NI_ARCH"
+ST_ARCHES="amd64 arm64"
+ST_ARCH=amd64
+st_parse_args "$@"
+PLATFORM="linux/$ST_ARCH"
+BUILD="$ST_PROJECT/build-linux-$ST_ARCH"
 
 # ---------------------------------------------------------------- on the host
-if [ "${NI_INSIDE:-}" != 1 ]; then
+if [ "${ST_INSIDE:-}" != 1 ]; then
     start=$SECONDS
-    ni_result_begin "$BUILD"
-    ni_stage image ni_image ni-cross-linux "$PLATFORM" "$NI_ROOT/tools/docker/linux" || exit 1
-    ni_claim_build_dir "$BUILD"
-    ni_ctest_forward
+    st_result_begin "$BUILD"
+    st_stage image st_image st-cross-linux "$PLATFORM" "$ST_ROOT/tools/docker/linux" || exit 1
+    st_claim_build_dir "$BUILD"
+    st_ctest_forward
     status=0
-    ni_docker_run "$NI_IMAGE" "$PLATFORM" "$BUILD" \
-        scripts/build-linux.sh --arch "$NI_ARCH" --juce /juce "$NI_MOUNT/$NI_PROJECT_REL" \
-        ${NI_CTEST_FORWARD[@]+"${NI_CTEST_FORWARD[@]}"} || status=$?
-    ni_record time total "$((SECONDS - start))"
+    st_docker_run "$ST_IMAGE" "$PLATFORM" "$BUILD" \
+        scripts/build-linux.sh --arch "$ST_ARCH" --juce /juce "$ST_MOUNT/$ST_PROJECT_REL" \
+        ${ST_CTEST_FORWARD[@]+"${ST_CTEST_FORWARD[@]}"} || status=$?
+    st_record time total "$((SECONDS - start))"
     exit "$status"
 fi
 
 # ----------------------------------------------------- inside the container
-NI_RESULT="$BUILD/cross-result.tsv"
+ST_RESULT="$BUILD/cross-result.tsv"
 # One X server for the whole ctest run: a test that opens an editor (a hosted
 # bundle's, a kit page's) needs a display, as pluginval's editor tests do.
-NI_CTEST_RUNNER=(xvfb-run -a -s "-screen 0 1920x1080x24")
-if ni_build_and_test "$BUILD"; then
+ST_CTEST_RUNNER=(xvfb-run -a -s "-screen 0 1920x1080x24")
+if st_build_and_test "$BUILD"; then
     if [ -x /opt/pluginval/pluginval ]; then
-        ni_validate "$BUILD" ", editor tests under Xvfb" \
+        st_validate "$BUILD" ", editor tests under Xvfb" \
             xvfb-run -a -s "-screen 0 1920x1080x24" /opt/pluginval/pluginval || true
     else
-        ni_unvalidated "$BUILD" "not validated: pluginval has no $PLATFORM build"
+        st_unvalidated "$BUILD" "not validated: pluginval has no $PLATFORM build"
     fi
 fi
-ni_finish
+st_finish

@@ -722,7 +722,7 @@ fn the_phase_converges_at_the_same_rate_whatever_the_block_size() {
             err = done as f64 / sr * 2.0 + offset - p.phase.pos;
         }
         let dt = done as f64 / sr - t0.unwrap();
-        let (got, want) = (err / 0.1, (-dt / ni_dsp::phase::TRACK_TAU_S).exp());
+        let (got, want) = (err / 0.1, (-dt / st_dsp::phase::TRACK_TAU_S).exp());
         assert!(
             got > 0.0 && (got / want - 1.0).abs() < 0.05,
             "{frames}-frame blocks: {got:.5} of the error left after {dt:.3}s, want {want:.5}"
@@ -799,7 +799,7 @@ fn stopping_the_transport_releases_a_cycle_duck_instead_of_cutting_it() {
 #[test]
 fn a_position_the_host_cannot_give_is_no_position() {
     /*
-     * NaN is JUCE's shell saying "no musical position" (ni::readClock), and an
+     * NaN is JUCE's shell saying "no musical position" (st::readClock), and an
      * infinity is a host's bug: both must play as a stopped transport -- the
      * cycle open, nothing fired -- rather than as a position.
      */

@@ -4,7 +4,7 @@
 /*
  * NO BUILD READS THE CLOCK.
  *
- * cmake/NiCcache.cmake gives ccache `sloppiness=time_macros`, so a compile
+ * cmake/StCcache.cmake gives ccache `sloppiness=time_macros`, so a compile
  * that names __DATE__ or __TIME__ can be served from the cache with another
  * day's date in it. That is safe only while nothing of ours reads one: JUCE's
  * single use, juce_core_CompilationTime.cpp, is read by

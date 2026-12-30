@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram on the JUCE shell. SpectrogramProcessor.h says what it keeps
+ * Subtransient Spectrogram on the JUCE shell. SpectrogramProcessor.h says what it keeps
  * and where.
  */
 #include "SpectrogramProcessor.h"
@@ -10,11 +10,11 @@
 #include "EngineModel.h"
 #include "PluginEditor.h"
 #include "SpectrogramEditor.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <cmath>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 namespace
@@ -34,13 +34,13 @@ srecv_t* newReceiver (float sampleRate)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       lend (shell_handoff_new (freeReceiver))
 {
     /* The one parameter, so its index -- and VST3 ID -- is 0. */
-    auto b = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto b = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = b.get();
     addParameter (b.release());
 
@@ -110,7 +110,7 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
     if (clock.bpm > 1.0 && clock.bpm < 1000.0)
         lastBpm = clock.bpm;
     const bool running = clock.known && clock.playing && std::isfinite (clock.ppq) && clock.ppq >= 0.0;
-    position = running ? clock.ppq : ni::wire::advance_beats (position, frames, lastBpm, sampleRate);
+    position = running ? clock.ppq : st::wire::advance_beats (position, frames, lastBpm, sampleRate);
     const int h = hop.load (std::memory_order_relaxed);
     pubPpq.store (position, std::memory_order_relaxed);
     pubBpm.store (lastBpm, std::memory_order_relaxed);
@@ -131,7 +131,7 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
     {
         const float* left = buffer.getReadPointer (0);
         const float* right = buffer.getNumChannels() > 1 ? buffer.getReadPointer (1) : left;
-        ni::wire::for_each_chunk (frames, cap, [&] (int off, int n)
+        st::wire::for_each_chunk (frames, cap, [&] (int off, int n)
         {
             /* Halved: a centred mix summed without it reads 6 dB hot. */
             for (int i = 0; i < n; ++i)
@@ -243,8 +243,8 @@ void Processor::applyRange (float lo, float hi)
 juce::AudioProcessorEditor* Processor::createEditor()
 {
     auto design = std::make_unique<SpectrogramEditor> (*editorModel);
-    design->setTitle ("NI Spectrogram");
-    return new ni::PluginEditor (*this, std::move (design), SpectrogramEditor::designWidth,
+    design->setTitle ("Subtransient Spectrogram");
+    return new st::PluginEditor (*this, std::move (design), SpectrogramEditor::designWidth,
                                  SpectrogramEditor::designHeight);
 }
 
@@ -285,9 +285,9 @@ bool Processor::readState (const void* data, size_t size)
     return true;
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::spectrogram::Processor();
+    return new st::spectrogram::Processor();
 }

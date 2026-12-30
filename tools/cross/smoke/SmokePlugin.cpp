@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 
-// NI Cross Smoke: the smallest JUCE plugin that still exercises what the real
+// Subtransient Cross Smoke: the smallest JUCE plugin that still exercises what the real
 // ones depend on -- a parameter, saved state, an editor, and an audio callback
 // that hands every channel to the Rust engine (rust/src/lib.rs) through its C
 // ABI. It ships nowhere; it is what scripts/build-*.sh build and validate.
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
-#include "ni_smoke.h"
+#include "st_smoke.h"
 
 namespace
 {
@@ -58,7 +58,7 @@ public:
 
         const auto gain = gain_->load();
         for (auto channel = 0; channel < buffer.getNumChannels(); ++channel)
-            ni_smoke_apply_gain (buffer.getWritePointer (channel), static_cast<size_t> (buffer.getNumSamples()), gain);
+            st_smoke_apply_gain (buffer.getWritePointer (channel), static_cast<size_t> (buffer.getNumSamples()), gain);
     }
 
     bool hasEditor() const override { return true; }
@@ -77,7 +77,7 @@ public:
     }
 
 private:
-    juce::AudioProcessorValueTreeState state_ { *this, nullptr, "NICrossSmoke", createLayout() };
+    juce::AudioProcessorValueTreeState state_ { *this, nullptr, "SubtransientCrossSmoke", createLayout() };
     std::atomic<float>* gain_ = state_.getRawParameterValue ("gain");
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SmokeProcessor)

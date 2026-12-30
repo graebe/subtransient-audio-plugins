@@ -26,13 +26,13 @@ use std::ffi::{c_char, CString};
 #[global_allocator]
 static ALLOCATOR: AllocDisabler = AllocDisabler;
 
-/// What the shell serves besides the declared keys (ni_schwung).
+/// What the shell serves besides the declared keys (st_schwung).
 const READOUTS: [&str; 2] = ["chain_params", "ui_hierarchy"];
 
 fn run<P: Product>() {
     /* SAFETY: init returns its module type's table, a constant that lives as
      * long as the process. */
-    let api = unsafe { &*ni_schwung::init::<SingleFilter<P>>(std::ptr::null()) };
+    let api = unsafe { &*st_schwung::init::<SingleFilter<P>>(std::ptr::null()) };
     let declared: Vec<Value> = serde_json::from_str(P::CHAIN_PARAMS).unwrap();
     let text = |s: String| CString::new(s).unwrap();
     let writes: Vec<(CString, Vec<CString>)> = declared
@@ -75,10 +75,10 @@ fn run<P: Product>() {
             }
             let msg = if block % 2 == 0 { [0x90, note, 100] } else { [0x80, note, 0] };
             /* SAFETY: a live instance and a message of its length. */
-            unsafe { ni_schwung::on_midi::<SingleFilter<P>>(inst, msg.as_ptr(), 3, 0) };
+            unsafe { st_schwung::on_midi::<SingleFilter<P>>(inst, msg.as_ptr(), 3, 0) };
             if block % 16 == 15 {
                 for cc in [120u8, 123] {
-                    unsafe { ni_schwung::on_midi::<SingleFilter<P>>(inst, [0xB0, cc, 0].as_ptr(), 3, 0) };
+                    unsafe { st_schwung::on_midi::<SingleFilter<P>>(inst, [0xB0, cc, 0].as_ptr(), 3, 0) };
                 }
                 (api.set_param.unwrap())(inst, panic.as_ptr(), one.as_ptr());
             }

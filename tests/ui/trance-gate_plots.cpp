@@ -27,8 +27,8 @@
 
 #include <doctest.h>
 
-using namespace ni::tg;
-using namespace ni::tg::test;
+using namespace st::tg;
+using namespace st::tg::test;
 
 namespace
 {
@@ -78,7 +78,7 @@ TEST_CASE ("trance-gate plots: the caption names the span and the step; no tempo
     CHECK (plot.getCaption() == "ENVELOPE 151 MS   STEP 125.0 MS");
     plot.update (model.envelopeCurves, setting (0.0, 1.0, 1.6, 16.0, 16.0));
     CHECK (plot.getCaption().isEmpty());
-    CHECK (ni::ui::infoOf (plot) == info::envelopePlot.str());
+    CHECK (st::ui::infoOf (plot) == info::envelopePlot.str());
 }
 
 TEST_CASE ("trance-gate plots: the letters label the stages that ran, each where it has room")
@@ -109,7 +109,7 @@ TEST_CASE ("trance-gate plots: the pattern's caption, and its playhead in whole 
     /* A step the pattern does not have is none. */
     plot.setPlayhead (16);
     CHECK (plot.getPlayhead() < 0);
-    CHECK (ni::ui::infoOf (plot) == info::patternPlot.str());
+    CHECK (st::ui::infoOf (plot) == info::patternPlot.str());
 }
 
 TEST_CASE ("trance-gate plots: the signal's caption carries one cycle in ms")
@@ -136,8 +136,8 @@ namespace
 float targetNow (const FakeModel& model)
 {
     const auto& c = model.signal;
-    return ni::ui::plot::LevelRange::targetFor (
-        ni::ui::plot::peak ({ c.data.data(), Capture::stride, c.columns }, { 0, 1, 2, 3 }));
+    return st::ui::plot::LevelRange::targetFor (
+        st::ui::plot::peak ({ c.data.data(), Capture::stride, c.columns }, { 0, 1, 2, 3 }));
 }
 } // namespace
 
@@ -158,7 +158,7 @@ TEST_CASE ("trance-gate plots: the signal zooms with the material, quickly when 
     /* A loud one: up in a glide, past the peak inside 100 ms. */
     fillCapture (model, 256, 11, 2000.0, 0.9f);
     plot.update (model.signal, model.gateCurve, 16, 1.0f, true, ms += 1000.0 / 60.0);
-    const float peakDb = targetNow (model) - ni::ui::plot::LevelRange::headroomDb;
+    const float peakDb = targetNow (model) - st::ui::plot::LevelRange::headroomDb;
     CHECK (plot.levelRange().db() < peakDb);
     for (int i = 0; i < 5; ++i)
         plot.update (model.signal, model.gateCurve, 16, 1.0f, true, ms += 1000.0 / 60.0);
@@ -182,7 +182,7 @@ TEST_CASE ("trance-gate plots: the signal's range is labelled over its top edge,
     plot.update (model.signal, model.gateCurve, 16, 1.0f, true, 0.0);
     CHECK (plot.levelRange().label() == juce::String (juce::CharPointer_UTF8 ("\xe2\x88\x92" "21 dB")));
 
-    const auto img = ni::ui::test::render (plot);
+    const auto img = st::ui::test::render (plot);
     const auto inked = [&img] (int x0, int x1)
     {
         for (int y = 2; y < 13; ++y)
@@ -206,7 +206,7 @@ TEST_CASE ("trance-gate plots: a double-click on the signal holds it at full sca
     plot.update (model.signal, model.gateCurve, 16, 1.0f, true, 0.0);
     const float following = plot.levelRange().db();
 
-    ni::ui::gallery::Pointer p;
+    st::ui::gallery::Pointer p;
     p.doubleClick (plot, { 300.0f, 50.0f });
     CHECK (plot.levelRange().isFixed());
     CHECK (plot.levelRange().fullScale() == 1.0f);
@@ -221,8 +221,8 @@ TEST_CASE ("trance-gate plots: the band's tabs say what each shows")
     Band band;
     band.setSize (760, Band::height);
     CHECK (band.tabs().size() == 2);
-    CHECK (ni::ui::infoOf (band.tabs().getTab (0)) == info::patternTab.str());
-    CHECK (ni::ui::infoOf (band.tabs().getTab (1)) == info::signalTab.str());
+    CHECK (st::ui::infoOf (band.tabs().getTab (0)) == info::patternTab.str());
+    CHECK (st::ui::infoOf (band.tabs().getTab (1)) == info::signalTab.str());
     band.show (1);
     CHECK (band.shown() == 1);
     CHECK (band.signal().isVisible());

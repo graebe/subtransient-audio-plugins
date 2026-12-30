@@ -16,7 +16,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -404,4 +404,4 @@ std::unique_ptr<juce::AccessibilityHandler> Ring::createAccessibilityHandler()
         juce::AccessibilityHandler::Interfaces { std::make_unique<CountValue> (*this, minCount, maxCount) });
 }
 
-} // namespace ni::ui
+} // namespace st::ui

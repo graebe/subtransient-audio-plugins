@@ -28,6 +28,7 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
 const VERSIONS = JSON.parse(read('versions.json'));
+const CLASSES = JSON.parse(read('tests', 'fixtures', 'vst3-classes.json'));
 
 /*
  * Every product, and everything that spells its version: its plugin's build
@@ -50,8 +51,8 @@ const VERSIONS = JSON.parse(read('versions.json'));
  * bundle; each is a JUCE build of its own, its Move module added beside it.
  */
 const SINGLE_FILTER_BUNDLES = {
-  'high-pass': 'NIHighPass', 'low-pass': 'NILowPass', 'band-pass': 'NIBandPass', notch: 'NINotch',
-  bell: 'NIBell', 'low-shelf': 'NILowShelf', 'high-shelf': 'NIHighShelf', tilt: 'NITilt', 'all-pass': 'NIAllPass',
+  'high-pass': 'SubtransientHighPass', 'low-pass': 'SubtransientLowPass', 'band-pass': 'SubtransientBandPass', notch: 'SubtransientNotch',
+  bell: 'SubtransientBell', 'low-shelf': 'SubtransientLowShelf', 'high-shelf': 'SubtransientHighShelf', tilt: 'SubtransientTilt', 'all-pass': 'SubtransientAllPass',
 };
 const SINGLE_FILTERS = Object.fromEntries(Object.entries(SINGLE_FILTER_BUNDLES).map(([product, bundle]) => [product, {
   juce: { cmake: `plugins/${product}/CMakeLists.txt`, bundle },
@@ -60,21 +61,21 @@ const SINGLE_FILTERS = Object.fromEntries(Object.entries(SINGLE_FILTER_BUNDLES).
 
 const PRODUCTS = {
   /* On the JUCE shell: its build takes the version from versions.json itself
-   * (cmake/NiJucePlugin.cmake), so what is checked is that it asks for its
+   * (cmake/StJucePlugin.cmake), so what is checked is that it asks for its
    * own -- and, given the built bundles, what they say. */
   'trance-gate': {
-    juce: { cmake: 'plugins/trance-gate/CMakeLists.txt', bundle: 'NITranceGate' },
+    juce: { cmake: 'plugins/trance-gate/CMakeLists.txt', bundle: 'SubtransientTranceGate' },
     module: 'modules/trance-gate/module.json',
     crates: ['tg-core', 'tg-capi', 'tg-move'].map(
       (c) => `engines/trance-gate/crates/${c}/Cargo.toml`),
   },
   spectrogram: {
-    juce: { cmake: 'plugins/spectrogram/CMakeLists.txt', bundle: 'NISpectrogram' },
+    juce: { cmake: 'plugins/spectrogram/CMakeLists.txt', bundle: 'SubtransientSpectrogram' },
     crates: ['spectro-recv', 'spectro-capi'].map(
       (c) => `engines/spectro/crates/${c}/Cargo.toml`),
   },
   'listen-in': {
-    juce: { cmake: 'plugins/listen-in/CMakeLists.txt', bundle: 'NIListenIn' },
+    juce: { cmake: 'plugins/listen-in/CMakeLists.txt', bundle: 'SubtransientListenIn' },
     /* No crates: its engine is audio-bus, which is versioned on its own below
      * because a Spectrogram will link the same library. */
   },
@@ -84,33 +85,33 @@ const PRODUCTS = {
       (c) => `engines/audio-bus/crates/${c}/Cargo.toml`),
   },
   'chord-detector': {
-    juce: { cmake: 'plugins/chord-detector/CMakeLists.txt', bundle: 'NIChordDetector' },
+    juce: { cmake: 'plugins/chord-detector/CMakeLists.txt', bundle: 'SubtransientChordDetector' },
     crates: ['cd-core', 'cd-capi'].map(
       (c) => `engines/chord-detector/crates/${c}/Cargo.toml`),
   },
   'loudness-meter': {
-    juce: { cmake: 'plugins/loudness-meter/CMakeLists.txt', bundle: 'NILoudnessMeter' },
+    juce: { cmake: 'plugins/loudness-meter/CMakeLists.txt', bundle: 'SubtransientLoudnessMeter' },
     crates: ['lm-capi'].map(
       (c) => `engines/loudness-meter/crates/${c}/Cargo.toml`),
   },
   /* The directory is `modules/bit-crusher`, the module ID `ni-bit-crusher`. */
   'bit-crusher': {
-    juce: { cmake: 'plugins/bit-crusher/CMakeLists.txt', bundle: 'NIBitCrusher' },
+    juce: { cmake: 'plugins/bit-crusher/CMakeLists.txt', bundle: 'SubtransientBitCrusher' },
     module: 'modules/bit-crusher/module.json',
     crates: ['bc-core', 'bc-capi', 'bc-move'].map(
       (c) => `engines/bit-crusher/crates/${c}/Cargo.toml`),
   },
-  /* The directory is `modules/vocalize`, the module ID `ni-vocalize`. */
+  /* The directory is `modules/vocalize`, the module ID `st-vocalize`. */
   'vocalize': {
-    juce: { cmake: 'plugins/vocalize/CMakeLists.txt', bundle: 'NIVocalize' },
+    juce: { cmake: 'plugins/vocalize/CMakeLists.txt', bundle: 'SubtransientVocalize' },
     module: 'modules/vocalize/module.json',
     crates: ['vz-core', 'vz-capi', 'vz-move'].map(
       (c) => `engines/vocalize/crates/${c}/Cargo.toml`),
   },
   /* The directory is `modules/filter-designer`, the module ID
-   * `ni-filter-designer`. */
+   * `st-filter-designer`. */
   'filter-designer': {
-    juce: { cmake: 'plugins/filter-designer/CMakeLists.txt', bundle: 'NIFilterDesigner' },
+    juce: { cmake: 'plugins/filter-designer/CMakeLists.txt', bundle: 'SubtransientFilterDesigner' },
     module: 'modules/filter-designer/module.json',
     crates: ['fd-core', 'fd-capi', 'fd-move'].map(
       (c) => `engines/filter-designer/crates/${c}/Cargo.toml`),
@@ -123,35 +124,35 @@ const PRODUCTS = {
       (c) => `engines/single-filter/crates/${c}/Cargo.toml`),
   },
   ...SINGLE_FILTERS,
-  /* Music theory, shared like ni-dsp but versioned, because neo-riemann pins
+  /* Music theory, shared like st-dsp but versioned, because neo-riemann pins
    * it by revision from another repository. */
   'music-core': {
     crates: ['engines/shared/crates/music-core/Cargo.toml'],
   },
   /* BS.1770 / R128 measurement and the STFT spectrogram analyzer, shared and
-   * versioned like music-core: each moved out of a product engine (NI
-   * Loudness Meter's, NI Spectrogram's) when a second product needed it, so
+   * versioned like music-core: each moved out of a product engine (Subtransient
+   * Loudness Meter's, Subtransient Spectrogram's) when a second product needed it, so
    * its version is its own now, not the product's. */
-  'ni-loudness': {
-    crates: ['engines/shared/crates/ni-loudness/Cargo.toml'],
+  'st-loudness': {
+    crates: ['engines/shared/crates/st-loudness/Cargo.toml'],
   },
-  'ni-spectro': {
-    crates: ['engines/shared/crates/ni-spectro/Cargo.toml'],
+  'st-spectro': {
+    crates: ['engines/shared/crates/st-spectro/Cargo.toml'],
   },
   /* The directory is `modules/side-chain` and the module ID inside it is
    * `ni-side-chain`: charlesvestal/schwung-ducker already owns `ducker` on the
    * device. The path is what this test needs; the ID is module.json's business. */
   'side-chain': {
-    juce: { cmake: 'plugins/side-chain/CMakeLists.txt', bundle: 'NISideChain' },
+    juce: { cmake: 'plugins/side-chain/CMakeLists.txt', bundle: 'SubtransientSideChain' },
     module: 'modules/side-chain/module.json',
     crates: ['sc-core', 'sc-capi', 'sc-move'].map(
       (c) => `engines/side-chain/crates/${c}/Cargo.toml`),
   },
   /* A standalone application (apps/, docs/adr/0009), not a plugin: its build
    * reads its version from versions.json as a plugin's does
-   * (ni_juce_version), so what is checked is that it asks for its own. */
+   * (st_juce_version), so what is checked is that it asks for its own. */
   'sound-analysis': {
-    app: { cmake: 'apps/sound-analysis/CMakeLists.txt', name: 'NI Sound Analysis' },
+    app: { cmake: 'apps/sound-analysis/CMakeLists.txt', name: 'Subtransient Sound Analysis' },
     crates: ['sa-core', 'sa-capi', 'sa-cli'].map(
       (c) => `engines/sound-analysis/crates/${c}/Cargo.toml`),
   },
@@ -176,7 +177,7 @@ const SEMVER_RE = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
  *
  * Three consumers cannot hold a date version literally, so each has a form of
  * its own -- and the point of deriving them here is that nobody has to remember
- * the rules: cmake/NiJucePlugin.cmake derives the same ones for a JUCE build.
+ * the rules: cmake/StJucePlugin.cmake derives the same ones for a JUCE build.
  *
  *   display  what a DAW shows, and what versions.json says
  *   numeric  three integers: Cargo (semver) and CFBundleShortVersionString
@@ -190,7 +191,7 @@ const SEMVER_RE = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
  * release on one day has to move the packed number or a host cannot tell it
  * from the first, and there is no fourth field. n is three bits, .1 to .7 --
  * seven a day is the ceiling -- and an eighth is refused below (and by
- * cmake/NiJucePlugin.cmake) rather than wrapping into the next day.
+ * cmake/StJucePlugin.cmake) rather than wrapping into the next day.
  *
  * CFBundleVersion IS THE PACKED NUMBER, SPELLED OUT: y.m.(day*8+sub), so
  * v2026.09.29.3 is 2026.9.235. It is the build number macOS and the installer
@@ -205,7 +206,7 @@ const SEMVER_RE = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
  * prerelease, which orders below 2026.10.10), and the SAME numeric, packed and
  * bundle forms as v2026.10.10.1: those are three integers, with no room for a
  * fourth, so a beta and the release it precedes share a CFBundleVersion. Only
- * the string the editor shows (NI_VERSION_STRING) tells them apart in a host.
+ * the string the editor shows (ST_VERSION_STRING) tells them apart in a host.
  *
  * THE SCHWUNG SPELLING DROPS THE "v". Schwung Manager compares a module's
  * installed module.json version with release.json's by parseInt() on each
@@ -299,14 +300,14 @@ for (const [product, where] of Object.entries(PRODUCTS)) {
 
   if (where.juce) {
     test(`${product}: its JUCE build asks for its own version`, () => {
-      const call = /ni_add_juce_plugin\(\s*(\S+)/.exec(read(where.juce.cmake))?.[1];
+      const call = /st_add_juce_plugin\(\s*(\S+)/.exec(read(where.juce.cmake))?.[1];
       assert.equal(call, product,
-        `${where.juce.cmake}: ni_add_juce_plugin's first argument is the versions.json key`);
+        `${where.juce.cmake}: st_add_juce_plugin's first argument is the versions.json key`);
     });
 
     /*
-     * WHAT THE BUILT BUNDLE SAYS, when there is one: NI_BUNDLES names
-     * build/out in the full tier, and NI_PRODUCT the one product whose
+     * WHAT THE BUILT BUNDLE SAYS, when there is one: ST_BUNDLES names
+     * build/out in the full tier, and ST_PRODUCT the one product whose
      * bundle is checked (versions_bundle_<bundle>). The NUMERIC forms, not
      * the display one: both plist keys are up to three integers, the date
      * for the Finder and the packed day for the build number, which the
@@ -314,8 +315,8 @@ for (const [product, where] of Object.entries(PRODUCTS)) {
      * identifier and the executable are the bundle's name, which is what
      * a host and the release staging find it by.
      */
-    const out = process.env.NI_BUNDLES;
-    if (out && (!process.env.NI_PRODUCT || process.env.NI_PRODUCT === product))
+    const out = process.env.ST_BUNDLES;
+    if (out && (!process.env.ST_PRODUCT || process.env.ST_PRODUCT === product))
     test(`${product}: the built ${where.juce.bundle}.vst3 agrees (${want})`, () => {
       const res = join(out, `${where.juce.bundle}.vst3`, 'Contents');
       const x = readFileSync(join(res, 'Info.plist'), 'utf8');
@@ -328,19 +329,22 @@ for (const [product, where] of Object.entries(PRODUCTS)) {
       const info = readFileSync(join(res, 'Resources', 'moduleinfo.json'), 'utf8');
       assert.match(info, new RegExp(`"Version":\\s*"${spellings(want).numeric.replaceAll('.', '\\.')}"`),
         'moduleinfo.json Version');
+      /* The classes a saved set finds the plugin by: never another. */
+      assert.deepEqual([...info.matchAll(/"CID":\s*"([0-9A-F]{32})"/g)].map((m) => m[1]), CLASSES[product],
+        'moduleinfo.json CID: tests/fixtures/vst3-classes.json says what every saved set holds');
     });
   }
 
   if (where.app) {
     test(`${product}: its application build asks for its own version`, () => {
       const cmake = read(where.app.cmake);
-      const call = /ni_juce_version\(\s*(\S+)/.exec(cmake)?.[1];
+      const call = /st_juce_version\(\s*(\S+)/.exec(cmake)?.[1];
       assert.equal(call, product,
-        `${where.app.cmake}: ni_juce_version's first argument is the versions.json key`);
+        `${where.app.cmake}: st_juce_version's first argument is the versions.json key`);
       assert.match(cmake, /\bVERSION\s+\$\{version_numbers\}/, `${where.app.cmake}: VERSION`);
       assert.match(cmake, /\bBUILD_VERSION\s+\$\{version_build\}/, `${where.app.cmake}: BUILD_VERSION`);
       assert.equal(/\bPRODUCT_NAME\s+"([^"]*)"/.exec(cmake)?.[1], where.app.name, `${where.app.cmake}: PRODUCT_NAME`);
-      assert.match(where.app.name, /^NI /, `${where.app.name}: an application is "NI <Name>"`);
+      assert.match(where.app.name, /^Subtransient /, `${where.app.name}: an application is "Subtransient <Name>"`);
     });
   }
 
@@ -444,22 +448,21 @@ test('release.json: every published module entry is well formed and not ahead', 
 });
 
 /*
- * AND THE PUBLISHER IS NEON INGVY, IN EVERY NAME A HOST SHOWS.
+ * AND THE PUBLISHER IS SUBTRANSIENT, IN EVERY NAME A HOST SHOWS.
  *
- * AGENTS.md: the publisher is "Neon Ingvy" and a product is "NI <name>". The
- * company is the shell's, once for every product (cmake/NiJucePlugin.cmake);
- * the name a host lists and the bundle's are each product's. The bundle
- * identifier keeps com.graebe deliberately: changing it would orphan every
- * saved project.
+ * AGENTS.md: the publisher is "Subtransient" and a product is "Subtransient <name>". The
+ * company is the shell's, once for every product (cmake/StJucePlugin.cmake);
+ * the name a host lists and the bundle's are each product's. What a saved
+ * project finds a plugin by is its VST3 class, checked above.
  */
-test('every plugin is published by Neon Ingvy under an NI name', () => {
-  assert.match(read('cmake', 'NiJucePlugin.cmake'), /COMPANY_NAME\s+"Neon Ingvy"/,
-    'cmake/NiJucePlugin.cmake: COMPANY_NAME');
+test('every plugin is published by Subtransient under a Subtransient name', () => {
+  assert.match(read('cmake', 'StJucePlugin.cmake'), /COMPANY_NAME\s+"Subtransient"/,
+    'cmake/StJucePlugin.cmake: COMPANY_NAME');
   for (const [, where] of Object.entries(PRODUCTS)) {
     if (!where.juce) continue;
     const cmake = read(where.juce.cmake);
-    assert.match(/\bNAME\s+"([^"]*)"/.exec(cmake)?.[1] ?? '', /^NI /, `${where.juce.cmake}: NAME`);
+    assert.match(/\bNAME\s+"([^"]*)"/.exec(cmake)?.[1] ?? '', /^Subtransient /, `${where.juce.cmake}: NAME`);
     assert.equal(/\bTARGET\s+(\S+)/.exec(cmake)?.[1], where.juce.bundle, `${where.juce.cmake}: TARGET`);
-    assert.match(where.juce.bundle, /^NI[A-Z]/, `${where.juce.bundle}: a bundle is NI<Name>`);
+    assert.match(where.juce.bundle, /^Subtransient[A-Z]/, `${where.juce.bundle}: a bundle is Subtransient<Name>`);
   }
 });

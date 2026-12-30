@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace ni::ui
+namespace st::ui
 {
 
 NoteHistory::NoteHistory (double keepQuarters) : keep (std::max (1.0, keepQuarters)) {}
@@ -85,4 +85,4 @@ void NoteHistory::prune()
         names.pop_front();
 }
 
-} // namespace ni::ui
+} // namespace st::ui

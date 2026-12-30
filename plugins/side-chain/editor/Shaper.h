@@ -84,10 +84,10 @@
 #include <optional>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
-class Shaper final : public ni::ui::PlotWell
+class Shaper final : public st::ui::PlotWell
 {
 public:
     /* The well's geometry, the web editor's: the ruler's band under the
@@ -143,8 +143,8 @@ public:
     /* The kick as the last update read it, and whether a band of it is drawn. */
     const KickView& kick() const noexcept { return kickView; }
     bool showsKick() const noexcept { return ! kickBand.isEmpty(); }
-    const ni::ui::plot::LevelRange& kickLevel() const noexcept { return kickRange; }
-    const ni::ui::plot::Axis& axis() const noexcept { return ruler; }
+    const st::ui::plot::LevelRange& kickLevel() const noexcept { return kickRange; }
+    const st::ui::plot::Axis& axis() const noexcept { return ruler; }
 
     void resized() override;
 
@@ -158,13 +158,13 @@ private:
     void rebuildEnvelope (const Scope&);
     void refreshCaption();
 
-    ni::ui::ParamBinding& binding (int index);
+    st::ui::ParamBinding& binding (int index);
 
     Model& model;
 
     /* One binding per parameter a handle moves, shared by the handles: every
      * change, from anywhere, re-reads the shape. */
-    std::array<std::unique_ptr<ni::ui::ParamBinding>, param::count> bindings;
+    std::array<std::unique_ptr<st::ui::ParamBinding>, param::count> bindings;
     std::array<std::unique_ptr<Handle>, 4> handles;
 
     ShapeMarks marks;
@@ -180,8 +180,8 @@ private:
     std::vector<float> gains, lowest;
     juce::Path intended, envelope, dryBand, wetBand, kickBand;
     KickView kickView;
-    ni::ui::plot::LevelRange kickRange;
-    ni::ui::plot::Axis ruler;
+    st::ui::plot::LevelRange kickRange;
+    st::ui::plot::Axis ruler;
 
     JUCE_DECLARE_NON_COPYABLE (Shaper)
 };
@@ -194,7 +194,7 @@ private:
  * envelope (a pixel of travel is a pixel of gain there; down is deeper). A
  * stage reads and is typed as its knob reads it (setStageText).
  */
-class Shaper::Handle final : public ni::ui::PlotHandle
+class Shaper::Handle final : public st::ui::PlotHandle
 {
 public:
     Handle (Shaper&, Which, int xParam, int yParam);
@@ -215,4 +215,4 @@ private:
     const int xIndex, yIndex;   // yIndex -1 for none
 };
 
-} // namespace ni::sc
+} // namespace st::sc

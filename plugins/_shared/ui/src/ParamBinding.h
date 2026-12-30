@@ -35,7 +35,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class ParamBinding final
@@ -81,4 +81,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ParamBinding)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -17,10 +17,10 @@
 
 #include <doctest.h>
 
-using ni::ui::Knob;
-using ni::ui::ParamChoiceKnob;
-using ni::ui::gallery::key;
-using ni::ui::test::FakeParameters;
+using st::ui::Knob;
+using st::ui::ParamChoiceKnob;
+using st::ui::gallery::key;
+using st::ui::test::FakeParameters;
 
 namespace
 {
@@ -29,7 +29,7 @@ namespace
  * the rail's. */
 bool litAt (Knob& knob, float degrees)
 {
-    const auto image = ni::ui::test::render (knob.dial());
+    const auto image = st::ui::test::render (knob.dial());
     const auto at = juce::Point<float> (24.0f, 24.0f)
                         .getPointOnCircumference (20.0f, juce::degreesToRadians (degrees));
     const auto pixel = image.getPixelAt (juce::roundToInt (at.x), juce::roundToInt (at.y));
@@ -112,7 +112,7 @@ TEST_CASE ("choice knob: bound to a choice, each arrow is one option and one edi
 
     /* A drag lands on an option: the parameter holds the nearest. */
     params.clear();
-    ni::ui::gallery::Pointer p;
+    st::ui::gallery::Pointer p;
     p.down (knob.dial(), { 24.0f, 24.0f });
     p.drag ({ 24.0f, 44.0f });           // 20px down, a tenth of the range
     p.up();
@@ -120,7 +120,7 @@ TEST_CASE ("choice knob: bound to a choice, each arrow is one option and one edi
     CHECK (knob.getValueText() == "14");
 }
 
-NI_SNAPSHOT_TEST ("knob: bipolar at -100, -50, 0, +50 and +100 %")
+ST_SNAPSHOT_TEST ("knob: bipolar at -100, -50, 0, +50 and +100 %")
 {
     juce::Component row;
     row.setSize (5 * 72, Knob::cardHeight);
@@ -136,5 +136,5 @@ NI_SNAPSHOT_TEST ("knob: bipolar at -100, -50, 0, +50 and +100 %")
         row.addAndMakeVisible (k);
         k.setBounds (i * 72 + 4, 0, 64, Knob::cardHeight);
     }
-    NI_CHECK_SNAPSHOT (row, "knob-bipolar");
+    ST_CHECK_SNAPSHOT (row, "knob-bipolar");
 }

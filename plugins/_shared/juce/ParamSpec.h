@@ -26,7 +26,7 @@
  */
 #pragma once
 
-namespace ni
+namespace st
 {
 
 struct ParamSpec
@@ -52,4 +52,4 @@ struct ParamSpec
     bool stepped() const noexcept { return kind != Kind::continuous; }
 };
 
-} // namespace ni
+} // namespace st

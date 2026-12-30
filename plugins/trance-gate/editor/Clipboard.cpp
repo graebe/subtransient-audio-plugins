@@ -6,7 +6,7 @@
  */
 #include "Clipboard.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 std::optional<std::string> SystemClipboard::read()
@@ -24,4 +24,4 @@ bool SystemClipboard::write (const std::string& text)
     return juce::SystemClipboard::getTextFromClipboard() == value;
 }
 
-} // namespace ni::tg
+} // namespace st::tg

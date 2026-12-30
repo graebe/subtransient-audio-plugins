@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The Schwung shell for NI Vocalize: its `chain_params` and a [`Module`] impl
+The Schwung shell for Subtransient Vocalize: its `chain_params` and a [`Module`] impl
 over [`vz_core`], built with the Time engine only. The vtable, the transport
-and the entry points are `ni_schwung`'s; `vz_render_ab` proves this path and
+and the entry points are `st_schwung`'s; `vz_render_ab` proves this path and
 the plugin's agree.
 
 THE PANIC. The v2 vtable has no reset hook, so a host panic reaches a module
@@ -17,8 +17,8 @@ go, so the next block starts from silence.
  * references vz-capi and the linker drops its #[no_mangle] symbols. */
 extern crate vz_capi as _vz_capi;
 
-use ni_dsp::Transport;
-use ni_schwung::Module;
+use st_dsp::Transport;
+use st_schwung::Module;
 use std::ffi::c_int;
 use vz_core::Engine;
 
@@ -47,7 +47,7 @@ impl Module for Vocalize {
     }
 }
 
-ni_schwung::export_audio_fx!(Vocalize);
+st_schwung::export_audio_fx!(Vocalize);
 
 #[cfg(test)]
 mod no_alloc;
@@ -60,7 +60,7 @@ mod no_alloc;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ni_schwung::AudioFxApiV2;
+    use st_schwung::AudioFxApiV2;
     use serde_json::Value;
     use std::ffi::{c_char, c_void, CString};
 

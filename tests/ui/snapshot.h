@@ -5,10 +5,10 @@
  * Snapshot goldens: a Component rendered to pixels and held to a committed
  * picture of itself.
  *
- *   NI_SNAPSHOT_TEST ("knob: every state")
+ *   ST_SNAPSHOT_TEST ("knob: every state")
  *   {
  *       KnobPage page;                      // sized by itself
- *       NI_CHECK_SNAPSHOT (page, "knob-states");
+ *       ST_CHECK_SNAPSHOT (page, "knob-states");
  *   }
  *
  * THE BASELINE is tests/ui/baselines/<name>-<os>.png, <os> being darwin, linux
@@ -16,19 +16,19 @@
  * from one is not the truth on another. A test with no baseline for its
  * platform FAILS, saying so; it never passes by having nothing to compare.
  *
- *   NI_UPDATE_BASELINES=1 ctest --test-dir build-ui -R snapshots
+ *   ST_UPDATE_BASELINES=1 ctest --test-dir build-ui -R snapshots
  *
  * writes the baselines of every snapshot that runs instead of comparing, and
  * the test passes. Narrow it with doctest's own filter so only the goldens
  * meant to change are rewritten:
  *
- *   NI_UPDATE_BASELINES=1 build-ui/.../ni_ui_tests --test-suite=snapshot --test-case='*knob*'
+ *   ST_UPDATE_BASELINES=1 build-ui/.../st_ui_tests --test-suite=snapshot --test-case='*knob*'
  *
  * and look at every rewritten PNG before committing it: a baseline is a claim
  * that the picture is right.
  *
  * ON A FAILED COMPARISON the render and a diff are written beside each other in
- * the build tree, NI_UI_SNAPSHOT_OUT (build-ui/tests/ui/snapshots/):
+ * the build tree, ST_UI_SNAPSHOT_OUT (build-ui/tests/ui/snapshots/):
  *
  *   <name>-<os>.actual.png   what the component drew
  *   <name>-<os>.diff.png     the baseline, dimmed to a quarter, with every
@@ -68,7 +68,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 struct SnapshotOptions
@@ -111,7 +111,7 @@ struct Diff
 Diff diff (const juce::Image& actual, const juce::Image& baseline, int tolerance);
 
 /* A render held to tests/ui/baselines/<name>-<os>.png, or written there
- * when NI_UPDATE_BASELINES is set. `name` is lower-case words and dashes. */
+ * when ST_UPDATE_BASELINES is set. `name` is lower-case words and dashes. */
 SnapshotResult compare (const juce::Image& actual, const juce::String& name,
                         const SnapshotOptions& = {});
 
@@ -126,21 +126,21 @@ juce::File baselineDir();
 juce::File outputDir();
 void setDirsForTesting (const juce::File& baselines, const juce::File& output);
 
-} // namespace ni::ui::test
+} // namespace st::ui::test
 
 /* A golden: a test case in the suite the full tier runs. */
-#define NI_SNAPSHOT_TEST(title) TEST_CASE (title * doctest::test_suite ("snapshot"))
+#define ST_SNAPSHOT_TEST(title) TEST_CASE (title * doctest::test_suite ("snapshot"))
 
 /* Holds `component` to the baseline `name`, reporting the caller's line. */
-#define NI_CHECK_SNAPSHOT(component, name)                                          \
+#define ST_CHECK_SNAPSHOT(component, name)                                          \
     do {                                                                           \
-        const auto niSnapshot_ = ::ni::ui::test::snapshot ((component), (name));   \
-        CHECK_MESSAGE (niSnapshot_.ok, niSnapshot_.message.toStdString());         \
+        const auto stSnapshot_ = ::st::ui::test::snapshot ((component), (name));   \
+        CHECK_MESSAGE (stSnapshot_.ok, stSnapshot_.message.toStdString());         \
     } while (false)
 
 /* The same, with numbers of its own: say why at the call. */
-#define NI_CHECK_SNAPSHOT_WITH(component, name, options)                                     \
+#define ST_CHECK_SNAPSHOT_WITH(component, name, options)                                     \
     do {                                                                                    \
-        const auto niSnapshot_ = ::ni::ui::test::snapshot ((component), (name), (options)); \
-        CHECK_MESSAGE (niSnapshot_.ok, niSnapshot_.message.toStdString());                  \
+        const auto stSnapshot_ = ::st::ui::test::snapshot ((component), (name), (options)); \
+        CHECK_MESSAGE (stSnapshot_.ok, stSnapshot_.message.toStdString());                  \
     } while (false)

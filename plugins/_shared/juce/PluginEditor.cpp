@@ -11,14 +11,14 @@
 
 #include <cmath>
 
-namespace ni
+namespace st
 {
 
 PluginEditor::PluginEditor (juce::AudioProcessor& p, std::unique_ptr<juce::Component> d, int width, int height,
                             juce::RangedAudioParameter* zoomParameter, std::vector<float> zoomScales)
     : juce::AudioProcessorEditor (p),
       design (std::move (d)),
-      fit (std::make_unique<ni::ui::FixedDesign> (*design, width, height)),
+      fit (std::make_unique<st::ui::FixedDesign> (*design, width, height)),
       scales (std::move (zoomScales))
 {
     setLookAndFeel (&look->lookAndFeel);
@@ -26,7 +26,7 @@ PluginEditor::PluginEditor (juce::AudioProcessor& p, std::unique_ptr<juce::Compo
     setResizable (false, false);
     addAndMakeVisible (*fit);
     if (zoomParameter != nullptr && ! scales.empty())
-        zoom = std::make_unique<ni::ui::ParamBinding> (*zoomParameter, [this] { applyZoom(); });
+        zoom = std::make_unique<st::ui::ParamBinding> (*zoomParameter, [this] { applyZoom(); });
     applyZoom();
     opened();
 }
@@ -45,14 +45,14 @@ PluginEditor::PluginEditor (juce::AudioProcessor& p, std::unique_ptr<juce::Compo
 
 PluginEditor::~PluginEditor()
 {
-    if (auto* p = dynamic_cast<ni::Processor*> (&processor))
+    if (auto* p = dynamic_cast<st::Processor*> (&processor))
         p->editorClosed();
     setLookAndFeel (nullptr);
 }
 
 void PluginEditor::opened()
 {
-    if (auto* p = dynamic_cast<ni::Processor*> (&processor))
+    if (auto* p = dynamic_cast<st::Processor*> (&processor))
         p->editorOpened();
 }
 
@@ -89,4 +89,4 @@ void PluginEditor::childBoundsChanged (juce::Component* child)
         setSize (design->getWidth(), design->getHeight());
 }
 
-} // namespace ni
+} // namespace st

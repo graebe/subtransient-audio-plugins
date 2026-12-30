@@ -102,6 +102,8 @@ const NAME_CAP: usize = 24;
 
 pub struct Name([u8; NAME_CAP]);
 
+/* `nia` is the publisher's former initials, kept in the names and here: a
+ * sender and a reader built before and after the rename must meet. */
 /// The environment variable that moves every bus in this process into a
 /// private namespace. TESTS ONLY -- see `namespace`.
 pub const NAMESPACE_ENV: &str = "NIA_BUS_NS";

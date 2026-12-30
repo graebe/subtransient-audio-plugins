@@ -2,19 +2,19 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In on the JUCE shell: a tap that other plugins can read. Audio
+ * Subtransient Listen-In on the JUCE shell: a tap that other plugins can read. Audio
  * passes through bit for bit and is published, stereo, on one of sixteen
  * shared-memory buses (engines/audio-bus) a Spectrogram can listen to.
  *
  * WHAT CARRIES A LIVE SET ACROSS FROM THE iPlug2 BUILD, each in its place:
  *
  *   the class        the iPlug2 class ID itself (CMakeLists.txt: IPLUG2_CLASS)
- *   the bundle       NIListenIn.vst3, the old bundle's name, so installing this
+ *   the bundle       SubtransientListenIn.vst3, the old bundle's name, so installing this
  *                    one replaces it instead of standing beside it
  *   the parameter    Bus at ID 0, holding its plain value exactly
- *                    (ni::Parameter, State.h); Bypass is the host's, ID 1 here
+ *                    (st::Parameter, State.h); Bypass is the host's, ID 1 here
  *                    and 65536 there, which Live maps by its flag
- *   the state        the iPlug2 chunk, the bus and its name (ni::nist,
+ *   the state        the iPlug2 chunk, the bus and its name (st::nist,
  *                    State.h's layout), read in every layout it ever had and
  *                    written as the last one wrote it; the bypass it carries
  *                    is restored too, which iPlug2 left in its controller
@@ -50,12 +50,12 @@
 #include <string>
 #include <vector>
 
-namespace ni::li
+namespace st::li
 {
 
 class EngineModel;
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         private juce::Timer
 {
 public:
@@ -79,7 +79,7 @@ public:
 
     /* ---- what the model and the tests reach */
 
-    ni::Parameter& busParameter() const noexcept { return *bus; }
+    st::Parameter& busParameter() const noexcept { return *bus; }
     EngineModel& model() noexcept { return *editorModel; }
 
     /* The bus's state as the message thread last decided it. Message thread. */
@@ -114,8 +114,8 @@ private:
     /* The name the session changed, to the writer. Message thread. */
     void serviceLabel();
 
-    ni::Parameter* bus = nullptr;
-    ni::Parameter* bypass = nullptr;
+    st::Parameter* bus = nullptr;
+    st::Parameter* bypass = nullptr;
 
     /* The pusher, lent to process(). */
     shell_handoff_t* const handoff;
@@ -139,4 +139,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::li
+} // namespace st::li

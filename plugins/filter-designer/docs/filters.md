@@ -3,14 +3,14 @@ section: filters
 title: Filter Reference
 ---
 
-This is the mathematics behind every filter in NI Filter Designer: what each
+This is the mathematics behind every filter in Subtransient Filter Designer: what each
 one is, which controls it listens to, its formula as an analog filter and as
 the digital filter that actually plays, and what the formula tells you about
 the sound. The [Live manual](live.md) shows *how to use* the filters; this
 page shows *what they are*.
 
 Every number in the examples was measured on the engine's own code
-(`ni-filter`) at 48 kHz, so it is what you will see in the picture.
+(`st-filter`) at 48 kHz, so it is what you will see in the picture.
 
 ## Part 1: how to read the formulas
 

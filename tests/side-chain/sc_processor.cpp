@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain on the JUCE shell, its processor in the program: the
+ * Subtransient Side-Chain on the JUCE shell, its processor in the program: the
  * parameters a host sees, the state a set keeps, the buses, the MIDI and its
  * panic, the editor's model on the real engine, and the native editor driven
  * by that model.
@@ -56,12 +56,12 @@
 #include <thread>
 #include <vector>
 
-using namespace ni::sc;
+using namespace st::sc;
 using Bytes = std::vector<std::uint8_t>;
 
 namespace
 {
-const juce::File fixtures = juce::File (NI_FIXTURES).getChildFile ("NISideChain");
+const juce::File fixtures = juce::File (ST_FIXTURES).getChildFile ("NISideChain");
 constexpr double rate = 48000.0;
 constexpr int blockSize = 512;
 
@@ -310,7 +310,7 @@ TEST_CASE ("every iPlug2 fixture loads to its exact values, displays and bypass,
         CAPTURE (scenario);
         const auto doc = juce::JSON::parse (fixtures.getChildFile (juce::String (scenario) + ".json"));
         const auto bytes = fixture (scenario);
-        const auto decoded = ni::nist::read (layout(), bytes.data(), bytes.size());
+        const auto decoded = st::nist::read (layout(), bytes.data(), bytes.size());
         REQUIRE (decoded.has_value());
 
         Instance a;
@@ -386,7 +386,7 @@ TEST_CASE ("what no build wrote is refused, and changes nothing")
 
 TEST_CASE ("a headerless chunk from before 2026-09-30 opens, and the bypass a chunk carries is restored")
 {
-    const auto decoded = ni::nist::read (layout(), fixture ("custom").data(), fixture ("custom").size());
+    const auto decoded = st::nist::read (layout(), fixture ("custom").data(), fixture ("custom").size());
     Bytes legacy;
     for (const double v : decoded->params)
     {
@@ -404,7 +404,7 @@ TEST_CASE ("a headerless chunk from before 2026-09-30 opens, and the bypass a ch
     CHECK (a.p.getBypassParameter()->getValue() == 1.0f);
     /* And it saves the current form, which every iPlug2 build reads. */
     const auto saved = a.save();
-    const auto again = ni::nist::read (layout(), saved.data(), saved.size());
+    const auto again = st::nist::read (layout(), saved.data(), saved.size());
     REQUIRE (again.has_value());
     CHECK_FALSE (again->legacy);
     CHECK (again->bypass == std::optional<bool> (true));
@@ -597,7 +597,7 @@ TEST_CASE ("bypassed, by the host or by its own Bypass, the audio passes untouch
 
     /* The plugin's own Bypass, as JUCE's VST3 wrapper hands it over: every
      * block through processBlock, the parameter on -- faded in over its first
-     * 10 ms (ni::Processor), so from the next block on. */
+     * 10 ms (st::Processor), so from the next block on. */
     Instance b;
     holdGate (b);
     b.p.getBypassParameter()->setValueNotifyingHost (1.0f);
@@ -776,7 +776,7 @@ TEST_CASE ("the plugin's window is the design's, and stays whole while a set loa
     host.join();
     juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
     a.play (2);
-    auto* design = dynamic_cast<SideChainEditor*> (&dynamic_cast<ni::PluginEditor&> (*window).getDesign());
+    auto* design = dynamic_cast<SideChainEditor*> (&dynamic_cast<st::PluginEditor&> (*window).getDesign());
     REQUIRE (design != nullptr);
     design->tick (1000.0);
     CHECK (design->knob (kDepth).binding().value() == doctest::Approx (a.p.parameter (kDepth).getValue()));
@@ -830,7 +830,7 @@ void spikeBlock (Instance& a, juce::int64 spike, bool dry, bool key, bool playin
     a.head.sample += blockSize;
 }
 
-/* A Listen-In's block, as NI Listen-In publishes it: an impulse at timeline
+/* A Listen-In's block, as Subtransient Listen-In publishes it: an impulse at timeline
  * sample `spike`, stamped when `stamped`. */
 void publish (abus_pusher_t* p, juce::int64 from, juce::int64 spike, bool stamped)
 {
@@ -870,9 +870,9 @@ TEST_CASE ("the kick chosen is kept in the set, and a set without one is the byt
     CHECK (c.p.kick().choice() == kick::off);
 
     /* What no build wrote is no kick; a slot past the sixteen is none. */
-    ni::nist::State odd = ni::nist::defaults (layout());
+    st::nist::State odd = st::nist::defaults (layout());
     odd.strings = { "bus:17" };
-    const auto bytes = ni::nist::write (layout(), odd);
+    const auto bytes = st::nist::write (layout(), odd);
     c.p.chooseKick (kick::key);
     c.load (bytes);
     CHECK (c.p.kick().choice() == kick::off);

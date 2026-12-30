@@ -1,4 +1,4 @@
-# NI Side-Chain, on the Move
+# Subtransient Side-Chain, on the Move
 
 The Schwung build of the same Rust engine the Live plugin uses. AGENTS.md asks
 for every DSP on both hosts, and `sc_render_ab` is what proves these two agree

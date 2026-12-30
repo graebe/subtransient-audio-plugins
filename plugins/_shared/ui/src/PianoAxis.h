@@ -41,7 +41,7 @@
 
 #include <cstdint>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class PianoAxis : public juce::Component
@@ -101,4 +101,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (PianoAxis)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

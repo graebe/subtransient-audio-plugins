@@ -6,15 +6,15 @@
  * section 4. One block of 4096 samples per iteration, so the per-sample figure
  * is the time divan reports divided by 4096.
  *
- *   cargo bench -p ni-paper-subsynth
+ *   cargo bench -p st-paper-subsynth
  */
 
 use divan::{black_box, Bencher};
-use ni_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
-use ni_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::PolyBlepSaw, wavetable::*, Osc};
-use ni_paper_subsynth::oversample::Oversampled;
-use ni_paper_subsynth::shaper::{Adaa, Tanh};
-use ni_paper_subsynth::voice::unison::Unison;
+use st_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
+use st_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::PolyBlepSaw, wavetable::*, Osc};
+use st_paper_subsynth::oversample::Oversampled;
+use st_paper_subsynth::shaper::{Adaa, Tanh};
+use st_paper_subsynth::voice::unison::Unison;
 
 const N: usize = 4096;
 const FS: f32 = 48_000.0;

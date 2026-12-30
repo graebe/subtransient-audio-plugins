@@ -61,7 +61,7 @@
 #include <functional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Knob : public juce::Component,
@@ -140,4 +140,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Knob)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

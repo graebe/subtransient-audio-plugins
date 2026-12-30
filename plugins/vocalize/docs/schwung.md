@@ -15,7 +15,7 @@ compares them sample for sample.
 ./modules/_shared/install.sh vocalize   # scp to move.local
 ```
 
-The module id is `ni-vocalize`. Put it in a chain's audio effect slot.
+The module id is `st-vocalize`. Put it in a chain's audio effect slot.
 
 ## The knobs
 

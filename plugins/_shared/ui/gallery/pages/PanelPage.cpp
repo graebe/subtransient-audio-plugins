@@ -20,12 +20,12 @@
 namespace
 {
 
-using ni::ui::Panel;
+using st::ui::Panel;
 
-constexpr int cell = ni::ui::Readout::minWidth;
+constexpr int cell = st::ui::Readout::minWidth;
 constexpr int gap = (int) uv::tok::space::space4;
 
-struct PanelPage final : public ni::ui::gallery::DisplayPage
+struct PanelPage final : public st::ui::gallery::DisplayPage
 {
     PanelPage()
         : gate ("Gate"), envelope ("Envelope"), compact ("Gate", Panel::Form::compact)
@@ -49,7 +49,7 @@ struct PanelPage final : public ni::ui::gallery::DisplayPage
         const bool standard = panel.getForm() == Panel::Form::standard;
         /* Sized from the inside out: the controls, the title, the padding. */
         panel.setBounds (at.x, at.y, row + 2 * Panel::inset + (standard ? 0 : Panel::titleLine + Panel::titleGap),
-                         standard ? 2 * Panel::inset + Panel::titleLine + Panel::titleGap + ni::ui::Readout::height
+                         standard ? 2 * Panel::inset + Panel::titleLine + Panel::titleGap + st::ui::Readout::height
                                   : Panel::compactHeight);
         addAndMakeVisible (panel);
 
@@ -57,20 +57,20 @@ struct PanelPage final : public ni::ui::gallery::DisplayPage
         int x = content.getX();
         for (const auto& v : values)
         {
-            auto& r = *readouts.emplace_back (std::make_unique<ni::ui::Readout>());
+            auto& r = *readouts.emplace_back (std::make_unique<st::ui::Readout>());
             r.setValueText (v);
             panel.addAndMakeVisible (r);
             /* align-items: center in the compact form; from the top otherwise. */
-            const int y = standard ? content.getY() : content.getCentreY() - ni::ui::Readout::height / 2;
-            r.setBounds (x, y, cell, ni::ui::Readout::height);
+            const int y = standard ? content.getY() : content.getCentreY() - st::ui::Readout::height / 2;
+            r.setBounds (x, y, cell, st::ui::Readout::height);
             x += cell + gap;
         }
     }
 
     Panel gate, envelope, compact;
-    std::vector<std::unique_ptr<ni::ui::Readout>> readouts;
+    std::vector<std::unique_ptr<st::ui::Readout>> readouts;
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Panel", [] { return std::make_unique<PanelPage>(); });
+ST_GALLERY_PAGE ("Display", "Panel", [] { return std::make_unique<PanelPage>(); });

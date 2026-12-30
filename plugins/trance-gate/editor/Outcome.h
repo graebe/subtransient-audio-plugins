@@ -25,11 +25,11 @@
 
 #include <string>
 
-namespace ni::tg::outcome
+namespace st::tg::outcome
 {
 
-/* The file a panel proposes: "NI Trance Gate Slot 3.nitgslot" for slot 3,
- * "NI Trance Gate Bank.nitgbank" for all eight. */
+/* The file a panel proposes: "Subtransient Trance Gate Slot 3.nitgslot" for slot 3,
+ * "Subtransient Trance Gate Bank.nitgbank" for all eight. */
 std::string fileName (bool bank, int slot);
 /* "nitgslot" or "nitgbank", and the open panel's filter for both. */
 std::string extension (bool bank);
@@ -54,6 +54,6 @@ std::string noSavePanel();
 std::string noOpenPanel();
 
 /* An outcome as the bar shows it: the first word, then the rest. */
-ni::ui::Clause clause (const std::string& sentence);
+st::ui::Clause clause (const std::string& sentence);
 
-} // namespace ni::tg::outcome
+} // namespace st::tg::outcome

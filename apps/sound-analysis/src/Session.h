@@ -33,7 +33,7 @@
 #include <functional>
 #include <map>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class Session
@@ -80,7 +80,7 @@ public:
     /* ---- what was measured */
     const std::vector<float>& bands() const noexcept { return hz; }
     const Reading& reading (int slot) const;
-    const std::vector<ni::ui::loudness::Hop>& history (int slot) const;
+    const std::vector<st::ui::loudness::Hop>& history (int slot) const;
     const std::vector<Problem>& problems() const noexcept { return events; }
     std::uint64_t problemsVersion() const noexcept { return eventsVersion; }
     const Problem* problem (std::uint32_t id) const;
@@ -105,7 +105,7 @@ private:
 
     std::vector<float> hz;
     std::map<int, Reading> readings;
-    std::map<int, std::vector<ni::ui::loudness::Hop>> histories;
+    std::map<int, std::vector<st::ui::loudness::Hop>> histories;
     std::vector<Problem> events;
     std::map<std::uint32_t, size_t> eventAt;
     std::uint64_t eventsVersion = 0;
@@ -116,4 +116,4 @@ private:
     std::vector<Problem> arrived;
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

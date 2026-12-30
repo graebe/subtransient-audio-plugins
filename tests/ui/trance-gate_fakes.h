@@ -39,7 +39,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::tg::test
+namespace st::tg::test
 {
 
 /* The engine's rate labels and beats (rates.rs), in its order. */
@@ -62,7 +62,7 @@ inline juce::String percentText (float v)
 }
 
 /*
- * AN INTEGER THE HOST STEPS THROUGH, as the processor's ni::Parameter declares
+ * AN INTEGER THE HOST STEPS THROUGH, as the processor's st::Parameter declares
  * Slot and Length (plugins/_shared/juce/Parameter.cpp): discrete, as iPlug2
  * declared both, its steps counted -- and NO LIST OF ITS VALUES, which that
  * class gives only a choice or a toggle. JUCE's own int would build one from
@@ -79,7 +79,7 @@ public:
 
 /* The fifteen, as Params.cpp declares them and the spike's processor builds
  * them: the percentages continuous, as iPlug2 left them. */
-inline void addParameters (ni::ui::test::FakeParameters& p)
+inline void addParameters (st::ui::test::FakeParameters& p)
 {
     const auto number = [] (const juce::String& s) { return s.getFloatValue(); };
     const auto pct = [&] (const char* id, const char* name, float lo, float hi, float def)
@@ -166,8 +166,8 @@ public:
         publish();
     }
 
-    ni::ui::test::FakeEditorModel common;
-    ni::ui::test::FakeParameters& params = common.params;
+    st::ui::test::FakeEditorModel common;
+    st::ui::test::FakeParameters& params = common.params;
 
     int numParameters() const override { return common.numParameters(); }
     juce::RangedAudioParameter& parameter (int index) override { return common.parameter (index); }
@@ -520,7 +520,7 @@ public:
 /* A folder that reads as one on every platform, for answers. */
 inline juce::File testFolder()
 {
-    return juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("ni-tg-tests");
+    return juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("st-tg-tests");
 }
 
-} // namespace ni::tg::test
+} // namespace st::tg::test

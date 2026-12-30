@@ -69,8 +69,8 @@ RUN set -eu; \
 # Wine's fixme and err channels would bury pluginval's own output.
 ENV WINEDEBUG=-all
 
-LABEL org.opencontainers.image.title="NI cross-build: Windows tools" \
-      org.opencontainers.image.description="clang-cl, lld-link, Rust for x86_64-pc-windows-msvc, Wine and pluginval.exe (Neon Ingvy)"
+LABEL org.opencontainers.image.title="Subtransient cross-build: Windows tools" \
+      org.opencontainers.image.description="clang-cl, lld-link, Rust for x86_64-pc-windows-msvc, Wine and pluginval.exe (Subtransient)"
 
 # ---------------------------------------------------------------------------
 FROM tools AS sdk
@@ -103,7 +103,7 @@ RUN set -eu; \
 
 # What tools/cross/windows-clang-cl.cmake reads: the splat, and the compiler
 # version its 14.44 CRT belongs to.
-ENV NI_XWIN_DIR=/opt/xwin NI_MSVC_VERSION=19.44
+ENV ST_XWIN_DIR=/opt/xwin ST_MSVC_VERSION=19.44
 
 # Cargo's configuration for the target, here rather than in a committed
 # .cargo/config.toml: it is this image's, and means nothing outside it. A
@@ -113,5 +113,5 @@ ENV CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=lld-link \
     CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS="-Lnative=/opt/xwin/crt/lib/x86_64 -Lnative=/opt/xwin/sdk/lib/um/x86_64 -Lnative=/opt/xwin/sdk/lib/ucrt/x86_64" \
     CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUNNER=wine
 
-LABEL org.opencontainers.image.title="NI cross-build: Windows (local only)" \
+LABEL org.opencontainers.image.title="Subtransient cross-build: Windows (local only)" \
       org.opencontainers.image.description="Contains Microsoft's CRT and Windows SDK under Microsoft's licence: build locally, never push"

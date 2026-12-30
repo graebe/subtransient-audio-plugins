@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's fifteen host parameters: their table, and the conversions
+ * Subtransient Trance Gate's fifteen host parameters: their table, and the conversions
  * between a host value and the engine's.
  *
  * THE SAME FIFTEEN AS THE iPlug2 BUILD, OR ITS SETS DO NOT OPEN. A host keeps
@@ -27,7 +27,7 @@
 
 #include <string>
 
-namespace ni::tg
+namespace st::tg
 {
 
 enum Param : int
@@ -94,4 +94,4 @@ std::string formatStage (double pct, bool ms, double widthMs);
  * for text that is no number. */
 bool parseStage (const std::string& text, bool ms, double widthMs, double& pct);
 
-} // namespace ni::tg
+} // namespace st::tg

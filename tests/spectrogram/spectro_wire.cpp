@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The text of NI Spectrogram's saved session, read back (Wire.h): the five
+ * The text of Subtransient Spectrogram's saved session, read back (Wire.h): the five
  * shapes its strings take, each pinned alone.
  *
  * What a string that does not read does is each reader's to say, because the

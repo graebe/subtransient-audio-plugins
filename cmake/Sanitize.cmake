@@ -7,7 +7,7 @@
 #   cmake -B build-asan -DNI_SANITIZE=address -DCMAKE_OSX_ARCHITECTURES=arm64
 #
 # SCOPED TO THE TESTS, not the plugins. tests/CMakeLists.txt calls
-# ni_sanitize_here() once, at its top, so every target declared in tests/ and
+# st_sanitize_here() once, at its top, so every target declared in tests/ and
 # tests/cpp/ is instrumented and nothing that ships is: a sanitized plugin is
 # not a configuration anybody should be able to install by accident.
 #
@@ -22,28 +22,28 @@
 # asks for both; pass -DCMAKE_OSX_ARCHITECTURES=<one arch>, which the top-level
 # CMakeLists honours. Refused rather than guessed, so the error names the fix.
 
-set(NI_SANITIZE "" CACHE STRING
+set(ST_SANITIZE "" CACHE STRING
     "Instrument the C/C++ tests with a sanitizer: thread, address or undefined")
-set_property(CACHE NI_SANITIZE PROPERTY STRINGS "" thread address undefined)
+set_property(CACHE ST_SANITIZE PROPERTY STRINGS "" thread address undefined)
 
-if (NI_SANITIZE AND NOT NI_SANITIZE MATCHES "^(thread|address|undefined)$")
-    message(FATAL_ERROR "NI_SANITIZE='${NI_SANITIZE}': use thread, address or undefined")
+if (ST_SANITIZE AND NOT ST_SANITIZE MATCHES "^(thread|address|undefined)$")
+    message(FATAL_ERROR "ST_SANITIZE='${ST_SANITIZE}': use thread, address or undefined")
 endif()
-if (NI_SANITIZE AND APPLE)
-    list(LENGTH CMAKE_OSX_ARCHITECTURES _ni_san_archs)
-    if (_ni_san_archs GREATER 1)
+if (ST_SANITIZE AND APPLE)
+    list(LENGTH CMAKE_OSX_ARCHITECTURES _st_san_archs)
+    if (_st_san_archs GREATER 1)
         message(FATAL_ERROR
-            "NI_SANITIZE needs one architecture; configure with "
+            "ST_SANITIZE needs one architecture; configure with "
             "-DCMAKE_OSX_ARCHITECTURES=${CMAKE_HOST_SYSTEM_PROCESSOR}")
     endif()
 endif()
 
 # Adds the sanitizer to every target declared from here on in the calling
 # directory and its subdirectories.
-macro(ni_sanitize_here)
-    if (NI_SANITIZE)
-        add_compile_options(-fsanitize=${NI_SANITIZE} -fno-omit-frame-pointer -g)
-        add_link_options(-fsanitize=${NI_SANITIZE})
-        message(STATUS "sanitize: ${NI_SANITIZE} on the C/C++ tests in ${CMAKE_CURRENT_SOURCE_DIR}")
+macro(st_sanitize_here)
+    if (ST_SANITIZE)
+        add_compile_options(-fsanitize=${ST_SANITIZE} -fno-omit-frame-pointer -g)
+        add_link_options(-fsanitize=${ST_SANITIZE})
+        message(STATUS "sanitize: ${ST_SANITIZE} on the C/C++ tests in ${CMAKE_CURRENT_SOURCE_DIR}")
     endif()
 endmacro()

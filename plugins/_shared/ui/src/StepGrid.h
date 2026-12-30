@@ -48,7 +48,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class StepGrid : public juce::Component,
@@ -133,4 +133,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (StepGrid)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

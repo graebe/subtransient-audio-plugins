@@ -7,9 +7,9 @@ slug: architecture
 Four layers, and each one exists because the layer above it cannot do the job.
 
 ```
-Rust core        the DSP, on the shared ni-dsp and established crates
+Rust core        the DSP, on the shared st-dsp and established crates
   ├── C ABI      extern "C", for the plugin
-  └── Schwung    the audio_fx vtable (ni-schwung), for the Move
+  └── Schwung    the audio_fx vtable (st-schwung), for the Move
 C++ shell        JUCE 9 — the VST3 (released for macOS; Linux and Windows later), and the host plumbing
 Native editor    JUCE Components, drawing the Ultraviolet design system
 ```
@@ -26,9 +26,9 @@ what it costs:
 - [0004](../adr/0004-move-web-editors.md): the Move modules get web editors,
   from the Solid kit ([Web editors on the Move](move-web-editors.md)).
 - [0005](../adr/0005-iir-filter-design.md): filters are TPT state-variable
-  sections designed in `ni-filter`, with matched cuts and shelves.
+  sections designed in `st-filter`, with matched cuts and shelves.
 - [0008](../adr/0008-single-filter-products.md): one Filter Designer node,
-  shared (`ni-filter-node`), makes nine single-filter products on one engine
+  shared (`st-filter-node`), makes nine single-filter products on one engine
   and one shell.
 
 ## The Rust core
@@ -81,15 +81,15 @@ for the Move-side tests.
 
 ## The JUCE shell
 
-The build recipe is three files. `cmake/NiRust.cmake` builds the engines through
+The build recipe is three files. `cmake/StRust.cmake` builds the engines through
 [Corrosion](https://github.com/corrosion-rs/corrosion), pinned in
-`cmake/NiCorrosion.cmake`; `cmake/NiJucePlugin.cmake` builds the plugins around
+`cmake/StCorrosion.cmake`; `cmake/StJucePlugin.cmake` builds the plugins around
 them.
 
-`ni_add_rust_engine(<target> CRATE <crate> LIB <lib> [INCLUDE <dir>])` registers
-a product's C ABI, and `ni_build_rust_engines()` imports every registered crate
+`st_add_rust_engine(<target> CRATE <crate> LIB <lib> [INCLUDE <dir>])` registers
+a product's C ABI, and `st_build_rust_engines()` imports every registered crate
 with Corrosion, which runs cargo once per crate in one target directory, so the
-crates they share (`ni-dsp`, `shell`, `audio-bus`) compile once:
+crates they share (`st-dsp`, `shell`, `audio-bus`) compile once:
 
 1. Corrosion builds each product's static library for the build's target
    triple, which it takes from the C++ toolchain, so a Linux or Windows build
@@ -107,9 +107,9 @@ dependency scanner, not CMake — and Corrosion copies an archive out with
 `copy_if_different`, so an unchanged engine keeps its timestamp, `lipo` does not
 run again, and the plugin does not relink.
 
-A plugin's `CMakeLists.txt` is one `ni_add_juce_plugin(<product> TARGET … NAME …
+A plugin's `CMakeLists.txt` is one `st_add_juce_plugin(<product> TARGET … NAME …
 CODE … ENGINE … [EDITOR] SOURCES …)` call. It decides once, for every product:
-VST3 only, from Neon Ingvy; the version from `versions.json`; the licence
+VST3 only, from Subtransient; the version from `versions.json`; the licence
 notices copied into the bundle; on macOS an ad hoc signature as the bundle's
 last build step; the bundle collected in `build/out`, where every test and
 validator loads it, and copied into the system's VST3 folder only with
@@ -120,7 +120,7 @@ a saved set finds it exactly as it found the old one.
 
 ## The shared shell
 
-Every processor derives from `ni::Processor` (`plugins/_shared/juce`), a
+Every processor derives from `st::Processor` (`plugins/_shared/juce`), a
 `juce::AudioProcessor` with the house's answers to what every product would
 otherwise answer on its own:
 
@@ -138,24 +138,24 @@ otherwise answer on its own:
   reports latency gets no fade until it delays that input to match.
 - **The clock.** `readClock()` reads the host's transport into a plain value,
   allocation-free, for the engines' block clocks — its loop included:
-  `ni::wire::for_each_span` splits a block where the loop wraps, so an engine
+  `st::wire::for_each_span` splits a block where the loop wraps, so an engine
   fed the transport chunk by chunk hears the loop's start the frame after its
   end.
 - **The state.** `getStateInformation` and `setStateInformation` are `final`
   and call `writeState` and `readState`. A product that took over an earlier
-  bundle reads and writes that bundle's chunk through `ni::nist` (`Nist.h`),
+  bundle reads and writes that bundle's chunk through `st::nist` (`Nist.h`),
   one codec for every product's layout; its parameters are a table
   (`ParamSpec.h`), read from the engine's schema (`HostTable.h`, the iPlug2
-  build's host column as `ni_params::host` declares it) and built into
-  `ni::Parameter`s that hold plain values exactly, so a fixture loaded and
+  build's host column as `st_params::host` declares it) and built into
+  `st::Parameter`s that hold plain values exactly, so a fixture loaded and
   saved again is the same bytes.
 - **Dirty.** `nonParameterStateChanged()` tells the host that state it cannot
   see changed — an import, a pasted pattern — so the set is marked unsaved.
 
-`ni::PluginEditor` is the window a host opens: the product's editor at its
+`st::PluginEditor` is the window a host opens: the product's editor at its
 design size, scaled by its Zoom, in the kit's look.
-`plugins/_shared/ni` holds the host-free helpers: `ni/Wire.h` (the float round
-trip, the passthrough, locale-free numbers) and `ni/Scope.h` (the capture a plot
+`plugins/_shared/st` holds the host-free helpers: `st/Wire.h` (the float round
+trip, the passthrough, locale-free numbers) and `st/Scope.h` (the capture a plot
 draws), which `tests/cpp` links without a host.
 
 ## Threads
@@ -217,7 +217,7 @@ the fifteen host parameters are a window onto the current slot:
 
 **Slot files** (`.nitgslot`, one slot; `.nitgbank`, all eight) are the engine's
 text, written and strictly read by `tg-core`'s `slotfile.rs` -- the state blob's
-own per-slot fields under a format id and a version. NI Trance Gate is on the
+own per-slot fields under a format id and a version. Subtransient Trance Gate is on the
 JUCE shell, and its native editor shows the system's save or open panel itself
 (`juce::FileChooser`, behind `editor/FilePanels.h`), remembering the last
 folder in the processor's model; the model turns a slot into text and back
@@ -257,7 +257,7 @@ The host's state calls get the same treatment, because the host picks their
 thread: a DAW restoring a session may call `setStateInformation` from a thread
 of its own, and validators do. A state load therefore never calls a
 message-thread API and never touches an editor: it records the load, and the
-editor's model catches up on its next tick. NI Spectrogram
+editor's model catches up on its next tick. Subtransient Spectrogram
 records the load in its `Session` (`plugins/spectrogram/State.h`), and its
 processor's next service on the message thread hands the receiver whatever
 moved; `writeState` reads the same `Session`, so a save straight after a load
@@ -267,9 +267,9 @@ gets it wrong waits its turn instead of deadlocking (`spectro_recv.h`).
 
 A plugin's state chunk is one of two codecs. The four products that took over
 an iPlug2 bundle (Trance Gate, Side-Chain, Spectrogram, Listen-In) keep its
-`NIst` chunk (`ni::nist`, `plugins/_shared/juce/Nist.h`), so a set saved by any
+`NIst` chunk (`st::nist`, `plugins/_shared/juce/Nist.h`), so a set saved by any
 earlier build loads; the others write the shell's own XML
-(`ni::Processor::writeState`), each parameter by its ID. Each product's chunk
+(`st::Processor::writeState`), each parameter by its ID. Each product's chunk
 carries the product's own state version, raised when the meaning of what it
 saves changes: the `NIst` header's (`Layout::version`), which an older build
 reads past best-effort, as these products have always promised; or the XML's
@@ -287,7 +287,7 @@ unchanged from `getStateInformation`, until a chunk is read or the user edits
 build opened here and saved keeps its settings; `stateUnread()` says so for an
 editor to show. The processor tests save and reload it the way a host does.
 
-`ni::Processor::processBlock` runs a product's block under
+`st::Processor::processBlock` runs a product's block under
 `juce::ScopedNoDenormals`: flush-to-zero for the block, the engines included,
 and the host's floating-point mode back on the way out.
 

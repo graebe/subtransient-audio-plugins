@@ -9,7 +9,7 @@
  *
  * WHAT A HOST NEEDS, AND NOTHING A PRODUCT'S OWN TESTS ALREADY HOLD:
  *
- *   it is there      one class, by the name the build gave it, from Neon Ingvy
+ *   it is there      one class, by the name the build gave it, from Subtransient
  *   it runs          prepared, a second of blocks with MIDI in every one (an
  *                    instrument's notes, a pedal, a panic) at two block sizes,
  *                    released and prepared again at another rate
@@ -114,7 +114,7 @@ int main (int argc, char** argv)
         return 1;
     const auto& d = *found[0];
     check (d.name == name, "named '" + name + "', not '" + d.name + "'");
-    check (d.manufacturerName == "Neon Ingvy", "made by Neon Ingvy, not '" + d.manufacturerName + "'");
+    check (d.manufacturerName == "Subtransient", "made by Subtransient, not '" + d.manufacturerName + "'");
 
     /* It runs. */
     auto first = load (format, d, 48000.0, 512);

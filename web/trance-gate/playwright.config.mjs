@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's page, end to end, in Chrome.
+ * Subtransient Trance Gate's page, end to end, in Chrome.
  *
  *   npx playwright test --config web/trance-gate/playwright.config.mjs
  *

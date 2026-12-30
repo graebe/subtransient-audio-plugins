@@ -40,49 +40,49 @@ members = [
     "engines/trance-gate/crates/tg-move",     # the Schwung vtable -> the module
     "engines/trance-gate/crates/tg-web",      # the C ABI as wasm -> the Move's web editor
     # The Spectrogram: a receiver and one wrapper over the shared analyzer
-    # (ni-spectro, below). No Move target -- the hardware has no screen to
+    # (st-spectro, below). No Move target -- the hardware has no screen to
     # draw a spectrogram on.
     "engines/spectro/crates/spectro-recv",   # listen-in: many sources, and the clash
     "engines/spectro/crates/spectro-capi",
     # The house transport. Not a product -- see the note above.
     "engines/audio-bus/crates/bus-core",
     "engines/audio-bus/crates/bus-capi",
-    # NI Side-Chain: one core, two wrappers, same shape as the Trance Gate.
+    # Subtransient Side-Chain: one core, two wrappers, same shape as the Trance Gate.
     "engines/side-chain/crates/sc-core",      # the DSP
     "engines/side-chain/crates/sc-capi",      # the C ABI -> the plugin
     "engines/side-chain/crates/sc-move",      # the Schwung vtable -> the module
     "engines/side-chain/crates/sc-web",       # the C ABI as wasm -> the web editor's harness
-    # NI Chord-Detector: one core, one wrapper. No Move target yet (the
+    # Subtransient Chord-Detector: one core, one wrapper. No Move target yet (the
     # owner's call, 2026-10-06); the core keeps nothing that would stop one.
     "engines/chord-detector/crates/cd-core",  # what is sounding, and its name
     "engines/chord-detector/crates/cd-capi",  # the C ABI -> the plugin
-    # NI Bit-Crusher: one core, two wrappers, the Side-Chain's shape.
+    # Subtransient Bit-Crusher: one core, two wrappers, the Side-Chain's shape.
     "engines/bit-crusher/crates/bc-core",     # the DSP
     "engines/bit-crusher/crates/bc-capi",     # the C ABI -> the plugin
     "engines/bit-crusher/crates/bc-move",     # the Schwung vtable -> the module
-    # NI Vocalize: one core, two wrappers, the Side-Chain's shape. The Move's
+    # Subtransient Vocalize: one core, two wrappers, the Side-Chain's shape. The Move's
     # wrapper builds the core without its Spectral engine.
     "engines/vocalize/crates/vz-core",        # the DSP
     "engines/vocalize/crates/vz-capi",        # the C ABI -> the plugin
     "engines/vocalize/crates/vz-move",        # the Schwung vtable -> the module
-    # NI Loudness Meter: one wrapper over the shared measurement (ni-loudness,
+    # Subtransient Loudness Meter: one wrapper over the shared measurement (st-loudness,
     # below). Live-only: the Move has no screen to read a loudness history on
     # (plugins/loudness-meter/README.md).
     "engines/loudness-meter/crates/lm-capi",  # the C ABI -> the plugin
-    # NI Sound Analysis: a standalone app, not a plugin (docs/adr/0009). One
+    # Subtransient Sound Analysis: a standalone app, not a plugin (docs/adr/0009). One
     # core over the house transport and the shared measurement and analyzer,
     # one wrapper. Its JUCE shell is apps/sound-analysis; no Move target --
     # it listens to Live's buses from outside the host.
     "engines/sound-analysis/crates/sa-core",  # the worker, the analysis, the detectors
     "engines/sound-analysis/crates/sa-capi",  # the C ABI -> the app
-    "engines/sound-analysis/crates/sa-cli",   # ni-sound-analysis: the command line and the MCP server
-    # NI Filter Designer: one core, two wrappers, the Side-Chain's shape.
+    "engines/sound-analysis/crates/sa-cli",   # st-sound-analysis: the command line and the MCP server
+    # Subtransient Filter Designer: one core, two wrappers, the Side-Chain's shape.
     "engines/filter-designer/crates/fd-core",  # the DSP
     "engines/filter-designer/crates/fd-capi",  # the C ABI -> the plugin
     "engines/filter-designer/crates/fd-move",  # the Schwung vtable -> the module
-    # The single filters: nine products -- NI High Pass, NI Low Pass, NI Band
-    # Pass, NI Notch, NI Bell, NI Low Shelf, NI High Shelf, NI Tilt, NI All
-    # Pass -- one engine, each one NI Filter Designer node (ni-filter-node).
+    # The single filters: nine products -- Subtransient High Pass, Subtransient Low Pass, Subtransient Band
+    # Pass, Subtransient Notch, Subtransient Bell, Subtransient Low Shelf, Subtransient High Shelf, Subtransient Tilt, Subtransient All
+    # Pass -- one engine, each one Subtransient Filter Designer node (st-filter-node).
     # One engine serves the nine, as audio-bus serves two: it names no other
     # product, and none of the nine names another.
     "engines/single-filter/crates/sf-core",   # the DSP
@@ -106,15 +106,15 @@ members = [
     "engines/shell/crates/shell-capi",        # the handoff's C ABI -> the shells
     # What two products would otherwise each keep a copy of. Product-free by
     # the same rule: a piece moves here only once it names no product.
-    "engines/shared/crates/ni-dsp",           # C-compatible fmt, rates, curves, glides
-    "engines/shared/crates/ni-schwung",       # the audio_fx v2 glue -> every module
-    "engines/shared/crates/ni-params",        # a parameter table's shape and arithmetic
+    "engines/shared/crates/st-dsp",           # C-compatible fmt, rates, curves, glides
+    "engines/shared/crates/st-schwung",       # the audio_fx v2 glue -> every module
+    "engines/shared/crates/st-params",        # a parameter table's shape and arithmetic
     "engines/shared/crates/music-core",       # pitches, chords, keys: the theory
-    "engines/shared/crates/ni-filter",        # filter families as TPT sections, and their response
-    "engines/shared/crates/ni-filter-node",   # one filter as an equaliser plays it: design, glides, fades
-    "engines/shared/crates/ni-analyzer",      # an equaliser's analyzer: rings in one lane, their spectrum
-    "engines/shared/crates/ni-loudness",      # BS.1770 / R128 measurement: loudness, range, true peak
-    "engines/shared/crates/ni-spectro",       # the STFT analyzer: spectrogram columns through a ring
+    "engines/shared/crates/st-filter",        # filter families as TPT sections, and their response
+    "engines/shared/crates/st-filter-node",   # one filter as an equaliser plays it: design, glides, fades
+    "engines/shared/crates/st-analyzer",      # an equaliser's analyzer: rings in one lane, their spectrum
+    "engines/shared/crates/st-loudness",      # BS.1770 / R128 measurement: loudness, range, true peak
+    "engines/shared/crates/st-spectro",       # the STFT analyzer: spectrogram columns through a ring
 ]
 
 # NEVER PUBLISHED. These crates ship inside the products and nowhere else, so
@@ -140,10 +140,10 @@ publish = false
 # What may appear here at all is deny.toml's to decide (licence and source);
 # scripts/gen-rust-notices.sh writes the notices for whatever ships.
 [workspace.dependencies]
-# ni-spectro's FFT, and the complex transform its test oracle runs.
+# st-spectro's FFT, and the complex transform its test oracle runs.
 realfft = { version = "3.5.0", default-features = false }
 rustfft = { version = "6.4.1", default-features = false }
-# Complex numbers: NI Vocalize's capture finds a predictor's roots with them.
+# Complex numbers: Subtransient Vocalize's capture finds a predictor's roots with them.
 # Already in the graph through rustfft, at this version.
 num-complex = { version = "0.4.6", default-features = false }
 # Between threads: a wait-free SPSC ring, the latest whole value from one
@@ -187,7 +187,7 @@ assert_no_alloc = { version = "1.1.2", default-features = false }
 # appears: it runs on the build machine and ships in nothing. Without its
 # default feature, which is the command line's argument parser.
 cbindgen = { version = "0.29.4", default-features = false }
-# NI Sound Analysis's command line (sa-cli, docs/adr/0010), and only it: the
+# Subtransient Sound Analysis's command line (sa-cli, docs/adr/0010), and only it: the
 # arguments, parsed from a derive; Ctrl-C, ending a watch with its summary;
 # the Model Context Protocol, the official SDK; and the async runtime that
 # SDK serves stdio on. A program on the user's machine, never linked into a
@@ -218,7 +218,7 @@ strip = true
 [profile.dev]
 panic = "abort"
 
-# NI SOUND ANALYSIS LISTENS IN REAL TIME, and so do its end-to-end tests: a
+# Subtransient SOUND ANALYSIS LISTENS IN REAL TIME, and so do its end-to-end tests: a
 # worker thread reads live buses while the test publishes into them. Built at
 # opt-level 0 the measurement and the FFT run many times slower than they
 # ship, and on a loaded machine (ctest -j) the worker falls behind real time
@@ -228,9 +228,9 @@ panic = "abort"
 # stays debuggable.
 [profile.dev.package.sa-core]
 opt-level = 2
-[profile.dev.package.ni-loudness]
+[profile.dev.package.st-loudness]
 opt-level = 2
-[profile.dev.package.ni-spectro]
+[profile.dev.package.st-spectro]
 opt-level = 2
 [profile.dev.package.realfft]
 opt-level = 2

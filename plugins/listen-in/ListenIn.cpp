@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In on the JUCE shell. ListenIn.h says what it keeps and where.
+ * Subtransient Listen-In on the JUCE shell. ListenIn.h says what it keeps and where.
  */
 #include "ListenIn.h"
 
@@ -10,12 +10,12 @@
 #include "ListenInEditor.h"
 #include "PluginEditor.h"
 #include "Wire.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <algorithm>
 #include <cmath>
 
-namespace ni::li
+namespace st::li
 {
 
 namespace
@@ -41,16 +41,16 @@ std::string kept (const char* typed)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       handoff (shell_handoff_new (releasePusher))
 {
-    auto b = std::make_unique<ni::Parameter> (busSpec());
+    auto b = std::make_unique<st::Parameter> (busSpec());
     bus = b.get();
     addParameter (b.release());
     /* LAST, so its index -- and VST3 ID -- is 1. */
-    auto off = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto off = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = off.get();
     addParameter (off.release());
 
@@ -89,7 +89,7 @@ void Processor::prepare (double sampleRate, int)
  * published on both sides -- and pushed in chunks of what was reserved. The
  * buffer itself is not written: JUCE's input is its output, so the audio
  * passes through bit for bit by being left alone. A bypassed block is
- * processBypassed's (ni::Processor reads the Bypass).
+ * processBypassed's (st::Processor reads the Bypass).
  */
 void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
@@ -106,11 +106,11 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
     auto* pusher = static_cast<abus_pusher_t*> (shell_handoff_acquire (handoff));
     /* In chunks of the stage, each split again where the host's loop wraps,
      * so every run is stamped with where it really sits on the timeline. */
-    auto host = ni::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
+    auto host = st::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
     const auto block = host;
-    const auto loop = ni::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
+    const auto loop = st::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
     const double hz = (double) rate.load (std::memory_order_relaxed);
-    ni::wire::for_each_span (frames, stageFrames, host, loop, hz, [&] (int off, int n)
+    st::wire::for_each_span (frames, stageFrames, host, loop, hz, [&] (int off, int n)
     {
         for (int i = 0; i < n; ++i)
         {
@@ -122,7 +122,7 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
         /* Stamped with where the span sits on the host's timeline -- after a
          * loop wrapped, back at its start -- so a reader on another track can
          * line it up with its own blocks. */
-        const auto at = ni::wire::span_timeline (clock.timeInSamples, block, off, host.beats, hz);
+        const auto at = st::wire::span_timeline (clock.timeInSamples, block, off, host.beats, hz);
         abus_pusher_push_at (pusher, stage.data(), (std::uint32_t) n, at, clock.timed ? 1 : 0);
     });
     shell_handoff_release (handoff);
@@ -138,7 +138,7 @@ void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     fall();
-    ni::Processor::processBypassed (buffer, midi);
+    st::Processor::processBypassed (buffer, midi);
 }
 
 void Processor::fall() noexcept
@@ -238,8 +238,8 @@ void Processor::editLabel (const std::string& typed)
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<ListenInEditor> (*editorModel),
-                                 ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<ListenInEditor> (*editorModel),
+                                 st::PluginEditor::FollowDesign {});
 }
 
 /* THE CHUNK THE iPlug2 BUILD WROTE: the bus, its name, and the bypass after
@@ -271,9 +271,9 @@ bool Processor::readState (const void* data, size_t size)
     return true;
 }
 
-} // namespace ni::li
+} // namespace st::li
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::li::Processor();
+    return new st::li::Processor();
 }

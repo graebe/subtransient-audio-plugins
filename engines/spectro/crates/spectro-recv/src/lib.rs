@@ -61,7 +61,7 @@ use core::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
 use bus_core::{Reader, MAX_SLOT};
-use ni_spectro::{clash_column, db_span_to_byte, db_to_byte, Analyzer, Config, Consumer, PowerTable};
+use st_spectro::{clash_column, db_span_to_byte, db_to_byte, Analyzer, Config, Consumer, PowerTable};
 
 use engine::{BusFeed, BusStatus, Engine, Plan};
 use worker::Worker;
@@ -489,7 +489,7 @@ impl Receiver {
     }
 
     /// Add several channels' columns into one, in POWER -- see
-    /// `ni_spectro::PowerTable` for why it cannot be done in byte space.
+    /// `st_spectro::PowerTable` for why it cannot be done in byte space.
     ///
     /// Takes columns the caller already drained, for the reason `clash_into`
     /// does: `take_columns` is destructive, so draining again to add would be
@@ -537,7 +537,7 @@ impl Receiver {
      *
      * The shell drains each channel once, sends it, and hands the same bytes
      * back here. That also keeps the metric a pure function of two columns,
-     * which is why it is tested in ni-spectro rather than through a
+     * which is why it is tested in st-spectro rather than through a
      * Receiver.
      */
 

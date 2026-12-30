@@ -8,7 +8,7 @@
 
 #include "ListenIn.h"
 
-namespace ni::li
+namespace st::li
 {
 
 EngineModel::EngineModel (Processor& p) : processor (p) {}
@@ -45,4 +45,4 @@ void EngineModel::setLabel (const juce::String& typed)
     processor.editLabel (typed.toStdString());
 }
 
-} // namespace ni::li
+} // namespace st::li

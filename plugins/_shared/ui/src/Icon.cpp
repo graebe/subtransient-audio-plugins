@@ -8,7 +8,7 @@
 
 #include "UvIcons.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 Icon::Icon (const juce::String& g, juce::Colour t) : tint (t)
@@ -43,4 +43,4 @@ void Icon::paint (juce::Graphics& g)
         uv::drawIcon (g, glyph, tint, getLocalBounds().toFloat());
 }
 
-} // namespace ni::ui
+} // namespace st::ui

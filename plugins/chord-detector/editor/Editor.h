@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's window, 760 x 616 at its design size: the board "NI
+ * Subtransient Chord-Detector's window, 760 x 616 at its design size: the board "NI
  * Chord-Detector — proposed" on the NI Plugin Layouts canvas
  * (design/designs/ChordDetector-Proposed.dc.html), built from the kit.
  *
@@ -22,7 +22,7 @@
  * sounding whenever the engine reports events it had to drop. Every control
  * is a host parameter, bound through ParamBinding; the window keeps nothing a
  * session would miss. It draws at its design size: the host's window around it
- * scales it by Zoom (ni::PluginEditor).
+ * scales it by Zoom (st::PluginEditor).
  */
 #pragma once
 
@@ -47,11 +47,11 @@
 #include <memory>
 #include <optional>
 
-namespace ni::chord_detector
+namespace st::chord_detector
 {
 
 class Editor final : public juce::Component,
-                     public ni::ui::InfoHost
+                     public st::ui::InfoHost
 {
 public:
     static constexpr int width = 760;
@@ -64,31 +64,31 @@ public:
     /* One frame: what the clock calls, and what a test calls. */
     void tick();
 
-    ni::ui::InfoState& infoState() override { return info; }
+    st::ui::InfoState& infoState() override { return info; }
 
     void paint (juce::Graphics&) override;
     void resized() override;
 
     /* The parts, as the window holds them: for the tests. */
-    ni::ui::CircleOfFifths& circleOfFifths() noexcept { return circle; }
-    ni::ui::ChordReadout& chordReadout() noexcept { return readout; }
-    ni::ui::Keyboard& keyboardView() noexcept { return keyboard; }
-    ni::ui::GrandStaff& grandStaff() noexcept { return staff; }
-    ni::ui::PianoRoll& pianoRoll() noexcept { return roll; }
-    const ni::ui::NoteHistory& noteHistory() const noexcept { return history; }
-    ni::ui::Button& spellingButton (int choice) noexcept { return spellings[(size_t) choice]; }
-    ni::ui::Button& viewButton (int choice) noexcept { return views[(size_t) choice]; }
-    ni::ui::Toggle& holdSwitch() noexcept { return holdToggle; }
-    ni::ui::Select& modeSelect() noexcept { return modeBox; }
-    ni::ui::Select& spanSelect() noexcept { return spanBox; }
-    ni::ui::Select& zoomSelect() noexcept { return zoomBox; }
-    ni::ui::Hint& hint() noexcept { return bar; }
+    st::ui::CircleOfFifths& circleOfFifths() noexcept { return circle; }
+    st::ui::ChordReadout& chordReadout() noexcept { return readout; }
+    st::ui::Keyboard& keyboardView() noexcept { return keyboard; }
+    st::ui::GrandStaff& grandStaff() noexcept { return staff; }
+    st::ui::PianoRoll& pianoRoll() noexcept { return roll; }
+    const st::ui::NoteHistory& noteHistory() const noexcept { return history; }
+    st::ui::Button& spellingButton (int choice) noexcept { return spellings[(size_t) choice]; }
+    st::ui::Button& viewButton (int choice) noexcept { return views[(size_t) choice]; }
+    st::ui::Toggle& holdSwitch() noexcept { return holdToggle; }
+    st::ui::Select& modeSelect() noexcept { return modeBox; }
+    st::ui::Select& spanSelect() noexcept { return spanBox; }
+    st::ui::Select& zoomSelect() noexcept { return zoomBox; }
+    st::ui::Hint& hint() noexcept { return bar; }
 
 private:
-    ni::ui::ParamBinding& binding (Param p) { return *bindings[(size_t) p]; }
+    st::ui::ParamBinding& binding (Param p) { return *bindings[(size_t) p]; }
     int choiceOf (Param) const;
     void commit (Param, int choice);
-    void bind (ni::ui::Select&, Param);
+    void bind (st::ui::Select&, Param);
     void showParameters();
     void showReading (const Reading&);
     void drainNotes();
@@ -97,28 +97,28 @@ private:
 
     Model& model;
 
-    ni::ui::InfoState info;
-    ni::ui::InfoTracker tracker { *this, info };
-    ni::ui::FrameClock clock { *this };
-    ni::ui::FrameClock::Subscription frame;
+    st::ui::InfoState info;
+    st::ui::InfoTracker tracker { *this, info };
+    st::ui::FrameClock clock { *this };
+    st::ui::FrameClock::Subscription frame;
 
-    std::array<std::unique_ptr<ni::ui::ParamBinding>, paramCount> bindings;
+    std::array<std::unique_ptr<st::ui::ParamBinding>, paramCount> bindings;
 
-    ni::ui::CircleOfFifths circle;
-    ni::ui::Select modeBox;
-    ni::ui::ChordReadout readout;
-    std::array<ni::ui::Button, 3> spellings;
-    ni::ui::ButtonGroup spellingGroup;
-    ni::ui::Toggle holdToggle { "Hold" };
-    ni::ui::Select zoomBox;
-    ni::ui::Select spanBox;
-    std::array<ni::ui::Button, 2> views;
-    ni::ui::ButtonGroup viewGroup;
-    ni::ui::NoteHistory history;
-    ni::ui::GrandStaff staff { history };
-    ni::ui::PianoRoll roll { history };
-    ni::ui::Keyboard keyboard;
-    ni::ui::Hint bar;
+    st::ui::CircleOfFifths circle;
+    st::ui::Select modeBox;
+    st::ui::ChordReadout readout;
+    std::array<st::ui::Button, 3> spellings;
+    st::ui::ButtonGroup spellingGroup;
+    st::ui::Toggle holdToggle { "Hold" };
+    st::ui::Select zoomBox;
+    st::ui::Select spanBox;
+    std::array<st::ui::Button, 2> views;
+    st::ui::ButtonGroup viewGroup;
+    st::ui::NoteHistory history;
+    st::ui::GrandStaff staff { history };
+    st::ui::PianoRoll roll { history };
+    st::ui::Keyboard keyboard;
+    st::ui::Hint bar;
 
     /* The reading on screen; none while the parameters' look is stale. */
     std::optional<std::uint32_t> shownSerial;
@@ -128,4 +128,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::chord_detector
+} // namespace st::chord_detector

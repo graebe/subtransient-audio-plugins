@@ -55,7 +55,7 @@ near the audio thread.
 use shell_capi as _;
 
 use bus_core::{ClaimError, Pusher, Reader, Writer};
-use ni_dsp::ffi::cstr;
+use st_dsp::ffi::cstr;
 use std::ffi::{c_char, c_int};
 
 /*
@@ -225,7 +225,7 @@ pub unsafe extern "C" fn abus_writer_set_sample_rate(w: *mut AbusWriter, sample_
 
 /// Set the display name. `text` is NUL-terminated UTF-8; anything past 31
 /// bytes is dropped, at a character boundary. Text that is not UTF-8 is no
-/// name, as every engine's C ABI reads a string (`ni_dsp::ffi::cstr`).
+/// name, as every engine's C ABI reads a string (`st_dsp::ffi::cstr`).
 ///
 /// # Safety
 /// `text` must be a valid NUL-terminated string or NULL.

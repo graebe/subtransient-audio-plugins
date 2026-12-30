@@ -5,7 +5,7 @@
 The Schwung shell the nine single filters share: [`SingleFilter`], a
 [`Module`] over [`sf_core`] generic over its [`Product`], and each product's
 `chain_params`. The vtable, the transport and the entry points are
-`ni_schwung`'s; each product's module is a one-line cdylib that exports
+`st_schwung`'s; each product's module is a one-line cdylib that exports
 `SingleFilter<ItsProduct>` (crates/move/sf-move-<product>).
 
 WHAT A MODULE IS. The plugin's engine and its parameters, by its keys, on
@@ -22,9 +22,9 @@ starts from silence.
 
 use core::fmt::Write;
 use core::marker::PhantomData;
-use ni_dsp::fmt::Buf;
-use ni_dsp::Transport;
-use ni_schwung::Module;
+use st_dsp::fmt::Buf;
+use st_dsp::Transport;
+use st_schwung::Module;
 use sf_core::params::{self, Field};
 use sf_core::{Engine, Shape};
 use std::ffi::c_int;
@@ -39,7 +39,7 @@ pub trait Product: 'static {
 
 macro_rules! products {
     ($($name:ident $shape:ident $key:literal),* $(,)?) => {$(
-        #[doc = concat!("NI ", $key, ", on the Move.")]
+        #[doc = concat!("Subtransient ", $key, ", on the Move.")]
         pub struct $name;
         impl Product for $name {
             const SHAPE: Shape = Shape::$shape;

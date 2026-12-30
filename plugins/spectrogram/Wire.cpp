@@ -7,7 +7,7 @@
  * No JUCE and no engine, so tests/cpp/spectro_wire.cpp links it alone.
  */
 #include "Wire.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <cstdlib>
 #include <string_view>
@@ -23,8 +23,8 @@ bool parse_range (const std::string& arg, float& lo, float& hi)
     if (sep == std::string::npos)
         return false;
 
-    lo = float (ni::wire::parse_number (std::string_view (arg).substr (0, sep)));
-    hi = float (ni::wire::parse_number (std::string_view (arg).substr (sep + 1)));
+    lo = float (st::wire::parse_number (std::string_view (arg).substr (0, sep)));
+    hi = float (st::wire::parse_number (std::string_view (arg).substr (sep + 1)));
     return true;
 }
 

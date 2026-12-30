@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Loudness Meter's window. Editor.h has its layout and its rules.
+ * Subtransient Loudness Meter's window. Editor.h has its layout and its rules.
  */
 #include "Editor.h"
 
@@ -13,13 +13,13 @@
 
 #include <cmath>
 
-namespace ni::loudness_meter
+namespace st::loudness_meter
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* The window's lines: what each control does, at most 72 characters. */
 constexpr InfoText targetLine { "Target — the standard or service the programme is delivered to." };
@@ -57,24 +57,24 @@ Editor::Editor (Model& m) : model (m)
     setWantsKeyboardFocus (false);
 
     for (int i = 0; i < paramCount; ++i)
-        bindings[(size_t) i] = std::make_unique<ni::ui::ParamBinding> (model.parameter (i), [this] { showParameters(); });
+        bindings[(size_t) i] = std::make_unique<st::ui::ParamBinding> (model.parameter (i), [this] { showParameters(); });
 
     bind (targetBox, Param::target);
     targetBox.setLabel ("Target", 52);
     targetBox.setFieldWidth (200);
-    ni::ui::setInfo (targetBox, targetLine);
+    st::ui::setInfo (targetBox, targetLine);
     bind (scaleBox, Param::scale);
     scaleBox.setLabel ("Scale", 44);
     scaleBox.setFieldWidth (104);
-    ni::ui::setInfo (scaleBox, scaleLine);
+    st::ui::setInfo (scaleBox, scaleLine);
     bind (spanBox, Param::span);
     spanBox.setLabel ("Span", 40);
     spanBox.setFieldWidth (88);
-    ni::ui::setInfo (spanBox, spanLine);
+    st::ui::setInfo (spanBox, spanLine);
     bind (zoomBox, Param::zoom);
     zoomBox.setLabel ("Zoom", 40);
     zoomBox.setFieldWidth (76);
-    ni::ui::setInfo (zoomBox, zoomLine);
+    st::ui::setInfo (zoomBox, zoomLine);
 
     const char* unitLabels[] = { "LUFS", "LU" };
     for (int i = 0; i < 2; ++i)
@@ -83,7 +83,7 @@ Editor::Editor (Model& m) : model (m)
         b.setText (unitLabels[i]);
         b.setSize (std::max (48, b.idealWidth()), rowH);
         b.onClick = [this, i] { commit (Param::unit, i); };
-        ni::ui::setInfo (b, unitLine);
+        st::ui::setInfo (b, unitLine);
         unitGroup.add (b);
     }
     unitGroup.setTitle ("Unit");
@@ -96,7 +96,7 @@ Editor::Editor (Model& m) : model (m)
         b.setText (viewLabels[i]);
         b.setSize (std::max (64, b.idealWidth()), rowH);
         b.onClick = [this, i] { commit (Param::view, i); };
-        ni::ui::setInfo (b, viewLine);
+        st::ui::setInfo (b, viewLine);
         viewGroup.add (b);
     }
     viewGroup.setTitle ("View");
@@ -105,17 +105,17 @@ Editor::Editor (Model& m) : model (m)
     resetBtn.setText ("Reset");
     resetBtn.setSize (std::max (64, resetBtn.idealWidth()), rowH);
     resetBtn.onClick = [this] { model.reset(); };
-    ni::ui::setInfo (resetBtn, resetLine);
+    st::ui::setInfo (resetBtn, resetLine);
     addAndMakeVisible (resetBtn);
 
     whilePlaying.onChange = [this] (bool on) { commit (Param::measure, on ? 1 : 0); };
-    ni::ui::setInfo (whilePlaying, playingLine);
+    st::ui::setInfo (whilePlaying, playingLine);
     addAndMakeVisible (whilePlaying);
     resetOnPlayToggle.onChange = [this] (bool on) { commit (Param::resetOnPlay, on ? 1 : 0); };
-    ni::ui::setInfo (resetOnPlayToggle, resetPlayLine);
+    st::ui::setInfo (resetOnPlayToggle, resetPlayLine);
     addAndMakeVisible (resetOnPlayToggle);
     dualMono.onChange = [this] (bool on) { commit (Param::mono, on ? 1 : 0); };
-    ni::ui::setInfo (dualMono, monoLine);
+    st::ui::setInfo (dualMono, monoLine);
     addAndMakeVisible (dualMono);
 
     addAndMakeVisible (plot);
@@ -152,7 +152,7 @@ void Editor::commit (Param p, int choice)
     b.commit ((float) choice / (float) (steps - 1));
 }
 
-void Editor::bind (ni::ui::Select& select, Param p)
+void Editor::bind (st::ui::Select& select, Param p)
 {
     select.setOptions (binding (p).choices());
     select.onChange = [this, p] (int index) { commit (p, index); };
@@ -192,7 +192,7 @@ void Editor::tick()
     const auto& t = target();
     const auto range = ruler::of (choiceOf (Param::scale), t.loudness);
 
-    ni::ui::LoudnessHistory::State g;
+    st::ui::LoudnessHistory::State g;
     g.hops = &model.history();
     g.epoch = shown.epoch;
     g.range = range;
@@ -208,7 +208,7 @@ void Editor::tick()
     g.relative = choiceOf (Param::unit) == 1;
     plot.setState (g);
 
-    ni::ui::LoudnessBars::State b;
+    st::ui::LoudnessBars::State b;
     b.range = range;
     b.target = t.loudness;
     b.tolerance = t.tolerance;
@@ -257,7 +257,7 @@ void Editor::paint (juce::Graphics& g)
                     { (float) right - 110.0f, (float) togglesTop, 110.0f, (float) rowH }, uv::type::font (hint),
                     shown.measuring ? c::uv : c::inkDim, juce::Justification::centredRight);
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void Editor::paintReadouts (juce::Graphics& g) const
@@ -384,7 +384,7 @@ void Editor::resized()
         t->setBounds (x, togglesTop, t->idealWidth(), rowH);
         x = t->getRight() + gap6;
     }
-    bar.setBounds (0, height - 16 - ni::ui::Hint::height, width, ni::ui::Hint::height);
+    bar.setBounds (0, height - 16 - st::ui::Hint::height, width, st::ui::Hint::height);
 }
 
-} // namespace ni::loudness_meter
+} // namespace st::loudness_meter

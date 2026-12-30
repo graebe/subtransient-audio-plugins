@@ -6,7 +6,7 @@
  */
 #include "Luminous.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 void paintChildLights (juce::Graphics& g, const juce::Component& container)
@@ -33,4 +33,4 @@ void lightChanged (juce::Component& c)
         parent->repaint (c.getBoundsInParent().expanded (lightReach));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

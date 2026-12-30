@@ -4,7 +4,7 @@ version = "2026.10.12+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The Schwung audio_fx v2 shell for NI Filter Designer"
+description = "The Schwung audio_fx v2 shell for Subtransient Filter Designer"
 publish.workspace = true
 
 [lib]
@@ -18,15 +18,15 @@ fd-core = { path = "../fd-core" }
 # shell and the picture's FFT are the plugin's.
 fd-capi = { path = "../fd-capi", default-features = false }
 # The Schwung audio_fx v2 glue, shared with every module.
-ni-schwung = { path = "../../../shared/crates/ni-schwung" }
+st-schwung = { path = "../../../shared/crates/st-schwung" }
 # The transport the vtable hands over, and C-compatible text.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 
 [build-dependencies]
 # build.rs writes `chain_params` from fd-core's table, so the knob grid's
 # ranges, defaults, labels and units are the engine's own (src/params.rs).
 fd-core = { path = "../fd-core" }
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 
 [dev-dependencies]
 # The chain_params tests read the declaration as JSON (src/params.rs).

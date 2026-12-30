@@ -2,14 +2,14 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NIVocalize.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientVocalize.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources.
  *
- *   vz_host <NIVocalize.vst3>
+ *   vz_host <SubtransientVocalize.vst3>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after vz_processor has held the processor:
  *
- *   the class        one class, NI Vocalize from Neon Ingvy, filed as
+ *   the class        one class, Subtransient Vocalize from Subtransient, filed as
  *                    Fx|Filter; an effect with a main bus in and out, no
  *                    MIDI either way
  *   the parameters   through the VST3 controller: the engine's ten by
@@ -535,7 +535,7 @@ int main (int argc, char** argv)
 {
     if (argc != 2)
     {
-        std::fprintf (stderr, "usage: vz_host <NIVocalize.vst3>\n");
+        std::fprintf (stderr, "usage: vz_host <SubtransientVocalize.vst3>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -549,7 +549,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Vocalize" && d.manufacturerName == "Neon Ingvy", "NI Vocalize, from Neon Ingvy",
+    check (d.name == "Subtransient Vocalize" && d.manufacturerName == "Subtransient", "Subtransient Vocalize, from Subtransient",
            d.name + " / " + d.manufacturerName);
 
     checkClass (bundle, d);

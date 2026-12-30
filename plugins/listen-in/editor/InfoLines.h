@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * Every line NI Listen-In's window says, in one place: what each control does,
+ * Every line Subtransient Listen-In's window says, in one place: what each control does,
  * the window's conventions, and what the status says while it is not good.
  *
  * The hint bar shows a control's line while the pointer is over it or the
  * keyboard focus is visibly on it, and each line is also the control's
- * accessible description (ni::ui::setInfo). THE FORM: "Name — what it does",
+ * accessible description (st::ui::setInfo). THE FORM: "Name — what it does",
  * at most 72 characters; a constant InfoText over that does not compile.
  *
  * WHERE THE WEB EDITOR SAID IT DIFFERENTLY. It had no info lines, and its hint
@@ -24,17 +24,17 @@
 #include "Info.h"
 #include "Model.h"
 
-namespace ni::li::info
+namespace st::li::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 inline constexpr InfoText bus { "Bus — which of the 16 buses this track is published on." };
 inline constexpr InfoText name { "Name — what readers list this bus as; Enter keeps, Escape cancels." };
 inline constexpr InfoText level { "Level — the input's peak; grey while it goes nowhere." };
 
 /* The Signature's line. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
 /*
  * The conventions, (verb, rest): what a person does in this window. ONE
@@ -89,4 +89,4 @@ inline juce::String statusLine (Status s, const juce::String& busText, const juc
     return "Status" + dash + "starting: no audio yet; press play.";
 }
 
-} // namespace ni::li::info
+} // namespace st::li::info

@@ -47,7 +47,7 @@ test('the built page paints from the bridge, and a knob\'s write reaches it', as
   await page.route(BRIDGE_URL, (route) => route.fulfill({ contentType: 'text/javascript', body: script }));
   await page.goto(PAGE);
 
-  await expect(page).toHaveTitle('NI Side-Chain');
+  await expect(page).toHaveTitle('Subtransient Side-Chain');
   await expect(page.locator('.well-caption')).toHaveText('SHAPE   ONE CYCLE, 500 MS   STAGES 225 MS');
   await expect(page.locator('.state')).toContainText('Cycle 1/4');
   await expect(page.locator('.readout').first()).toHaveText('100%');

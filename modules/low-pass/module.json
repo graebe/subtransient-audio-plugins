@@ -1,12 +1,12 @@
 {
-  "id": "ni-low-pass",
-  "name": "NI Low Pass",
+  "id": "st-low-pass",
+  "name": "Subtransient Low Pass",
   "abbrev": "LP",
   "version": "2026.10.18.1",
   "description": "A low-pass filter: everything above Freq taken away",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-low-pass.so",
+  "dsp": "st-low-pass.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

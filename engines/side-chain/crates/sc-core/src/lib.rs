@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Side-Chain: a sidechain ducker.
+Subtransient Side-Chain: a sidechain ducker.
 
 Three ways to ask "duck now", one shape that answers. The sources disagree
 about WHEN and about nothing else:
@@ -37,7 +37,7 @@ can see and dial.
 */
 
 pub mod follower;
-pub use ni_dsp::fmt;
+pub use st_dsp::fmt;
 pub mod midi;
 pub mod params;
 pub mod rates;
@@ -49,7 +49,7 @@ pub mod single;
 mod tests;
 
 use follower::Follower;
-use ni_dsp::phase::{Edge, PhaseTracker};
+use st_dsp::phase::{Edge, PhaseTracker};
 use midi::{Action, Midi, Queue};
 use params::Param;
 use schema::spec;
@@ -122,7 +122,7 @@ impl TimeMode {
     }
 }
 
-pub use ni_dsp::Transport;
+pub use st_dsp::Transport;
 
 pub struct Instance {
     sample_rate: f64,
@@ -150,7 +150,7 @@ pub struct Instance {
     /// 0..1.
     depth: f64,
     /// `depth` as the gain law hears it, gliding towards it -- see
-    /// `ni_dsp::smooth`. Runtime, not saved.
+    /// `st_dsp::smooth`. Runtime, not saved.
     depth_s: f64,
     curve: Curve,
     midi: Midi,
@@ -400,7 +400,7 @@ impl Instance {
 
         /* A stopped transport is not beat 0, it is no beat at all -- and
          * neither is a position the host could not give: NaN from JUCE's
-         * shell (ni::readClock) when there is no musical position, or an
+         * shell (st::readClock) when there is no musical position, or an
          * infinity, which `>= 0.0` alone would take as running. */
         let beats = match t {
             Some(t) if t.running && t.beats.is_finite() && t.beats >= 0.0 => t.beats,
@@ -451,7 +451,7 @@ impl Instance {
         self.queue.prepare(frames);
 
         Some(Run {
-            smooth: ni_dsp::smooth::coef(self.sample_rate),
+            smooth: st_dsp::smooth::coef(self.sample_rate),
             stages,
             cycle,
             inc,
@@ -541,11 +541,11 @@ impl Instance {
         /* DEPTH GLIDES ONLY WHILE IT IS HEARD. With no duck the gain is 1.0
          * whatever Depth is, so it takes a new value at once there -- which is
          * also what keeps a patch set before its first trigger rendering the
-         * same bits it always did. Mid-duck it glides; see `ni_dsp::smooth`. */
+         * same bits it always did. Mid-duck it glides; see `st_dsp::smooth`. */
         self.depth_s = if duck == 0.0 {
             self.depth
         } else {
-            ni_dsp::smooth::glide(self.depth_s, self.depth, r.smooth)
+            st_dsp::smooth::glide(self.depth_s, self.depth, r.smooth)
         };
 
         /* DEPTH ZERO IS A TRUE BYPASS AND NEEDS NO SPECIAL CASE: the product

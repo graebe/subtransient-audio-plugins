@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector: a silent instrument that names what its MIDI lane plays.
+ * Subtransient Chord-Detector: a silent instrument that names what its MIDI lane plays.
  *
  * AN INSTRUMENT WITH NO SOUND, because that is how Live hands a VST3 the
  * notes of a clip: Live hosts no VST3 MIDI effect. It sits in an Instrument
@@ -36,10 +36,10 @@
 #include <atomic>
 #include <memory>
 
-namespace ni::chord_detector
+namespace st::chord_detector
 {
 
-class ChordDetector final : public ni::Processor,
+class ChordDetector final : public st::Processor,
                             public Model
 {
 public:
@@ -89,4 +89,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ChordDetector)
 };
 
-} // namespace ni::chord_detector
+} // namespace st::chord_detector

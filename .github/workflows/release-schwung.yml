@@ -98,11 +98,11 @@ jobs:
 
       # TESTED LOCALLY, ON THIS COMMIT: a passing `scripts/test.sh product
       # <product>` or `full`, recorded by scripts/test.sh as a note under
-      # refs/notes/ni-tests and pushed before the tag (docs/tech/ci-live.md).
+      # refs/notes/st-tests and pushed before the tag (docs/tech/ci-live.md).
       - name: Was this commit tested?
         run: |
-          git fetch --no-tags origin '+refs/notes/ni-tests:refs/notes/ni-tests' || {
-            echo "::error::origin has no refs/notes/ni-tests: run scripts/test.sh, then git push origin refs/notes/ni-tests (docs/tech/ci-live.md)"; exit 1; }
+          git fetch --no-tags origin '+refs/notes/st-tests:refs/notes/st-tests' || {
+            echo "::error::origin has no refs/notes/st-tests: run scripts/test.sh, then git push origin refs/notes/st-tests (docs/tech/ci-live.md)"; exit 1; }
           node scripts/release.mjs attested "$GITHUB_REF_NAME"
 
       # rust-toolchain.toml's, for cargo-deny's build.

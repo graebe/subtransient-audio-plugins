@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -123,4 +123,4 @@ void PitchView::mouseDoubleClick (const juce::MouseEvent& e)
         onFit();
 }
 
-} // namespace ni::ui
+} // namespace st::ui

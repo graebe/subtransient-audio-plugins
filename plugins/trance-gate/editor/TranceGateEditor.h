@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's editor: the web editor's App.jsx, natively, on Ultraviolet,
- * laid out as the layout canvas's "NI Trance Gate -- as built"
+ * Subtransient Trance Gate's editor: the web editor's App.jsx, natively, on Ultraviolet,
+ * laid out as the layout canvas's "Subtransient Trance Gate -- as built"
  * artboard (design/designs/Main.dc.html) and the web editor's app.css.
  *
  * THE WINDOW, inside the window padding (EditorFrame), on the 4px grid:
@@ -78,7 +78,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class TranceGateEditor final : public juce::Component
@@ -107,7 +107,7 @@ public:
 
     /* Everything given must outlive the editor; `clock` is the frame's
      * (EditorFrame). */
-    TranceGateEditor (Model&, Clipboard&, FilePanels&, ni::ui::EditorFrame::Clock clock = {});
+    TranceGateEditor (Model&, Clipboard&, FilePanels&, st::ui::EditorFrame::Clock clock = {});
     ~TranceGateEditor() override;
 
     /* One frame: the model's snapshots into the picture. The FrameClock's
@@ -115,22 +115,22 @@ public:
     void tick (double nowMs);
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     juce::Component& content() noexcept;
-    ni::ui::Ring& ring() noexcept { return patternRing; }
+    st::ui::Ring& ring() noexcept { return patternRing; }
     Pads& pads() noexcept { return *padGrid; }
     Band& band() noexcept { return *plotBand; }
     EnvelopePlot& envelopePlot() noexcept { return *envelope; }
     Verbs& verbs() noexcept { return *slotVerbs; }
     StepEdits& stepEdits() noexcept { return edits; }
-    ni::ui::Panel& panel (int index) noexcept { return *panels[(std::size_t) index]; }
-    ni::ui::Button& orderButton() noexcept { return order; }
-    ni::ui::Button& shuffleButton() noexcept { return shuffle; }
+    st::ui::Panel& panel (int index) noexcept { return *panels[(std::size_t) index]; }
+    st::ui::Button& orderButton() noexcept { return order; }
+    st::ui::Button& shuffleButton() noexcept { return shuffle; }
 
-    ni::ui::ParamKnob& knob (int parameterIndex);
-    ni::ui::ParamSelect& select (int parameterIndex);
-    ni::ui::ParamToggle& toggle (int parameterIndex);
+    st::ui::ParamKnob& knob (int parameterIndex);
+    st::ui::ParamSelect& select (int parameterIndex);
+    st::ui::ParamToggle& toggle (int parameterIndex);
 
     void resized() override;
 
@@ -148,32 +148,32 @@ private:
     float plain (int parameterIndex);
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     StepEdits edits { model };
 
-    ni::ui::Ring patternRing;
+    st::ui::Ring patternRing;
     std::unique_ptr<EnvelopePlot> envelope;
     std::unique_ptr<Verbs> slotVerbs;
-    std::vector<std::unique_ptr<ni::ui::Panel>> panels;
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> knobs;
-    std::unique_ptr<ni::ui::ParamToggle> outSwitch, softSwitch, joinSwitch, timeSwitch;
-    std::unique_ptr<ni::ui::ParamSelect> slotSelect, curveSelect;
-    ni::ui::Button order { "Set order" }, shuffle { "Shuffle order" };
+    std::vector<std::unique_ptr<st::ui::Panel>> panels;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> knobs;
+    std::unique_ptr<st::ui::ParamToggle> outSwitch, softSwitch, joinSwitch, timeSwitch;
+    std::unique_ptr<st::ui::ParamSelect> slotSelect, curveSelect;
+    st::ui::Button order { "Set order" }, shuffle { "Shuffle order" };
     std::unique_ptr<Band> plotBand;
     std::unique_ptr<Pads> padGrid;
 
     /* What the stages' readouts depend on besides their own values. */
-    ni::ui::ParamBinding timeParam;
+    st::ui::ParamBinding timeParam;
 
     int rows = 1;
     std::vector<int> detents;
     bool orderShown = false, orderHoles = false;
 
-    ni::ui::FixedDesign scaler;
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler;
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (TranceGateEditor)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -47,7 +47,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Toggle;
@@ -140,4 +140,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (CheckList)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

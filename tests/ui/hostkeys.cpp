@@ -24,9 +24,9 @@
 
 #include <algorithm>
 
-using namespace ni::ui;
-using ni::ui::test::spaceKey;
-using ni::ui::test::windowUses;
+using namespace st::ui;
+using st::ui::test::spaceKey;
+using st::ui::test::windowUses;
 
 TEST_CASE ("space: the keyboard map has no Space; it is no key a control answers")
 {

@@ -14,14 +14,14 @@
 
 namespace
 {
-using ni::ui::EditField;
-using ni::ui::InfoText;
-using ni::ui::TextField;
+using st::ui::EditField;
+using st::ui::InfoText;
+using st::ui::TextField;
 
 constexpr InfoText nameInfo { "Bus name — what the Spectrogram calls this bus; Enter keeps it." };
 constexpr InfoText arrivalInfo { "Arrival — when this step comes in as Fade rises; type its place." };
 
-struct TextFieldPage final : public ni::ui::gallery::ControlsPage
+struct TextFieldPage final : public st::ui::gallery::ControlsPage
 {
     TextFieldPage()
     {
@@ -34,7 +34,7 @@ struct TextFieldPage final : public ni::ui::gallery::ControlsPage
             f.setMaxLength (31);
             f.setValue (values[i]);
             f.setTitle ("Bus name");
-            ni::ui::setInfo (f, nameInfo);
+            st::ui::setInfo (f, nameInfo);
             f.setBounds (i * 160, 24, 136, (int) uv::tok::size::controlH);
             addAndMakeVisible (f);
         }
@@ -48,7 +48,7 @@ struct TextFieldPage final : public ni::ui::gallery::ControlsPage
 
         arrival.setBounds (96, 108, 20, 14);
         addAndMakeVisible (arrival);
-        ni::ui::setInfo (arrival, arrivalInfo);
+        st::ui::setInfo (arrival, arrivalInfo);
         arrival.open ("12");
 
         note ("open: the value selected, a uv hairline and glow-focus; Escape abandons", 0, 144);
@@ -63,4 +63,4 @@ struct TextFieldPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Text field", [] { return std::make_unique<TextFieldPage>(); });
+ST_GALLERY_PAGE ("Controls", "Text field", [] { return std::make_unique<TextFieldPage>(); });

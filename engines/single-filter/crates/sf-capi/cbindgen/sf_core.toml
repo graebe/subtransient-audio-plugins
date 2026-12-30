@@ -20,7 +20,7 @@ sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
 no_includes = true
 
 [export]
-include = ["NiParamInfo", "NiParamKind"]
+include = ["StParamInfo", "StParamKind"]
 exclude = ["ShortText"]
 
 [enum]

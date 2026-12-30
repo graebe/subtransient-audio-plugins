@@ -1,10 +1,10 @@
 {
   "id": "ni-side-chain",
-  "name": "NI Side-Chain",
+  "name": "Subtransient Side-Chain",
   "abbrev": "SC",
   "version": "2026.10.10.2",
   "description": "Sidechain ducker triggered by the transport or a MIDI note",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
   "dsp": "ni-side-chain.so",
   "api_version": 2,

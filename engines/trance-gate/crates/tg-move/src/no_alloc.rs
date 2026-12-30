@@ -26,7 +26,7 @@
 use super::*;
 use crate::tests::{api, hold_the_clock, BEATS, BPM};
 use assert_no_alloc::{assert_no_alloc, violation_count, AllocDisabler};
-use ni_schwung::AudioFxApiV2;
+use st_schwung::AudioFxApiV2;
 use serde_json::Value;
 use std::ffi::{c_char, c_void, CString};
 use std::sync::atomic::Ordering;
@@ -35,7 +35,7 @@ use std::sync::atomic::Ordering;
 static ALLOCATOR: AllocDisabler = AllocDisabler;
 
 /// What the engine serves besides the declared keys and the feeds they name
-/// (tg_core's Instance::get_param), and the shell's own (ni_schwung).
+/// (tg_core's Instance::get_param), and the shell's own (st_schwung).
 const READOUTS: [&str; 9] = [
     "name", "step_order", "ms_per_step", "width_ms", "phase:effective", "ui_fields", "params_fields",
     "chain_params", "ui_hierarchy",

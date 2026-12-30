@@ -14,7 +14,7 @@ through both paths and compares them sample for sample.
 ./modules/_shared/install.sh filter-designer   # onto move.local
 ```
 
-The module id is `ni-filter-designer`. Put it in a chain's audio effect slot.
+The module id is `st-filter-designer`. Put it in a chain's audio effect slot.
 
 ## The parameters
 

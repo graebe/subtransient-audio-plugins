@@ -15,7 +15,7 @@
 #include <cmath>
 #include <cstring>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace c = uv::tok::colour;
@@ -645,4 +645,4 @@ std::unique_ptr<juce::AccessibilityHandler> Spectrogram::createAccessibilityHand
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::image);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

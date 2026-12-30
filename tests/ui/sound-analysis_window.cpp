@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Sound Analysis's window over FakeModel: the buses and the empty state,
+ * Subtransient Sound Analysis's window over FakeModel: the buses and the empty state,
  * ticking, selecting, the layouts, the comparison, an event clicked, Pause
  * and Reset -- and the window and its loudness panel as pictures.
  *
@@ -20,8 +20,8 @@
 
 #include <cmath>
 
-using namespace ni::sound_analysis;
-using ni::ui::test::click;
+using namespace st::sound_analysis;
+using st::ui::test::click;
 
 namespace
 {
@@ -61,7 +61,7 @@ TEST_CASE ("sound-analysis: the window opens at its start size, and every line f
     MainView view (model, false);
     CHECK (view.getWidth() == MainView::startWidth);
     CHECK (view.getHeight() == MainView::startHeight);
-    NI_CHECK_INFO_LIMIT (view);
+    ST_CHECK_INFO_LIMIT (view);
 }
 
 TEST_CASE ("sound-analysis: with no Listen-In anywhere the window says how to get one")
@@ -69,7 +69,7 @@ TEST_CASE ("sound-analysis: with no Listen-In anywhere the window says how to ge
     FakeModel model (false);
     MainView view (model, false);
     CHECK (view.tiles().count() == 0);
-    CHECK (view.tiles().getEmptyHeadline().contains ("Put NI Listen-In on a track in Live"));
+    CHECK (view.tiles().getEmptyHeadline().contains ("Put Subtransient Listen-In on a track in Live"));
     for (int s = 1; s <= maxSlots; ++s)
         CHECK_FALSE (view.sources().toggle (s).isEnabled());
     CHECK (view.loudness().verdict().contains ("Select a channel"));
@@ -81,10 +81,10 @@ TEST_CASE ("sound-analysis: the scan shows every slot as live, idle or absent")
     MainView view (model, false);
     CHECK (view.sources().slotInfo (1).live);
     CHECK (view.sources().slotInfo (1).label == "Kick");
-    CHECK (view.sources().led (1).getStatus() == ni::ui::Led::Status::on);
+    CHECK (view.sources().led (1).getStatus() == st::ui::Led::Status::on);
     CHECK (view.sources().slotInfo (5).exists);
     CHECK_FALSE (view.sources().slotInfo (5).live);
-    CHECK (view.sources().led (5).getStatus() == ni::ui::Led::Status::off);
+    CHECK (view.sources().led (5).getStatus() == st::ui::Led::Status::off);
     CHECK_FALSE (view.sources().slotInfo (4).exists);
     CHECK_FALSE (view.sources().toggle (4).isEnabled());
     CHECK (view.sources().toggle (5).isEnabled());
@@ -290,7 +290,7 @@ TEST_CASE ("sound-analysis: the window keeps its parts inside it at the smallest
     CHECK (r.view.loudness().history().getHeight() >= 60);
 }
 
-NI_SNAPSHOT_TEST ("sound-analysis: the window, three channels, a comparison and a problem selected")
+ST_SNAPSHOT_TEST ("sound-analysis: the window, three channels, a comparison and a problem selected")
 {
     Running r (16.0);
     r.view.compareASelect().onChange (1);
@@ -300,20 +300,20 @@ NI_SNAPSHOT_TEST ("sound-analysis: the window, three channels, a comparison and 
     REQUIRE (tp != nullptr);
     const auto row = r.view.timeline().rowBounds (tp->id);
     click (r.view.timeline(), row.toFloat().getCentre());
-    NI_CHECK_SNAPSHOT (r.view, "sound-analysis-window");
+    ST_CHECK_SNAPSHOT (r.view, "sound-analysis-window");
 }
 
-NI_SNAPSHOT_TEST ("sound-analysis: the window with no Listen-In")
+ST_SNAPSHOT_TEST ("sound-analysis: the window with no Listen-In")
 {
     FakeModel model (false);
     MainView view (model, false);
-    NI_CHECK_SNAPSHOT (view, "sound-analysis-empty");
+    ST_CHECK_SNAPSHOT (view, "sound-analysis-empty");
 }
 
-NI_SNAPSHOT_TEST ("sound-analysis: the loudness panel, a minute of Vocals")
+ST_SNAPSHOT_TEST ("sound-analysis: the loudness panel, a minute of Vocals")
 {
     Running r (60.0);
     r.view.select (3);
     r.view.tick();
-    NI_CHECK_SNAPSHOT (r.view.loudness(), "sound-analysis-loudness");
+    ST_CHECK_SNAPSHOT (r.view.loudness(), "sound-analysis-loudness");
 }

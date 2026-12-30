@@ -33,9 +33,9 @@
 #include <cmath>
 #include <set>
 
-using ni::sf::Processor;
-namespace field = ni::sf::field;
-namespace shape = ni::sf::shape;
+using st::sf::Processor;
+namespace field = st::sf::field;
+namespace shape = st::sf::shape;
 
 namespace
 {
@@ -46,7 +46,7 @@ struct Product
 {
     int shape;
     const char* key;   // versions.json, plugins/<key>
-    const char* name;  // after "NI "
+    const char* name;  // after "Subtransient "
     int count;
 };
 
@@ -243,9 +243,9 @@ TEST_CASE ("the state comes back exactly, and is heard")
         a.set (field::q, 3.3);
         a.set (field::channel, 3.0);
         a.set (field::output, 1.5);
-        const auto chunk = ni::test::saved (a.p);
+        const auto chunk = st::test::saved (a.p);
         Instance b (prod.shape);
-        ni::test::load (b.p, chunk);
+        st::test::load (b.p, chunk);
         for (int i = 0; i < prod.count; ++i)
             CHECK (b.p.plain (i) == a.p.plain (i));
         CHECK (b.run (1000.0, 10) == doctest::Approx (a.run (1000.0, 10)).epsilon (1e-6));
@@ -266,7 +266,7 @@ TEST_CASE ("the model's picture is the engine's design of the host's values")
     const auto k = (size_t) (std::lower_bound (pic.hz.begin(), pic.hz.end(), 2000.0f) - pic.hz.begin());
     CHECK (pic.curve[k] == doctest::Approx (9.0).epsilon (0.02));
     CHECK (pic.total[k] == doctest::Approx (pic.curve[k] - 3.0f));
-    CHECK (in.p.uses (0, 0) == ni::sf::uses::q);
+    CHECK (in.p.uses (0, 0) == st::sf::uses::q);
     CHECK (Processor (shape::highPass).uses (0, 0) == 0u);
     CHECK (Processor (shape::highPass).orderPlayed (5, 2) == 3);
     CHECK (in.p.qForEdge (1000.0, 1414.2) == doctest::Approx (1.414).epsilon (0.01));
@@ -295,9 +295,9 @@ TEST_CASE ("the window: its size, only the product's controls, Output in the las
     {
         CAPTURE (prod.name);
         Processor p (prod.shape);
-        ni::sf::Editor editor (p);
-        CHECK (editor.getWidth() == ni::sf::Editor::designWidth);
-        CHECK (editor.getHeight() == ni::sf::Editor::designHeight);
+        st::sf::Editor editor (p);
+        CHECK (editor.getWidth() == st::sf::Editor::designWidth);
+        CHECK (editor.getHeight() == st::sf::Editor::designHeight);
         CHECK (editor.panel().getTitleText() == prod.name);
         for (int f : { field::freq, field::gain, field::q, field::ripple, field::stopband, field::output })
             CHECK ((editor.knobFor (f) != nullptr) == (p.indexOf (f) >= 0));
@@ -313,7 +313,7 @@ TEST_CASE ("the window: its size, only the product's controls, Output in the las
     }
     /* What the product has but does not use now is disabled. */
     Processor cut (shape::lowPass);
-    ni::sf::Editor e (cut);
+    st::sf::Editor e (cut);
     auto& order = cut.parameter (cut.indexOf (field::order));
     order.setValueNotifyingHost (order.convertTo0to1 (0.0f));
     e.tick (0.0);
@@ -345,7 +345,7 @@ TEST_CASE ("each product's state saved at version 1 loads; a newer one is refuse
     const struct
     {
         const Product& product;
-        std::initializer_list<ni::test::Setting> settings;
+        std::initializer_list<st::test::Setting> settings;
     } fixtures[] = {
         { products[0], { { "freq", 80.0 }, { "q", 1.2 }, { "order", 3.0 }, { "family", 4.0 }, { "matched", 1.0 }, { "output", -1.5 } } },
         { products[1], { { "freq", 6000.0 }, { "order", 5.0 }, { "family", 1.0 }, { "channel", 3.0 } } },
@@ -361,12 +361,12 @@ TEST_CASE ("each product's state saved at version 1 loads; a newer one is refuse
     {
         CAPTURE (fx.product.name);
         const int s = fx.product.shape;
-        ni::test::checkStateFixture (
+        st::test::checkStateFixture (
             [s] {
                 auto p = std::make_unique<Processor> (s);
                 p->prepareToPlay (48000.0, 512);
                 return std::unique_ptr<juce::AudioProcessor> (std::move (p));
             },
-            juce::File (NI_FIXTURES).getChildFile (juce::String (fx.product.key) + "/v1.state"), fx.settings);
+            juce::File (ST_FIXTURES).getChildFile (juce::String (fx.product.key) + "/v1.state"), fx.settings);
     }
 }

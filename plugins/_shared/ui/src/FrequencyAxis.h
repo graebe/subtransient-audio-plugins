@@ -5,8 +5,8 @@
  * A spectrogram's frequency scale, for a picture of any height: the decades
  * and their halves (10 ... 20k) placed by the analyzer's own band centres,
  * each a label, right-aligned, and a 4 px tick pointing at the height it
- * names. NI Spectrogram's rule (its Scales.cpp, freqMarks) as a kit piece,
- * for NI Sound Analysis's tiles, whose pictures are as tall as the window
+ * names. Subtransient Spectrogram's rule (its Scales.cpp, freqMarks) as a kit piece,
+ * for Subtransient Sound Analysis's tiles, whose pictures are as tall as the window
  * makes them.
  *
  * THE AXIS SPANS BAND EDGES, the list holds CENTRES: with three or more
@@ -26,7 +26,7 @@
 
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class FrequencyAxis final : public juce::Component
@@ -66,4 +66,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FrequencyAxis)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

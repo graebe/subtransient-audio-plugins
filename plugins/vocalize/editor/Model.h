@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Vocalize's editor needs from its plugin, and all it may ask.
+ * What Subtransient Vocalize's editor needs from its plugin, and all it may ask.
  *
  * EVERY CONTROL IS A HOST PARAMETER, the engine's nine in its table's order
  * (vz_param_*): parameter(param::vowel) is Vowel. Their text is the engine's
@@ -34,7 +34,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::vz
+namespace st::vz
 {
 
 /* The host parameters' indices: the engine table's order, so the host index
@@ -113,7 +113,7 @@ struct Voice
     std::uint32_t serial = 0;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* Whether parameter `index` runs both ways about zero, so its knob draws
@@ -145,4 +145,4 @@ public:
     virtual const Picture& picture() = 0;
 };
 
-} // namespace ni::vz
+} // namespace st::vz

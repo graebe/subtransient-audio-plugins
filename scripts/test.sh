@@ -7,7 +7,7 @@
 # docs/tech/testing.md has the whole picture.
 #
 #   scripts/test.sh quick [--product <product>] [--build <dir>]
-#       Builds the test programs (cmake --target ni_tests: no plugin bundle)
+#       Builds the test programs (cmake --target st_tests: no plugin bundle)
 #       and runs `ctest -L quick` -- every Rust crate's tests, the C tests
 #       against the engines' ABIs and their oracles, the C++ unit tests of the
 #       processors, the native kit and the editors, and the lint-like checks
@@ -16,8 +16,8 @@
 #       A new <dir> is configured with the dev preset: this machine's
 #       architecture, RelWithDebInfo, no link-time optimisation. build-dev/ by
 #       default. With --product, the loop while working on one product: only
-#       its test programs and the shared ones (ni_tests_<product>,
-#       ni_tests_shared), and only its and the shared quick tests -- the
+#       its test programs and the shared ones (st_tests_<product>,
+#       st_tests_shared), and only its and the shared quick tests -- the
 #       quick tier's share of `product <product>`.
 #
 #   scripts/test.sh full [--build <dir>] [--bundles <dir>] [--no-coverage]
@@ -36,7 +36,7 @@
 #   scripts/test.sh product <product> [--build <dir>]
 #       One product, as its release builds and tests it: its bundle
 #       (<Bundle>_VST3) and the test programs of that product and the shared
-#       ones (ni_tests_<product>, ni_tests_shared: cmake/NiTest.cmake), then
+#       ones (st_tests_<product>, st_tests_shared: cmake/StTest.cmake), then
 #       `ctest -L '^product:(<product>|shared)$'` over the quick and full
 #       tiers -- no other product's tests, no coverage, no site -- then the
 #       validators over that one bundle. <product> is the versions.json key (trance-gate,
@@ -48,7 +48,7 @@
 #   the same time, so no two share a tree. One that exists is used as it was
 #   configured; one whose configure never finished is configured again.
 #
-#   --waive <name>[,<name>...] (repeatable; also NI_WAIVE in the environment)
+#   --waive <name>[,<name>...] (repeatable; also ST_WAIVE in the environment)
 #   accepts a gap by name: a capability the build lacks (docker, rosetta,
 #   node) or a test that did not run: schwung_pin and tg_move_ui offline
 #   with no cached Schwung, shell_handoff while a Listen-In in Live holds the
@@ -57,7 +57,7 @@
 # WHAT A RUN DID NOT TEST IS WRITTEN DOWN. Every tier writes
 # <build>/test-summary.md (scripts/test-summary.mjs): the counts, each test
 # that did not run and why, each capability the build lacked
-# (<build>/ni-capabilities.txt), and the toolchain. A release attaches it.
+# (<build>/st-capabilities.txt), and the toolchain. A release attaches it.
 # The full tier is the gate: it fails while any gap is not waived by name, so
 # a green full run means everything ran -- not that whatever ran was green.
 # A full or product run's note (below) carries its gaps and waivers too, gated
@@ -65,16 +65,16 @@
 #
 # NOTHING IS READ FROM OR WRITTEN TO WHERE PLUGINS ARE INSTALLED. Every test
 # that hosts a bundle loads it from <build>/out by path, and no preset copies a
-# bundle anywhere else (NI_DEPLOY_PLUGINS is off). The validators are
+# bundle anywhere else (ST_DEPLOY_PLUGINS is off). The validators are
 # downloaded, pinned and checksummed, into <build>/validators
 # (scripts/validate-plugins.sh).
 #
 # A PASSING `full` OR `product` RUN IS RECORDED ON THE COMMIT it tested: one
-# JSON line in a git note under refs/notes/ni-tests (scripts/release.mjs
+# JSON line in a git note under refs/notes/st-tests (scripts/release.mjs
 # attest), which the release workflows require before they build a tag. Not
 # recorded: a tree with uncommitted changes (at the start or the end), a HEAD
 # that moved during the run, `full --no-coverage`, and a run on a GitHub
-# runner. Push it with `git push origin refs/notes/ni-tests` before the tag
+# runner. Push it with `git push origin refs/notes/st-tests` before the tag
 # (docs/tech/ci-live.md).
 #
 # EVERY STAGE IS TIMED into the timing log outside the checkout
@@ -106,7 +106,7 @@ case "$tier" in
 esac
 bundles=""
 coverage=1
-waive="${NI_WAIVE:-}"
+waive="${ST_WAIVE:-}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --waive) [ $# -ge 2 ] || usage; waive="${waive:+$waive,}$2"; shift 2 ;;
@@ -123,7 +123,7 @@ bundles="${bundles:-$BUILD/out}"
 . "$ROOT/scripts/rust-env.sh"
 # shellcheck source=./timing.sh
 . "$ROOT/scripts/timing.sh"
-export NI_TIMING_PRESET="$preset"
+export ST_TIMING_PRESET="$preset"
 
 # The bundle a product ships, as its release names it (scripts/release.mjs):
 # a product with no plugin, or no such product, stops here.
@@ -143,7 +143,7 @@ timed() {
     local name=$1 s=$SECONDS rc=0
     shift
     stage "$name"
-    ni_time_stage "$name" "$@" || rc=$?
+    st_time_stage "$name" "$@" || rc=$?
     printf '    %ss\n' "$(( SECONDS - s ))"
     [ "$rc" = 0 ] || { printf '\n%s failed (exit %s)\n' "$name" "$rc" >&2; exit "$rc"; }
 }
@@ -168,7 +168,7 @@ summary() {
     shift
     stage "what this run did not test"
     node "$ROOT/scripts/test-summary.mjs" --junit "$BUILD/ctest-$tier.xml" \
-        --capabilities "$BUILD/ni-capabilities.txt" --title "$title" \
+        --capabilities "$BUILD/st-capabilities.txt" --title "$title" \
         --out "$BUILD/test-summary.md" --record "$BUILD/test-gaps.env" --waive "$waive" "$@" \
         || { printf '\n%s: not everything was tested (%s)\n' "$title" "$BUILD/test-summary.md" >&2; exit 1; }
 }
@@ -179,14 +179,14 @@ quick() {
         # or shared.
         timed "build the $name and shared test programs" --build "$BUILD" -- \
             quietly "build-tests-$name" cmake --build "$BUILD" \
-                --target "ni_tests_$name" ni_tests_shared -j"$jobs"
+                --target "st_tests_$name" st_tests_shared -j"$jobs"
         timed "ctest quick $name and shared" -- ctest_report -L quick \
             -L "^product:($name|shared)\$" -j"$jobs" --output-on-failure
         summary "quick tier, $name and shared"
         return
     fi
     timed "build test programs" --build "$BUILD" -- \
-        quietly build-tests cmake --build "$BUILD" --target ni_tests -j"$jobs"
+        quietly build-tests cmake --build "$BUILD" --target st_tests -j"$jobs"
     timed "ctest quick" -- ctest_report -L quick -j"$jobs" --output-on-failure
     summary "quick tier"
 }
@@ -220,7 +220,7 @@ product_labels=(-L "^product:($name|shared)\$" -LE '^(coverage|e2e|site)$')
 product() {
     timed "build $bundle and the $name and shared tests" --build "$BUILD" -- \
         quietly "build-$name" cmake --build "$BUILD" \
-            --target "${bundle}_VST3" "ni_tests_$name" ni_tests_shared -j"$jobs"
+            --target "${bundle}_VST3" "st_tests_$name" st_tests_shared -j"$jobs"
     timed "ctest $name and shared" -- ctest_report \
         "${product_labels[@]}" -j"$jobs" --output-on-failure
     summary "$bundle $name and shared tests"
@@ -262,7 +262,7 @@ record() {
         return 0
     fi
     tests="$(ctest --test-dir "$BUILD" -N "${labels[@]}" | sed -n 's/^Total Tests: //p')"
-    stage "record the pass on ${start_sha:0:12} (refs/notes/ni-tests)"
+    stage "record the pass on ${start_sha:0:12} (refs/notes/st-tests)"
     node "$ROOT/scripts/release.mjs" attest --tier "$tier" ${name:+--product "$name"} \
         --expect-sha "$start_sha" \
         --result "tests=$tests" \
@@ -294,4 +294,4 @@ main() {
     fi
 }
 
-ni_time_stage total -- main
+st_time_stage total -- main

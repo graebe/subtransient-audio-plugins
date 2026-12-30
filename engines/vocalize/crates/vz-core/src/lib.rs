@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Vocalize's engine: any sound, more and more a voice singing A, E, I, O or U.
+Subtransient Vocalize's engine: any sound, more and more a voice singing A, E, I, O or U.
 
 THE IDEA. A voice is a source and a filter: the folds buzz, the throat and
 the mouth resonate, and those resonances -- the formants -- make the vowel
@@ -40,7 +40,7 @@ engines change -- the new one primed from the history both share, so it is
 whole from its first sample -- and it fades in over 10 ms. The latency changes
 with it; the plugin tells its host (vz-capi's vz_latency).
 
-NOTHING CLICKS WHEN A CONTROL MOVES. Every number glides (ni_dsp::smooth, 5
+NOTHING CLICKS WHEN A CONTROL MOVES. Every number glides (st_dsp::smooth, 5
 ms); the vowel's resonators and the flattener's reach are remade from the
 glides every 16 samples.
 
@@ -71,8 +71,8 @@ use core::fmt::Write;
 use excite::Excite;
 use lpc::{Analysis, Flattener, MAX_ORDER};
 use model::{Formants, Pole, VowelTable, FORMANTS};
-use ni_dsp::fmt::Buf;
-use ni_dsp::smooth::{coef, glide};
+use st_dsp::fmt::Buf;
+use st_dsp::smooth::{coef, glide};
 pub use params::{Info, Kind, Param, Unit, MODE_LABELS, PARAM_COUNT, VOWEL_LABELS};
 pub use ring::Ring;
 

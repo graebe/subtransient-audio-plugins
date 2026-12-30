@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Loudness Meter's editor against a model with nothing behind it: what a
+ * Subtransient Loudness Meter's editor against a model with nothing behind it: what a
  * reading puts on screen, what each control asks of the host, Reset, and the
  * window as a picture -- a programme's history, and its distribution.
  */
@@ -15,7 +15,7 @@
 
 #include <cmath>
 
-using namespace ni::loudness_meter;
+using namespace st::loudness_meter;
 
 namespace
 {
@@ -95,7 +95,7 @@ struct FakeModel final : public Model
         now.channelTruePeakMax[1] = -1.6;
     }
 
-    ni::ui::test::FakeParameters params;
+    st::ui::test::FakeParameters params;
     std::vector<Target> table;
     std::vector<Hop> hops;
     Reading now;
@@ -115,7 +115,7 @@ TEST_CASE ("loudness-meter: the window is its design's size, and every line fits
     Editor editor (model);
     CHECK (editor.getWidth() == Editor::width);
     CHECK (editor.getHeight() == Editor::height);
-    NI_CHECK_INFO_LIMIT (editor);
+    ST_CHECK_INFO_LIMIT (editor);
 }
 
 TEST_CASE ("loudness-meter: Reset asks the model, and nothing else")
@@ -182,16 +182,16 @@ TEST_CASE ("loudness-meter: a day of history draws in a frame, its one over incl
     CHECK (red);
 }
 
-NI_SNAPSHOT_TEST ("loudness-meter: the window, a programme's history")
+ST_SNAPSHOT_TEST ("loudness-meter: the window, a programme's history")
 {
     FakeModel model;
     model.programme();
     Editor editor (model);
     editor.tick();
-    NI_CHECK_SNAPSHOT (editor, "loudness-meter-history");
+    ST_CHECK_SNAPSHOT (editor, "loudness-meter-history");
 }
 
-NI_SNAPSHOT_TEST ("loudness-meter: the window, the distribution, relative to Spotify")
+ST_SNAPSHOT_TEST ("loudness-meter: the window, the distribution, relative to Spotify")
 {
     FakeModel model;
     model.programme();
@@ -200,5 +200,5 @@ NI_SNAPSHOT_TEST ("loudness-meter: the window, the distribution, relative to Spo
     model.params[Param::unit].setValueNotifyingHost (1.0f);
     Editor editor (model);
     editor.tick();
-    NI_CHECK_SNAPSHOT (editor, "loudness-meter-distribution");
+    ST_CHECK_SNAPSHOT (editor, "loudness-meter-distribution");
 }

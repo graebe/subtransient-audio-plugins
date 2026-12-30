@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's processor on the real engine: what only the shell around
+ * Subtransient Bit-Crusher's processor on the real engine: what only the shell around
  * it can get wrong.
  *
  *   the parameters  declared from the engine's table: its keys as IDs, its
@@ -30,8 +30,8 @@
 #include <cmath>
 #include <set>
 
-using ni::bc::Processor;
-namespace param = ni::bc::param;
+using st::bc::Processor;
+namespace param = st::bc::param;
 
 namespace
 {
@@ -311,7 +311,7 @@ TEST_CASE ("the model: the staircase now, the scope after audio, the bipolar kno
     /* The settings that made it, settled through all of it. */
     CHECK (s.settings[param::bits] == a.p.setting (param::bits));
     CHECK (s.settings[param::rate] == 12000.0);
-    CHECK (s.settled >= ni::bc::Scope::settledWindow);
+    CHECK (s.settled >= st::bc::Scope::settledWindow);
     CHECK (a.p.levelCount() == 257);
 
     CHECK (a.p.bipolar (param::drive));
@@ -326,8 +326,8 @@ TEST_CASE ("the window opens at the design's size")
     Instance a;
     std::unique_ptr<juce::AudioProcessorEditor> editor (a.p.createEditorAndMakeActive());
     REQUIRE (editor != nullptr);
-    CHECK (editor->getWidth() == ni::bc::Editor::designWidth);
-    CHECK (editor->getHeight() == ni::bc::Editor::designHeight);
+    CHECK (editor->getWidth() == st::bc::Editor::designWidth);
+    CHECK (editor->getHeight() == st::bc::Editor::designHeight);
     a.run (0.2f, 4);
     editor.reset();
 }
@@ -341,13 +341,13 @@ int main (int argc, char** argv)
 
 TEST_CASE ("the state saved at version 1 loads; a newer one is refused; a missing value is its default")
 {
-    ni::test::checkStateFixture (
+    st::test::checkStateFixture (
         [] {
             auto p = std::make_unique<Processor>();
             p->prepareToPlay (48000.0, 512);
             return std::unique_ptr<juce::AudioProcessor> (std::move (p));
         },
-        juce::File (NI_FIXTURES).getChildFile ("bit-crusher/v1.state"),
+        juce::File (ST_FIXTURES).getChildFile ("bit-crusher/v1.state"),
         { { "drive", -6.0 }, { "bits", 5.5 }, { "mid_rise", 1.0 }, { "rate", 7000.0 }, { "pre_filter", 1.0 },
           { "post_octave", 0.5 }, { "refresh", 0.0 }, { "filter", 1.0 }, { "cutoff", 1000.0 }, { "peak", 6.0 },
           { "slope", 2.0 } });

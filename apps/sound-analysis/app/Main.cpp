@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Sound Analysis: one window over the Listen-In buses (docs/adr/0009).
+ * Subtransient Sound Analysis: one window over the Listen-In buses (docs/adr/0009).
  *
- *   "NI Sound Analysis"            the engine, on this user's buses
- *   "NI Sound Analysis" --demo     FakeModel on the wall clock: the window
+ *   "Subtransient Sound Analysis"            the engine, on this user's buses
+ *   "Subtransient Sound Analysis" --demo     FakeModel on the wall clock: the window
  *                                  without Live, for a look or a screenshot
- *   "NI Sound Analysis" --smoke    build the window (hidden), run its frame
+ *   "Subtransient Sound Analysis" --smoke    build the window (hidden), run its frame
  *                                  clock for a second, draw it once, quit:
  *                                  0 when it ran, 1 when it did not. With
  *                                  --demo, the same over FakeModel. ctest's
@@ -30,13 +30,13 @@
 namespace
 {
 
-using ni::sound_analysis::MainView;
+using st::sound_analysis::MainView;
 
 class Window final : public juce::DocumentWindow
 {
 public:
-    Window (ni::sound_analysis::Model& model, bool visible)
-        : juce::DocumentWindow ("NI Sound Analysis", uv::tok::colour::bg000, juce::DocumentWindow::allButtons)
+    Window (st::sound_analysis::Model& model, bool visible)
+        : juce::DocumentWindow ("Subtransient Sound Analysis", uv::tok::colour::bg000, juce::DocumentWindow::allButtons)
     {
         setUsingNativeTitleBar (true);
         view = new MainView (model);
@@ -61,8 +61,8 @@ private:
 class App final : public juce::JUCEApplication
 {
 public:
-    const juce::String getApplicationName() override { return "NI Sound Analysis"; }
-    const juce::String getApplicationVersion() override { return NI_VERSION_STRING; }
+    const juce::String getApplicationName() override { return "Subtransient Sound Analysis"; }
+    const juce::String getApplicationVersion() override { return ST_VERSION_STRING; }
     bool moreThanOneInstanceAllowed() override { return true; }
 
     void initialise (const juce::String&) override
@@ -75,23 +75,23 @@ public:
 
         if (demo)
         {
-            auto fake = std::make_unique<ni::sound_analysis::FakeModel>();
+            auto fake = std::make_unique<st::sound_analysis::FakeModel>();
             fake->followWallClock();
             model = std::move (fake);
         }
         else
         {
-            model = ni::sound_analysis::EngineModel::create();
+            model = st::sound_analysis::EngineModel::create();
             if (model == nullptr)
             {
-                std::cerr << "NI Sound Analysis: the engine did not start" << std::endl;
+                std::cerr << "Subtransient Sound Analysis: the engine did not start" << std::endl;
                 if (smoke)
                 {
                     setApplicationReturnValue (1);
                     quit();
                     return;
                 }
-                juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "NI Sound Analysis",
+                juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Subtransient Sound Analysis",
                                                         "The analysis engine did not start.");
             }
         }
@@ -119,13 +119,13 @@ private:
         auto& view = window->content();
         const auto image = view.createComponentSnapshot (view.getLocalBounds(), true, 1.0f);
         const bool ok = view.frames() > 1 && image.isValid() && view.getWidth() == MainView::startWidth;
-        std::cout << "NI Sound Analysis smoke: " << view.frames() << " frames, " << (ok ? "ok" : "FAILED") << std::endl;
+        std::cout << "Subtransient Sound Analysis smoke: " << view.frames() << " frames, " << (ok ? "ok" : "FAILED") << std::endl;
         setApplicationReturnValue (ok ? 0 : 1);
         quit();
     }
 
     std::unique_ptr<juce::SharedResourcePointer<uv::SharedLookAndFeel>> look;
-    std::unique_ptr<ni::sound_analysis::Model> model;
+    std::unique_ptr<st::sound_analysis::Model> model;
     std::unique_ptr<Window> window;
 };
 

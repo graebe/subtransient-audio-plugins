@@ -16,11 +16,11 @@ fn version() -> &'static str {
     V.get_or_init(crate::report::house_version)
 }
 
-/// NI Sound Analysis on the command line: list the NI Listen-In buses, watch
+/// Subtransient Sound Analysis on the command line: list the Subtransient Listen-In buses, watch
 /// them live, measure them for a while and report every problem -- or serve
 /// all of it to an AI assistant over the Model Context Protocol.
 #[derive(Debug, Parser)]
-#[command(name = "ni-sound-analysis", version = version(), about, long_about = None)]
+#[command(name = "st-sound-analysis", version = version(), about, long_about = None)]
 #[command(
     after_help = "Exit codes: 0 measured and clean (nothing of warning severity or worse); \
 1 a warning or critical problem was found (analyse); 2 a usage error, or a bus that does not exist."
@@ -53,7 +53,7 @@ pub enum Command {
     #[command(visible_alias = "analyze")]
     Analyse(Analyse),
     /// Serve the Model Context Protocol on stdin and stdout, for an AI
-    /// assistant (e.g. `claude mcp add ni-sound-analysis -- ni-sound-analysis mcp`).
+    /// assistant (e.g. `claude mcp add st-sound-analysis -- st-sound-analysis mcp`).
     Mcp,
 }
 
@@ -133,7 +133,7 @@ mod tests {
     use clap::CommandFactory;
 
     fn parse(args: &[&str]) -> Result<Cli, clap::Error> {
-        Cli::try_parse_from(std::iter::once("ni-sound-analysis").chain(args.iter().copied()))
+        Cli::try_parse_from(std::iter::once("st-sound-analysis").chain(args.iter().copied()))
     }
 
     #[test]

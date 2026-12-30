@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Vocalize's engine, as C: the parameter table, the vowel's formants, the
+// Subtransient Vocalize's engine, as C: the parameter table, the vowel's formants, the
 // latency of each mode, and one engine instance, `vz_*`. GENERATED at build
 // time by cbindgen from engines/vocalize/crates/vz-capi/src/engine.rs -- edit
 // that, never this."""
@@ -20,7 +20,7 @@ sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
 no_includes = true
 
 [export]
-include = ["NiParamInfo", "NiParamKind", "VzVoice", "VzCaptured"]
+include = ["StParamInfo", "StParamKind", "VzVoice", "VzCaptured"]
 exclude = ["ShortText"]
 
 [enum]

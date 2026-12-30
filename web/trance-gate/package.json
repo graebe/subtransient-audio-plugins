@@ -1,5 +1,5 @@
 {
-  "name": "@neon-ingvy/trance-gate-web",
+  "name": "@subtransient/trance-gate-web",
   "private": true,
   "version": "1.0.0",
   "license": "GPL-3.0-or-later",
@@ -16,5 +16,5 @@
     "@ultraviolet/ui": "*",
     "solid-js": "^1.9.0"
   },
-  "description": "NI Trance Gate's editor on the Move, in Schwung's web manager: web_ui.html"
+  "description": "Subtransient Trance Gate's editor on the Move, in Schwung's web manager: web_ui.html"
 }

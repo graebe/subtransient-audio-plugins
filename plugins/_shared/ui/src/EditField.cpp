@@ -10,7 +10,7 @@
 #include "UvLight.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -113,4 +113,4 @@ void EditField::paintLight (juce::Graphics& g)
         uv::light::glowFocus (g, getLocalBounds().toFloat());
 }
 
-} // namespace ni::ui
+} // namespace st::ui

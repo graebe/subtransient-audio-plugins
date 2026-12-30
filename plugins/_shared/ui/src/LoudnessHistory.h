@@ -3,7 +3,7 @@
 
 /*
  * The loudness history, or its distribution: the picture of the programme --
- * NI Loudness Meter's graph, and NI Sound Analysis's for the selected channel.
+ * Subtransient Loudness Meter's graph, and Subtransient Sound Analysis's for the selected channel.
  *
  * HISTORY. Time runs left to right, the newest hop at the right edge once
  * the span is full. Short-term loudness is the line (ink, 1.5px); momentary
@@ -38,7 +38,7 @@
 #include <array>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class LoudnessHistory final : public juce::Component
@@ -96,4 +96,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (LoudnessHistory)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The duck's stage machine, walking `ni_dsp::curve`'s shapes.
+The duck's stage machine, walking `st_dsp::curve`'s shapes.
 
 Every stage has the form `f(w)` with `w = shape(t)` and `t` running 0..1
 across it:
@@ -19,7 +19,7 @@ retrigger compares levels on one scale. Not tidied into a shared `lerp`:
 `rel_from * (1 - w)` and `rel_from - rel_from * w` differ in floating point.
 */
 
-pub use ni_dsp::curve::{shape, shape_inv, Curve};
+pub use st_dsp::curve::{shape, shape_inv, Curve};
 
 /// Which part of the duck is running.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

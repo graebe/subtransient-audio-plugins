@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's arithmetic: the frequency scale, the seconds and the bar
+ * Subtransient Spectrogram's arithmetic: the frequency scale, the seconds and the bar
  * grid, a musical position's pixel and back, the readouts, and the channel
  * list the View and Compare pickers are built from. The web editor's
  * ui/test/columns.test.mjs, case for case where it tests the same rule, so
@@ -15,7 +15,7 @@
 
 #include <cmath>
 
-using namespace ni::spectrogram;
+using namespace st::spectrogram;
 
 namespace
 {

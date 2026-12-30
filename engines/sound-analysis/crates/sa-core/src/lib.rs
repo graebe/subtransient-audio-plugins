@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Sound Analysis's engine: any number of Listen-In buses, each measured the
-way NI Loudness Meter measures, drawn the way NI Spectrogram draws, and
+Subtransient Sound Analysis's engine: any number of Listen-In buses, each measured the
+way Subtransient Loudness Meter measures, drawn the way Subtransient Spectrogram draws, and
 watched for problems (docs/adr/0009-sound-analysis-app.md).
 
   - `features`  a channel's stereo stream cut into 100 ms feature blocks
@@ -34,7 +34,7 @@ pub use analysis::Analysis;
 pub use engine::{Core, Engine, SlotInfo};
 pub use features::Block;
 
-/// Bands in every spectrogram column and every feature block: ni-spectro's
+/// Bands in every spectrogram column and every feature block: st-spectro's
 /// default axis, 10 Hz .. 20 kHz, about 23 to the octave.
 pub const BANDS: usize = 256;
 /// The lowest and highest band edge, Hz.

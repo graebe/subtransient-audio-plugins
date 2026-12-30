@@ -32,11 +32,11 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* The property FocusVisibility keeps on its component. */
-inline const juce::Identifier focusVisibleProperty { "ni.focusVisible" };
+inline const juce::Identifier focusVisibleProperty { "st.focusVisible" };
 
 /* Whether `c` has keyboard focus that should be seen: the property, when a
  * FocusVisibility keeps one; otherwise plain keyboard focus, for a stock JUCE
@@ -67,4 +67,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FocusVisibility)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

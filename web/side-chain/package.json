@@ -1,5 +1,5 @@
 {
-  "name": "@neon-ingvy/side-chain-web",
+  "name": "@subtransient/side-chain-web",
   "private": true,
   "version": "1.0.0",
   "license": "GPL-3.0-or-later",
@@ -16,5 +16,5 @@
     "vite": "^6.4.3",
     "vite-plugin-solid": "^2.11.0"
   },
-  "description": "NI Side-Chain's editor on the Move, in Schwung's web manager: web_ui.html"
+  "description": "Subtransient Side-Chain's editor on the Move, in Schwung's web manager: web_ui.html"
 }

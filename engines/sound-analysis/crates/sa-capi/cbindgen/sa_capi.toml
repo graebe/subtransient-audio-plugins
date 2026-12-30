@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Sound Analysis's engine, as C (docs/adr/0009-sound-analysis-app.md).
+// Subtransient Sound Analysis's engine, as C (docs/adr/0009-sound-analysis-app.md).
 // GENERATED at build time by cbindgen from
 // engines/sound-analysis/crates/sa-capi/src/lib.rs -- edit that, never this."""
 include_guard = "SA_CAPI_H"

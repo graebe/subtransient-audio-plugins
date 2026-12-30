@@ -35,7 +35,7 @@ the host's side.
 
 use crate::{BcCore, BC_SCOPE_RING};
 use bc_core::{Param, LATENCY};
-use ni_dsp::ffi::drop_box;
+use st_dsp::ffi::drop_box;
 use shell_core::{capi, Bridge, Model};
 
 /// The scope's window, in samples: about 11 ms at 48 kHz, so a step of the

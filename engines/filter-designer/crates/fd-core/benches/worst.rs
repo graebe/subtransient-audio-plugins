@@ -12,7 +12,7 @@
 use std::hint::black_box;
 
 use fd_core::{Engine, Field, Param, NODES};
-use ni_filter::{Family, Prototype};
+use st_filter::{Family, Prototype};
 
 fn main() {
     divan::main();

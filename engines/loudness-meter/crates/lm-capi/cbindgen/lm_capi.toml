@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Loudness Meter's engine, as C. GENERATED at build time by cbindgen from
+// Subtransient Loudness Meter's engine, as C. GENERATED at build time by cbindgen from
 // engines/loudness-meter/crates/lm-capi/src/lib.rs -- edit that, never this."""
 include_guard = "LM_CAPI_H"
 cpp_compat = true
@@ -18,7 +18,7 @@ sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
 no_includes = true
 
 [export]
-include = ["LmReading", "LmTick", "LmTarget", "LmSpeaker", "LmNormalisation", "NiParamInfo", "NiParamKind"]
+include = ["LmReading", "LmTick", "LmTarget", "LmSpeaker", "LmNormalisation", "StParamInfo", "StParamKind"]
 # The parameter table (src/params.rs) is Rust-only: C reads it through
 # lm_param_*, by index, and the shell keeps its own names for the indices.
 exclude = ["Param", "PARAM_COUNT", "SPANS"]

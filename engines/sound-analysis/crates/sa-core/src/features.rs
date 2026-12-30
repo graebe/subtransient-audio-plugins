@@ -18,7 +18,7 @@ sums.
 
 use crate::BANDS;
 
-/// Feature blocks a second: one per loudness gating hop (ni-loudness's HOP).
+/// Feature blocks a second: one per loudness gating hop (st-loudness's HOP).
 pub const BLOCKS_PER_S: u32 = 10;
 /// A sample at or above this magnitude is a clipped one.
 pub const CLIP_LEVEL: f32 = 0.999;

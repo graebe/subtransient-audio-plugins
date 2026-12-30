@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Filter Designer's engine, as C: the parameter table and one engine
+// Subtransient Filter Designer's engine, as C: the parameter table and one engine
 // instance, `fd_*`. GENERATED at build time by cbindgen from
 // engines/filter-designer/crates/fd-capi/src/engine.rs -- edit that, never
 // this."""
@@ -20,7 +20,7 @@ sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
 no_includes = true
 
 [export]
-include = ["NiParamInfo", "NiParamKind"]
+include = ["StParamInfo", "StParamKind"]
 exclude = ["ShortText"]
 
 [enum]

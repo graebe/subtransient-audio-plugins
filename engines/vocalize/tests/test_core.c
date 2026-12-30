@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's C ABI, from C: compiled against the headers cbindgen writes
+ * Subtransient Vocalize's C ABI, from C: compiled against the headers cbindgen writes
  * and linked to the plugin's real archive, so a declaration that no longer
  * matches its definition fails here rather than corrupting a stack in the
  * plugin. The Rust tests (vz-core, vz-capi) hold what the answers are; this
@@ -39,7 +39,7 @@ static void table(void) {
     CHECK(vz_param_count() == 10);
     char buf[32];
     for (int i = 0; i < vz_param_count(); i++) {
-        NiParamInfo info;
+        StParamInfo info;
         memset(&info, 0, sizeof info);
         CHECK(vz_param_info(i, &info));
         CHECK(info.min <= info.default_value && info.default_value <= info.max);
@@ -52,17 +52,17 @@ static void table(void) {
 
     const int mode = param("mode");
     CHECK(mode == 0);
-    NiParamInfo info;
+    StParamInfo info;
     CHECK(vz_param_info(mode, &info));
-    CHECK(info.kind == NiParamKind_Choice && info.max == 1.0 && info.default_value == 0.0 && !info.automatable);
-    NiParamInfo ceiling;
+    CHECK(info.kind == StParamKind_Choice && info.max == 1.0 && info.default_value == 0.0 && !info.automatable);
+    StParamInfo ceiling;
     CHECK(vz_param_info(param("ceiling"), &ceiling) && ceiling.automatable && ceiling.default_value == 1.0);
     CHECK(vz_param_label(mode, 1, buf, sizeof buf) == 8 && strcmp(buf, "Spectral") == 0);
     CHECK(vz_param_label(mode, 2, buf, sizeof buf) == -1);
 
     const int vowel = param("vowel");
     CHECK(vowel == 2);
-    CHECK(vz_param_info(vowel, &info) && info.kind == NiParamKind_Float && !info.bipolar);
+    CHECK(vz_param_info(vowel, &info) && info.kind == StParamKind_Float && !info.bipolar);
     CHECK(vz_param_text(vowel, 3.5, buf, sizeof buf) > 0 && strcmp(buf, "O>U 50 %") == 0);
     double v = 0.0;
     CHECK(vz_param_parse(vowel, "i", &v) && v == 2.0);

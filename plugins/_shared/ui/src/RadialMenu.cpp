@@ -29,7 +29,7 @@
 #include <cmath>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -937,4 +937,4 @@ std::unique_ptr<juce::AccessibilityHandler> RadialMenu::createAccessibilityHandl
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::popupMenu);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

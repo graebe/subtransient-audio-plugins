@@ -9,8 +9,8 @@ instance. lib.rs says what the crate may do and which thread calls what.
 use std::os::raw::{c_char, c_int};
 
 use bc_core::{transfer, Engine, Param, LATENCY, PARAM_COUNT, REFRESH_PERIOD_MS};
-use ni_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
-pub use ni_params::{NiParamInfo, NiParamKind};
+use st_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
+pub use st_params::{StParamInfo, StParamKind};
 
 /// How many samples an instance keeps for the scope.
 pub const BC_SCOPE_RING: usize = 2048;
@@ -261,8 +261,8 @@ pub extern "C" fn bc_param_count() -> i32 {
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn bc_param_info(index: i32, out: *mut NiParamInfo) -> bool {
-    ni_params::c_info(Param::from_i32(index).map(|p| p.info().kind), out)
+pub unsafe extern "C" fn bc_param_info(index: i32, out: *mut StParamInfo) -> bool {
+    st_params::c_info(Param::from_i32(index).map(|p| p.info().kind), out)
 }
 
 /// Choice parameter `index`'s label number `option` ("1/s", "On"), as
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn bc_param_info(index: i32, out: *mut NiParamInfo) -> boo
 /// As `bc_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn bc_param_label(index: i32, option: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).and_then(|p| p.info().kind.label(option)), out, cap)
+    st_params::c_text(Param::from_i32(index).and_then(|p| p.info().kind.label(option)), out, cap)
 }
 
 /// THE FILTER'S RESPONSE, for an editor's plot: `count` gains in dB at
@@ -347,7 +347,7 @@ pub extern "C" fn bc_refresh_period_ms(choice: i32) -> f64 {
 /// `out` is null or has room for `cap` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn bc_param_key(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
 }
 
 /// Parameter `index`'s display name, as `bc_param_key`.
@@ -356,7 +356,7 @@ pub unsafe extern "C" fn bc_param_key(index: i32, out: *mut c_char, cap: c_int) 
 /// As `bc_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn bc_param_name(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
 }
 
 /// Parameter `index`'s unit ("dB", "bits", "%", "Hz", "oct"; "" for a
@@ -366,7 +366,7 @@ pub unsafe extern "C" fn bc_param_name(index: i32, out: *mut c_char, cap: c_int)
 /// As `bc_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn bc_param_unit(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().unit.map_or("", |u| u.label())), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().unit.map_or("", |u| u.label())), out, cap)
 }
 
 /// `value` of parameter `index` as every shell prints it ("+3.0 dB",
@@ -376,7 +376,7 @@ pub unsafe extern "C" fn bc_param_unit(index: i32, out: *mut c_char, cap: c_int)
 /// As `bc_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn bc_param_text(index: i32, value: f64, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_written(Param::from_i32(index).map(|p| move |w: &mut dyn core::fmt::Write| p.write_value(w, value)), out, cap)
+    st_params::c_written(Param::from_i32(index).map(|p| move |w: &mut dyn core::fmt::Write| p.write_value(w, value)), out, cap)
 }
 
 /// What a user typed, read as parameter `index`'s value into `out`, clamped

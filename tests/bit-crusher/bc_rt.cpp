@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Bit-Crusher's audio callback allocates nothing, on the JUCE shell.
  *
  *   bc_rt      (run with alloc_guard inserted)
  *
@@ -66,8 +66,8 @@ int main()
     const juce::ScopedJuceInitialiser_GUI gui;
     std::printf ("bc_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -85,7 +85,7 @@ int main()
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::bc::Processor processor;
+    st::bc::Processor processor;
     Transport transport;
     processor.setPlayHead (&transport);
     processor.prepareToPlay (sampleRate, blockSize);
@@ -131,9 +131,9 @@ int main()
      * new value each block, so a glide, a retune or a crossfade is always
      * running. */
     allocations = 0;
-    play (ni::bc::Processor::paramCount * 8, false, nullptr, [&] (int k) {
-        auto& p = processor.parameter (k % ni::bc::Processor::paramCount);
-        p.setValueNotifyingHost ((float) ((k / ni::bc::Processor::paramCount) % 5) / 4.0f);
+    play (st::bc::Processor::paramCount * 8, false, nullptr, [&] (int k) {
+        auto& p = processor.parameter (k % st::bc::Processor::paramCount);
+        p.setValueNotifyingHost ((float) ((k / st::bc::Processor::paramCount) % 5) / 4.0f);
     });
     check (allocations == 0, "every control automated while it plays", allocations);
 

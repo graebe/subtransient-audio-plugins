@@ -15,7 +15,7 @@ namespace c = uv::tok::colour;
 
 namespace
 {
-struct Lit final : public juce::Component, public ni::ui::Luminous
+struct Lit final : public juce::Component, public st::ui::Luminous
 {
     void paintLight (juce::Graphics& g) override
     {
@@ -37,7 +37,7 @@ struct Container final : public juce::Component
     void paint (juce::Graphics& g) override
     {
         g.fillAll (c::bg100);
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
     Lit lit;
 };
@@ -46,7 +46,7 @@ struct Container final : public juce::Component
 TEST_CASE ("luminous: a child's light is painted by its parent, past the child's edge")
 {
     Container box;
-    const auto img = ni::ui::test::render (box);
+    const auto img = st::ui::test::render (box);
 
     CHECK (img.getPixelAt (50, 16) == c::uvDeep);   // the ring above the child: outside its bounds
     CHECK (img.getPixelAt (50, 30) == c::uv);       // the child over its own light
@@ -57,6 +57,6 @@ TEST_CASE ("luminous: an invisible child has no light")
 {
     Container box;
     box.lit.setVisible (false);
-    const auto img = ni::ui::test::render (box);
+    const auto img = st::ui::test::render (box);
     CHECK (img.getPixelAt (50, 16) == c::bg100);
 }

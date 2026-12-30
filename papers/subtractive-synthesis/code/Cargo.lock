@@ -152,7 +152,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
 
 [[package]]
-name = "ni-dsp"
+name = "st-dsp"
 version = "2026.10.9+1"
 dependencies = [
  "arrayvec",
@@ -160,12 +160,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "ni-paper-subsynth"
+name = "st-paper-subsynth"
 version = "2026.10.9+1"
 dependencies = [
  "assert_no_alloc",
  "divan",
- "ni-dsp",
+ "st-dsp",
  "realfft",
 ]
 

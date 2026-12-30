@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NISpectrogram.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientSpectrogram.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources.
  *
- *   sg_host <NISpectrogram.vst3> <tests/fixtures/iplug2>
+ *   sg_host <SubtransientSpectrogram.vst3> <tests/fixtures/iplug2>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after sg_processor has held the processor:
  *
@@ -316,7 +316,7 @@ int main (int argc, char** argv)
 {
     if (argc != 3)
     {
-        std::fprintf (stderr, "usage: sg_host <NISpectrogram.vst3> <fixtures-dir>\n");
+        std::fprintf (stderr, "usage: sg_host <SubtransientSpectrogram.vst3> <fixtures-dir>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -332,7 +332,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Spectrogram" && d.manufacturerName == "Neon Ingvy", "NI Spectrogram, from Neon Ingvy",
+    check (d.name == "Subtransient Spectrogram" && d.manufacturerName == "Subtransient", "Subtransient Spectrogram, from Subtransient",
            d.name + " / " + d.manufacturerName);
 
     checkClass (bundle, fixtures);

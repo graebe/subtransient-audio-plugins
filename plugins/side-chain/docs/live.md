@@ -147,10 +147,10 @@ covers it, which is exactly where the duck is letting the track through.
 
 **From a Listen-In — the usual way:**
 
-1. Put **NI Listen-In** on the kick's track, after anything that shapes the kick.
+1. Put **Subtransient Listen-In** on the kick's track, after anything that shapes the kick.
    Pick a free **Bus** — 1, say — and name it `kick`
-   ([NI Listen-In](../../listen-in/docs/live.md#setting-it-up)).
-2. Open NI Side-Chain on the bass and set **Kick**, at the right of the shape's
+   ([Subtransient Listen-In](../../listen-in/docs/live.md#setting-it-up)).
+2. Open Subtransient Side-Chain on the bass and set **Kick**, at the right of the shape's
    row, to `kick`. The picker lists every live Listen-In by its name, or as
    `Bus 1` if it has none.
 3. Press play. Within a cycle the kick appears in amber under the shape, and the
@@ -177,8 +177,8 @@ hear: the duck is still fired by **Source**. On a MIDI trigger, for instance,
 the amber shows you whether the note and the kick it doubles actually line up.
 
 **Exact, to the sample.** Live processes tracks side by side, so whether the
-kick's track or the bass's runs first changes from block to block. NI Listen-In
-stamps every block with its place on Live's timeline, and NI Side-Chain draws
+kick's track or the bass's runs first changes from block to block. Subtransient Listen-In
+stamps every block with its place on Live's timeline, and Subtransient Side-Chain draws
 each kick sample where the bass was at that same moment — so the amber does not
 wander, and what you see between the kick and the duck is really there.
 
@@ -188,7 +188,7 @@ The caption ends in what the kick is doing:
 |---|---|
 | `KICK IN AMBER` | drawn where it sounded, exact to the sample |
 | `KICK BY ARRIVAL` | Live's transport is stopped, so there is no timeline to line it up by: it is drawn as it arrived, which can be up to one audio buffer off. Press play for the exact picture |
-| `KICK WAITING` | nothing from it yet: no key is routed, or no NI Listen-In is on that bus |
+| `KICK WAITING` | nothing from it yet: no key is routed, or no Subtransient Listen-In is on that bus |
 | `KICK SILENT` | the Listen-In has sent nothing for half a second: it is bypassed, or its track was removed |
 | `KICK AT 44K, NOT DRAWN` | the Listen-In runs at another sample rate than this plugin, so its samples cannot be placed on this cycle |
 
@@ -200,14 +200,14 @@ its module has no picker.
 
 ## Knobs and readouts
 
-The knobs work as in every Neon Ingvy editor: drag (Shift for fine),
+The knobs work as in every Subtransient editor: drag (Shift for fine),
 **double-click to reset** to the default, and **click the readout** to type a
 value — **Enter** commits, **Escape** leaves it as it was. With a knob focused,
 the arrow keys turn it by 1 % (Shift: 0.2 %), Page Up/Down by 10 %, Home/End go
 to the ends, and Enter opens the readout. Hover over any control, or Tab to it,
 and the hint bar at the bottom says what it does in one line. The window does
 not repeat the plugin's name — Live already shows it in the title bar. The
-**Neon Ingvy** mark sits at the right end of the hint bar.
+**Subtransient** mark sits at the right end of the hint bar.
 
 | knob | what it sets |
 |---|---|
@@ -257,7 +257,7 @@ snare 30 ms behind the kick firing a second duck.
 
 ### Routing a key in Live
 
-1. Put NI Side-Chain on the track you want ducked — the bass, say — and set
+1. Put Subtransient Side-Chain on the track you want ducked — the bass, say — and set
    **Source** to Sidechain.
 2. Open the device's **sidechain** section: click the small triangle in the
    device's title bar.
@@ -301,26 +301,28 @@ second, so they do not flicker between hits.
 1. **Quit Live completely** — Live keeps every plugin it has loaded in memory
    until it quits, so a bundle replaced while it runs is not the one you hear.
 2. Download `side-chain-<version>-macOS.zip` from the release (universal: Apple
-   silicon and Intel) and copy `NISideChain.vst3` from it into
+   silicon and Intel) and copy `SubtransientSideChain.vst3` from it into
    `~/Library/Audio/Plug-Ins/VST3`, replacing the one there.
+   Delete an `NISideChain.vst3` you find there: it is this plugin under its
+   former name, and two bundles with one ID confuse Live. Sets open unchanged.
 
 3. A bundle that is not notarised is refused until its quarantine
    attribute is removed:
 
    ```sh
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NISideChain.vst3
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientSideChain.vst3
    ```
 
 4. Start Live, open **Settings → Plug-Ins**, turn on **Use VST3 Plug-In System
-   Folders** if it is off, and press **Rescan**. NI Side-Chain appears in the browser
-   under **Neon Ingvy**.
+   Folders** if it is off, and press **Rescan**. Subtransient Side-Chain appears in the browser
+   under **Subtransient**.
 
-NI Side-Chain is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
+Subtransient Side-Chain is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
 later release. **Updating from a release before v2026.10.08.2?** The
 [changelog](../../../CHANGELOG.md) says which older bundles to delete, and what a set
 that used one of them needs.
 
-**Update NI Side-Chain, NI Listen-In and NI Spectrogram together** to
+**Update Subtransient Side-Chain, Subtransient Listen-In and Subtransient Spectrogram together** to
 v2026.10.10.2 or later, and quit Live fully first: the Listen-In bus format
 changed so the kick can be lined up to the sample, and a plugin of one format
 does not see a bus written by the other.

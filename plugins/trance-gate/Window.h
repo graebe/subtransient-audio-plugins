@@ -8,7 +8,7 @@
  *
  * The editor sizes itself -- a row of pads at a time with Length, scaled by
  * its own FixedDesign -- and this follows it, as the plugin window
- * (ni::PluginEditor, FollowDesign) follows this. Message thread.
+ * (st::PluginEditor, FollowDesign) follows this. Message thread.
  */
 #pragma once
 
@@ -16,7 +16,7 @@
 #include "FilePanels.h"
 #include "TranceGateEditor.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 class Window final : public juce::Component
@@ -37,4 +37,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Window)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

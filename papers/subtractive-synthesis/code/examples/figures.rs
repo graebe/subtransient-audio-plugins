@@ -4,7 +4,7 @@
 /*
  * Every number and figure in the paper's section 4, measured here:
  *
- *   cargo run --release -p ni-paper-subsynth --example figures
+ *   cargo run --release -p st-paper-subsynth --example figures
  *
  * writes the SVGs and results.md into ../figures. The SVGs are static
  * (the paper is Markdown), carry their own light and dark colours, and every
@@ -14,11 +14,11 @@
 use std::fmt::Write as _;
 use std::fs;
 
-use ni_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
-use ni_paper_subsynth::measure::{alias, note_hz, power_spectrum, render};
-use ni_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::PolyBlepSaw, wavetable::*, Osc};
-use ni_paper_subsynth::oversample::{Down, Oversampled};
-use ni_paper_subsynth::shaper::{Adaa, HardClip, Shape, Tanh};
+use st_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
+use st_paper_subsynth::measure::{alias, note_hz, power_spectrum, render};
+use st_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::PolyBlepSaw, wavetable::*, Osc};
+use st_paper_subsynth::oversample::{Down, Oversampled};
+use st_paper_subsynth::shaper::{Adaa, HardClip, Shape, Tanh};
 
 const FS: f64 = 48_000.0;
 const N: usize = 1 << 17;
@@ -240,7 +240,7 @@ fn main() {
         third: Wavetable::new(&[saw_frame(2048)], 3),
         octave_8k: Wavetable::new(&[saw_frame(8192)], 1),
     };
-    let mut md = String::from("<!-- Written by `cargo run --release -p ni-paper-subsynth --example figures`. Do not edit. -->\n\n");
+    let mut md = String::from("<!-- Written by `cargo run --release -p st-paper-subsynth --example figures`. Do not edit. -->\n\n");
 
     /* ---- Table 1: the oscillators. */
     let oscs = [

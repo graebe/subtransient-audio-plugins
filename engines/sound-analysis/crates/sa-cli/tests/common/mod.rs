@@ -136,5 +136,5 @@ impl Pacer {
 }
 
 pub fn bin() -> &'static str {
-    env!("CARGO_BIN_EXE_ni-sound-analysis")
+    env!("CARGO_BIN_EXE_st-sound-analysis")
 }

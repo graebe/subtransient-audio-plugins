@@ -1,5 +1,5 @@
 ---
-title: NI Side-Chain
+title: Subtransient Side-Chain
 tagline: A ducker you can see — the shape you drew, drawn over the audio it shaped.
 order: 3
 hosts: [live, move]
@@ -9,7 +9,7 @@ crates: [sc-core, sc-capi, sc-move]
 tests: [sc_core, sc_core_rs, sc_shape, sc_envelope, sc_render_ab, sc_processor, sc_host]
 ---
 
-# NI Side-Chain
+# Subtransient Side-Chain
 
 Sidechain ducking without the compressor. A trigger arrives, the signal is
 pushed down along a shape you drew, and it comes back. A VST3 for macOS (Linux and Windows follow)
@@ -65,7 +65,7 @@ One well, **one axis**, and that is the whole editor:
 - the **signal** behind it: the input dimmed, the output in front, and the gain
   the plugin actually applied as a thin line
 - the **kick** you duck against, if you choose one: in amber, behind it all,
-  from the sidechain key or from an NI Listen-In on the kick's track — drawn
+  from the sidechain key or from an Subtransient Listen-In on the kick's track — drawn
   where each sample sounded in the cycle, to the sample, whichever track Live
   ran first ([Seeing the kick](docs/live.md#seeing-the-kick))
 

@@ -11,9 +11,9 @@
  *
  * A green ctest says that nothing which RAN failed. It says nothing about what
  * did not run: a test Docker was needed for, and Docker was missing, is simply
- * not registered (ni_missing_capability, cmake/NiTest.cmake); a test whose
+ * not registered (st_missing_capability, cmake/StTest.cmake); a test whose
  * input was missing exits with its skip code and ctest counts it as passed.
- * This reads both -- ctest's JUnit report and <build>/ni-capabilities.txt --
+ * This reads both -- ctest's JUnit report and <build>/st-capabilities.txt --
  * and writes one Markdown summary: the counts, every test that did not run and
  * why, every capability the build lacked, and the toolchain. A release
  * attaches it, so what a published build was tested with is on record.

@@ -30,7 +30,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Keyboard : public juce::Component
@@ -83,4 +83,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Keyboard)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

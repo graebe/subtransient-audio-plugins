@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's editor. TranceGateEditor.h has the layout and the rules.
+ * Subtransient Trance Gate's editor. TranceGateEditor.h has the layout and the rules.
  */
 #include "TranceGateEditor.h"
 
@@ -16,7 +16,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
@@ -40,24 +40,24 @@ float lengthNorm (int steps)
 /* The content: lays out nothing itself, and lets its controls' light -- a
  * pad's glow at the bottom edge, the ring's focus -- reach past it. */
 class TranceGateEditor::View final : public juce::Component,
-                                     public ni::ui::Luminous
+                                     public st::ui::Luminous
 {
 public:
-    View() { setTitle ("NI Trance Gate"); }
+    View() { setTitle ("Subtransient Trance Gate"); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* ------------------------------------------------------------- editor -- */
 
 int TranceGateEditor::designHeightFor (int length)
 {
-    return ni::ui::EditorFrame::heightFor (padsY + Pads::heightFor (length));
+    return st::ui::EditorFrame::heightFor (padsY + Pads::heightFor (length));
 }
 
 TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& files,
-                                    ni::ui::EditorFrame::Clock clock)
+                                    st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       view (std::make_unique<View>()),
@@ -79,7 +79,7 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
     patternRing.setTitle ("Length");
     patternRing.setRange (1, maxSteps);
     patternRing.valueText = [] (int n) { return juce::String (n) + " steps"; };
-    ni::ui::setInfo (patternRing, info::ring);
+    st::ui::setInfo (patternRing, info::ring);
     patternRing.setCentreInfo (info::steps);
     patternRing.onPress = [this] (int i, bool shift) { return edits.press (i, shift); };
     patternRing.onSweep = [this] (int i) { edits.sweep (i); };
@@ -91,7 +91,7 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
     /* THE PANELS, each a function's controls. */
     const auto addPanel = [this] (const char* title, const juce::String& line)
     {
-        auto p = std::make_unique<ni::ui::Panel> (title, ni::ui::Panel::Form::compact);
+        auto p = std::make_unique<st::ui::Panel> (title, st::ui::Panel::Form::compact);
         p->setTitleInfo (line);
         view->addAndMakeVisible (*p);
         panels.push_back (std::move (p));
@@ -101,22 +101,22 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
     auto* shape = addPanel ("Envelope", info::envelopePanel);
     auto* fade = addPanel ("Fade", info::fadePanel);
 
-    const auto addKnob = [this] (ni::ui::Panel& into, std::unique_ptr<ni::ui::ParamKnob> k,
+    const auto addKnob = [this] (st::ui::Panel& into, std::unique_ptr<st::ui::ParamKnob> k,
                                  const juce::String& line, const juce::String& readoutLine)
     {
-        ni::ui::setInfo (*k, line);
+        st::ui::setInfo (*k, line);
         k->setReadoutInfo (readoutLine);
         into.addAndMakeVisible (*k);
         knobs.push_back (std::move (k));
     };
     const auto knobFor = [this] (int index, const char* label)
     {
-        return std::make_unique<ni::ui::ParamKnob> (model.parameter (index), label);
+        return std::make_unique<st::ui::ParamKnob> (model.parameter (index), label);
     };
     /* Rate and Length step: an arrow is one division, one step. */
-    addKnob (*gate, std::make_unique<ni::ui::ParamChoiceKnob> (model.parameter (param::rate), "Rate"),
+    addKnob (*gate, std::make_unique<st::ui::ParamChoiceKnob> (model.parameter (param::rate), "Rate"),
              info::rate, info::readout::rate);
-    addKnob (*gate, std::make_unique<ni::ui::ParamChoiceKnob> (model.parameter (param::length), "Length"),
+    addKnob (*gate, std::make_unique<st::ui::ParamChoiceKnob> (model.parameter (param::length), "Length"),
              info::length, info::readout::length);
     addKnob (*gate, knobFor (param::amount, "Amount"), info::amount, info::readout::amount);
     addKnob (*gate, knobFor (param::width, "Width"), info::width, info::readout::width);
@@ -133,12 +133,12 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
                               [this, index] (const juce::String& typed) { return model.stageValue (index, typed); });
 
     /* THE FADE PANEL'S SECOND COLUMNS: two switches, two actions. */
-    outSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::fadeDir), "Out");
-    ni::ui::setInfo (*outSwitch, info::out);
-    softSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::fadeSoft), "Soft");
-    ni::ui::setInfo (*softSwitch, info::soft);
-    ni::ui::setInfo (order, info::order);
-    ni::ui::setInfo (shuffle, info::shuffle);
+    outSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::fadeDir), "Out");
+    st::ui::setInfo (*outSwitch, info::out);
+    softSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::fadeSoft), "Soft");
+    st::ui::setInfo (*softSwitch, info::soft);
+    st::ui::setInfo (order, info::order);
+    st::ui::setInfo (shuffle, info::shuffle);
     order.onClick = [this]
     {
         edits.setOrdering (! edits.ordering());
@@ -155,23 +155,23 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
 
     /* THE SETTINGS ROW: how the rest is read. Slot needs no label: it sits
      * above-left of the pads, where the StepGrid card puts a pattern select. */
-    slotSelect = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::slot));
+    slotSelect = std::make_unique<st::ui::ParamSelect> (model.parameter (param::slot));
     slotSelect->setTitle ("Slot");
     /* The web row's widths: 80 for a single digit, as SettingsRow.jsx. */
     slotSelect->setFieldWidth (80);
-    ni::ui::setInfo (*slotSelect, info::slot);
-    joinSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::legato), "Join Neighbors");
-    ni::ui::setInfo (*joinSwitch, info::join);
-    curveSelect = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::curve));
+    st::ui::setInfo (*slotSelect, info::slot);
+    joinSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::legato), "Join Neighbors");
+    st::ui::setInfo (*joinSwitch, info::join);
+    curveSelect = std::make_unique<st::ui::ParamSelect> (model.parameter (param::curve));
     curveSelect->setLabel ("Curve", 44);
     /* "Exponential" whole, in the system's face: 86px of text after the 12px
      * pad and the 28px caret room and the hairlines, so 128 on the 4px grid
      * (the proposed artboard's figure). The web row's 124 cut it to
      * "Exponent...". */
     curveSelect->setFieldWidth (128);
-    ni::ui::setInfo (*curveSelect, info::curve);
-    timeSwitch = std::make_unique<ni::ui::ParamToggle> (model.parameter (param::timeMode), "Time in %");
-    ni::ui::setInfo (*timeSwitch, info::time);
+    st::ui::setInfo (*curveSelect, info::curve);
+    timeSwitch = std::make_unique<st::ui::ParamToggle> (model.parameter (param::timeMode), "Time in %");
+    st::ui::setInfo (*timeSwitch, info::time);
     for (auto* c : std::initializer_list<juce::Component*> { slotSelect.get(), joinSwitch.get(), curveSelect.get(),
                                                              timeSwitch.get() })
         view->addAndMakeVisible (*c);
@@ -185,7 +185,7 @@ TranceGateEditor::TranceGateEditor (Model& m, Clipboard& clipboard, FilePanels& 
     window.setContent (view.get());
     addAndMakeVisible (scaler);
 
-    rows = ni::ui::StepGrid::rowsFor (model.pattern().length);
+    rows = st::ui::StepGrid::rowsFor (model.pattern().length);
     window.setSize (designWidth, scaler.getDesignHeight());
     layout();
     refreshOrder();
@@ -202,7 +202,7 @@ TranceGateEditor::~TranceGateEditor()
 
 juce::Component& TranceGateEditor::content() noexcept { return *view; }
 
-ni::ui::ParamKnob& TranceGateEditor::knob (int parameterIndex)
+st::ui::ParamKnob& TranceGateEditor::knob (int parameterIndex)
 {
     for (auto& k : knobs)
         if (k->binding().parameter().getParameterIndex() == parameterIndex)
@@ -211,12 +211,12 @@ ni::ui::ParamKnob& TranceGateEditor::knob (int parameterIndex)
     return *knobs.front();
 }
 
-ni::ui::ParamSelect& TranceGateEditor::select (int parameterIndex)
+st::ui::ParamSelect& TranceGateEditor::select (int parameterIndex)
 {
     return parameterIndex == param::curve ? *curveSelect : *slotSelect;
 }
 
-ni::ui::ParamToggle& TranceGateEditor::toggle (int parameterIndex)
+st::ui::ParamToggle& TranceGateEditor::toggle (int parameterIndex)
 {
     switch (parameterIndex)
     {
@@ -248,8 +248,8 @@ void TranceGateEditor::layout()
     slotVerbs->group().setTopLeftPosition (sideX, 0);
 
     for (std::size_t i = 0; i < panels.size(); ++i)
-        panels[i]->setBounds (panelX, (int) i * (ni::ui::Panel::compactHeight + panelGap), panelW,
-                              ni::ui::Panel::compactHeight);
+        panels[i]->setBounds (panelX, (int) i * (st::ui::Panel::compactHeight + panelGap), panelW,
+                              st::ui::Panel::compactHeight);
     layoutPanels();
     layoutRow();
 
@@ -278,19 +278,19 @@ void TranceGateEditor::layoutPanels()
                               { param::attack, param::decay, param::sustain, param::release } };
     for (const auto& row : perPanel)
         for (int i = 0; i < 4; ++i)
-            knob (row[i]).setBounds (cellBounds (i).withHeight (ni::ui::Knob::cardHeight));
-    knob (param::fade).setBounds (cellBounds (0).withHeight (ni::ui::Knob::cardHeight));
+            knob (row[i]).setBounds (cellBounds (i).withHeight (st::ui::Knob::cardHeight));
+    knob (param::fade).setBounds (cellBounds (0).withHeight (st::ui::Knob::cardHeight));
 
     /* Two rows of 28 with space-2 between, centred on the knob's height. */
     const int stackH = 2 * rowH + stackGap;
-    const int y0 = content.getY() + (ni::ui::Knob::cardHeight - stackH) / 2;
+    const int y0 = content.getY() + (st::ui::Knob::cardHeight - stackH) / 2;
     const int switchX = cellBounds (1).getX();
     const int switchW = std::max (outSwitch->idealWidth(), softSwitch->idealWidth());
     outSwitch->setBounds (switchX, y0, switchW, rowH);
     softSwitch->setBounds (switchX, y0 + rowH + stackGap, switchW, rowH);
 
     /* As wide as the longest the order button can say, so it never moves. */
-    const ni::ui::Button longest { "Set order 128/128" };
+    const st::ui::Button longest { "Set order 128/128" };
     const int buttonW = std::max (longest.idealWidth(), shuffle.idealWidth());
     const int buttonX = switchX + switchW + cellGap;
     order.setBounds (buttonX, y0, buttonW, rowH);
@@ -313,7 +313,7 @@ void TranceGateEditor::layoutRow()
 
 void TranceGateEditor::fitRows (int length)
 {
-    const int now = ni::ui::StepGrid::rowsFor (length);
+    const int now = st::ui::StepGrid::rowsFor (length);
     if (now == rows)
         return;
     rows = now;
@@ -390,7 +390,7 @@ void TranceGateEditor::tick (double nowMs)
         const auto at = (std::size_t) i;
         const bool sounds = p.levels[at] > 0.0f;
         const bool drawn = p.steps[at] != StepMode::off;
-        ni::ui::Ring::StepState s;
+        st::ui::Ring::StepState s;
         s.on = sounds && p.steps[at] == StepMode::on;
         s.tie = sounds && p.steps[at] == StepMode::tie;
         s.pending = ! sounds && drawn;
@@ -425,4 +425,4 @@ void TranceGateEditor::tick (double nowMs)
         knob (i).refresh();
 }
 
-} // namespace ni::tg
+} // namespace st::tg

@@ -7,13 +7,13 @@
 #include "EngineModel.h"
 
 #include "TranceGate.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
@@ -171,8 +171,8 @@ bool EngineModel::readUi()
     p.levels = shown.levels;
     shown = p;
 
-    phase = ni::wire::parse_number (field (UiField::phase));
-    msPerStep = ni::wire::parse_number (field (UiField::msStep));
+    phase = st::wire::parse_number (field (UiField::phase));
+    msPerStep = st::wire::parse_number (field (UiField::msStep));
     advancing = field (UiField::moving) == "1";
     phaseAt = nowMs();
     return true;
@@ -218,7 +218,7 @@ bool EngineModel::readParams()
     paramsText = std::move (text);
     const auto f = fields (paramsText);
     const auto has = [&f] (int at) { return (int) f.size() > at; };
-    widthMs = has (ParamsField::widthMs) ? ni::wire::parse_number (f[(std::size_t) ParamsField::widthMs]) : 0.0;
+    widthMs = has (ParamsField::widthMs) ? st::wire::parse_number (f[(std::size_t) ParamsField::widthMs]) : 0.0;
     detents.clear();
     if (has (ParamsField::detents))
     {
@@ -372,7 +372,7 @@ void EngineModel::setStep (int index, StepMode mode)
 void EngineModel::setDepth (int index, float amount)
 {
     std::string value;
-    ni::wire::append_decimal (value, juce::jlimit (0.0f, 1.0f, amount), 9);
+    st::wire::append_decimal (value, juce::jlimit (0.0f, 1.0f, amount), 9);
     if (post ({ "cursor", std::to_string (index), "step_amount", value }))
         processor.stateChanged();
 }
@@ -381,7 +381,7 @@ void EngineModel::setDepth (int index, float amount)
 void EngineModel::setStepWithDepth (int index, StepMode mode, float amount)
 {
     std::string value;
-    ni::wire::append_decimal (value, juce::jlimit (0.0f, 1.0f, amount), 9);
+    st::wire::append_decimal (value, juce::jlimit (0.0f, 1.0f, amount), 9);
     if (post ({ "cursor", std::to_string (index), "step", std::to_string ((int) mode), "step_amount", value }))
         processor.stateChanged();
 }
@@ -472,4 +472,4 @@ Transfer EngineModel::paste (const std::string& text)
     }
 }
 
-} // namespace ni::tg
+} // namespace st::tg

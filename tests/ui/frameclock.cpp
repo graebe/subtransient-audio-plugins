@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <vector>
 
-using ni::ui::FrameClock;
+using st::ui::FrameClock;
 
 TEST_CASE ("frame clock: every subscriber is called once per tick, in order")
 {

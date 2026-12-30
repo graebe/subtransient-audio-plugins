@@ -191,7 +191,7 @@ struct IconPage final : public juce::Component
 
 /* A lit primary button, glowing past its own bounds: its light is painted
  * by the page it sits on (Luminous.h). */
-struct LitButton final : public juce::Component, public ni::ui::Luminous
+struct LitButton final : public juce::Component, public st::ui::Luminous
 {
     LitButton() { setSize (96, (int) uv::tok::size::controlH); }
 
@@ -264,13 +264,13 @@ struct LightPage final : public juce::Component
         for (int i = 0; i < 6; ++i)
             uv::type::draw (g, names[i], { xs[i], 112.0f, 96.0f, 14.0f }, uv::type::hint(), c::inkMuted);
 
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Foundation", "Colour", [] { return std::make_unique<ColourPage>(); });
-NI_GALLERY_PAGE ("Foundation", "Type", [] { return std::make_unique<TypePage>(); });
-NI_GALLERY_PAGE ("Foundation", "Icons", [] { return std::make_unique<IconPage>(); });
-NI_GALLERY_PAGE ("Foundation", "Light", [] { return std::make_unique<LightPage>(); });
+ST_GALLERY_PAGE ("Foundation", "Colour", [] { return std::make_unique<ColourPage>(); });
+ST_GALLERY_PAGE ("Foundation", "Type", [] { return std::make_unique<TypePage>(); });
+ST_GALLERY_PAGE ("Foundation", "Icons", [] { return std::make_unique<IconPage>(); });
+ST_GALLERY_PAGE ("Foundation", "Light", [] { return std::make_unique<LightPage>(); });

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's window, held to its manual (plugins/listen-in/README.md and
+ * Subtransient Listen-In's window, held to its manual (plugins/listen-in/README.md and
  * docs/live.md): Bus picks one of sixteen and is the host's parameter; the
  * name is typed, kept on Enter or a click elsewhere, abandoned on Escape, and
  * is what the plugin kept, never more; the status says listening, slot taken,
@@ -24,11 +24,11 @@
 
 #include <cmath>
 
-using ni::li::ListenInEditor;
-using ni::li::Status;
-using ni::li::test::FakeModel;
-using ni::ui::Led;
-using ni::ui::gallery::key;
+using st::li::ListenInEditor;
+using st::li::Status;
+using st::li::test::FakeModel;
+using st::ui::Led;
+using st::ui::gallery::key;
 
 namespace
 {
@@ -45,7 +45,7 @@ struct Rig
         return editor.frame().getLocalArea (&c, c.getLocalBounds());
     }
 
-    juce::String line (juce::Component& c) { return ni::ui::infoOf (c); }
+    juce::String line (juce::Component& c) { return st::ui::infoOf (c); }
 
     /* What a press at `at` (window design pixels) lands on, by the window's
      * own hit testing -- and the point in its coordinates. */
@@ -61,7 +61,7 @@ struct Rig
     void press (juce::Point<int> at, int clicks = 1)
     {
         auto [c, local] = hit (at);
-        c->mouseDown (ni::ui::gallery::Pointer::event (*c, local, juce::ModifierKeys::leftButtonModifier, clicks));
+        c->mouseDown (st::ui::gallery::Pointer::event (*c, local, juce::ModifierKeys::leftButtonModifier, clicks));
         editor.frame().pressed (*c);
     }
 
@@ -82,7 +82,7 @@ void type (juce::TextEditor& e, const juce::String& text)
 
 /* An edit of the name field, as a person makes one: focus, select all, type,
  * then `end` (Enter, Escape) or a click elsewhere when `end` is 0. */
-void typeName (ni::ui::TextField& f, const juce::String& text, int end = juce::KeyPress::returnKey)
+void typeName (st::ui::TextField& f, const juce::String& text, int end = juce::KeyPress::returnKey)
 {
     f.focusGained (juce::Component::focusChangedByMouseClick);
     f.selectAll();
@@ -117,7 +117,7 @@ TEST_CASE ("listen-in: 360 x 172, the bus and its name on top, the status and th
     CHECK (meter.getX() == led.getRight() + 16);
     CHECK (meter.getRight() == 328);
     CHECK (meter.getY() == 84);
-    CHECK (meter.getHeight() == ni::ui::Meter::height);
+    CHECK (meter.getHeight() == st::ui::Meter::height);
 
     /* The bar on the bottom edge, 24 under the content. */
     CHECK (rig.editor.frame().hint().getBounds().getY() == 172 - 16 - 28);
@@ -142,7 +142,7 @@ TEST_CASE ("listen-in: Bus offers sixteen buses and shows the host parameter")
 {
     Rig rig;
     auto& bus = rig.editor.busSelect();
-    CHECK (bus.getOptions().size() == ni::li::numBuses);
+    CHECK (bus.getOptions().size() == st::li::numBuses);
     CHECK (bus.getOptions()[0] == "1");
     CHECK (bus.getOptions()[15] == "16");
     CHECK (bus.getIndex() == 0);
@@ -154,7 +154,7 @@ TEST_CASE ("listen-in: Bus offers sixteen buses and shows the host parameter")
 
 namespace
 {
-bool typed (ni::ui::Select& s, juce::juce_wchar ch, juce::ModifierKeys mods = {})
+bool typed (st::ui::Select& s, juce::juce_wchar ch, juce::ModifierKeys mods = {})
 {
     return s.keyPressed (juce::KeyPress (ch, mods, ch));
 }
@@ -183,7 +183,7 @@ TEST_CASE ("listen-in: typing a number chooses that bus, as the web editor's <se
         Rig rig;
         typed (rig.editor.busSelect(), '1');
         CHECK (rig.model.bus() == 10);   // after bus 1, the next to start with 1
-        juce::Thread::sleep ((int) ni::ui::Select::typeAheadMs + 100);
+        juce::Thread::sleep ((int) st::ui::Select::typeAheadMs + 100);
         typed (rig.editor.busSelect(), '6');
         CHECK (rig.model.bus() == 6);
     }
@@ -232,7 +232,7 @@ TEST_CASE ("listen-in: a double-click on Bus puts the parameter's default back, 
     REQUIRE (bus.isOpen());
     auto* list = bus.getList();
     const auto row = list->rowBounds (list->getFirstShown() + 2).getCentre();
-    ni::ui::gallery::Pointer().click (*list, row.toFloat());
+    st::ui::gallery::Pointer().click (*list, row.toFloat());
     CHECK (rig.model.bus() == list->getFirstShown() + 3);
 }
 
@@ -266,14 +266,14 @@ TEST_CASE ("listen-in: under the pointer Bus and Name rise to bg-300 with an ink
 
     const auto edges = [&]
     {
-        const auto img = ni::ui::test::render (rig.editor);
+        const auto img = st::ui::test::render (rig.editor);
         const auto b = rig.inWindow (bus).getX() + bus.field().getX();
         const auto n = rig.inWindow (name);
         return std::pair { img.getPixelAt (b, 46), img.getPixelAt (n.getX(), 46) };
     };
     const auto wells = [&]
     {
-        const auto img = ni::ui::test::render (rig.editor);
+        const auto img = st::ui::test::render (rig.editor);
         const auto b = rig.inWindow (bus).getX() + bus.field().getX();
         return std::pair { img.getPixelAt (b + 4, 34), img.getPixelAt (rig.inWindow (name).getRight() - 4, 34) };
     };
@@ -283,7 +283,7 @@ TEST_CASE ("listen-in: under the pointer Bus and Name rise to bg-300 with an ink
     CHECK (wells().first == c::bg200);
     CHECK (wells().second == c::bg200);
 
-    ni::ui::gallery::Pointer p;
+    st::ui::gallery::Pointer p;
     p.enter (bus, bus.field().getCentre().toFloat());
     p.enter (name, { 20.0f, 14.0f });
     CHECK (bus.isFieldHovered());
@@ -337,11 +337,11 @@ TEST_CASE ("listen-in: an empty name shows the placeholder, never \"(null)\"")
     rig.model.state = Status::live;
     rig.editor.refresh();
     CHECK (rig.line (rig.editor.statusLed()) == "Status" + dash + "listening on bus 1, unnamed.");
-    for (const auto& line : ni::ui::collectInfo (rig.editor))
+    for (const auto& line : st::ui::collectInfo (rig.editor))
         CHECK_FALSE (line.contains ("null"));
 
     /* The placeholder is drawn: ink-muted text where the field is empty. */
-    const auto img = ni::ui::test::render (rig.editor);
+    const auto img = st::ui::test::render (rig.editor);
     const auto field = rig.inWindow (name);
     int muted = 0;
     for (int x = field.getX() + 9; x < field.getX() + 100; ++x)
@@ -426,7 +426,7 @@ TEST_CASE ("listen-in: Tab into the name selects it and shows its line; typing r
     rig.editor.refresh();
 
     name.focusGained (juce::Component::focusChangedByTabKey);
-    CHECK (frame.infoState().text() == ni::li::info::name.str());
+    CHECK (frame.infoState().text() == st::li::info::name.str());
     CHECK (name.getHighlightedText() == "kick");
 
     type (name, "bass");
@@ -443,7 +443,7 @@ TEST_CASE ("listen-in: a field being typed into shows its line however it was fo
 
     /* :focus-visible matches a text input focused by the pointer too. */
     name.focusGained (juce::Component::focusChangedByMouseClick);
-    CHECK (frame.infoState().text() == ni::li::info::name.str());
+    CHECK (frame.infoState().text() == st::li::info::name.str());
 
     name.focusLost (juce::Component::focusChangedByMouseClick);
     rig.now += 1000.0;   // past the grace
@@ -471,7 +471,7 @@ TEST_CASE ("listen-in: a colon is dropped and a long name cut on a character, as
     CHECK (long_.getNumBytesAsUTF8() == 32);
     typeName (name, long_);
     CHECK (name.getText() == long_.dropLastCharacters (1));
-    CHECK (name.getText().getNumBytesAsUTF8() <= ni::li::maxLabelBytes);
+    CHECK (name.getText().getNumBytesAsUTF8() <= st::li::maxLabelBytes);
 }
 
 TEST_CASE ("listen-in: the field never takes more than 31 characters")
@@ -480,7 +480,7 @@ TEST_CASE ("listen-in: the field never takes more than 31 characters")
     auto& name = rig.editor.nameField();
     name.focusGained (juce::Component::focusChangedByMouseClick);
     type (name, juce::String::repeatedString ("x", 40));
-    CHECK (name.getText().length() == ni::li::maxLabelBytes);
+    CHECK (name.getText().length() == st::li::maxLabelBytes);
 }
 
 TEST_CASE ("listen-in: a name loaded with the set shows at once; one being typed is left alone")
@@ -535,7 +535,7 @@ TEST_CASE ("listen-in: the LED says the status in its word and its colour, and t
         CHECK (led.getStatus() == c.lens);
         CHECK (led.getLabel() == c.word);
         CHECK (rig.line (led) == "Status" + dash + c.why);
-        NI_CHECK_INFO_LIMIT (rig.editor);
+        ST_CHECK_INFO_LIMIT (rig.editor);
     }
 }
 
@@ -558,10 +558,10 @@ TEST_CASE ("listen-in: the longest line -- bus 16 under a 31-character name -- i
     Rig rig;
     rig.model.setBus (16);
     rig.model.state = Status::live;
-    rig.model.name = juce::String::repeatedString ("W", ni::li::maxLabelBytes);
+    rig.model.name = juce::String::repeatedString ("W", st::li::maxLabelBytes);
     rig.editor.refresh();
     CHECK (rig.line (rig.editor.statusLed()).length() == 68);
-    NI_CHECK_INFO_LIMIT (rig.editor);
+    ST_CHECK_INFO_LIMIT (rig.editor);
 }
 
 TEST_CASE ("listen-in: under the pointer, the bar shows the status line, and follows a change")
@@ -574,11 +574,11 @@ TEST_CASE ("listen-in: under the pointer, the bar shows the status line, and fol
     rig.editor.refresh();
 
     /* At rest, the conventions. */
-    const std::vector<ni::ui::Clause> conventions { { "pick", "a bus" } };
+    const std::vector<st::ui::Clause> conventions { { "pick", "a bus" } };
     CHECK (frame.hint().getConventions() == conventions);
     CHECK_FALSE (frame.hint().content().info.has_value());
 
-    CHECK (ni::ui::infoSource (&led) == &led);
+    CHECK (st::ui::infoSource (&led) == &led);
     frame.infoState().enter (rig.line (led), &led);
     REQUIRE (frame.hint().content().info.has_value());
     CHECK (frame.hint().content().info->name == "Status");
@@ -596,8 +596,8 @@ TEST_CASE ("listen-in: the tips take the bar to space-4 before the Signature")
 {
     Rig rig;
     auto& bar = rig.editor.frame().hint();
-    CHECK (ni::ui::clausesWidth (bar.getConventions()) <= (float) bar.tipsBounds().getWidth());
-    CHECK (bar.tipsBounds().getRight() + ni::ui::Hint::gap == bar.signature().getX());
+    CHECK (st::ui::clausesWidth (bar.getConventions()) <= (float) bar.tipsBounds().getWidth());
+    CHECK (bar.tipsBounds().getRight() + st::ui::Hint::gap == bar.signature().getX());
     /* The room InfoLines.h counts on for the status line's head. */
     CHECK (bar.tipsBounds().getWidth() == 186);
 }
@@ -609,8 +609,8 @@ TEST_CASE ("listen-in: every control has its line, within the limit")
     CHECK (rig.line (rig.editor.nameField()).startsWith ("Name"));
     CHECK (rig.line (rig.editor.levelMeter()).startsWith ("Level"));
     CHECK (rig.line (rig.editor.statusLed()).startsWith ("Status"));
-    CHECK (rig.line (rig.editor.frame().hint().signature()).startsWith ("Neon Ingvy"));
-    NI_CHECK_INFO_LIMIT (rig.editor);
+    CHECK (rig.line (rig.editor.frame().hint().signature()).startsWith ("Subtransient"));
+    ST_CHECK_INFO_LIMIT (rig.editor);
 
     /* The meter is found by the pointer for its line, though it takes no
      * press of its own. */
@@ -623,7 +623,7 @@ TEST_CASE ("listen-in: every control has its line, within the limit")
 
 TEST_CASE ("listen-in: the meter is linear in dB from -60 to 0")
 {
-    using ni::li::meterFraction;
+    using st::li::meterFraction;
     CHECK (meterFraction (0.0f) == 0.0f);
     CHECK (meterFraction (-1.0f) == 0.0f);
     CHECK (meterFraction (std::nanf ("")) == 0.0f);
@@ -709,45 +709,45 @@ void picture (Rig& rig, Status s, float peak, const juce::String& name, int bus)
     rig.model.name = name;
     rig.model.setBus (bus);
     rig.editor.refresh();
-    NI_CHECK_INFO_LIMIT (rig.editor);
+    ST_CHECK_INFO_LIMIT (rig.editor);
 }
 } // namespace
 
-NI_SNAPSHOT_TEST ("listen-in: listening on bus 3 as kick bus")
+ST_SNAPSHOT_TEST ("listen-in: listening on bus 3 as kick bus")
 {
     Rig rig;
     picture (rig, Status::live, 0.4271f, "kick bus", 3);
-    NI_CHECK_SNAPSHOT (rig.editor, "listen-in-live");
+    ST_CHECK_SNAPSHOT (rig.editor, "listen-in-live");
 }
 
-NI_SNAPSHOT_TEST ("listen-in: slot taken, the input greyed")
+ST_SNAPSHOT_TEST ("listen-in: slot taken, the input greyed")
 {
     Rig rig;
     picture (rig, Status::taken, 0.2f, "bass", 3);
-    NI_CHECK_SNAPSHOT (rig.editor, "listen-in-taken");
+    ST_CHECK_SNAPSHOT (rig.editor, "listen-in-taken");
 }
 
-NI_SNAPSHOT_TEST ("listen-in: unavailable")
+ST_SNAPSHOT_TEST ("listen-in: unavailable")
 {
     Rig rig;
     picture (rig, Status::unavailable, 0.3f, "pad", 7);
-    NI_CHECK_SNAPSHOT (rig.editor, "listen-in-unavailable");
+    ST_CHECK_SNAPSHOT (rig.editor, "listen-in-unavailable");
 }
 
-NI_SNAPSHOT_TEST ("listen-in: idle with no name, the placeholder showing")
+ST_SNAPSHOT_TEST ("listen-in: idle with no name, the placeholder showing")
 {
     Rig rig;
     picture (rig, Status::idle, 0.0f, {}, 1);
-    NI_CHECK_SNAPSHOT (rig.editor, "listen-in-idle");
+    ST_CHECK_SNAPSHOT (rig.editor, "listen-in-idle");
 }
 
-NI_SNAPSHOT_TEST ("listen-in: the name being typed, and the status line in the bar")
+ST_SNAPSHOT_TEST ("listen-in: the name being typed, and the status line in the bar")
 {
     Rig rig;
     picture (rig, Status::live, 0.05f, "kick", 2);
     rig.editor.nameField().focusGained (juce::Component::focusChangedByMouseClick);
     rig.editor.frame().infoState().enter (rig.line (rig.editor.statusLed()), &rig.editor.statusLed());
-    NI_CHECK_SNAPSHOT (rig.editor, "listen-in-editing");
+    ST_CHECK_SNAPSHOT (rig.editor, "listen-in-editing");
 }
 
 /* ---------------------------------------------------------------- Space -- */
@@ -757,7 +757,7 @@ NI_SNAPSHOT_TEST ("listen-in: the name being typed, and the status line in the b
 TEST_CASE ("listen-in: Space is the host's, wherever a click leaves the keyboard")
 {
     Rig rig;
-    const auto users = ni::ui::test::spaceUsersAfterClicks (rig.editor);
+    const auto users = st::ui::test::spaceUsersAfterClicks (rig.editor);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }
 
@@ -768,7 +768,7 @@ TEST_CASE ("listen-in: Space is a character while the name is typed into, and th
     name.focusGained (juce::Component::focusChangedByMouseClick);
     name.selectAll();
     type (name, "kick");
-    CHECK (ni::ui::test::windowUses (name, ni::ui::test::spaceKey));
+    CHECK (st::ui::test::windowUses (name, st::ui::test::spaceKey));
     type (name, "bus");
     key (name, juce::KeyPress::returnKey);
     name.focusLost (juce::Component::focusChangedDirectly);
@@ -776,5 +776,5 @@ TEST_CASE ("listen-in: Space is a character while the name is typed into, and th
 
     /* The edit over, the field lets the keyboard go: Space is the host's. */
     CHECK_FALSE (name.isBeingEdited());
-    CHECK (ni::ui::test::spaceUsers (rig.editor).isEmpty());
+    CHECK (st::ui::test::spaceUsers (rig.editor).isEmpty());
 }

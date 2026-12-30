@@ -8,10 +8,10 @@ license = "GPL-3.0-or-later"
 description = "General music theory primitives: pitch classes, intervals, notes, chords, keys, scales and pitch-class sets"
 keywords = ["music", "music-theory", "pitch", "harmony", "midi"]
 categories = ["mathematics", "multimedia::audio", "no-std"]
-repository = "https://github.com/graebe/neon-ingvy-audio-plugins"
+repository = "https://github.com/graebe/subtransient-audio-plugins"
 publish.workspace = true
 
-# A SHARED CRATE, product-free like ni-dsp: the Chord-Detector names chords
+# A SHARED CRATE, product-free like st-dsp: the Chord-Detector names chords
 # with it, and neo-riemann (codeberg.org/graebe/neo-riemann) builds its PLR
 # group on it through a git dependency on this repository. It came here from
 # neo-riemann with its history (git subtree); its rules are in README.md.

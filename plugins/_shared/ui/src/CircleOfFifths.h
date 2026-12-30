@@ -13,7 +13,7 @@
  *   sounding        the hairline and the name lit uv, with glow-led -- light
  *                   past the ring's own bounds is painted by its parent
  *                   (Luminous.h), so a container ends its paint() with
- *                   ni::ui::paintChildLights
+ *                   st::ui::paintChildLights
  *   the root        filled uv, the name on-uv, with glow-led
  *   dimmed          uv-deep instead of uv, and no glow: kept, not sounding
  *   the tonic       a 1px amber ring 4px outside its disc: the window's one
@@ -42,7 +42,7 @@
 #include <cstdint>
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class CircleOfFifths : public juce::Component,
@@ -119,4 +119,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (CircleOfFifths)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

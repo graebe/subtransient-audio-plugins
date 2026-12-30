@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`ni-sound-analysis mcp`: NI Sound Analysis as a Model Context Protocol
+`st-sound-analysis mcp`: Subtransient Sound Analysis as a Model Context Protocol
 server on stdin and stdout, on the official Rust SDK (rmcp; docs/adr/0010).
 
 ONE LONG-LIVED SESSION. The server keeps one engine for its life: `watch`
@@ -42,7 +42,7 @@ use crate::spectrum;
 pub const MAX_ANALYSE_S: f64 = 120.0;
 
 const INSTRUCTIONS: &str =
-    "NI Sound Analysis listens to the audio buses NI Listen-In publishes from \
+    "Subtransient Sound Analysis listens to the audio buses Subtransient Listen-In publishes from \
 tracks in Ableton Live (16 slots, each with a label), measures loudness the way an EBU R128 / \
 BS.1770 meter does, and detects mix problems (clipping, true-peak overs, loudness off target, \
 masking between two tracks, low-end excess, resonances, phase and mono problems, DC offset, \
@@ -175,13 +175,13 @@ impl Server {
 
     #[tool(
         description = "List every audio bus that exists: slot (1-16), whether audio is arriving \
-                       (live), sample rate and the label set in NI Listen-In. Call this first to \
+                       (live), sample rate and the label set in Subtransient Listen-In. Call this first to \
                        learn what can be watched or analysed."
     )]
     async fn list_buses(&self) -> Result<CallToolResult, ErrorData> {
         let list = commands::buses();
         let note = if list.is_empty() {
-            "No buses: no NI Listen-In is running. Ask the user to put NI Listen-In on the tracks \
+            "No buses: no Subtransient Listen-In is running. Ask the user to put Subtransient Listen-In on the tracks \
              to analyse in Live and give each a bus."
         } else {
             "live = audio arriving now; an idle bus exists but nothing plays through it."
@@ -441,10 +441,10 @@ impl ServerHandler for Server {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(
-                Implementation::new("NI Sound Analysis", report::house_version())
-                    .with_title("NI Sound Analysis")
+                Implementation::new("Subtransient Sound Analysis", report::house_version())
+                    .with_title("Subtransient Sound Analysis")
                     .with_description(
-                        "Loudness, spectra and mix problems of the tracks NI Listen-In publishes from Ableton Live",
+                        "Loudness, spectra and mix problems of the tracks Subtransient Listen-In publishes from Ableton Live",
                     ),
             )
             .with_instructions(INSTRUCTIONS)

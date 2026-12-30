@@ -5,7 +5,7 @@
  * The message loop, run until what was posted has been delivered.
  *
  *   field->keyPressed (juce::KeyPress (juce::KeyPress::returnKey));
- *   ni::ui::test::settle();          // the TextEditor's Enter has arrived
+ *   st::ui::test::settle();          // the TextEditor's Enter has arrived
  *
  * A TextEditor posts its Enter, Escape and lost focus to itself; a
  * ParameterAttachment posts a change made on another thread. Running the loop
@@ -26,7 +26,7 @@
 
 #include <memory>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 inline void settle()
@@ -40,4 +40,4 @@ inline void settle()
     REQUIRE (*delivered);
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

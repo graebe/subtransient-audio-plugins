@@ -12,9 +12,9 @@ fn text(f: impl Fn(*mut c_char, c_int) -> c_int) -> Option<String> {
     (n >= 0).then(|| unsafe { CStr::from_ptr(buf.as_ptr()) }.to_str().unwrap().to_string())
 }
 
-fn info(index: i32) -> Option<NiParamInfo> {
-    let mut out = NiParamInfo {
-        kind: NiParamKind::Float,
+fn info(index: i32) -> Option<StParamInfo> {
+    let mut out = StParamInfo {
+        kind: StParamKind::Float,
         min: 0.0,
         max: 0.0,
         default_value: 0.0,
@@ -57,10 +57,10 @@ fn the_table_describes_every_parameter_and_nothing_else() {
 fn mode_is_a_choice_and_its_labels_are_the_engines() {
     let m = Param::Mode as i32;
     let d = info(m).unwrap();
-    assert_eq!(d.kind, NiParamKind::Choice);
+    assert_eq!(d.kind, StParamKind::Choice);
     assert_eq!((d.min, d.max, d.default_value, d.resolution, d.automatable), (0.0, 1.0, 0.0, 1.0, false));
     let c = info(Param::Ceiling as i32).unwrap();
-    assert_eq!((c.kind, c.default_value, c.automatable), (NiParamKind::Choice, 1.0, true));
+    assert_eq!((c.kind, c.default_value, c.automatable), (StParamKind::Choice, 1.0, true));
     assert_eq!(text(|b, n| unsafe { vz_param_label(Param::Ceiling as i32, 0, b, n) }).as_deref(), Some("Off"));
     assert_eq!(text(|b, n| unsafe { vz_param_label(m, 0, b, n) }).as_deref(), Some("Time"));
     assert_eq!(text(|b, n| unsafe { vz_param_label(m, 1, b, n) }).as_deref(), Some("Spectral"));
@@ -70,7 +70,7 @@ fn mode_is_a_choice_and_its_labels_are_the_engines() {
     assert_eq!(text(|b, n| unsafe { vz_param_unit(m, b, n) }).as_deref(), Some(""));
     assert_eq!(text(|b, n| unsafe { vz_param_text(m, 1.0, b, n) }).as_deref(), Some("Spectral"));
     let size = info(Param::Size as i32).unwrap();
-    assert_eq!(size.kind, NiParamKind::Float);
+    assert_eq!(size.kind, StParamKind::Float);
     assert!(size.bipolar);
 }
 

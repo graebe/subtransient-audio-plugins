@@ -8,7 +8,7 @@ per block by a phase-locked loop and advanced per sample by the gain loop.
 
 use crate::envelope::{Env, Stage, StageLens};
 use crate::{rates, Instance, Transport, MAX_STEPS};
-use ni_dsp::phase::Edge;
+use st_dsp::phase::Edge;
 
 impl Instance {
     /*
@@ -30,7 +30,7 @@ impl Instance {
     }
 
     /*
-     * Resolve tempo and the playhead for one block; see `ni_dsp::phase` for
+     * Resolve tempo and the playhead for one block; see `st_dsp::phase` for
      * the loop. `None` when the block needs no gain at all (having advanced
      * whatever the next block depends on) or is empty -- the caller leaves the
      * dry signal in the buffer.
@@ -61,7 +61,7 @@ impl Instance {
 
         /* A stopped transport is not beat 0, it is no beat at all -- and
          * neither is a position the host could not give: JUCE's shell hands
-         * a missing musical position over as NaN (ni::readClock), and a host
+         * a missing musical position over as NaN (st::readClock), and a host
          * may report an infinity. Either would otherwise count as running. */
         let beats = match t {
             Some(t) if t.running && t.beats.is_finite() => t.beats,
@@ -99,7 +99,7 @@ impl Instance {
                 return Some(Run {
                     opening: true,
                     lens: self.lens(),
-                    smooth: ni_dsp::smooth::coef(self.sample_rate),
+                    smooth: st_dsp::smooth::coef(self.sample_rate),
                     length,
                     inc: 0.0,
                     frac: 0.0,
@@ -125,7 +125,7 @@ impl Instance {
         Some(Run {
             opening: false,
             lens: self.lens(),
-            smooth: ni_dsp::smooth::coef(self.sample_rate),
+            smooth: st_dsp::smooth::coef(self.sample_rate),
             length,
             inc,
             frac,

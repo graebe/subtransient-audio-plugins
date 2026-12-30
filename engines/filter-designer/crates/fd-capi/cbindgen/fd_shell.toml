@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Filter Designer's engine as a plugin shell holds it, `fd_shell_*`, and
+// Subtransient Filter Designer's engine as a plugin shell holds it, `fd_shell_*`, and
 // the picture its editor draws. GENERATED at build time by cbindgen from
 // engines/filter-designer/crates/fd-capi/src/shell.rs -- edit that, never
 // this."""

@@ -58,7 +58,7 @@ OUT="build${TRIPLE:+/$TRIPLE}"
 mkdir -p "$OUT"
 . "$ROOT/scripts/rust-env.sh"
 CAPI="$ROOT/target/capi-include"
-NI_CAPI_INCLUDE_DIR="$CAPI" cargo build --quiet --release -p tg-move
+ST_CAPI_INCLUDE_DIR="$CAPI" cargo build --quiet --release -p tg-move
 ENGINE=$ROOT/target/${TRIPLE:+$TRIPLE/}release/libtg_move.a
 cc -std=gnu11 -Iinclude -I"$CAPI" tests/dump_params.c "$ENGINE" \
    -o "$OUT/dump_params" -lm

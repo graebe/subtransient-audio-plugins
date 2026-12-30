@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's page on the Move. The build, the dev server (port 47341,
+ * Subtransient Trance Gate's page on the Move. The build, the dev server (port 47341,
  * preview 47342) and the module's declaration for the harness are the kit's,
  * shared by every Move editor: web/kit/vite.editor.mjs says what each does.
  */

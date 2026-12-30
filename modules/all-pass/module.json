@@ -1,12 +1,12 @@
 {
-  "id": "ni-all-pass",
-  "name": "NI All Pass",
+  "id": "st-all-pass",
+  "name": "Subtransient All Pass",
   "abbrev": "AP",
   "version": "2026.10.18.1",
   "description": "An all-pass: the phase turned about Freq, the level kept",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-all-pass.so",
+  "dsp": "st-all-pass.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

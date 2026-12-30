@@ -22,9 +22,9 @@
 
 #include <doctest.h>
 
-using namespace ni::sf;
-using ni::sf::test::FakeModel;
-using ni::ui::gallery::Pointer;
+using namespace st::sf;
+using st::sf::test::FakeModel;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -83,7 +83,7 @@ TEST_CASE ("single-filter: each window is its design's size, on its grid, and ev
         CHECK (e.knobFor (field::output)->getRight() == e.panel().contentBounds().getRight());
         CHECK (e.knobFor (field::freq)->getX() == e.panel().contentBounds().getX());
         CHECK (e.bypass().getRight() == e.panel().contentBounds().getRight());
-        NI_CHECK_INFO_LIMIT (e);
+        ST_CHECK_INFO_LIMIT (e);
         CHECK (e.well().getCaption().startsWith (prod.shape == shape::allPass ? "PHASE   STEREO (MID)" : "RESPONSE   STEREO (MID)"));
     }
 }
@@ -212,7 +212,7 @@ TEST_CASE ("single-filter: Slope and Family snap to what plays; what is unused i
     CHECK (bell.editor.knobFor (field::q)->isEnabled());
 }
 
-NI_SNAPSHOT_TEST ("single-filter: each window at its defaults")
+ST_SNAPSHOT_TEST ("single-filter: each window at its defaults")
 {
     for (const auto& prod : all)
     {
@@ -223,6 +223,6 @@ NI_SNAPSHOT_TEST ("single-filter: each window at its defaults")
         rig.set (field::order, prod.shape == shape::highPass || prod.shape == shape::lowPass ? 3.0 : 1.0);
         rig.set (field::q, prod.shape == shape::notch ? 4.0 : prod.shape == shape::bandPass ? 2.0 : 0.7071);
         rig.frames (2);
-        NI_CHECK_SNAPSHOT (rig.editor, juce::String ("single-filter-") + prod.key);
+        ST_CHECK_SNAPSHOT (rig.editor, juce::String ("single-filter-") + prod.key);
     }
 }

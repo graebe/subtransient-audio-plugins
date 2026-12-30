@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's window in its main states, held to goldens: just opened
+ * Subtransient Spectrogram's window in its main states, held to goldens: just opened
  * with nothing arriving (the amber "no signal"); live, looking at two
  * channels added, with the crosshair reading a point; the bar view,
  * paused, with the clash marked between the two compared buses; and the
@@ -23,7 +23,7 @@
 
 #include <cmath>
 
-using namespace ni::spectrogram;
+using namespace st::spectrogram;
 using test::FakeModel;
 
 namespace
@@ -95,14 +95,14 @@ struct Rig
 };
 } // namespace
 
-NI_SNAPSHOT_TEST ("spectrogram: just opened, nothing arriving")
+ST_SNAPSHOT_TEST ("spectrogram: just opened, nothing arriving")
 {
     Rig rig;
     rig.open();
-    NI_CHECK_SNAPSHOT (*rig.editor, "spectrogram-no-signal");
+    ST_CHECK_SNAPSHOT (*rig.editor, "spectrogram-no-signal");
 }
 
-NI_SNAPSHOT_TEST ("spectrogram: live, two channels added, the crosshair on a kick")
+ST_SNAPSHOT_TEST ("spectrogram: live, two channels added, the crosshair on a kick")
 {
     Rig rig;
     rig.model.look.view = { 0, 1 };
@@ -111,12 +111,12 @@ NI_SNAPSHOT_TEST ("spectrogram: live, two channels added, the crosshair on a kic
 
     auto& picture = rig.editor->view().picture();
     const auto at = juce::Point<float> (420.5f, 220.5f);
-    picture.mouseEnter (ni::ui::gallery::Pointer::event (picture, at));
-    picture.mouseMove (ni::ui::gallery::Pointer::event (picture, at));
-    NI_CHECK_SNAPSHOT (*rig.editor, "spectrogram-live");
+    picture.mouseEnter (st::ui::gallery::Pointer::event (picture, at));
+    picture.mouseMove (st::ui::gallery::Pointer::event (picture, at));
+    ST_CHECK_SNAPSHOT (*rig.editor, "spectrogram-live");
 }
 
-NI_SNAPSHOT_TEST ("spectrogram: the bar view, paused, the clash marked between two buses")
+ST_SNAPSHOT_TEST ("spectrogram: the bar view, paused, the clash marked between two buses")
 {
     Rig rig;
     rig.model.look.compareA = 1;
@@ -127,14 +127,14 @@ NI_SNAPSHOT_TEST ("spectrogram: the bar view, paused, the clash marked between t
     v.spanSelect().onChange (2);
     rig.play (640, true);
     v.pauseButton().onClick();
-    NI_CHECK_SNAPSHOT (*rig.editor, "spectrogram-bars-clash");
+    ST_CHECK_SNAPSHOT (*rig.editor, "spectrogram-bars-clash");
 }
 
-NI_SNAPSHOT_TEST ("spectrogram: the beat grid at 1/16, bars over beats over sixteenths, on the kicks")
+ST_SNAPSHOT_TEST ("spectrogram: the beat grid at 1/16, bars over beats over sixteenths, on the kicks")
 {
     Rig rig;
     rig.model.look.grid = 5;
     rig.open();
     rig.play (640, false);
-    NI_CHECK_SNAPSHOT (*rig.editor, "spectrogram-grid");
+    ST_CHECK_SNAPSHOT (*rig.editor, "spectrogram-grid");
 }

@@ -13,7 +13,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -134,4 +134,4 @@ void Toggle::paintLight (juce::Graphics& g)
     Pressable::paintLight (g);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

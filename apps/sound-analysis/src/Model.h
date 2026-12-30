@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Sound Analysis's window asks of its engine: the C ABI of
+ * What Subtransient Sound Analysis's window asks of its engine: the C ABI of
  * docs/adr/0009 (sa_capi.h), as plain C++.
  *
  * THE WINDOW AND EVERY VIEW DEPEND ON THIS AND ON NOTHING ELSE. Two models
@@ -28,10 +28,10 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
-using ni::ui::loudness::none;
+using st::ui::loudness::none;
 
 /* Listen-In's buses: slots 1..16. */
 constexpr int maxSlots = 16;
@@ -40,7 +40,7 @@ constexpr int maxSlots = 16;
  * dbFloor (byte 0, "at or below") to dbCeil (255). */
 constexpr double dbFloor = -96.0;
 constexpr double dbCeil = 0.0;
-/* About 47 columns a second, whatever the sample rate (ni-spectro). */
+/* About 47 columns a second, whatever the sample rate (st-spectro). */
 constexpr double columnsPerSecond = 47.0;
 /* A history point every 100 ms. */
 constexpr double historyPerSecond = 10.0;
@@ -182,4 +182,4 @@ public:
     virtual double now() = 0;
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

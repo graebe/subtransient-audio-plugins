@@ -24,7 +24,7 @@
 
 #include "ParamControls.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 class ParamChoiceKnob : public ParamKnob
@@ -44,4 +44,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ParamChoiceKnob)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

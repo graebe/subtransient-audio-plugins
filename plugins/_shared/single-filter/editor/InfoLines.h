@@ -4,7 +4,7 @@
 /*
  * The words a single filter's window writes: what every control does, the
  * picture and the hint bar's conventions -- together, so they can be read,
- * reviewed and edited in one place, in one voice, and in NI Filter
+ * reviewed and edited in one place, in one voice, and in Subtransient Filter
  * Designer's (plugins/filter-designer/editor/InfoLines.h), whose node each
  * product is.
  *
@@ -17,10 +17,10 @@
 
 #include "Info.h"
 
-namespace ni::sf::info
+namespace st::sf::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* THE PICTURE. */
 inline constexpr InfoText response { "Response — the filter's magnitude in dB over log frequency, with Output." };
@@ -53,6 +53,6 @@ inline constexpr InfoText dbValue { "Value — click to type a level in dB, such
 inline constexpr InfoText plainValue { "Value — click to type a number; Enter sets it." };
 
 /* The window's own. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
-} // namespace ni::sf::info
+} // namespace st::sf::info

@@ -59,7 +59,7 @@ pub fn print_buses(list: &[Bus], as_json: bool, out: Out) -> std::io::Result<()>
     if list.is_empty() {
         return writeln!(
             out,
-            "No buses. Put NI Listen-In on a track in Live and pick a bus."
+            "No buses. Put Subtransient Listen-In on a track in Live and pick a bus."
         );
     }
     writeln!(out, "{:>4}  {:<5} {:>9}  label", "slot", "state", "rate")?;
@@ -379,7 +379,7 @@ mod tests {
         assert!(t.contains("short-term at most -18 LUFS"));
         assert!(t.contains("Spotify") && t.contains("service"));
         let j: serde_json::Value = serde_json::from_str(&text(|o| print_targets(true, o))).unwrap();
-        assert_eq!(j.as_array().unwrap().len(), ni_loudness::TARGETS.len());
+        assert_eq!(j.as_array().unwrap().len(), st_loudness::TARGETS.len());
         assert_eq!(j[0]["loudness_lufs"], -23.0);
         assert!(j[0]["max_short_term_lufs"].is_null());
     }
@@ -388,7 +388,7 @@ mod tests {
     fn styles_follow_the_flags_and_the_terminal() {
         use clap::Parser;
         let w = |args: &[&str]| match crate::cli::Cli::parse_from(
-            ["ni-sound-analysis", "watch", "1"]
+            ["st-sound-analysis", "watch", "1"]
                 .iter()
                 .chain(args.iter()),
         )

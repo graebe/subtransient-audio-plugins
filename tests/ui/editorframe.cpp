@@ -16,9 +16,9 @@
 
 #include <doctest.h>
 
-using ni::ui::Clause;
-using ni::ui::EditorFrame;
-using ni::ui::Hint;
+using st::ui::Clause;
+using st::ui::EditorFrame;
+using st::ui::Hint;
 
 namespace
 {
@@ -76,7 +76,7 @@ TEST_CASE ("editor frame: the bar shows the info line, then an outcome for six s
 
     /* Out after the grace, by the clock. */
     rig.frame.infoState().leave();
-    rig.ms += ni::ui::infoGraceMs + 1.0;
+    rig.ms += st::ui::infoGraceMs + 1.0;
     rig.frame.poll();
     CHECK_FALSE (content().info.has_value());
 
@@ -110,22 +110,22 @@ TEST_CASE ("editor frame: the bar's own line, within the limit, and the window t
 {
     Rig rig;
     /* The kit's own line until an editor says otherwise. */
-    CHECK (ni::ui::infoOf (rig.frame.hint().signature()) == ni::ui::EditorFrame::signatureInfo.str());
-    NI_CHECK_INFO_LIMIT (rig.frame);
+    CHECK (st::ui::infoOf (rig.frame.hint().signature()) == st::ui::EditorFrame::signatureInfo.str());
+    ST_CHECK_INFO_LIMIT (rig.frame);
 
-    rig.frame.setSignatureInfo (juce::String::fromUTF8 ("Neon Ingvy \xe2\x80\x94 the publisher of this plugin."));
-    CHECK (ni::ui::infoOf (rig.frame.hint().signature()).startsWith ("Neon Ingvy"));
-    NI_CHECK_INFO_LIMIT (rig.frame);
+    rig.frame.setSignatureInfo (juce::String::fromUTF8 ("Subtransient \xe2\x80\x94 the publisher of this plugin."));
+    CHECK (st::ui::infoOf (rig.frame.hint().signature()).startsWith ("Subtransient"));
+    ST_CHECK_INFO_LIMIT (rig.frame);
 
     CHECK (rig.frame.isKeyboardFocusContainer());
-    CHECK (ni::ui::InfoHost::find (rig.frame.hint().signature()) == &rig.frame);
+    CHECK (st::ui::InfoHost::find (rig.frame.hint().signature()) == &rig.frame);
     CHECK (rig.frame.frameClock().now() == doctest::Approx (rig.ms));
 }
 
 TEST_CASE ("editor frame: the signature's light falls over the frame's own ground")
 {
     Rig rig;
-    const auto img = ni::ui::test::render (rig.frame);
+    const auto img = st::ui::test::render (rig.frame);
 
     juce::Image ground (juce::Image::ARGB, 720, 502, true, juce::SoftwareImageType());
     {
@@ -144,7 +144,7 @@ TEST_CASE ("editor frame: the signature's light falls over the frame's own groun
     CHECK (img.getPixelAt (360, 200) == ground.getPixelAt (360, 200));
 }
 
-NI_SNAPSHOT_TEST ("editor frame: at rest, and with an outcome")
+ST_SNAPSHOT_TEST ("editor frame: at rest, and with an outcome")
 {
-    NI_CHECK_PAGE ("display-editor-frame", "editor-frame");
+    ST_CHECK_PAGE ("display-editor-frame", "editor-frame");
 }

@@ -18,7 +18,7 @@
 #include <cmath>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -412,4 +412,4 @@ void Knob::paintLight (juce::Graphics& g)
     forwardChildLights (g, *this);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

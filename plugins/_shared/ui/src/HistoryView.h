@@ -19,7 +19,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class HistoryView : public juce::Component
@@ -55,4 +55,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (HistoryView)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

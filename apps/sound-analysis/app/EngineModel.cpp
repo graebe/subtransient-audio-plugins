@@ -11,7 +11,7 @@
 #include <array>
 #include <memory>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
@@ -261,4 +261,4 @@ double EngineModel::now()
     return sa_now_s (engine);
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

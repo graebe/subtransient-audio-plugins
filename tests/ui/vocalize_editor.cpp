@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's editor against a model with nothing behind it
+ * Subtransient Vocalize's editor against a model with nothing behind it
  * (vocalize_fakes.h): the window and its grid, what each control asks of the
  * host, the vowel chart following Vowel and Size, the envelope following the
  * audio and naming the engine that drew it, the captured voice -- its
@@ -28,9 +28,9 @@
 #include <initializer_list>
 #include <vector>
 
-using namespace ni::vz;
-using ni::ui::gallery::Pointer;
-using ni::vz::test::FakeModel;
+using namespace st::vz;
+using st::ui::gallery::Pointer;
+using st::vz::test::FakeModel;
 
 namespace
 {
@@ -68,7 +68,7 @@ TEST_CASE ("vocalize: the window is its design's size, on its grid, and every li
     CHECK (e.getHeight() == Editor::designHeight);
     CHECK (e.getWidth() == 888);
     CHECK (e.getHeight() == 532);
-    NI_CHECK_INFO_LIMIT (e);
+    ST_CHECK_INFO_LIMIT (e);
 
     /* The wells over the panels, on the same three columns. */
     CHECK (e.vowelChart().getBounds() == juce::Rectangle<int> (0, 0, Editor::column, Editor::plotH));
@@ -92,7 +92,7 @@ TEST_CASE ("vocalize: the window is its design's size, on its grid, and every li
     controls.push_back (&e.ceilingToggle());
     for (auto* c : controls)
     {
-        const auto* panel = dynamic_cast<ni::ui::Panel*> (c->getParentComponent());
+        const auto* panel = dynamic_cast<st::ui::Panel*> (c->getParentComponent());
         REQUIRE (panel != nullptr);
         CHECK (panel->contentBounds().contains (c->getBounds()));
     }
@@ -306,7 +306,7 @@ TEST_CASE ("vocalize: every line the window writes is in it, each where it belon
 {
     Rig rig;
     auto& e = rig.editor;
-    const auto lines = ni::ui::collectInfo (e);
+    const auto lines = st::ui::collectInfo (e);
     const auto has = [&lines] (const juce::String& line) { return std::find (lines.begin(), lines.end(), line) != lines.end(); };
     for (const auto& line : { info::vowelPanel, info::vocalPanel, info::levelPanel, info::vowelChart, info::envelopePlot,
                               info::vowel, info::size, info::voice, info::capture, info::forget, info::resonance,
@@ -314,25 +314,25 @@ TEST_CASE ("vocalize: every line the window writes is in it, each where it belon
                               info::output, info::vowelValue, info::percentValue, info::dbValue, info::signature })
         CHECK_MESSAGE (has (line), line.str());
 
-    CHECK (ni::ui::infoOf (e.knob (param::vowel)) == info::vowel.str());
-    CHECK (ni::ui::infoOf (e.knob (param::size)) == info::size.str());
-    CHECK (ni::ui::infoOf (e.knob (param::output)) == info::output.str());
-    CHECK (ni::ui::infoOf (e.modeSelect()) == info::mode.str());
-    CHECK (ni::ui::infoOf (e.knob (param::voice)) == info::voice.str());
-    CHECK (ni::ui::infoOf (e.captureButton()) == info::capture.str());
-    CHECK (ni::ui::infoOf (e.forgetButton()) == info::forget.str());
-    CHECK (ni::ui::infoOf (e.ceilingToggle()) == info::ceiling.str());
-    CHECK (ni::ui::infoOf (e.vowelChart()) == info::vowelChart.str());
-    CHECK (ni::ui::infoOf (e.envelopePlot()) == info::envelopePlot.str());
+    CHECK (st::ui::infoOf (e.knob (param::vowel)) == info::vowel.str());
+    CHECK (st::ui::infoOf (e.knob (param::size)) == info::size.str());
+    CHECK (st::ui::infoOf (e.knob (param::output)) == info::output.str());
+    CHECK (st::ui::infoOf (e.modeSelect()) == info::mode.str());
+    CHECK (st::ui::infoOf (e.knob (param::voice)) == info::voice.str());
+    CHECK (st::ui::infoOf (e.captureButton()) == info::capture.str());
+    CHECK (st::ui::infoOf (e.forgetButton()) == info::forget.str());
+    CHECK (st::ui::infoOf (e.ceilingToggle()) == info::ceiling.str());
+    CHECK (st::ui::infoOf (e.vowelChart()) == info::vowelChart.str());
+    CHECK (st::ui::infoOf (e.envelopePlot()) == info::envelopePlot.str());
 
     /* And held to the bar in the other states too. */
     rig.model.set (param::mode, 1.0);
     rig.model.play (true, 1024, 44100.0);
     rig.frames (2);
-    NI_CHECK_INFO_LIMIT (e);
+    ST_CHECK_INFO_LIMIT (e);
     rig.model.land (Voice::Status::captured, "My Voice.wav", sungAIU);
     rig.frames (2);
-    NI_CHECK_INFO_LIMIT (e);
+    ST_CHECK_INFO_LIMIT (e);
 }
 
 
@@ -575,7 +575,7 @@ TEST_CASE ("vocalize: a captured voice moves the chart's vowels, as far as Voice
 
     /* The letters of the vowels measured are drawn brighter than the rest:
      * the brightest pixel of each letter's box. */
-    const auto image = ni::ui::test::render (chart);
+    const auto image = st::ui::test::render (chart);
     const auto centre = chart.contentBounds().getCentreX();
     const auto brightest = [&] (int k)
     {
@@ -601,7 +601,7 @@ TEST_CASE ("vocalize: a captured voice moves the chart's vowels, as far as Voice
      * disagreed is dimmer than A and U, which were sure. */
     rig.model.land (Voice::Status::captured, "My Voice.wav", sungAIU, 0.85, { 1.0, 0.0, 0.05, 0.0, 1.0 });
     rig.frames (1);
-    const auto unsure = ni::ui::test::render (chart);
+    const auto unsure = st::ui::test::render (chart);
     const auto brightestIn = [&] (const juce::Image& img, int k)
     {
         const auto p = chart.letter (k);
@@ -619,15 +619,15 @@ TEST_CASE ("vocalize: a captured voice moves the chart's vowels, as far as Voice
     CHECK (brightestIn (unsure, 2) + 0.05f < brightest (2));
 }
 
-NI_SNAPSHOT_TEST ("vocalize: the defaults, a sound playing through Time")
+ST_SNAPSHOT_TEST ("vocalize: the defaults, a sound playing through Time")
 {
     Rig rig;
     rig.model.play (false, 0, 44100.0);
     rig.frames (60);
-    NI_CHECK_SNAPSHOT (rig.editor, "vocalize-default");
+    ST_CHECK_SNAPSHOT (rig.editor, "vocalize-default");
 }
 
-NI_SNAPSHOT_TEST ("vocalize: Spectral, between E and I, a bigger voice")
+ST_SNAPSHOT_TEST ("vocalize: Spectral, between E and I, a bigger voice")
 {
     Rig rig;
     rig.model.set (param::mode, 1.0);
@@ -640,10 +640,10 @@ NI_SNAPSHOT_TEST ("vocalize: Spectral, between E and I, a bigger voice")
     rig.model.set (param::output, -3.0);
     rig.model.play (true, 1024, 44100.0);
     rig.frames (60);
-    NI_CHECK_SNAPSHOT (rig.editor, "vocalize-spectral");
+    ST_CHECK_SNAPSHOT (rig.editor, "vocalize-spectral");
 }
 
-NI_SNAPSHOT_TEST ("vocalize: a voice captured, singing I, A I U measured")
+ST_SNAPSHOT_TEST ("vocalize: a voice captured, singing I, A I U measured")
 {
     Rig rig;
     rig.model.set (param::vowel, 2.0);
@@ -651,5 +651,5 @@ NI_SNAPSHOT_TEST ("vocalize: a voice captured, singing I, A I U measured")
     rig.model.land (Voice::Status::captured, "My Voice.wav", sungAIU);
     rig.model.play (false, 0, 48000.0);
     rig.frames (60);
-    NI_CHECK_SNAPSHOT (rig.editor, "vocalize-captured");
+    ST_CHECK_SNAPSHOT (rig.editor, "vocalize-captured");
 }

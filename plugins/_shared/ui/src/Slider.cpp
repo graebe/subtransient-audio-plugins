@@ -13,7 +13,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -255,4 +255,4 @@ std::unique_ptr<juce::AccessibilityHandler> Slider::createAccessibilityHandler()
         juce::AccessibilityHandler::Interfaces { std::make_unique<SliderValue> (*this) });
 }
 
-} // namespace ni::ui
+} // namespace st::ui

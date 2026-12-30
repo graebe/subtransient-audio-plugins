@@ -4,7 +4,7 @@ order: 8
 slug: compatibility
 ---
 
-Everything NI Trance Gate has promised to keep working, in one place, with
+Everything Subtransient Trance Gate has promised to keep working, in one place, with
 what holds each promise to account. The product is three weeks old and has
 already been a C engine, a Rust engine, a JUCE plugin, an iPlug2 plugin, a
 JUCE plugin again and a Max for Live device. Each of those left something
@@ -28,6 +28,7 @@ retired.
 | 10 | Plugin and Move render the same bytes for the same patch | One engine, two shells | `tests/tg_render_golden.h`, `engines/trance-gate/tests/run.sh`, and the in-process A/B in `tg-move` |
 | 11 | The Move module runs on released Schwung of its declared minimum | Devices in the field | `modules/trance-gate/module.json`, `modules/_shared/schwung.version` |
 | 12 | Users who had the earlier bundle named `TranceGate` are told to delete it | The same plugin ID in two bundles confuses Live | `plugins/trance-gate/docs/live.md` |
+| 13 | What the rename from Neon Ingvy left behind keeps its old spelling: the default state's root tag, the bus names, the slot file formats, two module IDs | Sets, files and Moves that hold them; a bundle from before the rename beside one from after | [ADR 0011](../adr/0011-subtransient.md) lists them; `tests/fixtures/vst3-classes.json` and the `v1.state` fixtures hold the plugins to it |
 
 ## What each costs
 

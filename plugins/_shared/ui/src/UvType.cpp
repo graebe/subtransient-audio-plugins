@@ -6,7 +6,7 @@
  */
 #include "UvType.h"
 
-#include <NiUiAssets.h>
+#include <StUiAssets.h>
 
 namespace uv
 {
@@ -25,11 +25,11 @@ public:
     FaceStore()
     {
         faces.regular = juce::Typeface::createSystemTypefaceFor (
-            ni_ui_assets::JetBrainsMonoRegular_ttf,
-            (size_t) ni_ui_assets::JetBrainsMonoRegular_ttfSize);
+            st_ui_assets::JetBrainsMonoRegular_ttf,
+            (size_t) st_ui_assets::JetBrainsMonoRegular_ttfSize);
         faces.medium = juce::Typeface::createSystemTypefaceFor (
-            ni_ui_assets::JetBrainsMonoMedium_ttf,
-            (size_t) ni_ui_assets::JetBrainsMonoMedium_ttfSize);
+            st_ui_assets::JetBrainsMonoMedium_ttf,
+            (size_t) st_ui_assets::JetBrainsMonoMedium_ttfSize);
 
         /* Both are in this binary; a null here is a platform that refused a
          * valid TrueType file, and every glyph after it would be some other

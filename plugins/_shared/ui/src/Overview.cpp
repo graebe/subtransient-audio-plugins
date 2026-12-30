@@ -10,7 +10,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -131,4 +131,4 @@ void Overview::mouseDrag (const juce::MouseEvent& e)
     moveTo (e.position.x);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

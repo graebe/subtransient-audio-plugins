@@ -25,7 +25,7 @@
 
 #include <array>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class LoudnessBars final : public juce::Component
@@ -55,4 +55,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (LoudnessBars)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

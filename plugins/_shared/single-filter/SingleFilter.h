@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * A single filter: one NI Filter Designer node as a plugin of its own -- the
- * shell all nine products share (NI High Pass, NI Low Pass, NI Band Pass,
- * NI Notch, NI Bell, NI Low Shelf, NI High Shelf, NI Tilt, NI All Pass).
+ * A single filter: one Subtransient Filter Designer node as a plugin of its own -- the
+ * shell all nine products share (Subtransient High Pass, Subtransient Low Pass, Subtransient Band Pass,
+ * Subtransient Notch, Subtransient Bell, Subtransient Low Shelf, Subtransient High Shelf, Subtransient Tilt, Subtransient All Pass).
  * Each product's plugins/<product>/ is its build and one line: the shape it
  * makes this processor with.
  *
@@ -15,9 +15,9 @@
  *   parameters    declared from the product's table (sf_param_*(shape, …)):
  *                 five to ten of them, numbers printed and read in the
  *                 engine's words, choices of its labels. The IDs are the
- *                 engine's keys, the state the default ni::Processor one
- *   the bypass    the shared Bypass (ni::bypassSpec), the host's own: the
- *                 shell crossfades it over 10 ms (ni::Processor). For the
+ *                 engine's keys, the state the default st::Processor one
+ *   the bypass    the shared Bypass (st::bypassSpec), the host's own: the
+ *                 shell crossfades it over 10 ms (st::Processor). For the
  *                 first two seconds bypassed the engine keeps filtering a
  *                 copy of the input, so a bypass flicked off and on again
  *                 comes back with its filter's state current; after that it
@@ -60,10 +60,10 @@
 #include <memory>
 #include <vector>
 
-namespace ni::sf
+namespace st::sf
 {
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         public Model
 {
 public:
@@ -100,7 +100,7 @@ public:
     double qForEdge (double freq, double edgeHz) const override;
 
 protected:
-    /* The shell's prepareToPlay calls this first (ni::Processor). */
+    /* The shell's prepareToPlay calls this first (st::Processor). */
     void prepare (double sampleRate, int maximumBlockSize) override;
     void process (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
     /* Bypassed: JUCE's own pass-through, the engine running on a copy. */
@@ -125,7 +125,7 @@ private:
     const int count;
     std::unique_ptr<SfShell, ShellDeleter> shell;
     std::array<juce::RangedAudioParameter*, SF_PARAM_MAX> params {};
-    ni::Parameter* bypass = nullptr;
+    st::Parameter* bypass = nullptr;
     /* The bypassed input's copy, sized in prepare. */
     std::array<std::vector<float>, 2> listening;
     /* The rate prepare was given, for the tail; 0 before. */
@@ -145,4 +145,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::sf
+} // namespace st::sf

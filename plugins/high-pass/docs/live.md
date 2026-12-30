@@ -9,7 +9,7 @@ The window is one picture over one panel.
   becomes -- over the spectrum of the signal.
 - **High Pass**: every control the filter has, and **Bypass**.
 
-## Part 1 — what NI High Pass does
+## Part 1 — what Subtransient High Pass does
 
 The filter passes the band above **Freq** untouched and falls away below it.
 **Freq** is the -3 dB point (-6 dB for Linkwitz-Riley); **Slope** is how fast
@@ -100,7 +100,7 @@ where the sample rate limits the filter (near Nyquist).
 The plugin adds no latency. Live receives the filter's tail -- how long it
 rings after the input stops -- when it sets the device up, and automation
 lands once per audio block: both are limits of the plugin framework, as
-NI Filter Designer's manual explains.
+Subtransient Filter Designer's manual explains.
 
 ## Examples
 

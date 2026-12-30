@@ -11,7 +11,7 @@
 # re-run the full tier, and re-record a golden only if it moved, with that
 # reason.
 #
-# The two Apple targets are the universal build's (cmake/NiRust.cmake);
+# The two Apple targets are the universal build's (cmake/StRust.cmake);
 # wasm32-unknown-unknown is the engines' browser builds (tg-web, sc-web: the
 # Move web editors, scripts/build-web.sh); llvm-
 # tools is coverage's (scripts/coverage.sh); clippy and rustfmt are the

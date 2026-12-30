@@ -19,10 +19,10 @@
  * timer to fire runs the message loop itself
  * (juce::MessageManager::runDispatchLoopUntil); most inject a clock instead.
  *
- *   ni_ui_tests                              everything
- *   ni_ui_tests --test-suite-exclude=snapshot   the quick tier's unit tests
- *   ni_ui_tests --test-suite=snapshot           the full tier's goldens
- *   ni_ui_tests --test-case='*info*'            by name
+ *   st_ui_tests                              everything
+ *   st_ui_tests --test-suite-exclude=snapshot   the quick tier's unit tests
+ *   st_ui_tests --test-suite=snapshot           the full tier's goldens
+ *   st_ui_tests --test-case='*info*'            by name
  */
 #define DOCTEST_CONFIG_IMPLEMENT
 #include <doctest.h>

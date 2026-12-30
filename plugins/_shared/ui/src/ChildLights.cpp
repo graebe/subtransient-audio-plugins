@@ -6,7 +6,7 @@
  */
 #include "ChildLights.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 void forwardChildLights (juce::Graphics& g, const juce::Component& container)
@@ -50,4 +50,4 @@ void relight (juce::Component& c)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -10,7 +10,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -121,4 +121,4 @@ void ChordReadout::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

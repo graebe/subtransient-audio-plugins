@@ -171,9 +171,9 @@ fn a_full_ring_counts_what_it_drops() {
 fn the_parameter_table_is_readable_through_c() {
     unsafe {
         assert_eq!(cd_param_count(), PARAM_COUNT as i32);
-        let mut info: NiParamInfo = std::mem::zeroed();
+        let mut info: StParamInfo = std::mem::zeroed();
         assert!(cd_param_info(1, &mut info));
-        assert_eq!(info.kind, NiParamKind::Choice);
+        assert_eq!(info.kind, StParamKind::Choice);
         assert_eq!((info.min, info.max, info.default_value, info.resolution), (0.0, 6.0, 0.0, 1.0));
         assert!(info.automatable);
         assert!(cd_param_info(6, &mut info));

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The text of NI Spectrogram's saved session, read back: the five shapes its
+ * The text of Subtransient Spectrogram's saved session, read back: the five shapes its
  * strings take (State.cpp writes them). On their own, in free functions over
  * plain data, so tests/cpp/spectro_wire.cpp pins each one alone.
  *

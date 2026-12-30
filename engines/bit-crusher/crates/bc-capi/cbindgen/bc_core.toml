@@ -7,7 +7,7 @@ language = "C"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 //
-// NI Bit-Crusher's engine, as C: the parameter table, the steps as a curve,
+// Subtransient Bit-Crusher's engine, as C: the parameter table, the steps as a curve,
 // and one engine instance, `bc_*`. GENERATED at build time by cbindgen from
 // engines/bit-crusher/crates/bc-capi/src/engine.rs -- edit that, never this."""
 include_guard = "BC_CORE_H"
@@ -19,7 +19,7 @@ sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
 no_includes = true
 
 [export]
-include = ["NiParamInfo", "NiParamKind"]
+include = ["StParamInfo", "StParamKind"]
 
 [enum]
 prefix_with_name = true

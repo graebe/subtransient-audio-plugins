@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Notch: the single filters' shell (plugins/_shared/single-filter) with
+ * Subtransient Notch: the single filters' shell (plugins/_shared/single-filter) with
  * a notch in it.
  */
 #include "SingleFilter.h"
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::sf::Processor (SF_SHAPE_NOTCH);
+    return new st::sf::Processor (SF_SHAPE_NOTCH);
 }

@@ -5,7 +5,7 @@
 #define FD_RENDER_GOLDEN_H
 
 /*
- * NI FILTER DESIGNER'S GOLDEN RENDER, for render_ab.c: the plugin's float
+ * Subtransient FILTER DESIGNER'S GOLDEN RENDER, for render_ab.c: the plugin's float
  * path and the Move's int16 path through the engine's C ABI, the same patch,
  * four seconds of the same input at 44.1 kHz in blocks of 128, and the left
  * channel's floats hashed.

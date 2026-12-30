@@ -45,7 +45,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Hint final : public juce::Component, public Luminous
@@ -109,4 +109,4 @@ private:
  * fit the tips whole. */
 float clausesWidth (const std::vector<Clause>&);
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's C ABI, from C: compiled against the headers cbindgen
+ * Subtransient Bit-Crusher's C ABI, from C: compiled against the headers cbindgen
  * writes and linked to the plugin's real archive, so a declaration that no
  * longer matches its definition fails here rather than corrupting a stack in
  * the plugin. The Rust tests (bc-core, bc-capi) hold what the answers are;
@@ -39,7 +39,7 @@ static void table(void) {
     CHECK(bc_param_count() == 18);
     char buf[32];
     for (int i = 0; i < bc_param_count(); i++) {
-        NiParamInfo info;
+        StParamInfo info;
         memset(&info, 0, sizeof info);
         CHECK(bc_param_info(i, &info));
         CHECK(info.min <= info.default_value && info.default_value <= info.max);
@@ -50,9 +50,9 @@ static void table(void) {
 
     /* The filter, appended after Refresh: off by default, Slope a choice. */
     CHECK(param("filter") == 14 && param("cutoff") == 15 && param("peak") == 16 && param("slope") == 17);
-    NiParamInfo f;
-    CHECK(bc_param_info(param("filter"), &f) && f.kind == NiParamKind_Choice && f.max == 1.0 && f.default_value == 0.0);
-    CHECK(bc_param_info(param("slope"), &f) && f.kind == NiParamKind_Choice && f.max == 2.0);
+    StParamInfo f;
+    CHECK(bc_param_info(param("filter"), &f) && f.kind == StParamKind_Choice && f.max == 1.0 && f.default_value == 0.0);
+    CHECK(bc_param_info(param("slope"), &f) && f.kind == StParamKind_Choice && f.max == 2.0);
     CHECK(bc_param_label(param("slope"), 2, buf, sizeof buf) == 5 && strcmp(buf, "48 dB") == 0);
     CHECK(bc_param_info(param("cutoff"), &f) && f.log_travel && f.default_value == 2000.0);
     double hz = 0.0;
@@ -61,9 +61,9 @@ static void table(void) {
     /* The window's Refresh: a choice, saved but not automated, appended. */
     const int refresh = param("refresh");
     CHECK(refresh == 13);
-    NiParamInfo r;
+    StParamInfo r;
     CHECK(bc_param_info(refresh, &r));
-    CHECK(r.kind == NiParamKind_Choice && r.max == 3.0 && !r.automatable && r.default_value == 3.0);
+    CHECK(r.kind == StParamKind_Choice && r.max == 3.0 && !r.automatable && r.default_value == 3.0);
     CHECK(bc_param_label(refresh, 0, buf, sizeof buf) == 4 && strcmp(buf, "Live") == 0);
     CHECK(bc_param_label(refresh, 3, buf, sizeof buf) == 3 && strcmp(buf, "1/s") == 0);
     CHECK(bc_param_label(refresh, 4, buf, sizeof buf) == -1);
@@ -71,9 +71,9 @@ static void table(void) {
 
     const int rate = param("rate");
     CHECK(rate == 6);
-    NiParamInfo info;
+    StParamInfo info;
     CHECK(bc_param_info(rate, &info));
-    CHECK(info.kind == NiParamKind_Float && info.log_travel && !info.bipolar);
+    CHECK(info.kind == StParamKind_Float && info.log_travel && !info.bipolar);
     CHECK(info.default_value == 12000.0);
     CHECK(bc_param_unit(rate, buf, sizeof buf) == 2 && strcmp(buf, "Hz") == 0);
     CHECK(bc_param_text(rate, 4410.0, buf, sizeof buf) > 0 && strcmp(buf, "4.41 kHz") == 0);
@@ -84,7 +84,7 @@ static void table(void) {
     CHECK(fabs(bc_param_denormalise(rate, bc_param_normalise(rate, 3000.0)) - 3000.0) < 1e-6);
 
     const int aa = param("anti_alias");
-    CHECK(bc_param_info(aa, &info) && info.kind == NiParamKind_Choice);
+    CHECK(bc_param_info(aa, &info) && info.kind == StParamKind_Choice);
     CHECK(bc_param_text(aa, 1.0, buf, sizeof buf) == 2 && strcmp(buf, "On") == 0);
     CHECK(param("mid_rise") == 3);
 }

@@ -5,7 +5,7 @@
 A node's settings as the parameter table holds them, and the design they
 make.
 
-THE DESIGN ITSELF is shared (ni_filter_node::design, re-exported here): one
+THE DESIGN ITSELF is shared (st_filter_node::design, re-exported here): one
 pure function, which the engine calls with its glided values and the picture
 with the host's, so what the editor draws is the filter the engine runs. What
 each type uses is written there.
@@ -16,8 +16,8 @@ fields, the global Matched Cuts, Scale and Adaptive Q -- read here into the
 */
 
 use crate::params::{Field, Param, NODES};
-pub use ni_filter_node::design::*;
-use ni_filter::Family;
+pub use st_filter_node::design::*;
+use st_filter::Family;
 
 /// Node `slot`'s settings as `values` hold them: its Type whether or not it
 /// is on (a bypassed node still has a shape to draw).

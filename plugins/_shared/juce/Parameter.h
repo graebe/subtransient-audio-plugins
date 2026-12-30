@@ -33,7 +33,7 @@
 #include <functional>
 #include <optional>
 
-namespace ni
+namespace st
 {
 
 class Parameter final : public juce::RangedAudioParameter
@@ -88,4 +88,4 @@ private:
  * StringListParameter spelled them. */
 const ParamSpec& bypassSpec();
 
-} // namespace ni
+} // namespace st

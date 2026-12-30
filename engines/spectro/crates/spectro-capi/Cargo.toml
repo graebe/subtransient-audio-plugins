@@ -10,14 +10,14 @@ publish.workspace = true
 #
 # A Rust staticlib carries its own copy of the Rust runtime, so linking TWO of
 # them into one binary fails on duplicate symbols -- `_rust_eh_personality` and
-# friends. That is not hypothetical: NI Listen-In once stopped linking the
+# friends. That is not hypothetical: Subtransient Listen-In once stopped linking the
 # moment it had two Rust archives.
 #
 # So libspectro_capi.a is the only archive the Spectrogram's shell links, and
 # whatever else it needs comes as an rlib compiled INTO it: bus-core by way of
 # spectro-recv, the shell's handoff by way of shell-capi. Every product's capi
 # crate does the same, and a crate with no product of its own (shell-capi,
-# ni-dsp) is an rlib for this reason.
+# st-dsp) is an rlib for this reason.
 [lib]
 name = "spectro_capi"
 # staticlib for the plugin to link; rlib so its own tests reach this surface
@@ -26,9 +26,9 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 # The analysis itself, shared and product-free.
-ni-spectro = { path = "../../../shared/crates/ni-spectro" }
+st-spectro = { path = "../../../shared/crates/st-spectro" }
 # The receiver half. It brings bus-core with it, which is why libspectro_capi.a
-# is still the ONE static library the shell links -- see cmake/NiRust.cmake.
+# is still the ONE static library the shell links -- see cmake/StRust.cmake.
 spectro-recv = { path = "../spectro-recv" }
 # The handoff that lends the shell's main-thread objects to its audio thread.
 # An rlib, compiled INTO this archive (above).

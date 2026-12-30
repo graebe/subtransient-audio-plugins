@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NISideChain.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientSideChain.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources.
  *
- *   sc_host <NISideChain.vst3> <tests/fixtures/iplug2>
+ *   sc_host <SubtransientSideChain.vst3> <tests/fixtures/iplug2>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after sc_processor has held the processor:
  *
@@ -380,7 +380,7 @@ void checkMidi (VST3PluginFormat& format, const PluginDescription& d)
     Run run (*p);
     auto* bypass = p->getBypassParameter();
     bypass->setValueNotifyingHost (1.0f);
-    /* The Bypass fades in over its first 10 ms (ni::Processor). */
+    /* The Bypass fades in over its first 10 ms (st::Processor). */
     run.blocks (1);
     run.blocks (60);
     check (run.lo == 0.5f && run.hi == 0.5f, "the host's Bypass passes the audio through untouched",
@@ -482,7 +482,7 @@ int main (int argc, char** argv)
 {
     if (argc != 3)
     {
-        std::fprintf (stderr, "usage: sc_host <NISideChain.vst3> <fixtures-dir>\n");
+        std::fprintf (stderr, "usage: sc_host <SubtransientSideChain.vst3> <fixtures-dir>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -498,7 +498,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Side-Chain" && d.manufacturerName == "Neon Ingvy", "NI Side-Chain, from Neon Ingvy",
+    check (d.name == "Subtransient Side-Chain" && d.manufacturerName == "Subtransient", "Subtransient Side-Chain, from Subtransient",
            d.name + " / " + d.manufacturerName);
 
     checkClass (bundle, fixtures, d);

@@ -17,8 +17,8 @@
 
 namespace
 {
-using ni::ui::CheckList;
-using ni::ui::InfoText;
+using st::ui::CheckList;
+using st::ui::InfoText;
 
 constexpr InfoText viewInfo { "View — the Listen-In buses drawn over this one, each in its colour." };
 
@@ -29,7 +29,7 @@ const std::vector<CheckList::Option> buses {
     { 4, "Vocal", "48k" },
 };
 
-struct CheckListPage final : public ni::ui::gallery::ControlsPage
+struct CheckListPage final : public st::ui::gallery::ControlsPage
 {
     CheckListPage()
     {
@@ -40,7 +40,7 @@ struct CheckListPage final : public ni::ui::gallery::ControlsPage
         add (off, "Kick", 0, 72);
         off.setEnabled (false);
 
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (*hover.getChildComponent (0), { 20.0f, 14.0f });
         showFocus (*focused.getChildComponent (0));
 
@@ -68,7 +68,7 @@ struct CheckListPage final : public ni::ui::gallery::ControlsPage
         c.setLabel ("View", 36);
         c.setFaceWidth (150);
         c.setEmptyText ("no Listen-In found");
-        ni::ui::setInfo (c, viewInfo);
+        st::ui::setInfo (c, viewInfo);
         c.setBounds (x, y, c.idealWidth(), (int) uv::tok::size::controlH);
         addAndMakeVisible (c);
     }
@@ -78,4 +78,4 @@ struct CheckListPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Check list", [] { return std::make_unique<CheckListPage>(); });
+ST_GALLERY_PAGE ("Controls", "Check list", [] { return std::make_unique<CheckListPage>(); });

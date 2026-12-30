@@ -18,19 +18,19 @@
 
 #include <doctest.h>
 
-using ni::ui::Select;
-using ni::ui::SelectList;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using st::ui::Select;
+using st::ui::SelectList;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 
 namespace
 {
 /* An editor's root: the window lists open in. */
-struct Window final : public juce::Component, public ni::ui::InfoHost
+struct Window final : public juce::Component, public st::ui::InfoHost
 {
     explicit Window (int w = 400, int h = 300) { setSize (w, h); }
-    ni::ui::InfoState& infoState() override { return state; }
-    ni::ui::InfoState state;
+    st::ui::InfoState& infoState() override { return state; }
+    st::ui::InfoState state;
 };
 
 /* A labelled Rate select at (20, 20) in a window, with its choices heard. */
@@ -125,7 +125,7 @@ TEST_CASE ("select: a press outside the list closes it and chooses nothing")
     Pointer p;
     p.click (f.select, f.fieldCentre());
     auto* layer = f.window.getChildComponent (f.window.getNumChildComponents() - 1);
-    REQUIRE (dynamic_cast<ni::ui::Popup*> (layer) != nullptr);
+    REQUIRE (dynamic_cast<st::ui::Popup*> (layer) != nullptr);
 
     layer->mouseDown (Pointer::event (*layer, { 350, 250 }));
     CHECK_FALSE (f.select.isOpen());
@@ -150,13 +150,13 @@ TEST_CASE ("select: Enter, Up or Down open it; the arrows move; Enter chooses; S
     CHECK (f.chosen == std::vector<int> { 0 });
     CHECK_FALSE (f.select.isOpen());
 
-    CHECK_FALSE (ni::ui::test::windowUses (f.select, ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (f.select, st::ui::test::spaceKey));
     CHECK_FALSE (f.select.isOpen());
     CHECK (key (f.select, juce::KeyPress::returnKey));
     REQUIRE (f.select.isOpen());
 
     /* Open, Space chooses nothing and leaves it open. */
-    CHECK_FALSE (ni::ui::test::windowUses (f.select, ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (f.select, st::ui::test::spaceKey));
     CHECK (f.select.isOpen());
     CHECK (f.chosen == std::vector<int> { 0 });
 }
@@ -247,7 +247,7 @@ TEST_CASE ("select: only the field rises under the pointer, not its label")
 
 TEST_CASE ("select: a list opens below, else above, else where it fits -- never past the window")
 {
-    using ni::ui::placeInside;
+    using st::ui::placeInside;
     const juce::Rectangle<int> window (0, 0, 360, 232);
 
     /* Room below: under the anchor, over its bottom hairline. */
@@ -299,11 +299,11 @@ TEST_CASE ("select: a screen reader hears a combo box, its label and option, and
     CHECK (handler->getCurrentState().isExpanded());
 }
 
-NI_SNAPSHOT_TEST ("select: its states, a cut value, and one open")
+ST_SNAPSHOT_TEST ("select: its states, a cut value, and one open")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-select")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-select");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-select");
 }

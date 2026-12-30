@@ -24,7 +24,7 @@
 
 namespace
 {
-using ni::ui::RadialMenu;
+using st::ui::RadialMenu;
 namespace c = uv::tok::colour;
 
 using Item = RadialMenu::Item;
@@ -71,7 +71,7 @@ std::vector<Item> sevenItems()
     return items;
 }
 
-struct RadialMenuPage final : public ni::ui::gallery::ControlsPage
+struct RadialMenuPage final : public st::ui::gallery::ControlsPage
 {
     RadialMenuPage()
     {
@@ -100,7 +100,7 @@ struct RadialMenuPage final : public ni::ui::gallery::ControlsPage
         corner = wells[3].getTopLeft() + juce::Point<int> (24, 24);
         menus[3]->placeAround (corner, wells[3]);
 
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (menus[1]->item (0), menus[1]->itemCentre (0) - menus[1]->item (0).getPosition().toFloat());
         showFocus (menus[2]->item (1));
 
@@ -128,7 +128,7 @@ struct RadialMenuPage final : public ni::ui::gallery::ControlsPage
     juce::OwnedArray<RadialMenu> menus;
 };
 
-struct SeeThroughPage final : public ni::ui::gallery::ControlsPage
+struct SeeThroughPage final : public st::ui::gallery::ControlsPage
 {
     static constexpr int wellW = 336, wellH = 240, rowH = 276;
 
@@ -157,7 +157,7 @@ struct SeeThroughPage final : public ni::ui::gallery::ControlsPage
         corner = wells[3].getTopLeft() + juce::Point<int> (24, 24);
         menus[3]->placeAround (corner, wells[3]);
 
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (menus[1]->item (0), menus[1]->itemCentre (0) - menus[1]->item (0).getPosition().toFloat());
         showFocus (menus[2]->item (1));
 
@@ -200,5 +200,5 @@ struct SeeThroughPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Radial Menu", [] { return std::make_unique<RadialMenuPage>(); });
-NI_GALLERY_PAGE ("Controls", "Radial Menu See-through", [] { return std::make_unique<SeeThroughPage>(); });
+ST_GALLERY_PAGE ("Controls", "Radial Menu", [] { return std::make_unique<RadialMenuPage>(); });
+ST_GALLERY_PAGE ("Controls", "Radial Menu See-through", [] { return std::make_unique<SeeThroughPage>(); });

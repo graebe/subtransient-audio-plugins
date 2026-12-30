@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -278,4 +278,4 @@ std::optional<FrequencyResponse::CaptionHit> FrequencyResponse::captionHitAt (ju
     return std::nullopt;
 }
 
-} // namespace ni::ui
+} // namespace st::ui

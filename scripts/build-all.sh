@@ -28,8 +28,8 @@ set -euo pipefail
 
 # shellcheck source=scripts/cross-common.sh
 . "$(dirname "$0")/cross-common.sh"
-ni_parse_args "$@"
-ni_ctest_forward
+st_parse_args "$@"
+st_ctest_forward
 
 PLATFORMS="macos-universal:build-macos.sh linux-amd64:build-linux.sh windows-x64:build-windows.sh"
 failed=0
@@ -39,7 +39,7 @@ notes=""
 for entry in $PLATFORMS; do
     id=${entry%%:*}
     script=${entry#*:}
-    build="$NI_PROJECT/build-$id"
+    build="$ST_PROJECT/build-$id"
     mkdir -p "$build"
     # Each script starts its own result file; one that stops before it does
     # must not be summed up from an earlier run's.
@@ -48,8 +48,8 @@ for entry in $PLATFORMS; do
     echo "################ $id ($script)"
     start=$SECONDS
     status=0
-    ni_time_stage "$id" -- "$NI_ROOT/scripts/$script" --juce "$NI_JUCE" "$NI_PROJECT" \
-        ${NI_CTEST_FORWARD[@]+"${NI_CTEST_FORWARD[@]}"} 2>&1 \
+    st_time_stage "$id" -- "$ST_ROOT/scripts/$script" --juce "$ST_JUCE" "$ST_PROJECT" \
+        ${ST_CTEST_FORWARD[@]+"${ST_CTEST_FORWARD[@]}"} 2>&1 \
         | tee "$build/cross-build.log" || status=$?
     wall=$((SECONDS - start))
     [ "$status" = 0 ] || failed=1

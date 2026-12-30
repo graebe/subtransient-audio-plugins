@@ -4,7 +4,7 @@
 /*
  * The snapshot harness held to its own promises (snapshot.h): a missing
  * baseline fails, a picture within the numbers passes, one past them fails
- * with its render and its diff written, and NI_UPDATE_BASELINES writes
+ * with its render and its diff written, and ST_UPDATE_BASELINES writes
  * instead of comparing. In a directory of its own, never the real baselines.
  */
 #include "snapshot.h"
@@ -13,7 +13,7 @@
 
 #include <cstdlib>
 
-using namespace ni::ui::test;
+using namespace st::ui::test;
 
 namespace
 {
@@ -24,7 +24,7 @@ struct Scratch
 {
     Scratch()
     {
-        root = juce::File::createTempFile ("ni-ui-snapshots");
+        root = juce::File::createTempFile ("st-ui-snapshots");
         root.createDirectory();
         setDirsForTesting (root.getChildFile ("baselines"), root.getChildFile ("out"));
     }
@@ -36,15 +36,15 @@ struct Scratch
     juce::File root;
 };
 
-/* NI_UPDATE_BASELINES for one scope. */
+/* ST_UPDATE_BASELINES for one scope. */
 struct Updating
 {
    #if JUCE_WINDOWS
-    Updating()  { _putenv_s ("NI_UPDATE_BASELINES", "1"); }
-    ~Updating() { _putenv_s ("NI_UPDATE_BASELINES", ""); }
+    Updating()  { _putenv_s ("ST_UPDATE_BASELINES", "1"); }
+    ~Updating() { _putenv_s ("ST_UPDATE_BASELINES", ""); }
    #else
-    Updating()  { ::setenv ("NI_UPDATE_BASELINES", "1", 1); }
-    ~Updating() { ::unsetenv ("NI_UPDATE_BASELINES"); }
+    Updating()  { ::setenv ("ST_UPDATE_BASELINES", "1", 1); }
+    ~Updating() { ::unsetenv ("ST_UPDATE_BASELINES"); }
    #endif
 };
 
@@ -117,7 +117,7 @@ TEST_CASE ("snapshot harness: a missing baseline fails, and leaves the render to
     CHECK (outputDir().getChildFile ("square-" + platform() + ".actual.png").existsAsFile());
 }
 
-TEST_CASE ("snapshot harness: NI_UPDATE_BASELINES writes, then the same picture passes")
+TEST_CASE ("snapshot harness: ST_UPDATE_BASELINES writes, then the same picture passes")
 {
     Scratch scratch;
     Square square (c::uv);

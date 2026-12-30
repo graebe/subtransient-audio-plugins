@@ -29,7 +29,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* The smallest scale the window goes to: fit.js's floor. */
@@ -79,4 +79,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FixedDesign)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

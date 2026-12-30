@@ -12,7 +12,7 @@
 
 #include <cmath>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
@@ -344,4 +344,4 @@ void ProblemTimeline::paintList (juce::Graphics& g) const
     }
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

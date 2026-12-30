@@ -6,7 +6,7 @@
  * and its gap filler, the clash layer's edge and intensity, pause as a
  * repaint gate with its numbers frozen beside its pixels, and the crosshair's
  * sample -- the web kit's Spectrogram.jsx and its tests, natively. (Named so
- * as not to be taken for NI Spectrogram's editor tests, which are
+ * as not to be taken for Subtransient Spectrogram's editor tests, which are
  * spectrogram_*.cpp.)
  */
 #include "Spectrogram.h"
@@ -21,7 +21,7 @@
 
 #include <vector>
 
-using ni::ui::Spectrogram;
+using st::ui::Spectrogram;
 namespace c = uv::tok::colour;
 
 namespace
@@ -121,7 +121,7 @@ TEST_CASE ("spectrogram: the newest column is at the right edge, band 0 at the b
         pushOne (s, col);
     }
     /* Ring [50, 20, 30, 40], cursor 1: the picture reads 20, 30, 40, 50. */
-    const auto img = ni::ui::test::render (s);
+    const auto img = st::ui::test::render (s);
     CHECK (img.getPixelAt (0, 1) == Spectrogram::ramp (20));
     CHECK (img.getPixelAt (1, 1) == Spectrogram::ramp (30));
     CHECK (img.getPixelAt (2, 1) == Spectrogram::ramp (40));
@@ -170,11 +170,11 @@ TEST_CASE ("spectrogram: switching views shows the other picture, complete")
     /* The next column moves the playhead off the one looked at. */
     pushOne (s, flat (1, 0), 3);
     s.setView (Spectrogram::View::bars);
-    auto img = ni::ui::test::render (s);
+    auto img = st::ui::test::render (s);
     CHECK (img.getPixelAt (2, 0) == Spectrogram::ramp (200));
     CHECK (img.getPixelAt (1, 0) == c::spec0);
     s.setView (Spectrogram::View::scroll);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     CHECK (img.getPixelAt (6, 0) == Spectrogram::ramp (200));
     CHECK (img.getPixelAt (2, 0) == c::spec0);
 }
@@ -191,11 +191,11 @@ TEST_CASE ("spectrogram: the clash is a layer over the picture, its edge drawn i
     pushOne (s, picture, -1, &clash);
     pushOne (s, picture, -1, &clash);
 
-    auto img = ni::ui::test::render (s);
+    auto img = st::ui::test::render (s);
     CHECK (img.getPixelAt (1, 2) == c::spec0);
 
     s.setClash (true);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     /* Row 2 is band 2. Its first column has no column before it: an edge. */
     CHECK (distance (img.getPixelAt (0, 2), c::amber) <= 2);
     CHECK (distance (img.getPixelAt (1, 2), c::spec0.interpolatedWith (c::amber, 200.0f / 255.0f)) <= 3);
@@ -217,7 +217,7 @@ TEST_CASE ("spectrogram: hatched, the clash is ink lines over the region and not
         pushOne (s, flat (40, 0), -1, &clash);
     s.setClash (true);
     s.setClashStyle (Spectrogram::ClashStyle::hatch);
-    const auto img = ni::ui::test::render (s);
+    const auto img = st::ui::test::render (s);
 
     int lit = 0, dark = 0;
     for (int y = 12; y < 28; ++y)
@@ -241,7 +241,7 @@ TEST_CASE ("spectrogram: pause holds the picture and its numbers while columns g
         pushOne (s, flat (1, v), v / 10 - 1);
 
     s.setPaused (true);
-    const auto held = ni::ui::test::render (s);
+    const auto held = st::ui::test::render (s);
     const auto before = s.sampleAt ({ 3.5f, 0.5f });
     REQUIRE (before.has_value());
     CHECK (before->level == 40);
@@ -250,7 +250,7 @@ TEST_CASE ("spectrogram: pause holds the picture and its numbers while columns g
     pushOne (s, flat (1, 251), 1);
     /* Written behind the picture, not shown. */
     CHECK (s.levelAt (Spectrogram::View::scroll, 1, 0) == 251);
-    CHECK (ni::ui::test::diff (ni::ui::test::render (s), held, 0).differing == 0);
+    CHECK (st::ui::test::diff (st::ui::test::render (s), held, 0).differing == 0);
     CHECK (s.sampleAt ({ 3.5f, 0.5f })->level == 40);
     CHECK (s.getPlayhead() == 3);
 
@@ -262,7 +262,7 @@ TEST_CASE ("spectrogram: pause holds the picture and its numbers while columns g
     /* Resumed: the picture is current, the paused columns in it. */
     s.setPaused (false);
     CHECK (s.getPlayhead() == 1);
-    const auto now = ni::ui::test::render (s);
+    const auto now = st::ui::test::render (s);
     CHECK (now.getPixelAt (3, 0) == Spectrogram::ramp (251));
     CHECK (now.getPixelAt (2, 0) == Spectrogram::ramp (250));
     CHECK (s.sampleAt ({ 3.5f, 0.5f })->level == 251);
@@ -278,7 +278,7 @@ TEST_CASE ("spectrogram: clear empties both pictures and the playhead")
     CHECK (s.getPlayhead() == -1);
     CHECK (s.levelAt (Spectrogram::View::scroll, 0, 0) == 0);
     CHECK (s.levelAt (Spectrogram::View::bars, 2, 0) == 0);
-    const auto img = ni::ui::test::render (s);
+    const auto img = st::ui::test::render (s);
     CHECK (img.getPixelAt (3, 0) == c::spec0);
 }
 
@@ -307,13 +307,13 @@ TEST_CASE ("spectrogram: writing columns allocates nothing")
 
     /* Every buffer exists before the first column: 1000 batches later, not
      * one allocation has been made on their account. */
-    const auto before = ni::ui::test::allocations();
+    const auto before = st::ui::test::allocations();
     for (int i = 0; i < 1000; ++i)
     {
         std::fill (column.begin(), column.end(), (std::uint8_t) (i % 256));
         s.push ({ column.data(), 3, 32, slots, clash.data(), marks.data() });
     }
-    const auto after = ni::ui::test::allocations();
+    const auto after = st::ui::test::allocations();
     CHECK (after - before == 0);
 }
 
@@ -331,7 +331,7 @@ TEST_CASE ("spectrogram: the crosshair samples a band and a level, and says when
     s.onHover = [&] (const std::optional<Spectrogram::Sample>& h) { heard.push_back (h); };
 
     /* x 95 is the newest column; y 35 the bottom row, band 0. */
-    s.mouseMove (ni::ui::test::mouseAt (s, { 95.0f, 35.0f }));
+    s.mouseMove (st::ui::test::mouseAt (s, { 95.0f, 35.0f }));
     REQUIRE (heard.size() == 1);
     REQUIRE (heard.back().has_value());
     CHECK (heard.back()->band == 0);
@@ -340,7 +340,7 @@ TEST_CASE ("spectrogram: the crosshair samples a band and a level, and says when
     CHECK (heard.back()->slot == 9);
 
     /* The top row is the highest band. */
-    s.mouseMove (ni::ui::test::mouseAt (s, { 5.0f, 2.0f }));
+    s.mouseMove (st::ui::test::mouseAt (s, { 5.0f, 2.0f }));
     CHECK (heard.back()->band == 3);
     CHECK (heard.back()->level == 200);
     CHECK (heard.back()->age == 9);
@@ -351,11 +351,11 @@ TEST_CASE ("spectrogram: the crosshair samples a band and a level, and says when
     CHECK (heard.size() == n + 1);
 
     /* The two hairlines, uv-deep at 0.75, over the picture. */
-    const auto img = ni::ui::test::render (s);
+    const auto img = st::ui::test::render (s);
     const auto onLine = img.getPixelAt (50, 2);
     CHECK (distance (onLine, Spectrogram::ramp (200).interpolatedWith (c::uvDeep, 0.75f)) <= 4);
 
-    s.mouseExit (ni::ui::test::mouseAt (s, { -5.0f, 2.0f }));
+    s.mouseExit (st::ui::test::mouseAt (s, { -5.0f, 2.0f }));
     CHECK_FALSE (heard.back().has_value());
     CHECK_FALSE (s.hovered().has_value());
     CHECK_FALSE (s.sampleAt ({ 100.0f, 0.0f }).has_value());
@@ -431,14 +431,14 @@ TEST_CASE ("spectrogram: marks ride the history, sit still in the sweep, and sho
 
     /* None shown until asked: the ranks are kept, not drawn. */
     CHECK (s.getMarksShown() == 0);
-    auto img = ni::ui::test::render (s);
+    auto img = st::ui::test::render (s);
     for (int x = 0; x < 8; ++x)
         REQUIRE (img.getPixelAt (x, 0) == c::spec0);
 
     /* The newest is at the right edge, so the four are x 4..7. Down to rank
      * 3: the bar strongest, the beat lighter, the 1/32 left out. */
     s.setMarkRanks (3, 3);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     const auto lineOf = [] (float opacity) { return c::spec0.interpolatedWith (c::ink, opacity); };
     CHECK (distance (img.getPixelAt (4, 0), lineOf (0.35f)) <= 3);
     CHECK (img.getPixelAt (5, 0) == c::spec0);
@@ -449,7 +449,7 @@ TEST_CASE ("spectrogram: marks ride the history, sit still in the sweep, and sho
     /* A finer grid reaches back over the whole history; past the medium,
      * the faintest. */
     s.setMarkRanks (8, 2);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     CHECK (distance (img.getPixelAt (7, 0), lineOf (0.1f)) <= 3);
     CHECK (distance (img.getPixelAt (6, 0), lineOf (0.1f)) <= 3);
 
@@ -458,17 +458,17 @@ TEST_CASE ("spectrogram: marks ride the history, sit still in the sweep, and sho
     CHECK (s.markAt (Spectrogram::View::bars, 2) == 1);
     CHECK (s.markAt (Spectrogram::View::bars, 5) == 0);
     s.setView (Spectrogram::View::bars);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     CHECK (distance (img.getPixelAt (2, 0), lineOf (0.35f)) <= 3);
     CHECK (img.getPixelAt (4, 0) == c::spec0);
 
     /* Held with the picture: new marks behind a pause are not drawn. */
     s.setView (Spectrogram::View::scroll);
     s.setPaused (true);
-    const auto held = ni::ui::test::render (s);
+    const auto held = st::ui::test::render (s);
     const Bytes more { 1, 1 };
     s.push ({ levels.data(), 2, 2, nullptr, nullptr, more.data() });
-    CHECK (ni::ui::test::diff (ni::ui::test::render (s), held, 0).differing == 0);
+    CHECK (st::ui::test::diff (st::ui::test::render (s), held, 0).differing == 0);
     s.setPaused (false);
 
     /* Clear takes the history's marks and leaves the window's. */
@@ -487,15 +487,15 @@ TEST_CASE ("spectrogram: the playhead is drawn in the bar view only")
     Spectrogram s (10, 2);
     s.setSize (10, 2);
     pushOne (s, flat (2, 0), 5);
-    auto img = ni::ui::test::render (s);
+    auto img = st::ui::test::render (s);
     CHECK (img.getPixelAt (5, 0) == c::spec0);
     s.setView (Spectrogram::View::bars);
-    img = ni::ui::test::render (s);
+    img = st::ui::test::render (s);
     CHECK (distance (img.getPixelAt (5, 0), c::spec0.interpolatedWith (c::uv, 0.9f)) <= 3);
     CHECK (img.getPixelAt (4, 0) == c::spec0);
 }
 
-NI_SNAPSHOT_TEST ("spectrogram: history, bars, and the clash as built and hatched")
+ST_SNAPSHOT_TEST ("spectrogram: history, bars, and the clash as built and hatched")
 {
-    NI_CHECK_PAGE ("display-spectrogram", "spectrogram-states");
+    ST_CHECK_PAGE ("display-spectrogram", "spectrogram-states");
 }

@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
@@ -311,7 +311,7 @@ int FakeModel::takeClash (std::vector<std::uint8_t>& out, int maxColumns)
     const long long first = std::max (clashTaken, newest - maxColumns);
     const int count = (int) std::max (0LL, newest - first);
     out.assign ((size_t) count * bandCount, 0);
-    /* Both above -60 dB and within 12 dB of each other, as ni-spectro's
+    /* Both above -60 dB and within 12 dB of each other, as st-spectro's
      * clash reads them. */
     const int floorByte = toByte (-60.0), balance = toByte (-84.0);
     for (int i = 0; i < count; ++i)
@@ -422,4 +422,4 @@ void FakeModel::reset()
     pending.clear();
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

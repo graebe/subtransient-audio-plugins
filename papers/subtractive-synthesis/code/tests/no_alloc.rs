@@ -11,11 +11,11 @@
 use std::hint::black_box;
 
 use assert_no_alloc::{assert_no_alloc, violation_count, AllocDisabler};
-use ni_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
-use ni_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::*, wavetable::*, Osc};
-use ni_paper_subsynth::oversample::Oversampled;
-use ni_paper_subsynth::shaper::{Adaa, Tanh};
-use ni_paper_subsynth::voice::{alloc::Allocator, unison::Unison, Voice};
+use st_paper_subsynth::filter::{ladder::Ladder, svf::Svf};
+use st_paper_subsynth::osc::{dpw::DpwSaw, naive::NaiveSaw, polyblep::*, wavetable::*, Osc};
+use st_paper_subsynth::oversample::Oversampled;
+use st_paper_subsynth::shaper::{Adaa, Tanh};
+use st_paper_subsynth::voice::{alloc::Allocator, unison::Unison, Voice};
 
 #[global_allocator]
 static ALLOCATOR: AllocDisabler = AllocDisabler;

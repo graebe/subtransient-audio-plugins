@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's editor, on the Move.
+ * Subtransient Side-Chain's editor, on the Move.
  *
  * THE NATIVE EDITOR'S WINDOW (plugins/side-chain/editor/SideChainEditor.h),
- * 760 x 604, laid out as the layout canvas's "NI Side-Chain -- as built"
+ * 760 x 604, laid out as the layout canvas's "Subtransient Side-Chain -- as built"
  * artboard, and reached through Schwung's web manager instead of a VST3 host:
  * the same rows in the same places, the same controls and words, less what the
  * Move cannot have. Each of those is named where it was taken out:

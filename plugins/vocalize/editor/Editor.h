@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's window, 888 x 532 at its design size, on Ultraviolet: the
+ * Subtransient Vocalize's window, 888 x 532 at its design size, on Ultraviolet: the
  * board "NI Vocalize — proposed" on the NI Plugin Layouts canvas
  * (design/designs/Vocalize-Proposed.dc.html), built from the kit -- the
- * NI Bit-Crusher's grid, so the two read as one family.
+ * Subtransient Bit-Crusher's grid, so the two read as one family.
  *
  * TWO PICTURES OVER THREE PANELS, on one grid of three 264px columns 16
  * apart:
@@ -53,7 +53,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::vz
+namespace st::vz
 {
 
 class Editor final : public juce::Component,
@@ -71,7 +71,7 @@ public:
     static constexpr int panelH = 208;
 
     /* `model` must outlive the editor; `clock` is the frame's (EditorFrame). */
-    explicit Editor (Model&, ni::ui::EditorFrame::Clock clock = {});
+    explicit Editor (Model&, st::ui::EditorFrame::Clock clock = {});
     ~Editor() override;
 
     /* One frame: the model's pictures into the wells. The FrameClock's
@@ -79,17 +79,17 @@ public:
     void tick (double nowMs);
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     juce::Component& content() noexcept;
     VowelChart& vowelChart() noexcept { return *chart; }
     EnvelopePlot& envelopePlot() noexcept { return *envelope; }
-    ni::ui::Panel& panel (int index) noexcept { return *panels[(size_t) index]; }
-    ni::ui::ParamKnob& knob (int parameterIndex);
-    ni::ui::ParamSelect& modeSelect() noexcept { return *mode; }
-    ni::ui::Button& captureButton() noexcept { return *captureVoice; }
-    ni::ui::Button& forgetButton() noexcept { return *forgetVoice; }
-    ni::ui::ParamToggle& ceilingToggle() noexcept { return *ceilingSwitch; }
+    st::ui::Panel& panel (int index) noexcept { return *panels[(size_t) index]; }
+    st::ui::ParamKnob& knob (int parameterIndex);
+    st::ui::ParamSelect& modeSelect() noexcept { return *mode; }
+    st::ui::Button& captureButton() noexcept { return *captureVoice; }
+    st::ui::Button& forgetButton() noexcept { return *forgetVoice; }
+    st::ui::ParamToggle& ceilingToggle() noexcept { return *ceilingSwitch; }
 
     /* The system's open panel, for a recording to capture from. Replaceable,
      * so a test can answer it without a panel: it is handed the wildcard and
@@ -115,23 +115,23 @@ private:
     juce::File recordingAmong (const juce::StringArray& files) const;
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     std::unique_ptr<VowelChart> chart;
     std::unique_ptr<EnvelopePlot> envelope;
-    std::array<std::unique_ptr<ni::ui::Panel>, 3> panels;
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> knobs;
-    std::unique_ptr<ni::ui::ParamSelect> mode;
-    std::unique_ptr<ni::ui::Button> captureVoice, forgetVoice;
-    std::unique_ptr<ni::ui::ParamToggle> ceilingSwitch;
+    std::array<std::unique_ptr<st::ui::Panel>, 3> panels;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> knobs;
+    std::unique_ptr<st::ui::ParamSelect> mode;
+    std::unique_ptr<st::ui::Button> captureVoice, forgetVoice;
+    std::unique_ptr<st::ui::ParamToggle> ceilingSwitch;
     Chooser chooser;
     std::unique_ptr<juce::FileChooser> openPanel;
     std::uint32_t voiceShown = ~0u;
 
-    ni::ui::FixedDesign scaler { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::vz
+} // namespace st::vz

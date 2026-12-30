@@ -35,7 +35,7 @@ const VERSIONS = JSON.parse(read('versions.json'));
 const PRODUCTS = Object.keys(VERSIONS).filter((k) => !k.startsWith('__'));
 const MODULES = readdirSync(join(ROOT, 'modules'))
   .filter((d) => existsSync(join(ROOT, 'modules', d, 'module.env')));
-/* A product with a plugin: its build calls ni_add_juce_plugin
+/* A product with a plugin: its build calls st_add_juce_plugin
  * (scripts/release.mjs, bundleOf). */
 const PLUGINS = readdirSync(join(ROOT, 'plugins'))
   .filter((d) => !d.startsWith('_') && bundleOf(ROOT, d));
@@ -63,7 +63,7 @@ for (const m of MODULES) {
     assert.equal(json.dsp, `${json.id}.so`, 'module.json "dsp"');
     assert.ok(env.MODULE_TITLE, 'MODULE_TITLE');
     assert.equal(json.name, env.MODULE_TITLE, 'module.json "name" and MODULE_TITLE');
-    assert.equal(json.author, 'Neon Ingvy', 'the publisher is Neon Ingvy');
+    assert.equal(json.author, 'Subtransient', 'the publisher is Subtransient');
     assert.equal(json.license, 'GPL-3.0-or-later', 'module.json "license" is the repository licence');
 
     const crate = members.find((p) => p.endsWith(`/${env.MODULE_CRATE}`));
@@ -123,7 +123,7 @@ test('a tag that disagrees with the tree is refused, and says why', () => {
 });
 
 test('a module.json the tag does not match stops the release', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-release-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-release-'));
   cpSync(join(ROOT, 'versions.json'), join(dir, 'versions.json'));
   cpSync(join(ROOT, 'modules'), join(dir, 'modules'), { recursive: true });
   const mj = join(dir, 'modules', 'side-chain', 'module.json');
@@ -154,7 +154,7 @@ test('release-plugins.yml triggers on exactly the products with a plugin', () =>
 
 /* --------------------------------------------------------- release.json */
 
-const REPO = 'graebe/neon-ingvy-audio-plugins';
+const REPO = 'graebe/subtransient-audio-plugins';
 
 test('releasing every module on top of today\'s release.json keeps its shape', () => {
   let rel = JSON.parse(read('release.json'));
@@ -212,7 +212,7 @@ test('a beta goes to its module\'s beta channel and moves nothing else', () => {
  * bundles were VST3s with native editors, every release would have failed at
  * that step, on the tag. So the staging is a script (scripts/stage-release.mjs)
  * that reads what each product's build makes, and it is run here: on a bundle
- * laid out as each OS's build lays it out, and -- given NI_BUNDLES, in the
+ * laid out as each OS's build lays it out, and -- given ST_BUNDLES, in the
  * full tier -- as a dry run against the bundles this build made.
  */
 const fakeBundle = (dir, p, os, { drop } = {}) => {
@@ -231,7 +231,7 @@ const universal = () => ['x86_64', 'arm64'];
 for (const os of ['macos', 'windows', 'linux']) {
   test(`every product stages for ${os}: the bundle as built, and the notices beside it`, () => {
     for (const p of juceProducts()) {
-      const dir = mkdtempSync(join(tmpdir(), 'ni-stage-'));
+      const dir = mkdtempSync(join(tmpdir(), 'st-stage-'));
       fakeBundle(join(dir, 'out'), p, os);
       const ok = plan(p.dir, join(dir, 'out'), { os, archs: universal });
       assert.deepEqual(ok.problems, [], `${p.dir} on ${os}`);
@@ -245,7 +245,7 @@ for (const os of ['macos', 'windows', 'linux']) {
 
 test('a bundle without a notice, without its binary, or not universal on macOS is refused, by name', () => {
   const p = juceProducts()[0];
-  const dir = mkdtempSync(join(tmpdir(), 'ni-stage-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-stage-'));
   fakeBundle(join(dir, 'a'), p, 'macos', { drop: 'AGPL-3.0.txt' });
   assert.deepEqual(plan(p.dir, join(dir, 'a'), { os: 'macos', archs: universal }).problems,
     [`${p.bundle}.vst3 has no Contents/Resources/AGPL-3.0.txt`]);
@@ -258,16 +258,16 @@ test('a bundle without a notice, without its binary, or not universal on macOS i
   rmSync(dir, { recursive: true, force: true });
 });
 
-/* NI_UNIVERSAL says the build made both macOS slices, as the release preset
- * does; a one-slice build is checked for everything else. NI_PRODUCT names the
+/* ST_UNIVERSAL says the build made both macOS slices, as the release preset
+ * does; a one-slice build is checked for everything else. ST_PRODUCT names the
  * one product whose bundle is staged (release_bundle_<bundle>), as a product's
  * release builds that one alone. */
-const BUILT = process.env.NI_BUNDLES;
-const ONLY = process.env.NI_PRODUCT;
-test(`${ONLY ?? 'every product'} stages from the bundles this build made (a dry run)`, { skip: !BUILT && 'NI_BUNDLES is not set' }, () => {
-  const universal = process.platform === 'darwin' && process.env.NI_UNIVERSAL === '1';
+const BUILT = process.env.ST_BUNDLES;
+const ONLY = process.env.ST_PRODUCT;
+test(`${ONLY ?? 'every product'} stages from the bundles this build made (a dry run)`, { skip: !BUILT && 'ST_BUNDLES is not set' }, () => {
+  const universal = process.platform === 'darwin' && process.env.ST_UNIVERSAL === '1';
   const products = juceProducts().filter((p) => !ONLY || p.dir === ONLY);
-  assert.ok(products.length, `NI_PRODUCT=${ONLY} builds no bundle`);
+  assert.ok(products.length, `ST_PRODUCT=${ONLY} builds no bundle`);
   for (const p of products)
     assert.deepEqual(plan(p.dir, BUILT, { universal }).problems, [], `${p.dir} from ${BUILT}`);
 });
@@ -291,7 +291,7 @@ test('release-plugins.yml stages with the script, on macOS only, and asks for no
  * build everything and run the whole full tier, so one product's failing test
  * blocked every release. It hands the tag's product to `scripts/test.sh
  * product`, which builds that bundle and the tests labelled with it or
- * product:shared (cmake/NiTest.cmake) -- and nothing in the job builds, tests
+ * product:shared (cmake/StTest.cmake) -- and nothing in the job builds, tests
  * or validates around it.
  */
 test('release-plugins.yml builds, tests and validates the tagged product alone', () => {
@@ -329,7 +329,7 @@ const git = (cwd, ...args) => execFileSync('git', args,
 
 /* A repository of its own, so nothing here writes a note into this one. */
 function scratchRepo(files = { 'README.md': 'scratch\n' }) {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-attest-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-attest-'));
   git(dir, 'init', '-q', '-b', 'main');
   git(dir, 'config', 'user.name', 'Release Test');
   git(dir, 'config', 'user.email', 'release-test@invalid');
@@ -383,7 +383,7 @@ test('Schwung Manager orders our betas as its versionNewer does', () => {
 
 /* A tree as resolve() reads it, with one product moved to `version`. */
 const scratchTree = (product, version, release) => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-beta-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-beta-'));
   writeFileSync(join(dir, 'versions.json'), JSON.stringify({ ...VERSIONS, [product]: version }));
   cpSync(join(ROOT, 'modules'), join(dir, 'modules'), { recursive: true });
   mkdirSync(join(dir, 'plugins', product), { recursive: true });
@@ -462,14 +462,14 @@ test('the site links only a release that carries the zip it links', () => {
 });
 
 test('published releases come from GitHub on the Pages runner, and from the tags elsewhere', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-releases-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-releases-'));
   const list = join(dir, 'releases.json');
   writeFileSync(list, JSON.stringify([
     { tagName: 'side-chain-v2026.10.10.1', isPrerelease: false, isDraft: false, assets: ['a.zip'] },
     { tagName: 'side-chain-v2026.10.11.1-beta.1', isPrerelease: true, isDraft: false, assets: [] },
     { tagName: 'side-chain-v2026.10.11.1', isPrerelease: false, isDraft: true, assets: ['b.zip'] },
   ]));
-  assert.deepEqual(publishedReleases({ env: { NI_RELEASES: list } }), [
+  assert.deepEqual(publishedReleases({ env: { ST_RELEASES: list } }), [
     { tag: 'side-chain-v2026.10.10.1', prerelease: false, assets: ['a.zip'] },
     { tag: 'side-chain-v2026.10.11.1-beta.1', prerelease: true, assets: [] },
   ]);
@@ -634,7 +634,7 @@ for (const wf of ['release-plugins.yml', 'release-schwung.yml']) {
     const y = code(wf);
     const check = y.indexOf('node scripts/release.mjs attested "$GITHUB_REF_NAME"');
     assert.ok(check > 0, 'no attestation check');
-    assert.match(y, /git fetch [^\n]*refs\/notes\/ni-tests:refs\/notes\/ni-tests/, 'the notes are not fetched');
+    assert.match(y, /git fetch [^\n]*refs\/notes\/st-tests:refs\/notes\/st-tests/, 'the notes are not fetched');
     for (const build of ['scripts/test.sh product', 'modules/_shared/test.sh', 'modules/_shared/package.sh']) {
       const at = y.indexOf(build);
       if (at > 0) assert.ok(check < at, `${build} runs before the attestation check`);
@@ -661,7 +661,7 @@ test('pages.yml is reusable, by hand and from a release, and never two deploys a
   assert.match(y, /\n  workflow_dispatch:/);
   assert.doesNotMatch(y, /\n  release:/, 'a release published with GITHUB_TOKEN starts no workflow');
   assert.match(y, /concurrency:\n\s+group: pages\n\s+cancel-in-progress: false/);
-  assert.match(y, /NI_RELEASES/, 'the download links do not come from the published releases');
+  assert.match(y, /ST_RELEASES/, 'the download links do not come from the published releases');
 });
 
 test('release-schwung.yml tests the module on arm64 and releases the tarball it tested', () => {

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's three wells, one over each panel -- the two
+ * Subtransient Bit-Crusher's three wells, one over each panel -- the two
  * discretizations, then the sound:
  *
  *   AmplitudePlot  THE AMPLITUDE CRUSH: input level across, output level up,
@@ -67,10 +67,10 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::bc
+namespace st::bc
 {
 
-class AmplitudePlot final : public ni::ui::PlotWell
+class AmplitudePlot final : public st::ui::PlotWell
 {
 public:
     /* Points across the input range: about one a pixel of the well. */
@@ -88,8 +88,8 @@ public:
     const std::vector<float>& outputs() const noexcept { return levels; }
     const std::vector<juce::Point<float>>& liveDots() const noexcept { return dotsAt; }
     /* Its rulers' marks, labelled and minor: level in, level out. */
-    const std::vector<ni::ui::plot::Mark>& inputMarks() const noexcept { return xMarks; }
-    const std::vector<ni::ui::plot::Mark>& outputMarks() const noexcept { return yMarks; }
+    const std::vector<st::ui::plot::Mark>& inputMarks() const noexcept { return xMarks; }
+    const std::vector<st::ui::plot::Mark>& outputMarks() const noexcept { return yMarks; }
 
     void resized() override { rebuild(); }
 
@@ -100,7 +100,7 @@ private:
     juce::Rectangle<float> plotArea() const;
 
     Model& model;
-    std::vector<ni::ui::plot::Mark> xMarks, yMarks;
+    std::vector<st::ui::plot::Mark> xMarks, yMarks;
     std::vector<float> levels, freshLevels;
     std::vector<float> liveIn, liveOut;
     bool shownLive = false;
@@ -108,7 +108,7 @@ private:
     std::vector<juce::Point<float>> dotsAt;
 };
 
-class TimePlot final : public ni::ui::PlotWell
+class TimePlot final : public st::ui::PlotWell
 {
 public:
     explicit TimePlot (Model&);
@@ -121,7 +121,7 @@ public:
     bool hasSignal() const noexcept { return shownLive && ! in.empty(); }
     /* The takes it marks, and its rulers' marks, for the tests. */
     const std::vector<juce::Point<float>>& takeDots() const noexcept { return dotsAt; }
-    const std::vector<ni::ui::plot::Mark>& timeMarks() const noexcept { return xMarks; }
+    const std::vector<st::ui::plot::Mark>& timeMarks() const noexcept { return xMarks; }
 
     void resized() override { rebuild(); }
 
@@ -132,7 +132,7 @@ private:
     juce::Rectangle<float> plotArea() const;
 
     Model& model;
-    std::vector<ni::ui::plot::Mark> xMarks, yMarks;
+    std::vector<st::ui::plot::Mark> xMarks, yMarks;
     std::vector<float> in;
     std::vector<std::uint8_t> took;
     std::vector<float> at;
@@ -156,7 +156,7 @@ private:
  *                  same host parameters as the knobs, one gesture a drag --
  *                  and it shapes the curve whether the Filter is on or not.
  */
-class FilterPlot final : public ni::ui::PlotWell
+class FilterPlot final : public st::ui::PlotWell
 {
 public:
     static constexpr int points = 220;
@@ -171,8 +171,8 @@ public:
     /* What it drew, for the tests. */
     const std::vector<float>& responseDb() const noexcept { return db; }
     bool isOn() const noexcept { return on; }
-    const std::vector<ni::ui::plot::Mark>& frequencyMarks() const noexcept { return xMarks; }
-    ni::ui::PlotHandle& cutoffHandle() noexcept { return handle; }
+    const std::vector<st::ui::plot::Mark>& frequencyMarks() const noexcept { return xMarks; }
+    st::ui::PlotHandle& cutoffHandle() noexcept { return handle; }
     /* The plot inside the well, clear of its rulers' labels. */
     juce::Rectangle<float> plotArea() const;
 
@@ -186,12 +186,12 @@ private:
     std::vector<float> db, freshDb;
     bool on = false;
     juce::Path curve, flat;
-    std::vector<ni::ui::plot::Mark> xMarks, yMarks;
-    ni::ui::ParamBinding cutoff, peak;
-    ni::ui::PlotHandle handle;
+    std::vector<st::ui::plot::Mark> xMarks, yMarks;
+    st::ui::ParamBinding cutoff, peak;
+    st::ui::PlotHandle handle;
 };
 
-class SignalPlot final : public ni::ui::PlotWell
+class SignalPlot final : public st::ui::PlotWell
 {
 public:
     SignalPlot();
@@ -203,8 +203,8 @@ public:
     bool hasSignal() const noexcept { return shown.count() > 0; }
     /* The serial of the look it shows, and its time ruler, for the tests. */
     std::uint32_t shownSerial() const noexcept { return shown.serial; }
-    const std::vector<ni::ui::plot::Mark>& timeMarks() const noexcept { return xMarks; }
-    const std::vector<ni::ui::plot::Mark>& levelMarks() const noexcept { return yMarks; }
+    const std::vector<st::ui::plot::Mark>& timeMarks() const noexcept { return xMarks; }
+    const std::vector<st::ui::plot::Mark>& levelMarks() const noexcept { return yMarks; }
 
     void resized() override { rebuild(); }
 
@@ -215,8 +215,8 @@ private:
     juce::Rectangle<float> plotArea() const;
 
     Scope shown;
-    std::vector<ni::ui::plot::Mark> xMarks, yMarks;
+    std::vector<st::ui::plot::Mark> xMarks, yMarks;
     juce::Path dryLine, wetLine;
 };
 
-} // namespace ni::bc
+} // namespace st::bc

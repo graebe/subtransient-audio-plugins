@@ -22,9 +22,9 @@ namespace
 
 namespace c = uv::tok::colour;
 
-struct ReadoutPage final : public ni::ui::gallery::DisplayPage
+struct ReadoutPage final : public st::ui::gallery::DisplayPage
 {
-    static constexpr int gap = 16, w = ni::ui::Readout::minWidth, top = 24;
+    static constexpr int gap = 16, w = st::ui::Readout::minWidth, top = 24;
 
     ReadoutPage()
     {
@@ -41,13 +41,13 @@ struct ReadoutPage final : public ni::ui::gallery::DisplayPage
         editing.showEditor();
     }
 
-    void place (ni::ui::Readout& r, const juce::String& name, int slot, const juce::String& text)
+    void place (st::ui::Readout& r, const juce::String& name, int slot, const juce::String& text)
     {
         const int x = slot * (w + gap);
         caption (name, { (float) x, 0.0f, (float) w + 8.0f, 14.0f });
         r.setValueText (text);
         addAndMakeVisible (r);
-        r.setBounds (x, top, w, ni::ui::Readout::height);
+        r.setBounds (x, top, w, st::ui::Readout::height);
     }
 
     void paintOver (juce::Graphics& g) override
@@ -55,14 +55,14 @@ struct ReadoutPage final : public ni::ui::gallery::DisplayPage
         /* .ph-readout-text: 28/32, weight 500, ink; and in ink-muted. */
         const auto& style = uv::tok::type::readout;
         const float x = (float) (4 * (w + gap));
-        const float y = (float) top + (ni::ui::Readout::height - style.lineHeight) * 0.5f;
+        const float y = (float) top + (st::ui::Readout::height - style.lineHeight) * 0.5f;
         uv::type::draw (g, "18", { x, y, 48.0f, style.lineHeight }, uv::type::readout(), c::ink);
         uv::type::draw (g, "127.00", { x + 64.0f, y, 120.0f, style.lineHeight }, uv::type::readout(), c::inkMuted);
     }
 
-    ni::ui::Readout rest, unitless, editing, disabled;
+    st::ui::Readout rest, unitless, editing, disabled;
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Readout", [] { return std::make_unique<ReadoutPage>(); });
+ST_GALLERY_PAGE ("Display", "Readout", [] { return std::make_unique<ReadoutPage>(); });

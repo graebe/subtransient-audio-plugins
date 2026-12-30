@@ -113,7 +113,7 @@ jobs:
       # gate fails every run here; with them the summary still lists both.
       - name: Full tier
         env:
-          NI_WAIVE: docker,rosetta
+          ST_WAIVE: docker,rosetta
         run: scripts/test.sh full
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2

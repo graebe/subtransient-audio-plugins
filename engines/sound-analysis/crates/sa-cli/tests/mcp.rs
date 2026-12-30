@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The MCP server end to end: `ni-sound-analysis mcp` spawned as an assistant
+ * The MCP server end to end: `st-sound-analysis mcp` spawned as an assistant
  * spawns it, spoken to in JSON-RPC over its stdin and stdout, against real
  * buses (slots 7 ..= 9 of this checkout's namespace) this test publishes
  * into -- paced by the server's own readings (tests/common says why).
@@ -149,7 +149,7 @@ fn the_protocol_end_to_end() {
         "initialize",
         json!({"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}),
     );
-    assert_eq!(init["serverInfo"]["name"], "NI Sound Analysis");
+    assert_eq!(init["serverInfo"]["name"], "Subtransient Sound Analysis");
     assert!(init["serverInfo"]["version"]
         .as_str()
         .unwrap()

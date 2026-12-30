@@ -6,7 +6,7 @@
 
 use super::*;
 use crate::design::{design, Settings, Shape};
-use ni_filter::Family;
+use st_filter::Family;
 use proptest::prelude::*;
 
 const FS: f64 = 48_000.0;
@@ -777,7 +777,7 @@ fn a_slope_change_dips_only_for_its_fade() {
  * A GLIDE THAT CROSSES INTO ANOTHER REALISATION MORPHS THERE. A low shelf,
  * -12 dB, order 3, Q 2, at 44.1 kHz: its design switches from one
  * realisation of its second-order section to another as Freq passes 18.3
- * kHz, and the curve moves 6.4 dB at 15 kHz at that point (ni-filter's
+ * kHz, and the curve moves 6.4 dB at 15 kHz at that point (st-filter's
  * a_matched_design_moves_smoothly_except_where_it_switches_and_says_so).
  * Freq swept 17 to 19.5 kHz over a second, a sine at 15 kHz: a switch made
  * within a sub-block (0.36 ms) scatters the sine into sidebands kilohertz

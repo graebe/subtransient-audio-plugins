@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `bc_*` C ABI: NI Bit-Crusher's engine as its shells hold it.
+The `bc_*` C ABI: Subtransient Bit-Crusher's engine as its shells hold it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
 and hand the call to `bc-core`. What a step is is decided there.

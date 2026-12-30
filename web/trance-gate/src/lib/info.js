@@ -73,7 +73,7 @@ export const INFO = {
   arrival: 'Arrival — click to type a new place; a number in use swaps.',
 
   /* The window's own: the signature in the hint bar. */
-  signature: 'Neon Ingvy — the publisher of this module.',
+  signature: 'Subtransient — the publisher of this module.',
 
   /* Every knob's readout. */
   readout: {

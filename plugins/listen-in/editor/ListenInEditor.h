@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's window: which bus, its name, whether it is live, and how loud.
+ * Subtransient Listen-In's window: which bus, its name, whether it is live, and how loud.
  *
  * Two controls and two displays, and the plugin decides everything: this shows
  * what it decided and hands back the two things a person can change.
@@ -14,7 +14,7 @@
  * way the select's own does. The name is the model's (Model::setLabel): text,
  * which the plugin keeps in its own state. A name is not a number.
  *
- * THE LAYOUT, the canvas's "NI Listen-In -- proposed" artboard as far as
+ * THE LAYOUT, the canvas's "Subtransient Listen-In -- proposed" artboard as far as
  * Ultraviolet decides it, 360 x 172, on the 4px grid:
  *
  *   32   space-8, the window padding
@@ -72,7 +72,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::li
+namespace st::li
 {
 
 /* The meter's floor: its well is linear in dB from here to 0 dBFS. */
@@ -89,7 +89,7 @@ float meterFraction (float peak);
 
 /* The LED a status lights: on while live, amber while another holds the bus,
  * red when there is no bus to be had, dark while starting. */
-ni::ui::Led::Status ledStatus (Status);
+st::ui::Led::Status ledStatus (Status);
 
 class ListenInEditor final : public juce::Component
 {
@@ -99,7 +99,7 @@ public:
 
     /* `model` must outlive the editor. `clock` is the frame's (EditorFrame),
      * injected by a test. */
-    explicit ListenInEditor (Model& model, ni::ui::EditorFrame::Clock clock = {});
+    explicit ListenInEditor (Model& model, st::ui::EditorFrame::Clock clock = {});
     ~ListenInEditor() override;
 
     /* Reads the model and shows it. */
@@ -110,12 +110,12 @@ public:
     static void constrain (juce::ComponentBoundsConstrainer&);
 
     /* The parts, for the tests and the processor's editor. */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& design() noexcept { return fit; }
-    ni::ui::ParamSelect& busSelect() noexcept { return content.bus; }
-    ni::ui::TextField& nameField() noexcept { return content.name; }
-    ni::ui::Led& statusLed() noexcept { return content.status; }
-    ni::ui::Meter& levelMeter() noexcept { return content.level; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& design() noexcept { return fit; }
+    st::ui::ParamSelect& busSelect() noexcept { return content.bus; }
+    st::ui::TextField& nameField() noexcept { return content.name; }
+    st::ui::Led& statusLed() noexcept { return content.status; }
+    st::ui::Meter& levelMeter() noexcept { return content.level; }
 
     void resized() override;
 
@@ -123,7 +123,7 @@ private:
     /* What sits inside the window's padding. Its controls' light -- the LED's
      * halo, the meter's glow, a focus ring -- reaches into the padding, so it
      * is Luminous and passes that light up to the frame (ChildLights.h). */
-    struct Content final : public juce::Component, public ni::ui::Luminous
+    struct Content final : public juce::Component, public st::ui::Luminous
     {
         explicit Content (Model&);
 
@@ -131,22 +131,22 @@ private:
         void paintLight (juce::Graphics&) override;
         void resized() override;
 
-        ni::ui::ParamSelect bus;
-        ni::ui::TextField name;
-        ni::ui::Led status;
-        ni::ui::Meter level;
+        st::ui::ParamSelect bus;
+        st::ui::TextField name;
+        st::ui::Led status;
+        st::ui::Meter level;
         int statusWidth = 0;
     };
 
     void nameTyped (const juce::String&);
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     Content content;
-    ni::ui::FixedDesign fit;
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign fit;
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (ListenInEditor)
 };
 
-} // namespace ni::li
+} // namespace st::li

@@ -12,7 +12,7 @@ repository. It is a **shared crate**: it names no product.
 
 | User | How |
 |---|---|
-| NI Chord-Detector (`engines/chord-detector`) | path dependency, `default-features = false` |
+| Subtransient Chord-Detector (`engines/chord-detector`) | path dependency, `default-features = false` |
 | neo-riemann (codeberg) | git dependency on this repository, pinned by `rev`; it adds the PLR group on top |
 
 Anything that is not specifically neo-Riemannian belongs here — keys, scales

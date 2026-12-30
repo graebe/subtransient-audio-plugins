@@ -14,7 +14,7 @@
 #include <cmath>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -220,4 +220,4 @@ void GrandStaff::paint (juce::Graphics& g)
     paintNow (g);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -26,7 +26,7 @@ same reason. The x-axis is fractions of a step, which is tempo-independent: the
 editor maps it to milliseconds with the step length it already knows.
 */
 
-use ni_dsp::Transport;
+use st_dsp::Transport;
 use tg_core::Instance;
 
 /// Steps rendered: attack + decay reach 4 steps at 200 % each of Width 100 %.

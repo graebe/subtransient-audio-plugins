@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -111,4 +111,4 @@ void FrequencyAxis::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

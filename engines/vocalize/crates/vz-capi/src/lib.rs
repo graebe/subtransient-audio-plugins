@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `vz_*` C ABI: NI Vocalize's engine as its shells hold it.
+The `vz_*` C ABI: Subtransient Vocalize's engine as its shells hold it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
 and hand the call to `vz-core`. What a vowel is is decided there.

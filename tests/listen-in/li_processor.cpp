@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In on the JUCE shell, its processor in the program, on the real
+ * Subtransient Listen-In on the JUCE shell, its processor in the program, on the real
  * bus: what a host sees, what a set keeps, what the bus carries, and the
  * native editor on the real model.
  *
@@ -54,12 +54,12 @@
 #include <thread>
 #include <vector>
 
-using namespace ni::li;
+using namespace st::li;
 using Bytes = std::vector<std::uint8_t>;
 
 namespace
 {
-const juce::File fixtures = juce::File (NI_FIXTURES).getChildFile ("NIListenIn");
+const juce::File fixtures = juce::File (ST_FIXTURES).getChildFile ("NIListenIn");
 
 Bytes fixture (const juce::String& scenario)
 {
@@ -247,7 +247,7 @@ bool same (const juce::AudioBuffer<float>& a, const juce::AudioBuffer<float>& b)
 
 ListenInEditor& designOf (juce::AudioProcessorEditor& e)
 {
-    return dynamic_cast<ListenInEditor&> (dynamic_cast<ni::PluginEditor&> (e).getDesign());
+    return dynamic_cast<ListenInEditor&> (dynamic_cast<st::PluginEditor&> (e).getDesign());
 }
 } // namespace
 
@@ -381,7 +381,7 @@ TEST_CASE ("a headerless chunk from the builds before the header opens")
 
 /* What no build wrote is refused and changes nothing that plays -- and is
  * not lost by a save either: the bytes go back as they came, until the user
- * edits (ni::Processor::stateUnread). */
+ * edits (st::Processor::stateUnread). */
 TEST_CASE ("what no build wrote is refused, and changes nothing")
 {
     Instance a;
@@ -745,15 +745,15 @@ TEST_CASE ("the editor on the real model: its bus, its name or the placeholder, 
     CHECK (e.busSelect().getOptions()[15] == "16");
     CHECK (e.nameField().getValue().isEmpty());
     CHECK (e.statusLed().getLabel() == "idle");
-    for (const auto& line : ni::ui::collectInfo (e))
+    for (const auto& line : st::ui::collectInfo (e))
         CHECK_FALSE (line.contains ("null"));
 
     a.moveTo (11);
     e.refresh();
     CHECK (e.busSelect().getIndex() == 10);
     CHECK (e.statusLed().getLabel() == "listening");
-    CHECK (e.statusLed().getStatus() == ni::ui::Led::Status::on);
-    CHECK (ni::ui::infoOf (e.statusLed()).contains ("listening on bus 11, unnamed."));
+    CHECK (e.statusLed().getStatus() == st::ui::Led::Status::on);
+    CHECK (st::ui::infoOf (e.statusLed()).contains ("listening on bus 11, unnamed."));
 
     /* Another instance holds 12: the LED says so. */
     Instance holder;
@@ -761,7 +761,7 @@ TEST_CASE ("the editor on the real model: its bus, its name or the placeholder, 
     a.moveTo (12);
     e.refresh();
     CHECK (e.statusLed().getLabel() == "slot taken");
-    CHECK (e.statusLed().getStatus() == ni::ui::Led::Status::warn);
+    CHECK (e.statusLed().getStatus() == st::ui::Led::Status::warn);
 }
 
 TEST_CASE ("the editor shows a set loaded on another thread while it is open")

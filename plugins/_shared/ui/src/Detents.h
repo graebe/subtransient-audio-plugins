@@ -34,7 +34,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui::detents
+namespace st::ui::detents
 {
 
 /*
@@ -68,4 +68,4 @@ double dragValue (double start, double dy, double travelPx,
  * there is none that way. Any units. */
 std::optional<double> next (double value, const std::vector<double>& detents, int dir);
 
-} // namespace ni::ui::detents
+} // namespace st::ui::detents

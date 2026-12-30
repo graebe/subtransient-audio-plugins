@@ -17,7 +17,7 @@
 
 #include "Model.h"
 
-namespace ni::li
+namespace st::li
 {
 
 class Processor;
@@ -41,4 +41,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EngineModel)
 };
 
-} // namespace ni::li
+} // namespace st::li

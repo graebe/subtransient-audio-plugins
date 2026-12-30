@@ -11,8 +11,8 @@
 
 #include <doctest.h>
 
-using ni::ui::ParamBinding;
-using ni::ui::test::FakeParameters;
+using st::ui::ParamBinding;
+using st::ui::test::FakeParameters;
 
 namespace
 {

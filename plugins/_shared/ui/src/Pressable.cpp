@@ -10,7 +10,7 @@
 #include "ChildLights.h"
 #include "UvLight.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -190,4 +190,4 @@ std::unique_ptr<juce::AccessibilityHandler> Pressable::createAccessibilityHandle
     return std::make_unique<PressableAccessibility> (*this, role, [this] { return checkedState(); });
 }
 
-} // namespace ni::ui
+} // namespace st::ui

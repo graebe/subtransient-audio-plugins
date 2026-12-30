@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's editor: the web editor's App.jsx and its three parts
+ * Subtransient Spectrogram's editor: the web editor's App.jsx and its three parts
  * (Toolbar, SourceStrip, Display), natively, on Ultraviolet.
  *
  * THE WINDOW, 868 x 502, laid out at that size always and scaled to fit
@@ -82,12 +82,12 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 /* The window's content: everything inside the frame's padding. */
 class SpectrogramView final : public juce::Component,
-                              public ni::ui::Luminous
+                              public st::ui::Luminous
 {
 public:
     static constexpr int width = 804;
@@ -113,16 +113,16 @@ public:
     /* ---- the parts, for the editor's tests */
     Words& status() noexcept { return noSignal; }
     Words& facts() noexcept { return factsLine; }
-    ni::ui::Select& rangeSelect() noexcept { return range; }
-    ni::ui::Select& spanSelect() noexcept { return span; }
-    ni::ui::Select& gridSelect() noexcept { return grid; }
-    ni::ui::Button& pauseButton() noexcept { return pause; }
-    ni::ui::CheckList& viewList() noexcept { return view; }
-    ni::ui::Select& compareSelect() noexcept { return compareA; }
-    ni::ui::Select& againstSelect() noexcept { return compareB; }
-    ni::ui::Toggle& clashSwitch() noexcept { return clash; }
+    st::ui::Select& rangeSelect() noexcept { return range; }
+    st::ui::Select& spanSelect() noexcept { return span; }
+    st::ui::Select& gridSelect() noexcept { return grid; }
+    st::ui::Button& pauseButton() noexcept { return pause; }
+    st::ui::CheckList& viewList() noexcept { return view; }
+    st::ui::Select& compareSelect() noexcept { return compareA; }
+    st::ui::Select& againstSelect() noexcept { return compareB; }
+    st::ui::Toggle& clashSwitch() noexcept { return clash; }
     Well& well() noexcept { return pictureWell; }
-    ni::ui::Spectrogram& picture() noexcept { return pictureWell.picture(); }
+    st::ui::Spectrogram& picture() noexcept { return pictureWell.picture(); }
     FrequencyScale& frequencyScale() noexcept { return scale; }
     TimeAxis& timeAxis() noexcept { return axis; }
     CrosshairReadout& readout() noexcept { return reading; }
@@ -151,7 +151,7 @@ private:
     /* Which lines show and how strongly, and the bar view's fixed row. */
     void refreshGrid();
     void refreshFacts();
-    void refreshReadout (const std::optional<ni::ui::Spectrogram::Sample>&);
+    void refreshReadout (const std::optional<st::ui::Spectrogram::Sample>&);
 
     /* The user's choices, as the web editor's handlers. */
     void chooseRange (int index);
@@ -182,16 +182,16 @@ private:
 
     Words noSignal { Words::Voice::warning };
     Words factsLine { Words::Voice::quiet };
-    ni::ui::Select range, span, grid;
-    ni::ui::Button pause { {}, "pause" };
+    st::ui::Select range, span, grid;
+    st::ui::Button pause { {}, "pause" };
 
     Words viewCaption { Words::Voice::caption, "view" };
-    ni::ui::CheckList view;
+    st::ui::CheckList view;
     Divider divider;
     Words compareCaption { Words::Voice::caption, "compare" };
-    ni::ui::Select compareA, compareB;
+    st::ui::Select compareA, compareB;
     Words vs { Words::Voice::quiet, "vs" };
-    ni::ui::Toggle clash { "clash" };
+    st::ui::Toggle clash { "clash" };
 
     FrequencyScale scale;
     Well pictureWell;
@@ -207,25 +207,25 @@ class SpectrogramEditor final : public juce::Component
 {
 public:
     static constexpr int designWidth = 868;
-    static constexpr int designHeight = ni::ui::EditorFrame::heightFor (SpectrogramView::height);
+    static constexpr int designHeight = st::ui::EditorFrame::heightFor (SpectrogramView::height);
 
     /* `model` must outlive the editor. `clock` is the frame's (a test's). */
-    explicit SpectrogramEditor (Model& model, ni::ui::EditorFrame::Clock clock = {});
+    explicit SpectrogramEditor (Model& model, st::ui::EditorFrame::Clock clock = {});
     ~SpectrogramEditor() override;
 
-    ni::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
     SpectrogramView& view() noexcept { return content; }
-    ni::ui::FixedDesign& fit() noexcept { return scaled; }
+    st::ui::FixedDesign& fit() noexcept { return scaled; }
 
     void resized() override;
 
 private:
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     SpectrogramView content;
-    ni::ui::FixedDesign scaled { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription ticking;
+    st::ui::FixedDesign scaled { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription ticking;
 
     JUCE_DECLARE_NON_COPYABLE (SpectrogramEditor)
 };
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

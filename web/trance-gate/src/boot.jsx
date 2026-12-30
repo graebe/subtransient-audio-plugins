@@ -38,7 +38,7 @@ export function start(bridge, root) {
   const [renderer, setRenderer] = createSignal(null);
   loadCapi(wasmUrl, 'tg')
     .then((capi) => setRenderer(() => (state) => renderCurves(capi, state)))
-    .catch((err) => console.error('NI Trance Gate: the engine did not load, so the plots stay empty', err));
+    .catch((err) => console.error('Subtransient Trance Gate: the engine did not load, so the plots stay empty', err));
 
   const dispose = render(() => <App renderer={renderer} rateSteps={RATE_STEPS} />, root);
   /* After the render: the editor's listeners exist, so subscribing -- which

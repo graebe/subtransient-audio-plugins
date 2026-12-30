@@ -16,7 +16,7 @@
 
 #include <cmath>
 
-using ni::ui::Meter;
+using st::ui::Meter;
 namespace c = uv::tok::colour;
 
 namespace
@@ -33,7 +33,7 @@ struct Row final : public juce::Component
     void paint (juce::Graphics& g) override
     {
         g.fillAll (c::bg000);
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
     Meter meter;
 };
@@ -74,7 +74,7 @@ TEST_CASE ("meter: live is uv with violet light past the bed; off is line-200 an
 {
     Row row;
     row.meter.setLevel (0.5f);
-    auto img = ni::ui::test::render (row);
+    auto img = st::ui::test::render (row);
 
     /* Inside the fill: uv. Past its end, on the bed: bg-200 lit by the glow. */
     CHECK (img.getPixelAt (40, 16) == c::uv);
@@ -88,7 +88,7 @@ TEST_CASE ("meter: live is uv with violet light past the bed; off is line-200 an
     CHECK (above.getBlue() > c::bg000.getBlue() + 10);
 
     row.meter.setLive (false);
-    img = ni::ui::test::render (row);
+    img = st::ui::test::render (row);
     CHECK (img.getPixelAt (40, 16) == c::line200);
     CHECK (img.getPixelAt (40, 8) == c::bg000);
     CHECK (img.getPixelAt (102, 16) == c::bg200);
@@ -98,7 +98,7 @@ TEST_CASE ("meter: empty draws no fill and no light")
 {
     Row row;
     row.meter.setLevel (0.0f);
-    const auto img = ni::ui::test::render (row);
+    const auto img = st::ui::test::render (row);
     CHECK (img.getPixelAt (22, 16) == c::bg200);
     CHECK (img.getPixelAt (22, 8) == c::bg000);
 }
@@ -123,7 +123,7 @@ TEST_CASE ("meter: assistive technology reads a meter from 0 to 100")
     CHECK (value->getRange().getMaximumValue() == 100.0);
 }
 
-NI_SNAPSHOT_TEST ("meter: live, quiet, off, empty and full")
+ST_SNAPSHOT_TEST ("meter: live, quiet, off, empty and full")
 {
-    NI_CHECK_PAGE ("display-meter", "meter-states");
+    ST_CHECK_PAGE ("display-meter", "meter-states");
 }

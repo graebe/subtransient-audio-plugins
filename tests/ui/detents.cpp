@@ -13,7 +13,7 @@
 #include <cmath>
 #include <limits>
 
-using namespace ni::ui::detents;
+using namespace st::ui::detents;
 
 namespace
 {

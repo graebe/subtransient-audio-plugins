@@ -13,11 +13,11 @@
 
 namespace
 {
-using ni::ui::Ring;
+using st::ui::Ring;
 
-constexpr ni::ui::InfoText ringInfo { "Ring — click a wedge to toggle its step, sweep to paint." };
+constexpr st::ui::InfoText ringInfo { "Ring — click a wedge to toggle its step, sweep to paint." };
 
-struct RingPage final : public ni::ui::gallery::ControlsPage
+struct RingPage final : public st::ui::gallery::ControlsPage
 {
     RingPage()
     {
@@ -28,7 +28,7 @@ struct RingPage final : public ni::ui::gallery::ControlsPage
             r.setCount (n);
             r.setCentre (juce::String (n), "Steps");
             r.setTopLeftPosition (x, 32);
-            ni::ui::setInfo (r, ringInfo);
+            st::ui::setInfo (r, ringInfo);
             addAndMakeVisible (r);
         };
         setUp (sixteen, 16, 0);
@@ -53,4 +53,4 @@ struct RingPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Ring", [] { return std::make_unique<RingPage>(); });
+ST_GALLERY_PAGE ("Controls", "Ring", [] { return std::make_unique<RingPage>(); });

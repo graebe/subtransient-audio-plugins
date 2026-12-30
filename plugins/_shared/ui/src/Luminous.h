@@ -34,7 +34,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* How far past its bounds a component's light may reach: glow-led's 10px
@@ -60,4 +60,4 @@ void paintChildLights (juce::Graphics&, const juce::Component& container);
  * the light it leaves behind is repainted too. Message thread. */
 void lightChanged (juce::Component&);
 
-} // namespace ni::ui
+} // namespace st::ui

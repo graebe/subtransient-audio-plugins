@@ -42,7 +42,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class TextField : public juce::TextEditor,
@@ -100,4 +100,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (TextField)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

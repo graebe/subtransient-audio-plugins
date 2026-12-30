@@ -9,7 +9,7 @@ The window is one picture over one panel.
   becomes -- over the spectrum of the signal.
 - **Bell**: every control the filter has, and **Bypass**.
 
-## Part 1 — what NI Bell does
+## Part 1 — what Subtransient Bell does
 
 **Freq** is the centre, **Gain** the boost or cut there (±30 dB). **Q** is the
 centre over the width between the bell's two band edges: Q 0.7 is broad and
@@ -72,7 +72,7 @@ where the sample rate limits the filter (near Nyquist).
 The plugin adds no latency. Live receives the filter's tail -- how long it
 rings after the input stops -- when it sets the device up, and automation
 lands once per audio block: both are limits of the plugin framework, as
-NI Filter Designer's manual explains.
+Subtransient Filter Designer's manual explains.
 
 ## Examples
 

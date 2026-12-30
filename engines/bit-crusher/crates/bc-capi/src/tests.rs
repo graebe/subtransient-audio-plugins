@@ -12,9 +12,9 @@ fn text(f: impl Fn(*mut c_char, c_int) -> c_int) -> Option<String> {
     (n >= 0).then(|| unsafe { CStr::from_ptr(buf.as_ptr()) }.to_str().unwrap().to_string())
 }
 
-fn info(index: i32) -> Option<NiParamInfo> {
-    let mut out = NiParamInfo {
-        kind: NiParamKind::Float,
+fn info(index: i32) -> Option<StParamInfo> {
+    let mut out = StParamInfo {
+        kind: StParamKind::Float,
         min: 0.0,
         max: 0.0,
         default_value: 0.0,
@@ -27,15 +27,15 @@ fn info(index: i32) -> Option<NiParamInfo> {
 }
 
 /// A choice's number of labels, from its range (0..count-1); 0 for a number.
-fn labels(d: &NiParamInfo) -> i32 {
-    if d.kind == NiParamKind::Choice { d.max as i32 + 1 } else { 0 }
+fn labels(d: &StParamInfo) -> i32 {
+    if d.kind == StParamKind::Choice { d.max as i32 + 1 } else { 0 }
 }
 
 #[test]
 fn refresh_is_a_choice_of_the_window_saved_but_not_automated() {
     let r = Param::Refresh as i32;
     let d = info(r).unwrap();
-    assert_eq!(d.kind, NiParamKind::Choice);
+    assert_eq!(d.kind, StParamKind::Choice);
     assert_eq!((labels(&d), d.min, d.max, d.default_value), (4, 0.0, 3.0, 3.0));
     assert!(!d.automatable);
     let words: Vec<String> = (0..4).map(|c| text(|b, n| unsafe { bc_param_label(r, c, b, n) }).unwrap()).collect();
@@ -113,13 +113,13 @@ fn the_table_describes_every_parameter_and_nothing_else() {
 #[test]
 fn kinds_travel_and_units_are_the_engines() {
     let rate = info(Param::Rate as i32).unwrap();
-    assert_eq!(rate.kind, NiParamKind::Float);
+    assert_eq!(rate.kind, StParamKind::Float);
     assert!(rate.log_travel);
     assert_eq!(rate.resolution, 0.1);
     assert_eq!(bc_param_snap(Param::Rate as i32, 7_000.04), 7_000.0);
     assert_eq!(text(|b, n| unsafe { bc_param_unit(Param::Rate as i32, b, n) }).unwrap(), "Hz");
     let aa = info(Param::AntiAlias as i32).unwrap();
-    assert_eq!(aa.kind, NiParamKind::Choice, "a switch is a choice of two");
+    assert_eq!(aa.kind, StParamKind::Choice, "a switch is a choice of two");
     assert_eq!((aa.min, aa.max, aa.default_value), (0.0, 1.0, 0.0));
     let words: Vec<String> = (0..2).map(|c| text(|b, n| unsafe { bc_param_label(Param::AntiAlias as i32, c, b, n) }).unwrap()).collect();
     assert_eq!(words, ["Off", "On"]);

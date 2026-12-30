@@ -12,7 +12,7 @@ Point at the Rate knob and the bar reads "Rate — the length of one step, synce
 to the song tempo."; move away and it shows the window's usual tips again. The
 same works from the keyboard: Tab to a control and the bar describes it. While
 the bar is reporting how a copy, paste, export or import went, that report
-stays until it times out. The **Neon Ingvy** mark sits at the right end of the
+stays until it times out. The **Subtransient** mark sits at the right end of the
 bar; the window does not repeat the plugin's name, which Live already shows in
 the title bar.
 
@@ -291,21 +291,23 @@ from the keyboard: Tab to them and press Enter.
    loaded in memory until it quits, so a bundle replaced while it runs is not
    the one you hear.
 2. Download `trance-gate-<version>-macOS.zip` from the release (universal: Apple
-   silicon and Intel) and copy `NITranceGate.vst3` from it into
+   silicon and Intel) and copy `SubtransientTranceGate.vst3` from it into
    `~/Library/Audio/Plug-Ins/VST3`, replacing the one there.
+   Delete an `NITranceGate.vst3` you find there: it is this plugin under its
+   former name, and two bundles with one ID confuse Live. Sets open unchanged.
 
 3. A bundle that is not notarised is refused until its quarantine
    attribute is removed:
 
    ```sh
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NITranceGate.vst3
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientTranceGate.vst3
    ```
 
 4. Start Live, open **Settings → Plug-Ins**, turn on **Use VST3 Plug-In System
-   Folders** if it is off, and press **Rescan**. NI Trance Gate appears in the browser
-   under **Neon Ingvy**.
+   Folders** if it is off, and press **Rescan**. Subtransient Trance Gate appears in the browser
+   under **Subtransient**.
 
-NI Trance Gate is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
+Subtransient Trance Gate is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
 later release. **Updating from a release before v2026.10.08.2?** The
 [changelog](../../../CHANGELOG.md) says which older bundles to delete, and what a set
 that used one of them needs.

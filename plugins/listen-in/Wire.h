@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Listen-In keeps of what it is given: a bus name and a bus number,
+ * What Subtransient Listen-In keeps of what it is given: a bus name and a bus number,
  * on their own so they can be tested. Plain C++.
  */
 #pragma once
 
-namespace ni::li::wire
+namespace st::li::wire
 {
 
 /*
@@ -33,4 +33,4 @@ int parse_label (const char* in, char* out, int cap);
  * future build, or one that arrived as 0, lands on a bus that exists. */
 int clamp_slot (int slot);
 
-} // namespace ni::li::wire
+} // namespace st::li::wire

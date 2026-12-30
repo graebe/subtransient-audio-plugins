@@ -10,8 +10,8 @@
 #   cmake -DCMAKE_TOOLCHAIN_FILE=tools/cross/windows-clang-cl.cmake \
 #         -DNI_XWIN_DIR=<splat> ...
 #
-# NI_XWIN_DIR is the splat's root (crt/ and sdk/); without -D it comes from the
-# environment, which the Windows image sets. NI_MSVC_VERSION, likewise, is the
+# ST_XWIN_DIR is the splat's root (crt/ and sdk/); without -D it comes from the
+# environment, which the Windows image sets. ST_MSVC_VERSION, likewise, is the
 # compiler version the splat's CRT belongs to (19.44 for the 14.44 toolset):
 # clang-cl reports it as _MSC_VER, so headers that test it see the compiler
 # they were written for.
@@ -27,71 +27,71 @@ set(CMAKE_SYSTEM_VERSION 10.0)
 set(CMAKE_SYSTEM_PROCESSOR AMD64)
 
 # try_compile() runs a fresh CMake that reads this file again: pass both on.
-list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES NI_XWIN_DIR NI_MSVC_VERSION)
-if (NOT NI_XWIN_DIR)
-    set(NI_XWIN_DIR "$ENV{NI_XWIN_DIR}")
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ST_XWIN_DIR ST_MSVC_VERSION)
+if (NOT ST_XWIN_DIR)
+    set(ST_XWIN_DIR "$ENV{ST_XWIN_DIR}")
 endif()
-if (NOT NI_MSVC_VERSION)
-    set(NI_MSVC_VERSION "$ENV{NI_MSVC_VERSION}")
+if (NOT ST_MSVC_VERSION)
+    set(ST_MSVC_VERSION "$ENV{ST_MSVC_VERSION}")
 endif()
-if (NOT IS_DIRECTORY "${NI_XWIN_DIR}/crt/include" OR NOT IS_DIRECTORY "${NI_XWIN_DIR}/sdk/include/um")
-    message(FATAL_ERROR "NI_XWIN_DIR is '${NI_XWIN_DIR}', which is not an xwin splat (crt/ and sdk/) "
+if (NOT IS_DIRECTORY "${ST_XWIN_DIR}/crt/include" OR NOT IS_DIRECTORY "${ST_XWIN_DIR}/sdk/include/um")
+    message(FATAL_ERROR "ST_XWIN_DIR is '${ST_XWIN_DIR}', which is not an xwin splat (crt/ and sdk/) "
                         "-- see tools/docker/windows/README.md")
 endif()
-if (NOT NI_MSVC_VERSION MATCHES "^19\\.[0-9]+$")
-    message(FATAL_ERROR "NI_MSVC_VERSION is '${NI_MSVC_VERSION}': expected the splat's compiler "
+if (NOT ST_MSVC_VERSION MATCHES "^19\\.[0-9]+$")
+    message(FATAL_ERROR "ST_MSVC_VERSION is '${ST_MSVC_VERSION}': expected the splat's compiler "
                         "version, like 19.44")
 endif()
 
 # The tools by their unversioned names: the Windows image puts its LLVM's bin
 # directory first on PATH. Absolute paths in the cache, found once.
-find_program(NI_CLANG_CL clang-cl REQUIRED)
-find_program(NI_LLD_LINK lld-link REQUIRED)
-find_program(NI_LLVM_LIB llvm-lib REQUIRED)
-find_program(NI_LLVM_RC llvm-rc REQUIRED)
-find_program(NI_LLVM_MT llvm-mt REQUIRED)
+find_program(ST_CLANG_CL clang-cl REQUIRED)
+find_program(ST_LLD_LINK lld-link REQUIRED)
+find_program(ST_LLVM_LIB llvm-lib REQUIRED)
+find_program(ST_LLVM_RC llvm-rc REQUIRED)
+find_program(ST_LLVM_MT llvm-mt REQUIRED)
 
-set(CMAKE_C_COMPILER ${NI_CLANG_CL})
-set(CMAKE_CXX_COMPILER ${NI_CLANG_CL})
+set(CMAKE_C_COMPILER ${ST_CLANG_CL})
+set(CMAKE_CXX_COMPILER ${ST_CLANG_CL})
 set(CMAKE_C_COMPILER_TARGET x86_64-pc-windows-msvc)
 set(CMAKE_CXX_COMPILER_TARGET x86_64-pc-windows-msvc)
-set(CMAKE_LINKER ${NI_LLD_LINK})
-set(CMAKE_AR ${NI_LLVM_LIB})
-set(CMAKE_RC_COMPILER ${NI_LLVM_RC})
-set(CMAKE_MT ${NI_LLVM_MT})
+set(CMAKE_LINKER ${ST_LLD_LINK})
+set(CMAKE_AR ${ST_LLVM_LIB})
+set(CMAKE_RC_COMPILER ${ST_LLVM_RC})
+set(CMAKE_MT ${ST_LLVM_MT})
 
-set(_ni_includes
-    ${NI_XWIN_DIR}/crt/include
-    ${NI_XWIN_DIR}/sdk/include/ucrt
-    ${NI_XWIN_DIR}/sdk/include/um
-    ${NI_XWIN_DIR}/sdk/include/shared
-    ${NI_XWIN_DIR}/sdk/include/winrt)
-set(_ni_libdirs
-    ${NI_XWIN_DIR}/crt/lib/x86_64
-    ${NI_XWIN_DIR}/sdk/lib/um/x86_64
-    ${NI_XWIN_DIR}/sdk/lib/ucrt/x86_64)
+set(_st_includes
+    ${ST_XWIN_DIR}/crt/include
+    ${ST_XWIN_DIR}/sdk/include/ucrt
+    ${ST_XWIN_DIR}/sdk/include/um
+    ${ST_XWIN_DIR}/sdk/include/shared
+    ${ST_XWIN_DIR}/sdk/include/winrt)
+set(_st_libdirs
+    ${ST_XWIN_DIR}/crt/lib/x86_64
+    ${ST_XWIN_DIR}/sdk/lib/um/x86_64
+    ${ST_XWIN_DIR}/sdk/lib/ucrt/x86_64)
 
-list(TRANSFORM _ni_includes PREPEND "/imsvc" OUTPUT_VARIABLE _ni_compile)
-list(APPEND _ni_compile -fms-compatibility-version=${NI_MSVC_VERSION})
-list(JOIN _ni_compile " " _ni_compile)
-set(CMAKE_C_FLAGS_INIT "${_ni_compile}")
-set(CMAKE_CXX_FLAGS_INIT "${_ni_compile}")
+list(TRANSFORM _st_includes PREPEND "/imsvc" OUTPUT_VARIABLE _st_compile)
+list(APPEND _st_compile -fms-compatibility-version=${ST_MSVC_VERSION})
+list(JOIN _st_compile " " _st_compile)
+set(CMAKE_C_FLAGS_INIT "${_st_compile}")
+set(CMAKE_CXX_FLAGS_INIT "${_st_compile}")
 
 # llvm-rc preprocesses with clang, which takes plain -I: the version resource
 # JUCE writes includes <windows.h>.
-list(TRANSFORM _ni_includes PREPEND "-I" OUTPUT_VARIABLE _ni_rc)
-list(JOIN _ni_rc " " _ni_rc)
-set(CMAKE_RC_FLAGS_INIT "${_ni_rc}")
+list(TRANSFORM _st_includes PREPEND "-I" OUTPUT_VARIABLE _st_rc)
+list(JOIN _st_rc " " _st_rc)
+set(CMAKE_RC_FLAGS_INIT "${_st_rc}")
 
-list(TRANSFORM _ni_libdirs PREPEND "/libpath:" OUTPUT_VARIABLE _ni_link)
-list(JOIN _ni_link " " _ni_link)
-set(CMAKE_EXE_LINKER_FLAGS_INIT "${_ni_link}")
-set(CMAKE_SHARED_LINKER_FLAGS_INIT "${_ni_link}")
-set(CMAKE_MODULE_LINKER_FLAGS_INIT "${_ni_link}")
+list(TRANSFORM _st_libdirs PREPEND "/libpath:" OUTPUT_VARIABLE _st_link)
+list(JOIN _st_link " " _st_link)
+set(CMAKE_EXE_LINKER_FLAGS_INIT "${_st_link}")
+set(CMAKE_SHARED_LINKER_FLAGS_INIT "${_st_link}")
+set(CMAKE_MODULE_LINKER_FLAGS_INIT "${_st_link}")
 
 # Libraries and headers come from the splat, never from the Linux host;
 # programs (the tools above, cargo, juceaide) from the host.
-set(CMAKE_FIND_ROOT_PATH ${NI_XWIN_DIR})
+set(CMAKE_FIND_ROOT_PATH ${ST_XWIN_DIR})
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

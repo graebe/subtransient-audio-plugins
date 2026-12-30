@@ -23,7 +23,7 @@
 namespace
 {
 
-using namespace ni::ui;
+using namespace st::ui;
 
 constexpr int wellW = 680, wellH = 104;
 /* Ruler line and the floor of the picture over it, as the Trance Gate's
@@ -177,4 +177,4 @@ struct PlotPage final : public gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Plot", [] { return std::make_unique<PlotPage>(); });
+ST_GALLERY_PAGE ("Display", "Plot", [] { return std::make_unique<PlotPage>(); });

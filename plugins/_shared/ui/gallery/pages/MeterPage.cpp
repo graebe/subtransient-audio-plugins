@@ -16,7 +16,7 @@
 namespace
 {
 
-struct MeterPage final : public ni::ui::gallery::DisplayPage
+struct MeterPage final : public st::ui::gallery::DisplayPage
 {
     static constexpr int width = 360, label = 64, row = 28;
 
@@ -43,13 +43,13 @@ struct MeterPage final : public ni::ui::gallery::DisplayPage
             m.setLive (states[i].live);
             m.setTitle ("Input level");
             addAndMakeVisible (m);
-            m.setBounds (label, y + (row - ni::ui::Meter::height) / 2, width, ni::ui::Meter::height);
+            m.setBounds (label, y + (row - st::ui::Meter::height) / 2, width, st::ui::Meter::height);
         }
     }
 
-    std::array<ni::ui::Meter, 5> meters;
+    std::array<st::ui::Meter, 5> meters;
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Meter", [] { return std::make_unique<MeterPage>(); });
+ST_GALLERY_PAGE ("Display", "Meter", [] { return std::make_unique<MeterPage>(); });

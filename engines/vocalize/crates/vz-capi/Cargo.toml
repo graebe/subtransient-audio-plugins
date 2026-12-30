@@ -4,7 +4,7 @@ version = "2026.10.11+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The vz_* C ABI over the NI Vocalize engine"
+description = "The vz_* C ABI over the Subtransient Vocalize engine"
 publish.workspace = true
 
 [lib]
@@ -31,9 +31,9 @@ vz-core = { path = "../vz-core", default-features = false }
 # The command queue and the published snapshot between the plugin's threads.
 shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 # The C-string helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # The parameter table's C struct and the helpers its entry points are made of.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 
 # vz_core.h and vz_shell.h, generated from src/ by build.rs.
 [build-dependencies]

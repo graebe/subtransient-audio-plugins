@@ -37,7 +37,7 @@
 #include <functional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Button : public Pressable
@@ -151,4 +151,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ButtonGroup)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

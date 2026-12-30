@@ -1,4 +1,4 @@
-# NI Bit-Crusher, on the Move
+# Subtransient Bit-Crusher, on the Move
 
 The Schwung build of the same Rust engine the Live plugin uses. AGENTS.md asks
 for every DSP on both hosts, and `bc_render_ab` is what proves the two agree:

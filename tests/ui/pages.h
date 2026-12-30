@@ -17,7 +17,7 @@
 
 #include <functional>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 /* The page called `name`, after `prepare` has had it, held to `baseline`. */
@@ -37,11 +37,11 @@ inline SnapshotResult snapshotPage (const juce::String& name, const juce::String
     return compare (picture, baseline, options);
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test
 
 /* Holds the gallery page `name` to the baseline `baseline`. */
-#define NI_CHECK_PAGE(name, baseline)                                                      \
+#define ST_CHECK_PAGE(name, baseline)                                                      \
     do {                                                                                  \
-        const auto niPage_ = ::ni::ui::test::snapshotPage ((name), (baseline));           \
-        CHECK_MESSAGE (niPage_.ok, niPage_.message.toStdString());                        \
+        const auto stPage_ = ::st::ui::test::snapshotPage ((name), (baseline));           \
+        CHECK_MESSAGE (stPage_.ok, stPage_.message.toStdString());                        \
     } while (false)

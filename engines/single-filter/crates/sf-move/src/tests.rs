@@ -3,14 +3,14 @@
 
 /*
  * THE MOVE'S PARAMETER PATH, END TO END, for every product: the entry points
- * the chain host calls (ni_schwung::init's table), with the values it
+ * the chain host calls (st_schwung::init's table), with the values it
  * actually sends -- a declared default on a Delete-to-default, a step's label
  * on a turn of a stepped knob -- and the panic through on_midi; and each
  * declaration held to the engine's table.
  */
 
 use super::*;
-use ni_schwung::AudioFxApiV2;
+use st_schwung::AudioFxApiV2;
 use serde_json::{Map, Value};
 use sf_core::params::Kind;
 use std::ffi::{c_char, c_void, CString};
@@ -18,7 +18,7 @@ use std::ffi::{c_char, c_void, CString};
 fn api<P: Product>() -> &'static AudioFxApiV2 {
     /* SAFETY: init returns its module type's table, a constant that lives as
      * long as the process. */
-    unsafe { &*ni_schwung::init::<SingleFilter<P>>(std::ptr::null()) }
+    unsafe { &*st_schwung::init::<SingleFilter<P>>(std::ptr::null()) }
 }
 
 struct Instance<P: Product>(*mut c_void, PhantomData<P>);
@@ -42,7 +42,7 @@ impl<P: Product> Instance<P> {
     }
     fn midi(&self, msg: &[u8]) {
         /* SAFETY: a live instance and a message of its length. */
-        unsafe { ni_schwung::on_midi::<SingleFilter<P>>(self.0, msg.as_ptr(), msg.len() as c_int, 0) }
+        unsafe { st_schwung::on_midi::<SingleFilter<P>>(self.0, msg.as_ptr(), msg.len() as c_int, 0) }
     }
 }
 

@@ -26,9 +26,9 @@ tg-core = { path = "../tg-core" }
 # The command queue and the published snapshot between the plugin's threads.
 shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 # The C-string and transport helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
-# The host row the schema crosses the C ABI as (NiHostParam).
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
+# The host row the schema crosses the C ABI as (StHostParam).
+st-params = { path = "../../../shared/crates/st-params" }
 
 # trance_gate_core.h and tg_shell.h, generated from src/ by build.rs.
 [build-dependencies]

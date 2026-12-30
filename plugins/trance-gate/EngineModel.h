@@ -41,7 +41,7 @@
 #include <string>
 #include <vector>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class Processor;
@@ -126,4 +126,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EngineModel)
 };
 
-} // namespace ni::tg
+} // namespace st::tg

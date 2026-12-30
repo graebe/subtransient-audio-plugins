@@ -13,7 +13,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -135,4 +135,4 @@ std::unique_ptr<juce::AccessibilityHandler> Led::createAccessibilityHandler()
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::staticText);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

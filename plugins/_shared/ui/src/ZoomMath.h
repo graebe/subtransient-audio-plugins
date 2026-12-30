@@ -31,7 +31,7 @@
 #include <cmath>
 #include <vector>
 
-namespace ni::ui::zoom
+namespace st::ui::zoom
 {
 
 struct Axis
@@ -154,4 +154,4 @@ inline Grid grid (const Axis& a, double size, double origin, double unit, int gr
     return g;
 }
 
-} // namespace ni::ui::zoom
+} // namespace st::ui::zoom

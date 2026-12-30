@@ -92,12 +92,12 @@ export function section(sections, prefix) {
 
 /*
  * THE PRODUCTS, AND WHAT EACH BUNDLE CARRIES BESIDE ITS CODE: a
- * plugins/<p>/CMakeLists.txt that calls ni_add_juce_plugin
- * (cmake/NiJucePlugin.cmake), and what follows from the call. The bundle is
+ * plugins/<p>/CMakeLists.txt that calls st_add_juce_plugin
+ * (cmake/StJucePlugin.cmake), and what follows from the call. The bundle is
  * TARGET.vst3; every one carries LICENSE, THIRD_PARTY_LICENSES.md and the
  * AGPLv3 and Apache 2.0 texts (JUCE and what it compiles in); an EDITOR -- or a
  * SHARED_SHELL, a family's processor and editor -- embeds the kit's
- * JetBrains Mono, so it carries OFL.txt; NI_UI_MUSIC_FONT_LICENSE
+ * JetBrains Mono, so it carries OFL.txt; ST_UI_MUSIC_FONT_LICENSE
  * among its NOTICES says it embeds Bravura too, and carries Bravura-OFL.txt.
  * JUCE writes moduleinfo.json beside them. scripts/check-licenses.mjs and
  * scripts/stage-release.mjs both read this, so the licence check and the
@@ -109,12 +109,12 @@ export function juceProducts(root = ROOT) {
   return readdirSync(join(root, 'plugins'))
     .filter((d) => existsSync(join(root, 'plugins', d, 'CMakeLists.txt')))
     .map((d) => ({ dir: d, cmake: readFileSync(join(root, 'plugins', d, 'CMakeLists.txt'), 'utf8') }))
-    .filter((p) => /ni_add_juce_plugin\s*\(/.test(p.cmake))
+    .filter((p) => /st_add_juce_plugin\s*\(/.test(p.cmake))
     .map((p) => ({
       dir: p.dir,
       bundle: /\bTARGET\s+(\S+)/.exec(p.cmake)?.[1],
       editor: /^\s*EDITOR\s*$/m.test(p.cmake) || /^\s*SHARED_SHELL\s+\S+\s*$/m.test(p.cmake),
-      music: p.cmake.includes('NI_UI_MUSIC_FONT_LICENSE'),
+      music: p.cmake.includes('ST_UI_MUSIC_FONT_LICENSE'),
     }));
 }
 

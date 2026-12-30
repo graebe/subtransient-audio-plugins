@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's C ABI, from C: compiled against the header cbindgen
+ * Subtransient Chord-Detector's C ABI, from C: compiled against the header cbindgen
  * writes and linked to the real archive, so a declaration that no longer
  * matches its definition fails here rather than corrupting a stack in the
  * plugin. The Rust tests (cd-core, cd-capi) hold what the answers are; this
@@ -71,9 +71,9 @@ int main(void) {
 
     /* The parameter table, as a shell declares from it. */
     CHECK(cd_param_count() == 7);
-    NiParamInfo info;
+    StParamInfo info;
     CHECK(cd_param_info(0, &info));
-    CHECK(info.kind == NiParamKind_Choice && info.max == 11 && info.default_value == 0 && info.automatable);
+    CHECK(info.kind == StParamKind_Choice && info.max == 11 && info.default_value == 0 && info.automatable);
     char text[32];
     CHECK(cd_param_name(0, text, sizeof text) == 3 && strcmp(text, "Key") == 0);
     CHECK(cd_param_label(0, 6, text, sizeof text) > 0 && strcmp(text, "F#/Gb") == 0);

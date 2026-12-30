@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * `chain_params`, WRITTEN FROM THE ENGINE'S SCHEMA (ni_params::chain). This
- * says how the grid draws NI Side-Chain -- each knob's name, short name,
+ * `chain_params`, WRITTEN FROM THE ENGINE'S SCHEMA (st_params::chain). This
+ * says how the grid draws Subtransient Side-Chain -- each knob's name, short name,
  * step, unit and envelope grouping, in grid order -- and declares the
  * controls only the Move has: the sweep, the shape page and the web editor's
  * feed. Sidechain is cut from Source, and Threshold and Lockout are absent,
@@ -11,8 +11,8 @@
  * each is what it is.
  */
 
-use ni_params::chain::{self, Entry, Knob, Wire};
-use ni_params::host::text;
+use st_params::chain::{self, Entry, Knob, Wire};
+use st_params::host::text;
 use sc_core::params::Param;
 use sc_core::rates::RATES;
 use sc_core::schema::spec;

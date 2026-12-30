@@ -1,19 +1,19 @@
 ---
-title: NI Loudness Meter
+title: Subtransient Loudness Meter
 tagline: Loudness as broadcasters and streaming services measure it — LUFS, loudness range, true peak, PLR and PSR, against eighteen delivery targets.
 order: 19
 hosts: [live]
 formats: [VST3]
 engine: engines/loudness-meter
-crates: [ni-loudness, lm-capi]
-tests: [lm_core_rs, lm_core, ni_ui_tests_loudness_meter_unit, juce_host_NILoudnessMeter, codesign_NILoudnessMeter]
+crates: [st-loudness, lm-capi]
+tests: [lm_core_rs, lm_core, st_ui_tests_loudness_meter_unit, juce_host_SubtransientLoudnessMeter, codesign_SubtransientLoudnessMeter]
 notOnMove: >-
   Live-only: a loudness meter is a picture and a page of numbers, and the Move
   has no screen to show them on. The engine allocates nothing and would run
   there unchanged.
 ---
 
-# NI Loudness Meter
+# Subtransient Loudness Meter
 
 Put it last on your Main track and play the song. It tells you how loud the
 song is the way broadcasters and streaming services measure it, whether that
@@ -223,11 +223,11 @@ programme that long. Memory stays constant however long it runs.
 
 ## How it is built
 
-The engine is Rust: `ni-loudness` (`engines/shared/crates/ni-loudness`)
+The engine is Rust: `st-loudness` (`engines/shared/crates/st-loudness`)
 measures, `lm-capi` (`engines/loudness-meter`) gives it a C ABI. The
 K-weighting is designed afresh for each sample rate in double precision; the
 true-peak interpolator is a polyphase Kaiser-windowed sinc. The plugin around it is a JUCE 9 VST3 for macOS (Linux and Windows
 follow), its window built from the native Ultraviolet kit. Nothing on the
 audio thread allocates or locks.
 
-See [NI Loudness Meter in Ableton Live](docs/live.md) for setting it up.
+See [Subtransient Loudness Meter in Ableton Live](docs/live.md) for setting it up.

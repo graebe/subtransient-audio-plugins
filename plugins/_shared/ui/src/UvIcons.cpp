@@ -6,7 +6,7 @@
  */
 #include "UvIcons.h"
 
-#include <NiUiAssets.h>
+#include <StUiAssets.h>
 
 #include <algorithm>
 #include <iterator>
@@ -32,8 +32,8 @@ bool filled (const juce::String& name)
 }
 
 /* The system's files: the kit's own assets. */
-const IconSource systemIcons { ni_ui_assets::namedResourceListSize, ni_ui_assets::namedResourceList,
-                               ni_ui_assets::originalFilenames, ni_ui_assets::getNamedResource };
+const IconSource systemIcons { st_ui_assets::namedResourceListSize, st_ui_assets::namedResourceList,
+                               st_ui_assets::originalFilenames, st_ui_assets::getNamedResource };
 
 /* The products' sets, in the order they were added. */
 std::vector<IconSource>& productIcons()

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's editor against a model with nothing behind it: the window
+ * Subtransient Bit-Crusher's editor against a model with nothing behind it: the window
  * and its grid, what each control asks of the host, the staircase following
  * the parameters, the scope following the audio, and the window as a picture,
  * at its defaults and crushed hard.
@@ -27,8 +27,8 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace ni::bc;
-using ni::ui::gallery::Pointer;
+using namespace st::bc;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -186,7 +186,7 @@ struct FakeModel final : public Model
         p.setValueNotifyingHost (p.convertTo0to1 (value));
     }
 
-    ni::ui::test::FakeParameters params;
+    st::ui::test::FakeParameters params;
     Scope audio;
 };
 
@@ -215,7 +215,7 @@ TEST_CASE ("bit-crusher: the window is its design's size, on its grid, and every
     auto& e = rig.editor;
     CHECK (e.getWidth() == Editor::designWidth);
     CHECK (e.getHeight() == Editor::designHeight);
-    NI_CHECK_INFO_LIMIT (e);
+    ST_CHECK_INFO_LIMIT (e);
 
     /* A well over each panel, on the same four columns. */
     const juce::Component* wells[] { &e.amplitudePlot(), &e.timePlot(), &e.signalPlot(), &e.filterPlot() };
@@ -252,7 +252,7 @@ TEST_CASE ("bit-crusher: the window is its design's size, on its grid, and every
                               || i == param::postFilter || i == param::filter;
         juce::Component& c = isSwitch ? static_cast<juce::Component&> (e.toggle (i)) : e.knob (i);
         /* Inside the panel's padding, not only its hairline. */
-        const auto* panel = dynamic_cast<ni::ui::Panel*> (c.getParentComponent());
+        const auto* panel = dynamic_cast<st::ui::Panel*> (c.getParentComponent());
         REQUIRE (panel != nullptr);
         CHECK_MESSAGE (panel->contentBounds().contains (c.getBounds()), "parameter " << i);
         controls.push_back (&c);
@@ -545,7 +545,7 @@ TEST_CASE ("bit-crusher: the axes are ruled, and the discretizations' grids are 
 {
     Rig rig;
     auto& amp = rig.editor.amplitudePlot();
-    const auto labelled = [] (const std::vector<ni::ui::plot::Mark>& marks)
+    const auto labelled = [] (const std::vector<st::ui::plot::Mark>& marks)
     {
         juce::StringArray s;
         for (const auto& m : marks)
@@ -553,7 +553,7 @@ TEST_CASE ("bit-crusher: the axes are ruled, and the discretizations' grids are 
                 s.add (m.text);
         return s;
     };
-    const auto minor = [] (const std::vector<ni::ui::plot::Mark>& marks)
+    const auto minor = [] (const std::vector<st::ui::plot::Mark>& marks)
     { return (int) std::count_if (marks.begin(), marks.end(), [] (const auto& m) { return m.text.isEmpty(); }); };
 
     /* 8 bits: full scale's ends and silence named, and no grid: 256 steps
@@ -616,7 +616,7 @@ TEST_CASE ("bit-crusher: the filter's picture is its response, lit only while it
             named.add (m.text);
     CHECK (named == juce::StringArray { "100", "1k", "10k" });
     /* Slope turns option by option, on its own knob. */
-    CHECK (dynamic_cast<ni::ui::ParamChoiceKnob*> (&rig.editor.knob (param::slope)) != nullptr);
+    CHECK (dynamic_cast<st::ui::ParamChoiceKnob*> (&rig.editor.knob (param::slope)) != nullptr);
     rig.model.set (param::slope, 2.0f);
     rig.frames (1);
     CHECK (f.getCaption() == "FILTER   2.00 KHZ   48 DB/OCT   +6.0 DB");
@@ -684,15 +684,15 @@ TEST_CASE ("bit-crusher: the scope waits for audio, then shows its window's leng
     CHECK (signal.getCaption() == "SIGNAL   11 MS   INPUT IN GREY");
 }
 
-NI_SNAPSHOT_TEST ("bit-crusher: the defaults, a tone playing")
+ST_SNAPSHOT_TEST ("bit-crusher: the defaults, a tone playing")
 {
     Rig rig;
     rig.model.play (220.0, 0.7f, 8.0, 4);
     rig.frames (60);
-    NI_CHECK_SNAPSHOT (rig.editor, "bit-crusher-default");
+    ST_CHECK_SNAPSHOT (rig.editor, "bit-crusher-default");
 }
 
-NI_SNAPSHOT_TEST ("bit-crusher: crushed hard, every switch on")
+ST_SNAPSHOT_TEST ("bit-crusher: crushed hard, every switch on")
 {
     Rig rig;
     rig.model.set (param::bits, 3.0f);
@@ -707,5 +707,5 @@ NI_SNAPSHOT_TEST ("bit-crusher: crushed hard, every switch on")
     rig.model.set (param::slope, 2.0f);
     rig.model.play (220.0, 0.7f, 3.0, 12);
     rig.frames (60);
-    NI_CHECK_SNAPSHOT (rig.editor, "bit-crusher-crushed");
+    ST_CHECK_SNAPSHOT (rig.editor, "bit-crusher-crushed");
 }

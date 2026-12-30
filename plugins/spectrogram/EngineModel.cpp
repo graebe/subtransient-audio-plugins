@@ -12,7 +12,7 @@
 
 #include <algorithm>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 namespace
@@ -51,7 +51,7 @@ std::vector<Source> parseSources (const unsigned char* text, int length)
 }
 } // namespace
 
-static_assert (SPECTRO_BANDS == ni::ui::Spectrogram::defaultBands,
+static_assert (SPECTRO_BANDS == st::ui::Spectrogram::defaultBands,
                "the picture holds as many bands as the analyzer measures");
 static_assert (spectro::state::maxGrid == finestRank,
                "the session holds every grid the editor draws, and no other");
@@ -202,4 +202,4 @@ void EngineModel::readSourcesIfDue (double now)
         readSources();
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

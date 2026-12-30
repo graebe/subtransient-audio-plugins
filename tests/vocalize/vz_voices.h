@@ -30,7 +30,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::vz::test
+namespace st::vz::test
 {
 
 /* The textbook voice (model.rs): five vowels' formants, A E I O U, F1 first,
@@ -153,4 +153,4 @@ struct Scratch
     JUCE_DECLARE_NON_COPYABLE (Scratch)
 };
 
-} // namespace ni::vz::test
+} // namespace st::vz::test

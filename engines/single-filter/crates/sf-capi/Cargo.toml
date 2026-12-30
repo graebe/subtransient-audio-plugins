@@ -19,21 +19,21 @@ crate-type = ["staticlib", "rlib"]
 # no editor and no screen to draw a curve on.
 [features]
 default = ["shell"]
-shell = ["dep:shell-core", "dep:ni-analyzer", "ni-analyzer/spectrum"]
+shell = ["dep:shell-core", "dep:st-analyzer", "st-analyzer/spectrum"]
 
 [dependencies]
 sf-core = { path = "../sf-core" }
 # The command queue and the published snapshot between the plugin's threads.
 shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 # The C-string helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # The parameter table's C struct and the helpers its entry points are made of.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # The curve: the filter's design, evaluated where it is drawn.
-ni-filter = { path = "../../../shared/crates/ni-filter" }
-ni-filter-node = { path = "../../../shared/crates/ni-filter-node" }
+st-filter = { path = "../../../shared/crates/st-filter" }
+st-filter-node = { path = "../../../shared/crates/st-filter-node" }
 # The analyzer's spectrum, on the editor's thread (the shell's).
-ni-analyzer = { path = "../../../shared/crates/ni-analyzer", optional = true }
+st-analyzer = { path = "../../../shared/crates/st-analyzer", optional = true }
 
 # sf_core.h and sf_shell.h, generated from src/ by build.rs.
 [build-dependencies]

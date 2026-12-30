@@ -76,7 +76,7 @@
 \begin{document}
 \title{Subtractive Synthesis in Practice\\[0.4em]\parbox{0.86\textwidth}{\centering\large Alias-free oscillators, zero-delay filters and the voice around them: a survey with tested Rust implementations}}
 \author{\IEEEauthorblockN{Torben Gräber}
-\IEEEauthorblockA{Neon Ingvy\\
+\IEEEauthorblockA{Subtransient\\
 version v2026.10.09.1 · October 2026\\
 Text © 2026 Torben Gräber. Code (\texttt{code/\allowbreak{}}) GPL-3.0-or-later.}}
 \maketitle
@@ -360,11 +360,11 @@ TPT / ZDF \cite{r42,r30,r41} & — & filter loops & closed-form solve & exact cu
 \section{Modern Implementation}
 This section builds the voice of a Vital/Serum-class synthesizer, one block at a time. Each block gives its equations and the Rust code that implements them.
 
-All the code lives in \texttt{code/\allowbreak{}}, the crate \texttt{ni-paper-subsynth}, at \texttt{f32} precision as in a plugin:
+All the code lives in \texttt{code/\allowbreak{}}, the crate \texttt{st-paper-subsynth}, at \texttt{f32} precision as in a plugin:
 
 \begin{itemize}
 \item every listing is a region of that crate, named in the listing's first line;
-\item \texttt{cargo test -p ni-paper-subsynth} compiles and tests it, and fails if any listing here differs from its source;
+\item \texttt{cargo test -p st-paper-subsynth} compiles and tests it, and fails if any listing here differs from its source;
 \item a test with an allocator that refuses (\texttt{tests/\allowbreak{}no\_\allowbreak{}alloc.\allowbreak{}rs}) checks that nothing in this section allocates memory while rendering.
 \end{itemize}
 
@@ -916,7 +916,7 @@ c = 1 - e^{-1/(\tau f_s)},
 
 so every stage lasts its stated time, to the sample.
 
-\textbf{Retrigger.} A retrigger starts the attack from the current level, so the envelope does not click, and Eq. (14) shortens the attack to the share that remains. The coefficient $c$ comes from the repository's shared one-pole helper, \texttt{ni\_\allowbreak{}dsp::\allowbreak{}onepole::\allowbreak{}coeff}.
+\textbf{Retrigger.} A retrigger starts the attack from the current level, so the envelope does not click, and Eq. (14) shortens the attack to the share that remains. The coefficient $c$ comes from the repository's shared one-pole helper, \texttt{st\_\allowbreak{}dsp::\allowbreak{}onepole::\allowbreak{}coeff}.
 
 \begin{lstlisting}[language=Rust]
 // code/src/voice/adsr.rs#adsr
@@ -1064,7 +1064,7 @@ impl<const N: usize> Allocator<N> {
 
 \begin{itemize}
 \item \textbf{Cutoff modulation in octaves.} The envelope moves the cutoff on a logarithmic scale, because pitch is heard logarithmically: $f_c = f_{c,0}\, 2^{a\,e}$, for envelope level $e$ and amount $a$ in octaves. A sweep in hertz spends nearly all its time at the top.
-\item \textbf{A smoothed knob.} The cutoff knob's value glides through the repository's 5 ms one-pole (\texttt{ni\_\allowbreak{}dsp::\allowbreak{}smooth}), so turning the knob is not a staircase. The filter is re-tuned every sample, which the TPT structure allows (section 3.5).
+\item \textbf{A smoothed knob.} The cutoff knob's value glides through the repository's 5 ms one-pole (\texttt{st\_\allowbreak{}dsp::\allowbreak{}smooth}), so turning the knob is not a staircase. The filter is re-tuned every sample, which the TPT structure allows (section 3.5).
 \end{itemize}
 
 \begin{lstlisting}[language=Rust]
@@ -1094,7 +1094,7 @@ The listings follow four rules, and the crate enforces the first:
 
 \setcounter{section}{3}
 \section{Potential Problems \& Merits}
-Every number in this section is produced by \texttt{cargo run --release -p ni-paper-subsynth --example figures} (Appendix E). The figures are drawn from the same data.
+Every number in this section is produced by \texttt{cargo run --release -p st-paper-subsynth --example figures} (Appendix E). The figures are drawn from the same data.
 
 \setcounter{subsection}{0}
 \subsection{Method}
@@ -1285,7 +1285,7 @@ Table 3 drives a sine through a \texttt{tanh} and a hard clipper at drives 4 and
 
 \setcounter{subsection}{5}
 \subsection{Cost}
-Median time per sample for each block, from \texttt{cargo bench -p ni-paper-subsynth} (divan, blocks of 4096 samples), on an Apple M1 Pro, single thread, scalar \texttt{f32}, release build:
+Median time per sample for each block, from \texttt{cargo bench -p st-paper-subsynth} (divan, blocks of 4096 samples), on an Apple M1 Pro, single thread, scalar \texttt{f32}, release build:
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -1474,9 +1474,9 @@ This is $f(\tilde x)$ convolved with a one-sample rectangle and sampled at the r
 From the repository root:
 
 \begin{lstlisting}[language=bash]
-cargo test  -p ni-paper-subsynth                          # unit, snippet and no-allocation tests
-cargo run   -p ni-paper-subsynth --release --example figures   # figures/*.svg and figures/results.md
-cargo bench -p ni-paper-subsynth                          # the cost table of section 4.6
+cargo test  -p st-paper-subsynth                          # unit, snippet and no-allocation tests
+cargo run   -p st-paper-subsynth --release --example figures   # figures/*.svg and figures/results.md
+cargo bench -p st-paper-subsynth                          # the cost table of section 4.6
 \end{lstlisting}
 
 \textbf{Measurement parameters:}
@@ -1531,7 +1531,7 @@ This document's listings & — & \texttt{tests/\allowbreak{}snippets.\allowbreak
 \midrule
 \texttt{realfft} & MIT & FFTs \\
 \texttt{rustfft} and its own dependencies & MIT OR Apache-2.0 & \texttt{realfft}'s engine \\
-\texttt{ni-dsp} & GPL-3.0-or-later & this repository's shared DSP helpers \\
+\texttt{st-dsp} & GPL-3.0-or-later & this repository's shared DSP helpers \\
 \texttt{assert\_\allowbreak{}no\_\allowbreak{}alloc} & BSD-1-Clause & tests only \\
 \texttt{divan} & MIT OR Apache-2.0 & benchmarks only \\
 \bottomrule

@@ -10,7 +10,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::ui::detents
+namespace st::ui::detents
 {
 
 namespace
@@ -94,4 +94,4 @@ std::optional<double> next (double value, const std::vector<double>& detents, in
     return std::nullopt;
 }
 
-} // namespace ni::ui::detents
+} // namespace st::ui::detents

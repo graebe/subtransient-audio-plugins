@@ -87,7 +87,7 @@
 #include <initializer_list>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace plot
@@ -365,4 +365,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (PlotWell)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

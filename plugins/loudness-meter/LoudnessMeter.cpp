@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Loudness Meter's shell. LoudnessMeter.h says what it does.
+ * Subtransient Loudness Meter's shell. LoudnessMeter.h says what it does.
  */
 #include "LoudnessMeter.h"
 
@@ -10,7 +10,7 @@
 #include "EngineParameter.h"
 #include "PluginEditor.h"
 
-namespace ni::loudness_meter
+namespace st::loudness_meter
 {
 
 namespace
@@ -18,9 +18,9 @@ namespace
 /* The engine's table, as the shared adapter reads it (EngineParameter.h). */
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return lm_param_info (i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return lm_param_key (i, b, n); }
     static int name (int i, char* b, int n) { return lm_param_name (i, b, n); }
     static int label (int i, int option, char* b, int n) { return lm_param_label (i, option, b, n); }
@@ -67,7 +67,7 @@ const juce::Array<juce::AudioChannelSet>& layouts()
 } // namespace
 
 LoudnessMeter::LoudnessMeter()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (lm_shell_create (44100.0))
@@ -75,7 +75,7 @@ LoudnessMeter::LoudnessMeter()
     jassert (lm_param_count() == paramCount);
     for (int i = 0; i < paramCount; ++i)
     {
-        auto p = ni::engineParameter<Table> (i);
+        auto p = st::engineParameter<Table> (i);
         params[(size_t) i] = dynamic_cast<juce::AudioParameterChoice*> (p.get());
         jassert (params[(size_t) i] != nullptr);
         addParameter (p.release());
@@ -133,7 +133,7 @@ int LoudnessMeter::choice (int index) const
 
 void LoudnessMeter::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
-    const auto clock = ni::readClock (getPlayHead());
+    const auto clock = st::readClock (getPlayHead());
     meter (buffer, ! clock.known ? 0 : (clock.playing ? 1 : 2));
 }
 
@@ -250,13 +250,13 @@ juce::StringArray LoudnessMeter::channelNames() const
 
 juce::AudioProcessorEditor* LoudnessMeter::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), Editor::width, Editor::height,
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), Editor::width, Editor::height,
                                  params[Param::zoom], zoomScales());
 }
 
-} // namespace ni::loudness_meter
+} // namespace st::loudness_meter
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::loudness_meter::LoudnessMeter();
+    return new st::loudness_meter::LoudnessMeter();
 }

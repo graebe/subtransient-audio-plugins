@@ -18,7 +18,7 @@ ships.
 
 | Artefact | What is in it |
 |---|---|
-| Plugin bundles on the JUCE shell (`NITranceGate.vst3`, `NISpectrogram.vst3`, `NISideChain.vst3`, `NIListenIn.vst3`, `NIVocalize.vst3`, `NIFilterDesigner.vst3`, and the nine single filters' `NIHighPass.vst3` ... `NIAllPass.vst3`) | JUCE, the libraries JUCE compiles in, JUCE's copy of the VST3 SDK, the Rust standard library, the engine and the crates from crates.io it links, and the native kit's font; the AGPLv3 and Apache 2.0 texts travel beside this file (`AGPL-3.0.txt`, `Apache-2.0.txt`) |
+| Plugin bundles on the JUCE shell (`SubtransientTranceGate.vst3`, `SubtransientSpectrogram.vst3`, `SubtransientSideChain.vst3`, `SubtransientListenIn.vst3`, `SubtransientVocalize.vst3`, `SubtransientFilterDesigner.vst3`, and the nine single filters' `SubtransientHighPass.vst3` ... `SubtransientAllPass.vst3`) | JUCE, the libraries JUCE compiles in, JUCE's copy of the VST3 SDK, the Rust standard library, the engine and the crates from crates.io it links, and the native kit's font; the AGPLv3 and Apache 2.0 texts travel beside this file (`AGPL-3.0.txt`, `Apache-2.0.txt`) |
 | Schwung module tarballs (`*-module.tar.gz`) | the Rust standard library, the engines and the crates from crates.io they link; the Trance Gate's also carries its own `ui_chain.js`; the Trance Gate's and the Side-Chain's carry their web editor, `web_ui.html` with `assets/` (below) |
 | The Move web editors (`web_ui.html` and `assets/` in each module tarball) | `solid-js`, `vite`'s module-preload polyfill and JetBrains Mono; the Trance Gate's also its engine as WebAssembly (`tg_web.wasm`: the engine and the crates from crates.io it links); notices in `assets/ui.js.LICENSE.txt`, `fonts/OFL.txt` |
 | The documentation site | JetBrains Mono |
@@ -45,8 +45,8 @@ withdrew the GPLv3-or-proprietary dual licence with 3.8.0, and JUCE's copy's
 (`external/JUCE/JUCE.spdx.json` is JUCE's inventory of them); the shell links
 nothing of `juce_audio_utils`, so none of `juce_audio_formats`' codecs (FLAC,
 Ogg Vorbis, Opus) is in a bundle, and it switches the WebP decoder off
-(`JUCE_USE_WEBP=0`, `cmake/NiJucePlugin.cmake`), so libwebp is not either.
-NI Vocalize alone links `juce_audio_formats`, to read the recording a voice is
+(`JUCE_USE_WEBP=0`, `cmake/StJucePlugin.cmake`), so libwebp is not either.
+Subtransient Vocalize alone links `juce_audio_formats`, to read the recording a voice is
 captured from, with every third-party codec switched off -- FLAC, Ogg Vorbis,
 Opus, MP3 (`plugins/vocalize/CMakeLists.txt`): what it compiles in is JUCE's
 own WAV and AIFF readers, under JUCE's licence, and on macOS the system's own
@@ -90,31 +90,31 @@ JetBrains Mono declaring none.
 
 | Bundle | The font | `OFL.txt` |
 |---|---|---|
-| `NITranceGate.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
-| `NISpectrogram.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
-| `NISideChain.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
-| `NIListenIn.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
-| the documentation site | emitted by the build as a hashed asset under `/neon-ingvy-audio-plugins/_astro/` | `/neon-ingvy-audio-plugins/fonts/OFL.txt` |
-| `NIChordDetector.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIBitCrusher.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
-| `NIVocalize.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIFilterDesigner.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIHighPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NILowPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIBandPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NINotch.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIBell.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NILowShelf.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIHighShelf.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NITilt.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NIAllPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
-| `NILoudnessMeter.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientTranceGate.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
+| `SubtransientSpectrogram.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
+| `SubtransientSideChain.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
+| `SubtransientListenIn.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
+| the documentation site | emitted by the build as a hashed asset under `/subtransient-audio-plugins/_astro/` | `/subtransient-audio-plugins/fonts/OFL.txt` |
+| `SubtransientChordDetector.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientBitCrusher.vst3` | embedded in the plugin binary by the native kit (`plugins/_shared/ui/fonts`, the TTF faces whole) | `Contents/Resources/OFL.txt` |
+| `SubtransientVocalize.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientFilterDesigner.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientHighPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientLowPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientBandPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientNotch.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientBell.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientLowShelf.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientHighShelf.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientTilt.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientAllPass.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
+| `SubtransientLoudnessMeter.vst3` | embedded whole, as TrueType, in the plugin binary (the native kit's `plugins/_shared/ui/fonts`) | `Contents/Resources/OFL.txt` |
 | the Move web editors (module tarballs) | inlined into `assets/style.css` as WOFF, subset (`web/kit/src/fonts`) | `fonts/OFL.txt` beside `web_ui.html` |
 
 **The OFL requires its text to travel with the font**, so `OFL.txt` sits
 beside the faces in both places, and wherever the font ships: every bundle on
 the JUCE shell with an editor carries it in `Contents/Resources`
-(`cmake/NiJucePlugin.cmake`), and `site/scripts/stage-assets.mjs` copies the
+(`cmake/StJucePlugin.cmake`), and `site/scripts/stage-assets.mjs` copies the
 site's into its `/fonts/`, failing the build if it is not there. The OFL is
 permissive and GPL-compatible.
 
@@ -135,20 +135,20 @@ and writes every bundled package's licence into `assets/ui.js.LICENSE.txt`.
 
 **Bravura** 1.482 (© 2015 Steinberg Media Technologies GmbH, **SIL Open Font
 License 1.1**, Reserved Font Name "Bravura"), the reference font of SMuFL. The
-native kit draws its notation with it (`ni::ui::GrandStaff`: clefs,
+native kit draws its notation with it (`st::ui::GrandStaff`: clefs,
 accidentals, noteheads) and embeds `Bravura.otf` whole and unmodified, as
-BinaryData of `ni_ui_assets` -- which is what lets it keep its reserved name;
+BinaryData of `st_ui_assets` -- which is what lets it keep its reserved name;
 a subset would have to be renamed. The file and its licence (`Bravura-OFL.txt`,
 the release's `OFL.txt` renamed so it never replaces JetBrains Mono's) are at
 `plugins/_shared/ui/fonts/bravura/`, with their provenance in its `README.md`.
 
 **The OFL travels with the font**: a plugin whose editor draws notation copies
-`NI_UI_MUSIC_FONT_LICENSE` (that file) into its bundle's resources. The
-first is NI Chord-Detector. The OFL is permissive and GPL-compatible.
+`ST_UI_MUSIC_FONT_LICENSE` (that file) into its bundle's resources. The
+first is Subtransient Chord-Detector. The OFL is permissive and GPL-compatible.
 
 | Bundle | The font | Its licence |
 |---|---|---|
-| `NIChordDetector.vst3` | embedded whole, as OpenType, in the plugin binary | `Contents/Resources/Bravura-OFL.txt` |
+| `SubtransientChordDetector.vst3` | embedded whole, as OpenType, in the plugin binary | `Contents/Resources/Bravura-OFL.txt` |
 
 ## The engines — this repository's own
 
@@ -166,7 +166,7 @@ first is NI Chord-Detector. The OFL is permissive and GPL-compatible.
 | `fd-core`, `fd-capi`, `fd-move` | `engines/filter-designer` | **GPL-3.0-or-later**, © 2026 Torben Gräber |
 | `sf-core`, `sf-capi`, `sf-move`, `sf-move-high-pass`, `sf-move-low-pass`, `sf-move-band-pass`, `sf-move-notch`, `sf-move-bell`, `sf-move-low-shelf`, `sf-move-high-shelf`, `sf-move-tilt`, `sf-move-all-pass` | `engines/single-filter` | **GPL-3.0-or-later**, © 2026 Torben Gräber |
 | `shell-core`, `shell-capi` | `engines/shell` | **GPL-3.0-or-later**, © 2026 Torben Gräber |
-| `ni-dsp`, `ni-schwung`, `ni-params`, `ni-filter`, `ni-filter-node`, `ni-analyzer`, `ni-loudness`, `ni-spectro` | `engines/shared` | **GPL-3.0-or-later**, © 2026 Torben Gräber |
+| `st-dsp`, `st-schwung`, `st-params`, `st-filter`, `st-filter-node`, `st-analyzer`, `st-loudness`, `st-spectro` | `engines/shared` | **GPL-3.0-or-later**, © 2026 Torben Gräber |
 | `music-core` | `engines/shared` | **GPL-3.0-or-later**, © 2026 Torben Gräber — moved here from [neo-riemann](https://codeberg.org/graebe/neo-riemann), where it was MIT under the same owner |
 
 These are the workspace's members, each `publish = false`, and
@@ -193,7 +193,7 @@ lists other crates, or other versions, than `cargo metadata` says ship.
 
 **One crate is under MPL-2.0**: `triple_buffer`, which hands each plugin's
 readouts from its audio thread to its other threads (`engines/shell`), and
-NI Sound Analysis's readings from its worker to its window
+Subtransient Sound Analysis's readings from its worker to its window
 (`engines/sound-analysis`). The MPL
 is a copyleft on its own files only, and its section 3.3 lets them be part of
 a larger work under the GPL. What it asks of a binary is that whoever receives
@@ -2191,7 +2191,7 @@ authorization of the copyright holder.
 
 ## Ported source: none
 
-Nothing that ships is a port of anyone else's code. NI Side-Chain's MIDI
+Nothing that ships is a port of anyone else's code. Subtransient Side-Chain's MIDI
 trigger (`engines/side-chain/crates/sc-core/src/midi.rs`) was first ported from
 [`schwung-ducker`](https://github.com/charlesvestal/schwung-ducker) (MIT,
 © 2026 Charles Vestal) and carried its notice. On 2026-10-09 it was rewritten
@@ -2218,7 +2218,7 @@ unmodified from [Schwung](https://github.com/charlesvestal/schwung)'s
 their origin: no header of ours is added to them. Only the Trance Gate's
 Move-side C tests include them (`engines/trance-gate/tests/test_gate.c`,
 `render_ref.c`, `dump_params.c`), to load the module through the host's own
-vtable. The module itself is Rust, and `ni-schwung` declares the same
+vtable. The module itself is Rust, and `st-schwung` declares the same
 structures for the host to call.
 
 JUCE, which the tests also build on (the host tests and the native UI's
@@ -2237,7 +2237,7 @@ cross-build kit's, listed below) are run, not shipped.
 
 Corrosion 0.6.1 (**MIT**, © 2018 Andrew Gaspar), the CMake module that runs
 cargo for the engines, is downloaded at configure time by
-`cmake/NiCorrosion.cmake`, pinned by its release tarball's SHA-256. It is CMake
+`cmake/StCorrosion.cmake`, pinned by its release tarball's SHA-256. It is CMake
 code, and nothing of it is compiled into an artefact.
 
 ## Build tools (not shipped)

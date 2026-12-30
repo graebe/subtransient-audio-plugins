@@ -20,8 +20,8 @@
 
 #include <doctest.h>
 
-using namespace ni::ui;
-using ni::ui::gallery::Pointer;
+using namespace st::ui;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -278,16 +278,16 @@ TEST_CASE ("roll: at least 24 lines around what was played, inside MIDI's range"
 
 /* ----------------------------------------------------------------- pictures */
 
-NI_SNAPSHOT_TEST ("music: every page, as a picture")
+ST_SNAPSHOT_TEST ("music: every page, as a picture")
 {
     for (const char* name : { "music-keyboard", "music-circle-of-fifths", "music-chord-readout", "music-grand-staff",
                               "music-piano-roll" })
     {
         CAPTURE (name);
-        ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+        st::ui::gallery::Frame frame (st::ui::gallery::pages());
         REQUIRE (frame.show (juce::String (name)));
         REQUIRE (frame.page() != nullptr);
-        NI_CHECK_INFO_LIMIT (*frame.page());
-        NI_CHECK_SNAPSHOT (*frame.page(), name);
+        ST_CHECK_INFO_LIMIT (*frame.page());
+        ST_CHECK_SNAPSHOT (*frame.page(), name);
     }
 }

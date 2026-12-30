@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The Schwung shell for NI Filter Designer: its `chain_params` and a [`Module`]
+The Schwung shell for Subtransient Filter Designer: its `chain_params` and a [`Module`]
 impl over [`fd_core`]. The vtable, the transport and the entry points are
-`ni_schwung`'s.
+`st_schwung`'s.
 
 WHAT THE MODULE IS. The same engine as the plugin, set up as the isolator a
 DJ reaches for, framed by a high-pass and a low-pass (params.rs): node 1 a
@@ -23,9 +23,9 @@ extern crate fd_capi as _fd_capi;
 
 use core::fmt::Write;
 use fd_core::{Engine, Param};
-use ni_dsp::fmt::Buf;
-use ni_dsp::Transport;
-use ni_schwung::Module;
+use st_dsp::fmt::Buf;
+use st_dsp::Transport;
+use st_schwung::Module;
 use std::ffi::c_int;
 
 mod params;
@@ -81,7 +81,7 @@ fn frequency_label(key: &str, hz: Option<f64>) -> Option<&'static str> {
     labels.iter().copied().find(|l| p.parse_value(l).is_some_and(|v| (v - hz).abs() < 1e-6))
 }
 
-ni_schwung::export_audio_fx!(FilterDesigner);
+st_schwung::export_audio_fx!(FilterDesigner);
 
 #[cfg(test)]
 mod no_alloc;
@@ -95,7 +95,7 @@ mod no_alloc;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ni_schwung::AudioFxApiV2;
+    use st_schwung::AudioFxApiV2;
     use serde_json::Value;
     use std::ffi::{c_char, c_void, CString};
 

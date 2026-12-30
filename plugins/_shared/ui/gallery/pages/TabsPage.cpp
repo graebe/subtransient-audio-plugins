@@ -15,14 +15,14 @@
 
 namespace
 {
-using ni::ui::InfoText;
-using ni::ui::Tabs;
+using st::ui::InfoText;
+using st::ui::Tabs;
 
 constexpr InfoText patternInfo { "Pattern — the gate as programmed, one cycle across the plot." };
 constexpr InfoText signalInfo { "Signal — what the gate did to the audio, dry behind it in grey." };
 constexpr InfoText envelopeInfo { "Envelope — one step's attack, decay, sustain and release." };
 
-struct TabsPage final : public ni::ui::gallery::ControlsPage
+struct TabsPage final : public st::ui::gallery::ControlsPage
 {
     TabsPage()
     {
@@ -38,7 +38,7 @@ struct TabsPage final : public ni::ui::gallery::ControlsPage
             addAndMakeVisible (t);
         }
         strips[1]->setActive (1);
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (strips[1]->getTab (0));
         showFocus (strips[2]->getTab (0));
 
@@ -59,4 +59,4 @@ struct TabsPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Tabs", [] { return std::make_unique<TabsPage>(); });
+ST_GALLERY_PAGE ("Controls", "Tabs", [] { return std::make_unique<TabsPage>(); });

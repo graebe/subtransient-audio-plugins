@@ -5,7 +5,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 std::vector<BusSource> liveBuses (const std::vector<BusSource>& sources)
@@ -27,4 +27,4 @@ juce::String rateHint (int sampleRate)
     return juce::String ((int) std::floor (sampleRate / 1000.0 + 0.5)) + "k";
 }
 
-} // namespace ni::ui
+} // namespace st::ui

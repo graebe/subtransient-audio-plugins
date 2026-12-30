@@ -6,9 +6,9 @@
  * its summary (scripts/build-timings.py).
  *
  * A log nobody can read is noise, and a helper that changes what it wraps is
- * worse than none: so this runs ni_time_stage the way the scripts do -- under
+ * worse than none: so this runs st_time_stage the way the scripts do -- under
  * set -euo pipefail, against a build directory with a CMakeCache.txt and a
- * .ninja_log -- into a log of its own (NI_TIMING_LOG), and holds every record
+ * .ninja_log -- into a log of its own (ST_TIMING_LOG), and holds every record
  * to the fields docs/tech/testing.md promises, the command's exit status to
  * what it returned, and the summary to the records.
  *
@@ -23,7 +23,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dir = mkdtempSync(join(tmpdir(), 'ni-timing-'));
+const dir = mkdtempSync(join(tmpdir(), 'st-timing-'));
 const LOG = join(dir, 'logs', 'build-timings.jsonl');
 const BUILD = join(dir, 'build');
 mkdirSync(BUILD);
@@ -38,13 +38,13 @@ writeFileSync(join(BUILD, '.ninja_log'), '# ninja log v6\n0\t10\t0\tfoo.o\tdeadb
 const script = `
 set -euo pipefail
 . "${ROOT}/scripts/timing.sh"
-ni_time_stage build --build "${BUILD}" --preset dev -- sleep 0.1
-ni_time_stage ctest -- bash -c 'exit 3' || echo "ctest returned $?"
-ni_time_stage 'a "quoted" stage' -- true
+st_time_stage build --build "${BUILD}" --preset dev -- sleep 0.1
+st_time_stage ctest -- bash -c 'exit 3' || echo "ctest returned $?"
+st_time_stage 'a "quoted" stage' -- true
 `;
 const run = spawnSync('bash', ['-c', script], {
   cwd: ROOT, encoding: 'utf8',
-  env: { ...process.env, NI_TIMING_LOG: LOG, NI_TIMING_RUN: '', NI_TIMING_SCRIPT: 'tests/timing.test.mjs' },
+  env: { ...process.env, ST_TIMING_LOG: LOG, ST_TIMING_RUN: '', ST_TIMING_SCRIPT: 'tests/timing.test.mjs' },
 });
 
 const records = () => readFileSync(LOG, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
@@ -124,7 +124,7 @@ test('build-timings.py summarises the log, and its filters filter', { skip: !pyt
  * line starts a new one, the summary reads both, and only the newest ninja
  * copies stay. */
 test('a full log is rotated, the summary reads every file, and old ninja copies go', () => {
-  const at = mkdtempSync(join(tmpdir(), 'ni-timing-rotate-'));
+  const at = mkdtempSync(join(tmpdir(), 'st-timing-rotate-'));
   const log = join(at, 'build-timings.jsonl');
   const old = { ...records()[0], time: '2026-01-01T00:00:00Z', stage: 'old' };
   writeFileSync(log, `${JSON.stringify(old)}\n`.repeat(4));
@@ -135,9 +135,9 @@ test('a full log is rotated, the summary reads every file, and old ninja copies 
     utimesSync(f, new Date(2026, 0, i + 1), new Date(2026, 0, i + 1));
   }
   const again = spawnSync('bash', ['-c',
-    `set -euo pipefail; . "${ROOT}/scripts/timing.sh"; ni_time_stage build --build "${BUILD}" -- true`], {
+    `set -euo pipefail; . "${ROOT}/scripts/timing.sh"; st_time_stage build --build "${BUILD}" -- true`], {
     cwd: ROOT, encoding: 'utf8',
-    env: { ...process.env, NI_TIMING_LOG: log, NI_TIMING_MAX_BYTES: '100', NI_TIMING_KEEP_NINJA: '2' },
+    env: { ...process.env, ST_TIMING_LOG: log, ST_TIMING_MAX_BYTES: '100', ST_TIMING_KEEP_NINJA: '2' },
   });
   assert.equal(again.status, 0, again.stderr);
 

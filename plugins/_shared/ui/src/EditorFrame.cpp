@@ -10,7 +10,7 @@
 #include "TextField.h"
 #include "UvGround.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -189,4 +189,4 @@ void EditorFrame::resized()
         content->setBounds (contentBounds());
 }
 
-} // namespace ni::ui
+} // namespace st::ui

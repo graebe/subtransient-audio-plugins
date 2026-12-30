@@ -8,7 +8,7 @@ spectrogram's analyzer, the feature blocks and the detectors. It knows no bus
 directly and know exactly what time each sample is.
 
 THE BLOCKS ARE THE METER'S HOPS. A block closes every round(k * rate / 10)
-samples since the reset, which is where ni-loudness's 100 ms gating hop ends,
+samples since the reset, which is where st-loudness's 100 ms gating hop ends,
 so a block's momentary, short-term and true peak describe the same samples as
 its sample-level features. Meter, mono meter and features are reset together
 for that reason.
@@ -27,8 +27,8 @@ gain 3 LU, and a mono drop of 3 LU means real cancellation (a correlation of
 -0.5 across the spectrum, or worse in part of it).
 */
 
-use ni_loudness::{Meter, TARGETS};
-use ni_spectro::{byte_to_db, pick_fft_size, pick_hop, Analyzer, Config};
+use st_loudness::{Meter, TARGETS};
+use st_spectro::{byte_to_db, pick_fft_size, pick_hop, Analyzer, Config};
 
 use crate::detect::{correlation_of, Axis, Detectors, Settings, INTEGRATED_AFTER_S};
 use crate::features::{Block, Features, BLOCKS_PER_S};
@@ -93,7 +93,7 @@ impl Analysis {
         let cfg = spectro_config(rate);
         let mut mono = Meter::new(rate);
         mono.set_weights(&[2.0]);
-        let db = ni_spectro::Config::default();
+        let db = st_spectro::Config::default();
         Analysis {
             slot,
             rate,

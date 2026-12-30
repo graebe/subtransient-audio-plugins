@@ -53,7 +53,7 @@ unsafe fn num(c: *const ScCore, p: Param) -> f64 {
 unsafe fn rate_label(i: c_int) -> Option<String> {
     let mut buf = [0 as c_char; 32];
     let n = sc_core_rate_label(i, buf.as_mut_ptr(), buf.len() as c_int);
-    (n >= 0).then(|| ni_dsp::ffi::cstr(buf.as_ptr()).to_string())
+    (n >= 0).then(|| st_dsp::ffi::cstr(buf.as_ptr()).to_string())
 }
 
 /// An instance set up to duck hard and fast on `source`, so a trigger is
@@ -543,12 +543,12 @@ fn inner_is_the_same_instance_the_abi_drives() {
  */
 #[test]
 fn the_param_spec_rows_are_the_schemas_in_host_units() {
-    use ni_params::host::text;
+    use st_params::host::text;
     use sc_core::schema::PARAMS;
     use std::ffi::CStr;
     let c = |ptr: *const c_char| unsafe { CStr::from_ptr(ptr) }.to_str().unwrap();
     for (i, p) in PARAMS.iter().enumerate() {
-        let mut row: NiHostParam = unsafe { std::mem::zeroed() };
+        let mut row: StHostParam = unsafe { std::mem::zeroed() };
         assert!(unsafe { sc_core_param_spec(i as c_int, &mut row) });
         assert_eq!(c(row.id), text(p.host.id));
         assert_eq!(c(row.name), text(p.host.name));
@@ -562,7 +562,7 @@ fn the_param_spec_rows_are_the_schemas_in_host_units() {
         }
         assert!(sc_core_param_option(i as c_int, row.num_texts).is_null());
     }
-    let mut row: NiHostParam = unsafe { std::mem::zeroed() };
+    let mut row: StHostParam = unsafe { std::mem::zeroed() };
     assert!(!unsafe { sc_core_param_spec(PARAMS.len() as c_int, &mut row) });
     assert!(!unsafe { sc_core_param_spec(-1, &mut row) });
     assert!(!unsafe { sc_core_param_spec(0, std::ptr::null_mut()) });

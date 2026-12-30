@@ -4,7 +4,7 @@ version = "2026.12.17+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The lm_* C ABI over the NI Loudness Meter engine"
+description = "The lm_* C ABI over the Subtransient Loudness Meter engine"
 publish.workspace = true
 
 [lib]
@@ -15,14 +15,14 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 # The measurement itself: BS.1770 / R128, shared and product-free.
-ni-loudness = { path = "../../../shared/crates/ni-loudness" }
+st-loudness = { path = "../../../shared/crates/st-loudness" }
 # The engine's way in and out: commands through rtrb, frames through
 # triple_buffer, both wrapped once for every product.
 shell-core = { path = "../../../shell/crates/shell-core" }
 # The C side of every engine's entry points: strings, handles, the host's rate.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
-# The parameter table's shape (src/params.rs) and its C side (NiParamInfo).
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
+# The parameter table's shape (src/params.rs) and its C side (StParamInfo).
+st-params = { path = "../../../shared/crates/st-params" }
 # The history's hops, audio thread to message thread: a wait-free SPSC ring.
 rtrb = { workspace = true }
 

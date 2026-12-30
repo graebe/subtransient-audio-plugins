@@ -20,7 +20,7 @@
 
 #include <vector>
 
-namespace ni::ui::gallery
+namespace st::ui::gallery
 {
 
 class DisplayPage : public juce::Component
@@ -55,4 +55,4 @@ private:
     std::vector<Caption> captions;
 };
 
-} // namespace ni::ui::gallery
+} // namespace st::ui::gallery

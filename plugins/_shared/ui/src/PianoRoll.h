@@ -22,7 +22,7 @@
 
 #include <functional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class PianoRoll : public HistoryView
@@ -54,4 +54,4 @@ private:
     Namer namer;
 };
 
-} // namespace ni::ui
+} // namespace st::ui

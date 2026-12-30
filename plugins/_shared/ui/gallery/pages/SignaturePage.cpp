@@ -13,7 +13,7 @@
 namespace
 {
 
-struct SignaturePage final : public ni::ui::gallery::DisplayPage
+struct SignaturePage final : public st::ui::gallery::DisplayPage
 {
     SignaturePage()
     {
@@ -29,9 +29,9 @@ struct SignaturePage final : public ni::ui::gallery::DisplayPage
         twice.setTransform (juce::AffineTransform::scale (2.0f).translated (160.0f, 33.0f));
     }
 
-    ni::ui::Signature atSize, twice;
+    st::ui::Signature atSize, twice;
 };
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Signature", [] { return std::make_unique<SignaturePage>(); });
+ST_GALLERY_PAGE ("Display", "Signature", [] { return std::make_unique<SignaturePage>(); });

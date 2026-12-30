@@ -4,7 +4,7 @@ version = "2026.10.10+2"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "The sc_core_* C ABI over the NI Side-Chain engine"
+description = "The sc_core_* C ABI over the Subtransient Side-Chain engine"
 publish.workspace = true
 
 [lib]
@@ -32,9 +32,9 @@ shell-core = { path = "../../../shell/crates/shell-core", optional = true }
 bus-core = { path = "../../../audio-bus/crates/bus-core", optional = true }
 bus-capi = { path = "../../../audio-bus/crates/bus-capi", optional = true }
 # The C-string and transport helpers every capi crate wraps its entry points in.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
-# The host row the schema crosses the C ABI as (NiHostParam).
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
+# The host row the schema crosses the C ABI as (StHostParam).
+st-params = { path = "../../../shared/crates/st-params" }
 
 # The no-allocation guard the kick tap's tests install (src/lib.rs).
 [dev-dependencies]

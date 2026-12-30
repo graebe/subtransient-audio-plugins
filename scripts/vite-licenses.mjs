@@ -58,7 +58,7 @@ function licenceText(dir) {
 
 export default function licenses() {
   return {
-    name: 'ni-third-party-notices',
+    name: 'st-third-party-notices',
     apply: 'build',
     generateBundle(_options, bundle) {
       const listed = listedNames();

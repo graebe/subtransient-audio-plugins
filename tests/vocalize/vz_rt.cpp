@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Vocalize's audio callback allocates nothing, on the JUCE shell.
  *
  *   vz_rt      (run with alloc_guard inserted)
  *
@@ -85,8 +85,8 @@ int main()
     const juce::ScopedJuceInitialiser_GUI gui;
     std::printf ("vz_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -104,11 +104,11 @@ int main()
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::vz::Processor processor;
+    st::vz::Processor processor;
     Transport transport;
     processor.setPlayHead (&transport);
     processor.prepareToPlay (sampleRate, blockSize);
-    auto& mode = processor.parameter (ni::vz::param::mode);
+    auto& mode = processor.parameter (st::vz::param::mode);
 
     /* Made here, before any block is watched. */
     juce::AudioBuffer<float> buffer (2, blockSize);
@@ -182,18 +182,18 @@ int main()
      * new value each block, so a glide is always running -- Mode among them,
      * which switches engines every few blocks. */
     allocations = 0;
-    play (ni::vz::Processor::paramCount * 8, false, nullptr, [&] (int k) {
-        auto& p = processor.parameter (k % ni::vz::Processor::paramCount);
-        p.setValueNotifyingHost ((float) ((k / ni::vz::Processor::paramCount) % 5) / 4.0f);
+    play (st::vz::Processor::paramCount * 8, false, nullptr, [&] (int k) {
+        auto& p = processor.parameter (k % st::vz::Processor::paramCount);
+        p.setValueNotifyingHost ((float) ((k / st::vz::Processor::paramCount) % 5) / 4.0f);
     });
     check (allocations == 0, "every control automated while it plays", allocations);
 
     /* And from the audio thread's side, as a host's automation arrives. */
     allocations = 0;
     writes = 0;
-    play (ni::vz::Processor::paramCount * 8, false, nullptr, {}, [&] (int k) {
-        auto& p = processor.parameter (k % ni::vz::Processor::paramCount);
-        p.setValueNotifyingHost ((float) ((k / ni::vz::Processor::paramCount) % 5) / 4.0f);
+    play (st::vz::Processor::paramCount * 8, false, nullptr, {}, [&] (int k) {
+        auto& p = processor.parameter (k % st::vz::Processor::paramCount);
+        p.setValueNotifyingHost ((float) ((k / st::vz::Processor::paramCount) % 5) / 4.0f);
     });
     check (allocations == 0, "every control automated from the audio thread: the blocks", allocations);
     check (writes == 0, "... and the writes themselves", writes);
@@ -220,7 +220,7 @@ int main()
     check (allocations == 0, "bypassed and back, again and again", allocations);
 
     /* The ceiling switched while it plays, from either side. */
-    auto& ceiling = processor.parameter (ni::vz::param::ceiling);
+    auto& ceiling = processor.parameter (st::vz::param::ceiling);
     allocations = 0;
     play (20, false, nullptr, [&] (int k) { ceiling.setValueNotifyingHost ((float) (k % 2)); });
     check (allocations == 0, "Ceiling switched while it plays", allocations);
@@ -242,13 +242,13 @@ int main()
     /* A VOICE CAPTURED WHILE IT PLAYS, with Vocal all the way so it is
      * heard: read and measured on the capture's thread, applied at the top
      * of a block, and glided in. */
-    using Status = ni::vz::Voice::Status;
-    ni::vz::test::Scratch scratch ("vz_rt");
+    using Status = st::vz::Voice::Status;
+    st::vz::test::Scratch scratch ("vz_rt");
     const auto take = scratch / "take.wav";
-    const bool written = ni::vz::test::writeWav (
-        take, ni::vz::test::sing ({ 0, 2, 4 }, 1.15, 140.0, 0.6, sampleRate), sampleRate);
+    const bool written = st::vz::test::writeWav (
+        take, st::vz::test::sing ({ 0, 2, 4 }, 1.15, 140.0, 0.6, sampleRate), sampleRate);
     check (written, "a recording to capture a voice from", 0);
-    processor.parameter (ni::vz::param::vocal).setValueNotifyingHost (1.0f);
+    processor.parameter (st::vz::param::vocal).setValueNotifyingHost (1.0f);
     allocations = 0;
     processor.capture (take);
     int waited = 0;
@@ -262,7 +262,7 @@ int main()
     check (allocations == 0, "... arriving through the shell and gliding in", allocations);
 
     /* Voice automated, a voice captured: the morph remade as it moves. */
-    auto& amount = processor.parameter (ni::vz::param::voice);
+    auto& amount = processor.parameter (st::vz::param::voice);
     allocations = 0;
     play (40, false, nullptr, [&] (int k) { amount.setValueNotifyingHost ((float) (k % 5) / 4.0f); });
     check (allocations == 0, "Voice automated while it plays", allocations);
@@ -290,7 +290,7 @@ int main()
 
     /* A mono track: its own instance, its own layout. */
     {
-        ni::vz::Processor mono;
+        st::vz::Processor mono;
         auto layout = mono.getBusesLayout();
         layout.inputBuses.getReference (0) = juce::AudioChannelSet::mono();
         layout.outputBuses.getReference (0) = juce::AudioChannelSet::mono();
@@ -304,7 +304,7 @@ int main()
             for (int i = 0; i < blockSize; ++i)
                 one.setSample (0, i, 0.5f * (float) std::sin (0.02 * (double) (k * blockSize + i)));
             if (k == 20)
-                mono.parameter (ni::vz::param::mode).setValueNotifyingHost (1.0f);
+                mono.parameter (st::vz::param::mode).setValueNotifyingHost (1.0f);
             begin();
             mono.processBlock (one, none);
             monoAllocations += end();

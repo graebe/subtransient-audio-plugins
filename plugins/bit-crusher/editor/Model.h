@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Bit-Crusher's editor needs from its plugin, and all it may ask.
+ * What Subtransient Bit-Crusher's editor needs from its plugin, and all it may ask.
  *
  * EVERY CONTROL IS A HOST PARAMETER, the engine's eighteen in its table's
  * order (bc_param_*): parameter(param::bits) is Bits. Their text is the
@@ -37,7 +37,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::bc
+namespace st::bc
 {
 
 /* The host parameters' indices: the engine table's order, so the host index
@@ -112,7 +112,7 @@ struct Scope
     double ms() const noexcept { return sampleRate > 0.0 ? 1000.0 * (double) count() / sampleRate : 0.0; }
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* Whether parameter `index` runs both ways about zero, so its knob draws
@@ -153,4 +153,4 @@ public:
     virtual float filterGain (double hz) const = 0;
 };
 
-} // namespace ni::bc
+} // namespace st::bc

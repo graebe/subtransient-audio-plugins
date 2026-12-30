@@ -37,7 +37,7 @@ using Bytes = std::vector<std::uint8_t>;
 
 namespace
 {
-const juce::File fixtures { NI_FIXTURES };
+const juce::File fixtures { ST_FIXTURES };
 
 Bytes bytesOf (const juce::File& f)
 {
@@ -52,10 +52,10 @@ Bytes bytesOf (const juce::File& f)
  * not 0. The codec reads only a spec's kind and default. */
 struct ProductLayout
 {
-    std::vector<ni::ParamSpec> specs;
-    ni::nist::Layout layout;
+    std::vector<st::ParamSpec> specs;
+    st::nist::Layout layout;
 
-    const ni::nist::Layout& get()
+    const st::nist::Layout& get()
     {
         if (! specs.empty())
             layout.params = specs.data();
@@ -66,7 +66,7 @@ struct ProductLayout
 ProductLayout layoutOf (const juce::String& product)
 {
     if (product == "NITranceGate")
-        return { {}, ni::tg::layout() };
+        return { {}, st::tg::layout() };
 
     ProductLayout out;
     const auto doc = juce::JSON::parse (fixtures.getChildFile (product + "/parameters.json"));
@@ -74,7 +74,7 @@ ProductLayout layoutOf (const juce::String& product)
         for (const auto& p : *params)
             if ((int) p["id"] < 65536)
             {
-                const auto kind = (int) p["stepCount"] > 0 ? ni::ParamSpec::Kind::integer : ni::ParamSpec::Kind::continuous;
+                const auto kind = (int) p["stepCount"] > 0 ? st::ParamSpec::Kind::integer : st::ParamSpec::Kind::continuous;
                 out.specs.push_back ({ "", "", kind, 0.0, 1.0, 0.0, "" });
             }
     out.layout.numParams = (int) out.specs.size();
@@ -110,7 +110,7 @@ Bytes tgFixture (const char* scenario)
 }
 
 /* A headerless chunk from a Trance Gate build with `count` parameters. */
-Bytes tgLegacy (const ni::nist::State& from, int count, bool withBypass = true)
+Bytes tgLegacy (const st::nist::State& from, int count, bool withBypass = true)
 {
     Bytes out;
     for (int i = 0; i < count; ++i)
@@ -139,7 +139,7 @@ TEST_CASE ("every product's fixture decodes as it was captured, and writes back 
             CAPTURE (scenario);
             const auto doc = juce::JSON::parse (json)["decoded"];
             const auto saved = bytesOf (dir.getChildFile (scenario + ".component.bin"));
-            const auto state = ni::nist::read (pl.get(), saved.data(), saved.size());
+            const auto state = st::nist::read (pl.get(), saved.data(), saved.size());
             REQUIRE (state.has_value());
             ++seen;
             CHECK_FALSE (state->legacy);
@@ -160,7 +160,7 @@ TEST_CASE ("every product's fixture decodes as it was captured, and writes back 
             for (int i = 0; i < strings->size(); ++i)
                 CHECK (state->strings[(std::size_t) i] == (*strings)[i].toString().toStdString());
 
-            CHECK (ni::nist::write (pl.get(), *state) == saved);
+            CHECK (st::nist::write (pl.get(), *state) == saved);
         }
     }
     /* Three Trance Gate scenarios, two of each other product. */
@@ -172,9 +172,9 @@ TEST_CASE ("every product's fixture decodes as it was captured, and writes back 
 TEST_CASE ("trance-gate: the slots fixture says what its scenario did")
 {
     const auto saved = tgFixture ("slots");
-    const auto s = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto s = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     REQUIRE (s.has_value());
-    using namespace ni::tg;
+    using namespace st::tg;
     CHECK (s->params[kSlot] == 2.0);
     CHECK (s->params[kLength] == 32.0);
     CHECK (s->params[kWidth] == 50.0);
@@ -190,7 +190,7 @@ TEST_CASE ("trance-gate: a chunk without the wrapper's bypass reads, and says it
 {
     auto saved = tgFixture ("slots");
     saved.resize (saved.size() - 4);
-    const auto s = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto s = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     REQUIRE (s.has_value());
     CHECK_FALSE (s->bypass.has_value());
 }
@@ -198,9 +198,9 @@ TEST_CASE ("trance-gate: a chunk without the wrapper's bypass reads, and says it
 TEST_CASE ("trance-gate: a headerless chunk with today's fifteen reads as the headed one")
 {
     const auto saved = tgFixture ("slots");
-    const auto headed = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto headed = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     const Bytes legacy (saved.begin() + 16, saved.end());
-    const auto s = ni::nist::read (ni::tg::layout(), legacy.data(), legacy.size());
+    const auto s = st::nist::read (st::tg::layout(), legacy.data(), legacy.size());
     REQUIRE (s.has_value());
     CHECK (s->legacy);
     CHECK (s->carried == 15);
@@ -211,26 +211,26 @@ TEST_CASE ("trance-gate: a headerless chunk with today's fifteen reads as the he
 
 TEST_CASE ("a product's state version is written in the header and read back; a headerless chunk is version 0")
 {
-    auto layout = ni::tg::layout();
+    auto layout = st::tg::layout();
     const auto saved = tgFixture ("slots");
-    auto state = ni::nist::read (layout, saved.data(), saved.size());
+    auto state = st::nist::read (layout, saved.data(), saved.size());
     REQUIRE (state.has_value());
 
     /* A later version, written and read: the meaning a product changed is
      * then migrated by the version the chunk says. An older build reads it
      * best-effort, as it always has. */
     layout.version = 3;
-    const auto later = ni::nist::write (layout, *state);
+    const auto later = st::nist::write (layout, *state);
     std::int32_t at8 = 0;
     std::memcpy (&at8, later.data() + 8, 4);
     CHECK (at8 == 3);
-    const auto back = ni::nist::read (layout, later.data(), later.size());
+    const auto back = st::nist::read (layout, later.data(), later.size());
     REQUIRE (back.has_value());
     CHECK (back->version == 3);
-    CHECK (ni::nist::read (ni::tg::layout(), later.data(), later.size()).has_value());
+    CHECK (st::nist::read (st::tg::layout(), later.data(), later.size()).has_value());
 
     const Bytes legacy (saved.begin() + 16, saved.end());
-    const auto old = ni::nist::read (ni::tg::layout(), legacy.data(), legacy.size());
+    const auto old = st::nist::read (st::tg::layout(), legacy.data(), legacy.size());
     REQUIRE (old.has_value());
     CHECK (old->version == 0);
 }
@@ -238,19 +238,19 @@ TEST_CASE ("a product's state version is written in the header and read back; a 
 TEST_CASE ("trance-gate: a headerless chunk from before the fade's parameters reads, with their defaults")
 {
     const auto saved = tgFixture ("slots");
-    const auto headed = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto headed = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     for (const int count : { 12, 14 })
         for (const bool withBypass : { true, false })
         {
             CAPTURE (count);
             CAPTURE (withBypass);
             const auto legacy = tgLegacy (*headed, count, withBypass);
-            const auto s = ni::nist::read (ni::tg::layout(), legacy.data(), legacy.size());
+            const auto s = st::nist::read (st::tg::layout(), legacy.data(), legacy.size());
             REQUIRE (s.has_value());
             CHECK (s->legacy);
             CHECK (s->carried == count);
-            for (int i = 0; i < ni::tg::kNumParams; ++i)
-                CHECK (s->params[(std::size_t) i] == (i < count ? headed->params[(std::size_t) i] : ni::tg::specOf (i).def));
+            for (int i = 0; i < st::tg::kNumParams; ++i)
+                CHECK (s->params[(std::size_t) i] == (i < count ? headed->params[(std::size_t) i] : st::tg::specOf (i).def));
             CHECK (s->strings == headed->strings);
             CHECK (s->bypass.has_value() == withBypass);
         }
@@ -258,9 +258,9 @@ TEST_CASE ("trance-gate: a headerless chunk from before the fade's parameters re
 
 TEST_CASE ("trance-gate: an empty blob is a chunk, which restores no pattern")
 {
-    auto empty = ni::nist::defaults (ni::tg::layout());
-    const auto legacy = tgLegacy (empty, ni::tg::kNumParams);
-    const auto s = ni::nist::read (ni::tg::layout(), legacy.data(), legacy.size());
+    auto empty = st::nist::defaults (st::tg::layout());
+    const auto legacy = tgLegacy (empty, st::tg::kNumParams);
+    const auto s = st::nist::read (st::tg::layout(), legacy.data(), legacy.size());
     REQUIRE (s.has_value());
     CHECK (s->strings.front().empty());
 }
@@ -268,14 +268,14 @@ TEST_CASE ("trance-gate: an empty blob is a chunk, which restores no pattern")
 TEST_CASE ("trance-gate: a later version's extra fields are skipped, and the bypass found after them")
 {
     auto saved = tgFixture ("bypassed");
-    const auto before = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto before = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     const std::size_t end = saved.size() - 4;
     saved.insert (saved.begin() + (long) end, { 0xAA, 0xBB, 0xCC, 0xDD });
     std::int32_t body;
     std::memcpy (&body, saved.data() + 12, 4);
     setI32 (saved, 12, body + 4);
     setI32 (saved, 8, 2);
-    const auto s = ni::nist::read (ni::tg::layout(), saved.data(), saved.size());
+    const auto s = st::nist::read (st::tg::layout(), saved.data(), saved.size());
     REQUIRE (s.has_value());
     CHECK (s->strings == before->strings);
     CHECK (s->bypass == true);
@@ -283,66 +283,66 @@ TEST_CASE ("trance-gate: a later version's extra fields are skipped, and the byp
 
 TEST_CASE ("trance-gate: what no build wrote is refused")
 {
-    const auto& layout = ni::tg::layout();
+    const auto& layout = st::tg::layout();
     const auto saved = tgFixture ("slots");
 
     SUBCASE ("nothing")
     {
-        CHECK_FALSE (ni::nist::read (layout, nullptr, 0).has_value());
-        CHECK_FALSE (ni::nist::read (layout, saved.data(), 0).has_value());
+        CHECK_FALSE (st::nist::read (layout, nullptr, 0).has_value());
+        CHECK_FALSE (st::nist::read (layout, saved.data(), 0).has_value());
     }
     SUBCASE ("a header whose size runs past the stream")
     {
         auto b = saved;
         setI32 (b, 12, (std::int32_t) b.size());
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("a header with a negative size")
     {
         auto b = saved;
         setI32 (b, 12, -1);
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("a stepped parameter that is not a whole number")
     {
         auto b = saved;
-        setF64 (b, 16 + 8 * ni::tg::kRate, 7.25);
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        setF64 (b, 16 + 8 * st::tg::kRate, 7.25);
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("a parameter that is not a number")
     {
         auto b = saved;
-        setF64 (b, 16 + 8 * ni::tg::kAmount, std::numeric_limits<double>::quiet_NaN());
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        setF64 (b, 16 + 8 * st::tg::kAmount, std::numeric_limits<double>::quiet_NaN());
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("a blob that runs past the body")
     {
         auto b = saved;
-        setI32 (b, 16 + 8 * ni::tg::kNumParams, (std::int32_t) b.size());
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        setI32 (b, 16 + 8 * st::tg::kNumParams, (std::int32_t) b.size());
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("parameters with no blob after them")
     {
         /* The set's fifteen and nothing else. Read as a fourteen-parameter
          * chunk, Fade Dir's 1.0 would be an empty blob and a bypass of
          * 0x3FF00000 -- which no wrapper wrote. */
-        const auto s = ni::nist::read (layout, saved.data(), saved.size());
+        const auto s = st::nist::read (layout, saved.data(), saved.size());
         Bytes b;
         for (const double v : s->params)
             putF64 (b, v);
-        CHECK_FALSE (ni::nist::read (layout, b.data(), b.size()).has_value());
+        CHECK_FALSE (st::nist::read (layout, b.data(), b.size()).has_value());
     }
     SUBCASE ("a headerless chunk whose bypass is no flag")
     {
-        auto legacy = tgLegacy (*ni::nist::read (layout, saved.data(), saved.size()), 15);
+        auto legacy = tgLegacy (*st::nist::read (layout, saved.data(), saved.size()), 15);
         setI32 (legacy, legacy.size() - 4, 7);
-        CHECK_FALSE (ni::nist::read (layout, legacy.data(), legacy.size()).has_value());
+        CHECK_FALSE (st::nist::read (layout, legacy.data(), legacy.size()).has_value());
     }
     SUBCASE ("the JUCE week's state: the bare engine blob, no parameters")
     {
-        const auto s = ni::nist::read (layout, saved.data(), saved.size());
+        const auto s = st::nist::read (layout, saved.data(), saved.size());
         const auto& blob = s->strings.front();
-        CHECK_FALSE (ni::nist::read (layout, blob.data(), blob.size()).has_value());
+        CHECK_FALSE (st::nist::read (layout, blob.data(), blob.size()).has_value());
     }
     SUBCASE ("random bytes, a thousand times")
     {
@@ -353,7 +353,7 @@ TEST_CASE ("trance-gate: what no build wrote is refused")
             Bytes b ((std::size_t) (rng() % 400) + 1);
             for (auto& x : b)
                 x = (std::uint8_t) rng();
-            read += ni::nist::read (layout, b.data(), b.size()).has_value() ? 1 : 0;
+            read += st::nist::read (layout, b.data(), b.size()).has_value() ? 1 : 0;
         }
         CHECK (read == 0);
     }
@@ -361,12 +361,12 @@ TEST_CASE ("trance-gate: what no build wrote is refused")
 
 TEST_CASE ("trance-gate: a stepped value is written whole, as iPlug2 stored it")
 {
-    auto s = ni::nist::defaults (ni::tg::layout());
-    s.params[ni::tg::kSlot] = 3.0000001;
-    const auto b = ni::nist::write (ni::tg::layout(), s);
-    const auto back = ni::nist::read (ni::tg::layout(), b.data(), b.size());
+    auto s = st::nist::defaults (st::tg::layout());
+    s.params[st::tg::kSlot] = 3.0000001;
+    const auto b = st::nist::write (st::tg::layout(), s);
+    const auto back = st::nist::read (st::tg::layout(), b.data(), b.size());
     REQUIRE (back.has_value());
-    CHECK (back->params[ni::tg::kSlot] == 3.0);
+    CHECK (back->params[st::tg::kSlot] == 3.0);
     CHECK (back->bypass == false);
 }
 
@@ -374,18 +374,18 @@ TEST_CASE ("an optional string a chunk does not carry is no string; a required o
 {
     /* The Spectrogram's first builds wrote one string; later ones five. */
     auto pl = layoutOf ("NISpectrogram");
-    ni::nist::State one;
+    st::nist::State one;
     one.strings = { "2,5" };
-    auto b = ni::nist::write (pl.get(), one);
+    auto b = st::nist::write (pl.get(), one);
     /* Cut back to the first string's chunk, as an early build wrote it. */
     const std::size_t firstEnd = 16 + 4 + 3;
     Bytes early (b.begin(), b.begin() + (long) firstEnd);
     setI32 (early, 12, (std::int32_t) (firstEnd - 16));
     putI32 (early, 0);
-    const auto s = ni::nist::read (pl.get(), early.data(), early.size());
+    const auto s = st::nist::read (pl.get(), early.data(), early.size());
     REQUIRE (s.has_value());
     CHECK (s->strings == std::vector<std::string> { "2,5" });
     Bytes none (b.begin(), b.begin() + 16);
     setI32 (none, 12, 0);
-    CHECK_FALSE (ni::nist::read (pl.get(), none.data(), none.size()).has_value());
+    CHECK_FALSE (st::nist::read (pl.get(), none.data(), none.size()).has_value());
 }

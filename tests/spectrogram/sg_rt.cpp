@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Spectrogram's audio callback allocates nothing, on the JUCE shell.
  *
  *   sg_rt <tests/fixtures/iplug2>      (run with alloc_guard inserted)
  *
@@ -84,8 +84,8 @@ int main (int argc, char* argv[])
     const auto fixtures = juce::File (argv[1]).getChildFile ("NISpectrogram");
     std::printf ("sg_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -103,7 +103,7 @@ int main (int argc, char* argv[])
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::spectrogram::Processor processor;
+    st::spectrogram::Processor processor;
     Transport transport;
     processor.setPlayHead (&transport);
     processor.prepareToPlay (transport.rate, blockSize);
@@ -111,7 +111,7 @@ int main (int argc, char* argv[])
 
     juce::AudioBuffer<float> buffer (2, blockSize);
     juce::MidiBuffer midi;
-    std::vector<std::uint8_t> levels ((std::size_t) (ni::spectrogram::Model::maxColumns * 256)),
+    std::vector<std::uint8_t> levels ((std::size_t) (st::spectrogram::Model::maxColumns * 256)),
         clash (levels.size());
     double phase = 0.0;
     long allocations = 0;
@@ -124,7 +124,7 @@ int main (int argc, char* argv[])
         int clashCount = 0;
         begin();
         const int n = processor.model().takeColumns (levels.data(), clash.data(),
-                                                     ni::spectrogram::Model::maxColumns, clashCount);
+                                                     st::spectrogram::Model::maxColumns, clashCount);
         takeAllocations += end();
         columnsTaken += n;
     };

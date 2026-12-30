@@ -61,7 +61,7 @@ test('the summary counts, lists the gaps and splits by product', () => {
 });
 
 test('the gate fails on an unwaived gap, passes once each is waived, and writes the summary', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-summary-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-summary-'));
   writeFileSync(join(dir, 'j.xml'), JUNIT);
   writeFileSync(join(dir, 'caps.txt'), 'docker the Move tests are not registered\n');
   const run = (...extra) => spawnSync(process.execPath, [SCRIPT, '--junit', join(dir, 'j.xml'),
@@ -78,7 +78,7 @@ test('the gate fails on an unwaived gap, passes once each is waived, and writes 
 });
 
 test('nothing to read is no verdict: under the gate, an empty report or no capabilities file fails', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni-summary-'));
+  const dir = mkdtempSync(join(tmpdir(), 'st-summary-'));
   writeFileSync(join(dir, 'j.xml'), JUNIT);
   writeFileSync(join(dir, 'empty.xml'), '<?xml version="1.0"?>\n<testsuite tests="0"></testsuite>\n');
   writeFileSync(join(dir, 'caps.txt'), '');
@@ -91,7 +91,7 @@ test('nothing to read is no verdict: under the gate, an empty report or no capab
 });
 
 test('run through a symlink and a path with a space, the gate still runs', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ni summary '));
+  const dir = mkdtempSync(join(tmpdir(), 'st summary '));
   mkdirSync(join(dir, 'a b'));
   const link = join(dir, 'a b', 'test-summary.mjs');
   symlinkSync(SCRIPT, link);

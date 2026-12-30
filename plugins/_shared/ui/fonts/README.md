@@ -2,7 +2,7 @@
 
 Ultraviolet's one typeface, in the two weights its six text styles use (400
 and 500, `uv::tok::type::weights`). The kit embeds both files whole, as
-BinaryData of `ni_ui_assets`, and draws every glyph from them: no system font
+BinaryData of `st_ui_assets`, and draws every glyph from them: no system font
 is ever asked, so a snapshot renders the same text on every machine of an OS.
 
 | File | Weight | SHA-256 |
@@ -27,6 +27,6 @@ face keeps that true.
 **Licence:** SIL Open Font License 1.1, © 2020 The JetBrains Mono Project
 Authors. The OFL requires its text to travel with the font, so `OFL.txt`
 stays beside the files here, and a plugin bundle that embeds them ships it
-too: `NI_UI_FONT_LICENSE` (set by `plugins/_shared/ui/CMakeLists.txt`) is the
+too: `ST_UI_FONT_LICENSE` (set by `plugins/_shared/ui/CMakeLists.txt`) is the
 path a plugin build copies into its bundle's resources. JetBrains Mono
 declares no Reserved Font Name, so the face keeps its name.

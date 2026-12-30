@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Loudness Meter: loudness, loudness range and true peak as ITU-R BS.1770-5
+ * Subtransient Loudness Meter: loudness, loudness range and true peak as ITU-R BS.1770-5
  * and EBU R128 define them, measured in an audio effect's slot.
  *
  * IT LISTENS AND PASSES THE AUDIO ON UNTOUCHED, bit for bit: it is an effect
@@ -36,10 +36,10 @@
 #include <memory>
 #include <vector>
 
-namespace ni::loudness_meter
+namespace st::loudness_meter
 {
 
-class LoudnessMeter final : public ni::Processor,
+class LoudnessMeter final : public st::Processor,
                             public Model,
                             private juce::Timer
 {
@@ -112,4 +112,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LoudnessMeter)
 };
 
-} // namespace ni::loudness_meter
+} // namespace st::loudness_meter

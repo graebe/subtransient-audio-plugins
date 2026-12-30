@@ -25,7 +25,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class EditorModel
@@ -43,4 +43,4 @@ public:
     virtual juce::RangedAudioParameter& parameter (int index) = 0;
 };
 
-} // namespace ni::ui
+} // namespace st::ui

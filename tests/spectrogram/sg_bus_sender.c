@@ -3,7 +3,7 @@
 
 /*
  * A Listen-In's sending half, as a process of its own: what puts a real bus
- * in front of NI Spectrogram's processor in sg_processor.
+ * in front of Subtransient Spectrogram's processor in sg_processor.
  *
  *   sg_bus_sender <slot> <hz> <seconds> <label>
  *

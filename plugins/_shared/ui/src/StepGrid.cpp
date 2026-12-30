@@ -12,7 +12,7 @@
 #include "Keys.h"
 #include "UvLight.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* ---------------------------------------------------------------- cell -- */
@@ -299,4 +299,4 @@ std::unique_ptr<juce::AccessibilityHandler> StepGrid::createAccessibilityHandler
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::group);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

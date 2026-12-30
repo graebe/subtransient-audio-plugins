@@ -6,7 +6,7 @@
  *
  * The hint bar shows one of these while the pointer is over its control or
  * the keyboard focus is visibly on it, and each is also the control's
- * accessible description (ni::ui::setInfo). They are all here so they can be
+ * accessible description (st::ui::setInfo). They are all here so they can be
  * read, reviewed and edited in one place, beside each other, in one voice --
  * the web editor's lib/info.js, whose strings these are.
  *
@@ -31,10 +31,10 @@
 
 #include <vector>
 
-namespace ni::tg::info
+namespace st::tg::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* The panels' titles, up their left edges. */
 inline constexpr InfoText gatePanel { "Gate — when the steps fall and how much of each one sounds." };
@@ -94,7 +94,7 @@ inline constexpr InfoText padsOrder { "Pads — click the steps in the order the
 inline constexpr InfoText arrival { "Arrival — click to type a new place; a number in use swaps." };
 
 /* The window's own: the signature in the hint bar. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
 /* Every knob's readout: the plugin parses what is typed, in the readout's
  * units; the stages take either unit, and the one typed wins over Time. */
@@ -114,7 +114,7 @@ inline constexpr InfoText fade { "Fade value — click to type one; Enter sets i
 /* ------------------------------------------------------- conventions -- */
 
 /* The window's three at rest: the Step card's, word for word. */
-inline std::vector<ni::ui::Clause> conventions()
+inline std::vector<st::ui::Clause> conventions()
 {
     return { { "click", "a step to toggle" },
              { "shift-click", "for a tie" },
@@ -126,11 +126,11 @@ inline std::vector<ni::ui::Clause> conventions()
  * three said more ("... they should arrive", "-- they swap") and ran out of
  * room with "Set order" for "ORDER"; what a taken number does is the
  * arrival's own line now. */
-inline std::vector<ni::ui::Clause> orderConventions (bool holes)
+inline std::vector<st::ui::Clause> orderConventions (bool holes)
 {
     return { { "click", juce::String ("the ") + (holes ? "gaps" : "steps") + " in arrival order" },
              { "a number", "to type one" },
              { "Set order", "again to finish" } };
 }
 
-} // namespace ni::tg::info
+} // namespace st::tg::info

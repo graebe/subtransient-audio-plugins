@@ -8,7 +8,7 @@
 
 #include "Info.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 juce::Component& windowOf (juce::Component& c)
@@ -66,4 +66,4 @@ void Popup::mouseDown (const juce::MouseEvent& e)
         dismissed (e);   // may delete this
 }
 
-} // namespace ni::ui
+} // namespace st::ui

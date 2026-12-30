@@ -1,5 +1,5 @@
 ---
-title: NI Vocalize
+title: Subtransient Vocalize
 tagline: Any sound, more and more a voice — singing A, E, I, O or U.
 order: 7
 hosts: [live, move]
@@ -9,9 +9,9 @@ crates: [vz-core, vz-capi, vz-move]
 tests: [vz_core_rs, vz_core_time_only, vz_move_rs, vz_core, vz_render_ab, vz_processor, vz_rt, vz_host]
 ---
 
-# NI Vocalize
+# Subtransient Vocalize
 
-NI Vocalize turns any sound — a pad, a bass, a guitar, a drum loop — step by
+Subtransient Vocalize turns any sound — a pad, a bass, a guitar, a drum loop — step by
 step into a voice singing a vowel. One knob, **Vocal**, says how far: at 0 %
 the sound is untouched, at 100 % it sings **A**, **E**, **I**, **O** or **U**,
 and every setting between is the sound on its way there.

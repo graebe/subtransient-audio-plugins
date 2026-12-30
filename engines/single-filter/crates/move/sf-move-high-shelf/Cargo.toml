@@ -4,7 +4,7 @@ version = "2026.10.18+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI High Shelf on the Move: the single filters' Schwung module (sf-move) as one .so"
+description = "Subtransient High Shelf on the Move: the single filters' Schwung module (sf-move) as one .so"
 publish.workspace = true
 
 [lib]
@@ -13,4 +13,4 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 sf-move = { path = "../../sf-move" }
-ni-schwung = { path = "../../../../shared/crates/ni-schwung" }
+st-schwung = { path = "../../../../shared/crates/st-schwung" }

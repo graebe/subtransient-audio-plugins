@@ -15,7 +15,7 @@
 
 #include <cmath>
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
@@ -46,10 +46,10 @@ Shaper::Shaper (Model& m)
      * -- a handle, a knob, the host, automation -- redraws it at once. */
     for (const int index : { param::source, param::delay, param::attack, param::hold,
                              param::release, param::depth, param::curve })
-        bindings[(size_t) index] = std::make_unique<ni::ui::ParamBinding> (
+        bindings[(size_t) index] = std::make_unique<st::ui::ParamBinding> (
             model.parameter (index), [this] { rebuildShape(); layoutHandles(); repaint(); });
     /* Time changes only how the stages read: the caption's total. */
-    bindings[(size_t) param::timeMode] = std::make_unique<ni::ui::ParamBinding> (
+    bindings[(size_t) param::timeMode] = std::make_unique<st::ui::ParamBinding> (
         model.parameter (param::timeMode), [this] { refreshCaption(); });
 
     handles[0] = std::make_unique<Handle> (*this, Which::start, param::delay, -1);
@@ -57,11 +57,11 @@ Shaper::Shaper (Model& m)
     handles[2] = std::make_unique<Handle> (*this, Which::holdEnd, param::hold, -1);
     handles[3] = std::make_unique<Handle> (*this, Which::end, param::release, -1);
 
-    ni::ui::setInfo (*this, info::plot);
-    ni::ui::setInfo (*handles[0], info::handleStart);
-    ni::ui::setInfo (*handles[1], info::handleBottom);
-    ni::ui::setInfo (*handles[2], info::handleHoldEnd);
-    ni::ui::setInfo (*handles[3], info::handleEnd);
+    st::ui::setInfo (*this, info::plot);
+    st::ui::setInfo (*handles[0], info::handleStart);
+    st::ui::setInfo (*handles[1], info::handleBottom);
+    st::ui::setInfo (*handles[2], info::handleHoldEnd);
+    st::ui::setInfo (*handles[3], info::handleEnd);
 
     for (auto& h : handles)
         addAndMakeVisible (*h);
@@ -85,7 +85,7 @@ void Shaper::refreshCaption()
     setCaption (captionFor (! quiet, spanMs, total, kickClause (kickView)));
 }
 
-ni::ui::ParamBinding& Shaper::binding (int index)
+st::ui::ParamBinding& Shaper::binding (int index)
 {
     jassert (bindings[(size_t) index] != nullptr);
     return *bindings[(size_t) index];
@@ -96,15 +96,15 @@ Shaper::Handle& Shaper::handle (Which which)
     return *handles[(size_t) which];
 }
 
-float Shaper::top() const { return ni::ui::plot::captionH + 4.0f; }
-float Shaper::bottom() const { return (float) getHeight() - ni::ui::plot::inset - axisH; }
+float Shaper::top() const { return st::ui::plot::captionH + 4.0f; }
+float Shaper::bottom() const { return (float) getHeight() - st::ui::plot::inset - axisH; }
 float Shaper::mid() const { return (top() + bottom()) * 0.5f; }
 float Shaper::half() const { return (bottom() - top()) * 0.5f; }
-float Shaper::plotWidth() const { return (float) getWidth() - 2.0f * ni::ui::plot::inset; }
+float Shaper::plotWidth() const { return (float) getWidth() - 2.0f * st::ui::plot::inset; }
 
 float Shaper::xOf (double percent) const
 {
-    return ni::ui::plot::inset + plotWidth() * (float) (juce::jlimit (0.0, 100.0, percent) / 100.0);
+    return st::ui::plot::inset + plotWidth() * (float) (juce::jlimit (0.0, 100.0, percent) / 100.0);
 }
 
 float Shaper::yOf (double gain) const
@@ -134,13 +134,13 @@ void Shaper::update (double nowMs)
     /* The range first, so the audio is built on the one it will be drawn on. */
     const auto& scope = model.scope();
     const auto seen = [&scope] (int column) { return scope.isSeen (column); };
-    followLevel (ni::ui::plot::peak ({ scope.data.data(), Scope::stride, scope.count },
+    followLevel (st::ui::plot::peak ({ scope.data.data(), Scope::stride, scope.count },
                                      { Scope::dryLo, Scope::dryHi, Scope::wetLo, Scope::wetHi }, seen),
                  nowMs);
     /* The kick on its own range: it says when, not how loud. */
     kickView = model.kick();
     const auto kickSeen = [&scope] (int column) { return scope.isKickSeen (column); };
-    kickRange.follow (ni::ui::plot::peak ({ scope.data.data(), Scope::stride, scope.count },
+    kickRange.follow (st::ui::plot::peak ({ scope.data.data(), Scope::stride, scope.count },
                                           { Scope::kickLo, Scope::kickHi }, kickSeen),
                       nowMs);
     rebuildEnvelope (scope);
@@ -187,7 +187,7 @@ void Shaper::rebuildShape()
     for (int mirror = 0; mirror < 2; ++mirror)
         for (int i = 0; i <= n; ++i)
         {
-            const float x = ni::ui::plot::inset + plotWidth() * (float) i / (float) n;
+            const float x = st::ui::plot::inset + plotWidth() * (float) i / (float) n;
             const float up = yOf (gains[(size_t) i]);
             const juce::Point<float> p { x, mirror == 0 ? up : 2.0f * mid() - up };
             if (i == 0)
@@ -208,12 +208,12 @@ void Shaper::rebuildEnvelope (const Scope& scope)
 {
     quiet = ! hasInput (scope);
 
-    const ni::ui::plot::Capture capture { scope.data.data(), Scope::stride, scope.count };
-    const ni::ui::plot::BandGeometry geometry { ni::ui::plot::inset, std::max (1, juce::roundToInt (plotWidth())),
+    const st::ui::plot::Capture capture { scope.data.data(), Scope::stride, scope.count };
+    const st::ui::plot::BandGeometry geometry { st::ui::plot::inset, std::max (1, juce::roundToInt (plotWidth())),
                                                 top(), bottom(), levelRange().fullScale() };
     const auto seen = [&scope] (int column) { return scope.isSeen (column); };
-    ni::ui::plot::band (dryBand, capture, Scope::dryLo, Scope::dryHi, geometry, seen);
-    ni::ui::plot::band (wetBand, capture, Scope::wetLo, Scope::wetHi, geometry, seen);
+    st::ui::plot::band (dryBand, capture, Scope::dryLo, Scope::dryHi, geometry, seen);
+    st::ui::plot::band (wetBand, capture, Scope::wetLo, Scope::wetHi, geometry, seen);
 
     /* The kick, while one is chosen and drawn: a bus at another rate files
      * nothing, and a stale picture of a kick no longer chosen is none. */
@@ -233,7 +233,7 @@ void Shaper::rebuildEnvelope (const Scope& scope)
                 && std::max (std::abs (scope.at (column, Scope::kickLo)), std::abs (scope.at (column, Scope::kickHi)))
                        >= floor;
         };
-        ni::ui::plot::band (kickBand, capture, Scope::kickLo, Scope::kickHi, onRange, kickSeen);
+        st::ui::plot::band (kickBand, capture, Scope::kickLo, Scope::kickHi, onRange, kickSeen);
     }
 
     envelope.clear();
@@ -270,7 +270,7 @@ void Shaper::rebuildEnvelope (const Scope& scope)
                     for (int q = runStart; q < px; ++q)
                     {
                         const float up = yOf (lowest[(size_t) q]);
-                        const juce::Point<float> p { ni::ui::plot::inset + (float) q,
+                        const juce::Point<float> p { st::ui::plot::inset + (float) q,
                                                      mirror == 0 ? up : 2.0f * mid() - up };
                         if (q == runStart)
                             envelope.startNewSubPath (p);
@@ -284,7 +284,7 @@ void Shaper::rebuildEnvelope (const Scope& scope)
 
 void Shaper::paintPlot (juce::Graphics& g)
 {
-    namespace plot = ni::ui::plot;
+    namespace plot = st::ui::plot;
     const float w = (float) getWidth();
 
     /* The zero line, so a silent stretch reads as silence rather than as a
@@ -354,4 +354,4 @@ void Shaper::Handle::typeValue (const juce::String& text)
         shaper.binding (xIndex).commit (*v);
 }
 
-} // namespace ni::sc
+} // namespace st::sc

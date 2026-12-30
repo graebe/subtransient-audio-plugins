@@ -7,7 +7,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 namespace c = uv::tok::colour;
@@ -83,7 +83,7 @@ void Divider::paint (juce::Graphics& g)
 
 /* ------------------------------------------------------------------- Well */
 
-static_assert (pictureWidth == ni::ui::Spectrogram::defaultColumns && pictureHeight == ni::ui::Spectrogram::defaultBands,
+static_assert (pictureWidth == st::ui::Spectrogram::defaultColumns && pictureHeight == st::ui::Spectrogram::defaultBands,
                "the well holds the shipped picture, one column and one band a pixel");
 
 Well::Well()
@@ -98,12 +98,12 @@ void Well::paint (juce::Graphics& g)
     g.fillAll (c::bg000);
     g.setColour (c::line200);
     g.drawRect (getLocalBounds().toFloat(), hair);
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void Well::paintLight (juce::Graphics& g)
 {
-    ni::ui::forwardChildLights (g, *this);
+    st::ui::forwardChildLights (g, *this);
 }
 
 void Well::resized()
@@ -254,4 +254,4 @@ void CrosshairReadout::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

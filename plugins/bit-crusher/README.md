@@ -1,5 +1,5 @@
 ---
-title: NI Bit-Crusher
+title: Subtransient Bit-Crusher
 tagline: A signal made discrete — fewer levels, taken less often — and you can watch the steps.
 order: 6
 hosts: [live, move]
@@ -9,7 +9,7 @@ crates: [bc-core, bc-capi, bc-move]
 tests: [bc_core_rs, bc_core, bc_render_ab, bc_processor, bc_rt, bc_host]
 ---
 
-# NI Bit-Crusher
+# Subtransient Bit-Crusher
 
 A bit crusher takes a smooth, continuous signal and makes it **discrete**,
 twice over:

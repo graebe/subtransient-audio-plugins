@@ -74,7 +74,7 @@ impl Paths {
         let frames = input.len() / 2;
 
         /* The plugin: split float channels and a transport struct, shaped as
-         * the processor shapes it (ni::wire::host_transport: a stopped
+         * the processor shapes it (st::wire::host_transport: a stopped
          * transport is running 0 at beat -1), 4/4 as it passes when the host
          * names no meter. */
         let mut l: Vec<f32> = input.iter().step_by(2).map(|&v| f32::from(v)).collect();

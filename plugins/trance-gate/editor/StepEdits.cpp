@@ -6,7 +6,7 @@
  */
 #include "StepEdits.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 StepEdits::StepEdits (Model& m) : model (m) {}
@@ -143,4 +143,4 @@ void StepEdits::shuffle()
     model.shuffleOrder();
 }
 
-} // namespace ni::tg
+} // namespace st::tg

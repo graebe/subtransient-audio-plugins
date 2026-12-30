@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's editor, behaviour by behaviour, as its user manual
+ * Subtransient Spectrogram's editor, behaviour by behaviour, as its user manual
  * (plugins/spectrogram/README.md, docs/live.md) and the web editor have it:
  * it opens on the session and pushes nothing; columns arrive and stop ("no
  * signal"); the zoom clears, unpauses and asks the plugin; pause holds the
@@ -31,9 +31,9 @@
 
 #include <doctest.h>
 
-using namespace ni::spectrogram;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using namespace st::spectrogram;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 using test::FakeModel;
 
 namespace
@@ -53,7 +53,7 @@ struct Rig
     }
 
     SpectrogramView& view() { return editor->view(); }
-    ni::ui::Spectrogram& picture() { return view().picture(); }
+    st::ui::Spectrogram& picture() { return view().picture(); }
 
     /* One display frame, `dt` ms after the last. */
     void frame (double dt = 1000.0 / 60.0)
@@ -111,7 +111,7 @@ TEST_CASE ("spectrogram editor: a session the host loads while the window is ope
     Rig rig ([] (FakeModel& m) { m.buses = threeBuses(); });
     rig.model.queue (1, 200);
     rig.frame();
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 0, 10) == 200);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 0, 10) == 200);
 
     /* The comparison alone: the picture stays. */
     rig.model.look.compareA = 2;
@@ -119,7 +119,7 @@ TEST_CASE ("spectrogram editor: a session the host loads while the window is ope
     rig.frame();
     CHECK (rig.view().compareSelect().getIndex() == 2);
     CHECK (rig.view().clashSwitch().isOn());
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 0, 10) == 200);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 0, 10) == 200);
 
     /* A new view is another mix: sixteen seconds of the old one go. */
     rig.model.look.view = { 0, 1 };
@@ -128,7 +128,7 @@ TEST_CASE ("spectrogram editor: a session the host loads while the window is ope
     rig.frame();
     CHECK (rig.view().viewList().getSelected() == std::vector<int> { 0, 1 });
     CHECK (rig.view().rangeSelect().getIndex() == 4);
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 0, 10) == 0);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 0, 10) == 0);
     CHECK (rig.model.looks.empty());
 }
 
@@ -147,7 +147,7 @@ TEST_CASE ("spectrogram editor: columns go into the picture; half a second witho
     CHECK (rig.view().isLive());
     CHECK (status.getText().isEmpty());
     CHECK (rig.picture().getCursor() == 3);
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 2, 0) == 128);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 2, 0) == 128);
 
     /* Frames with nothing new, still within the half second: live. */
     rig.frame (200.0);
@@ -218,7 +218,7 @@ TEST_CASE ("spectrogram editor: the range zooms -- the picture clears, unpauses,
     CHECK_FALSE (rig.picture().isPaused());
     CHECK_FALSE (v.pauseButton().isOn());
     CHECK (rig.picture().getCursor() == 0);
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 3, 0) == 0);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 3, 0) == 0);
 }
 
 /* ------------------------------------------------------------------ pause */
@@ -237,7 +237,7 @@ TEST_CASE ("spectrogram editor: pause holds the picture while the columns keep a
     CHECK (pause.isOn());
     CHECK (pause.getTitle() == "Resume the picture");
     /* The hint says what a press does now, as the tooltip did. */
-    CHECK (ni::ui::infoOf (pause) == info::resume.str());
+    CHECK (st::ui::infoOf (pause) == info::resume.str());
 
     /* The analysis is never told: columns are taken and written on. */
     rig.model.queue (5, 77);
@@ -249,7 +249,7 @@ TEST_CASE ("spectrogram editor: pause holds the picture while the columns keep a
     Pointer().click (pause, { 14.0f, 14.0f });
     CHECK_FALSE (v.isPaused());
     CHECK_FALSE (pause.isOn());
-    CHECK (ni::ui::infoOf (pause) == info::pause.str());
+    CHECK (st::ui::infoOf (pause) == info::pause.str());
     CHECK (rig.model.ranges.empty());
     CHECK (rig.model.looks.empty());
 }
@@ -278,7 +278,7 @@ TEST_CASE ("spectrogram editor: a Span in bars draws the host's bars, and places
     CHECK (v.isBarView());
     CHECK (span.getIndex() == 3);
     CHECK (v.bars() == 4);
-    CHECK (rig.picture().getView() == ni::ui::Spectrogram::View::bars);
+    CHECK (rig.picture().getView() == st::ui::Spectrogram::View::bars);
     CHECK (v.timeAxis().isBarView());
     CHECK (v.readout().getTimeKey() == "pos");
     int barTicks = 0;
@@ -290,7 +290,7 @@ TEST_CASE ("spectrogram editor: a Span in bars draws the host's bars, and places
     rig.model.queue (3, 150);
     rig.frame();
     CHECK (rig.picture().getPlayhead() == slotForPpq (6.0, 4, 4, 4, pictureWidth));
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::bars, slotForPpq (5.0, 4, 4, 4, pictureWidth), 0) == 150);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::bars, slotForPpq (5.0, 4, 4, 4, pictureWidth), 0) == 150);
 
     /* How many bars: by keys, opened on 4 bars, Up to 2. */
     key (span, juce::KeyPress::upKey);
@@ -320,7 +320,7 @@ TEST_CASE ("spectrogram editor: a Span in bars draws the host's bars, and places
     CHECK_FALSE (v.isBarView());
     CHECK (span.getIndex() == 0);
     CHECK (v.bars() == 2);
-    CHECK (rig.picture().getView() == ni::ui::Spectrogram::View::scroll);
+    CHECK (rig.picture().getView() == st::ui::Spectrogram::View::scroll);
     CHECK (rig.picture().getCursor() == 3);
     CHECK (rig.model.looks.empty());
 }
@@ -377,9 +377,9 @@ TEST_CASE ("spectrogram editor: the Grid draws the host's beat lines, and is the
     rig.model.queue (3, 100);
     rig.frame();
     const auto columnRank = [] (int age) { const double at = 4.01 - age * 0.02; return gridRank (at - 0.02, at, 4, 4); };
-    CHECK (rig.picture().markAt (ni::ui::Spectrogram::View::scroll, 2) == 1);
-    CHECK (rig.picture().markAt (ni::ui::Spectrogram::View::scroll, 1) == columnRank (1));
-    CHECK (rig.picture().markAt (ni::ui::Spectrogram::View::scroll, 0) == columnRank (2));
+    CHECK (rig.picture().markAt (st::ui::Spectrogram::View::scroll, 2) == 1);
+    CHECK (rig.picture().markAt (st::ui::Spectrogram::View::scroll, 1) == columnRank (1));
+    CHECK (rig.picture().markAt (st::ui::Spectrogram::View::scroll, 0) == columnRank (2));
     CHECK (columnRank (0) == 1);
 
     /* By keys: Home is none -- the picture keeps the ranks, draws none. */
@@ -389,7 +389,7 @@ TEST_CASE ("spectrogram editor: the Grid draws the host's beat lines, and is the
     CHECK (rig.model.grids == std::vector<int> { 0 });
     CHECK (grid.getIndex() == 0);
     CHECK (rig.picture().getMarksShown() == 0);
-    CHECK (rig.picture().markAt (ni::ui::Spectrogram::View::scroll, 2) == 1);
+    CHECK (rig.picture().markAt (st::ui::Spectrogram::View::scroll, 2) == 1);
     CHECK_FALSE (v.facts().getText().contains ("BPM"));
 
     /* 1/128, the finest. */
@@ -404,7 +404,7 @@ TEST_CASE ("spectrogram editor: the Grid draws the host's beat lines, and is the
     CHECK (rig.picture().getMarksShown() == 3);
     CHECK (rig.model.grids.size() == 2);
     /* No mix moved: the history stays. */
-    CHECK (rig.picture().levelAt (ni::ui::Spectrogram::View::scroll, 0, 10) == 100);
+    CHECK (rig.picture().levelAt (st::ui::Spectrogram::View::scroll, 0, 10) == 100);
 }
 
 TEST_CASE ("spectrogram editor: in the bar view the lines are the window's, on its ticks")
@@ -415,18 +415,18 @@ TEST_CASE ("spectrogram editor: in the bar view the lines are the window's, on i
     REQUIRE (v.bars() == 4);
     const auto want = windowRanks (4, 4, 4, pictureWidth);
     for (int x = 0; x < pictureWidth; ++x)
-        REQUIRE (rig.picture().markAt (ni::ui::Spectrogram::View::bars, x) == want[(size_t) x]);
+        REQUIRE (rig.picture().markAt (st::ui::Spectrogram::View::bars, x) == want[(size_t) x]);
 
     /* Two bars: the window halves, its lines move. */
     v.spanSelect().onChange (2);
-    CHECK (rig.picture().markAt (ni::ui::Spectrogram::View::bars, pictureWidth / 2) == 1);
+    CHECK (rig.picture().markAt (st::ui::Spectrogram::View::bars, pictureWidth / 2) == 1);
 
     /* 3/4: three quarters a bar, and the lines follow the metre. */
     rig.model.clock.numerator = 3;
     rig.frame();
     const auto threeFour = windowRanks (2, 3, 4, pictureWidth);
     for (int x = 0; x < pictureWidth; ++x)
-        REQUIRE (rig.picture().markAt (ni::ui::Spectrogram::View::bars, x) == threeFour[(size_t) x]);
+        REQUIRE (rig.picture().markAt (st::ui::Spectrogram::View::bars, x) == threeFour[(size_t) x]);
 }
 
 /* --------------------------------------------------------- view, compare */
@@ -687,26 +687,26 @@ TEST_CASE ("spectrogram editor: the bar states conventions; every control says w
     auto& frame = rig.editor->frame();
     const auto content = frame.hint().content();
     REQUIRE (content.clauses.size() == 2);
-    CHECK (content.clauses[0] == ni::ui::Clause { "hover", "to read a point" });
-    CHECK (content.clauses[1] == ni::ui::Clause { "clash", "marks where channels collide" });
+    CHECK (content.clauses[0] == st::ui::Clause { "hover", "to read a point" });
+    CHECK (content.clauses[1] == st::ui::Clause { "clash", "marks where channels collide" });
 
     auto& v = rig.view();
-    CHECK (ni::ui::infoOf (v.rangeSelect()) == info::range.str());
-    CHECK (ni::ui::infoOf (v.spanSelect()) == info::span.str());
-    CHECK (ni::ui::infoOf (v.gridSelect()) == info::grid.str());
-    CHECK (ni::ui::infoOf (v.pauseButton()) == info::pause.str());
-    CHECK (ni::ui::infoOf (v.viewList()) == info::view.str());
-    CHECK (ni::ui::infoOf (v.compareSelect()) == info::compare.str());
-    CHECK (ni::ui::infoOf (v.againstSelect()) == info::against.str());
-    CHECK (ni::ui::infoOf (v.clashSwitch()) == info::clash.str());
-    CHECK (ni::ui::infoOf (rig.picture()) == info::picture.str());
-    CHECK (ni::ui::infoOf (frame.hint().signature()) == ni::ui::EditorFrame::signatureInfo.str());
-    NI_CHECK_INFO_LIMIT (frame);
+    CHECK (st::ui::infoOf (v.rangeSelect()) == info::range.str());
+    CHECK (st::ui::infoOf (v.spanSelect()) == info::span.str());
+    CHECK (st::ui::infoOf (v.gridSelect()) == info::grid.str());
+    CHECK (st::ui::infoOf (v.pauseButton()) == info::pause.str());
+    CHECK (st::ui::infoOf (v.viewList()) == info::view.str());
+    CHECK (st::ui::infoOf (v.compareSelect()) == info::compare.str());
+    CHECK (st::ui::infoOf (v.againstSelect()) == info::against.str());
+    CHECK (st::ui::infoOf (v.clashSwitch()) == info::clash.str());
+    CHECK (st::ui::infoOf (rig.picture()) == info::picture.str());
+    CHECK (st::ui::infoOf (frame.hint().signature()) == st::ui::EditorFrame::signatureInfo.str());
+    ST_CHECK_INFO_LIMIT (frame);
 
     /* Every state's lines, the bar view and an open list included. */
     v.spanSelect().onChange (3);
     v.viewList().open();
-    NI_CHECK_INFO_LIMIT (frame);
+    ST_CHECK_INFO_LIMIT (frame);
 
     /* The pointer over a control puts its line in the bar. */
     frame.infoState().enter (info::clash, &v.clashSwitch());
@@ -766,6 +766,6 @@ TEST_CASE ("spectrogram editor: Space is the host's, wherever a click leaves the
 {
     Rig rig ([] (FakeModel& m) { m.buses = threeBuses(); });
     rig.frame();
-    const auto users = ni::ui::test::spaceUsersAfterClicks (*rig.editor);
+    const auto users = st::ui::test::spaceUsersAfterClicks (*rig.editor);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }

@@ -1,12 +1,12 @@
 {
-  "id": "ni-notch",
-  "name": "NI Notch",
+  "id": "st-notch",
+  "name": "Subtransient Notch",
   "abbrev": "NT",
   "version": "2026.10.18.1",
   "description": "A notch: a band around Freq taken away",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-notch.so",
+  "dsp": "st-notch.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

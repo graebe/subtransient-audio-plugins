@@ -4,22 +4,22 @@ version = "2026.12.17+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "ni-sound-analysis: NI Sound Analysis on the command line, and as an MCP server"
+description = "st-sound-analysis: Subtransient Sound Analysis on the command line, and as an MCP server"
 publish.workspace = true
 
 # One program, two faces (docs/adr/0010): a command line for people and
-# scripts, and `ni-sound-analysis mcp`, a Model Context Protocol server for
+# scripts, and `st-sound-analysis mcp`, a Model Context Protocol server for
 # an AI assistant. Both on sa-core directly, in Rust; the C ABI is the app's.
 [[bin]]
-name = "ni-sound-analysis"
+name = "st-sound-analysis"
 path = "src/main.rs"
 
 [dependencies]
 # The engine, and the two shared crates whose tables it is judged by: the
-# targets (ni-loudness) and the spectrogram's byte scale (ni-spectro).
+# targets (st-loudness) and the spectrogram's byte scale (st-spectro).
 sa-core = { path = "../sa-core" }
-ni-loudness = { path = "../../../shared/crates/ni-loudness" }
-ni-spectro = { path = "../../../shared/crates/ni-spectro" }
+st-loudness = { path = "../../../shared/crates/st-loudness" }
+st-spectro = { path = "../../../shared/crates/st-spectro" }
 # The arguments, declared as types. std, and the help, usage, error context
 # and "did you mean" a person needs; no colour, which pulls a terminal stack
 # in for nothing a plain help text lacks.
@@ -39,6 +39,6 @@ rmcp = { workspace = true, features = ["server", "macros", "transport-io"] }
 tokio = { workspace = true, features = ["rt"] }
 
 [dev-dependencies]
-# The tests claim real buses and publish into them, as NI Listen-In does,
+# The tests claim real buses and publish into them, as Subtransient Listen-In does,
 # then run the built binary against them.
 bus-core = { path = "../../../audio-bus/crates/bus-core" }

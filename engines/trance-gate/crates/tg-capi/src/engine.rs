@@ -24,7 +24,7 @@ of the core instead:
   Plugins are float. Both paths are here and must agree.
 
   TRANSPORT was two host callbacks. It is a struct the shell fills
-  (`tg_transport_t`, ni-dsp's [`CTransport`]), so the engine cannot reach for
+  (`tg_transport_t`, st-dsp's [`CTransport`]), so the engine cannot reach for
   a global that a plugin has no way to provide.
 
 THE PARAMETER API IS DELIBERATELY STRINGS. It is what Schwung's chain already
@@ -34,8 +34,8 @@ numeric door beside it as well, [`tg_core_set_num`], for the audio thread.
 */
 
 use crate::{envelope, gate};
-use ni_dsp::ffi::{cstr as s, CTransport};
-use ni_dsp::sweep::CycleSweep;
+use st_dsp::ffi::{cstr as s, CTransport};
+use st_dsp::sweep::CycleSweep;
 use std::ffi::{c_char, c_int};
 use tg_core::params::Param;
 use tg_core::rates::{RATES, RATE_DEFAULT};
@@ -108,7 +108,7 @@ pub const TG_CURVE_SCURVE: c_int = 2;
 /* THE NUMBERS ABOVE ARE THE ENGINE'S, checked where they are compiled: C reads
  * them as literals, and a literal is all cbindgen can write. */
 const _: () = {
-    use ni_dsp::curve::Curve;
+    use st_dsp::curve::Curve;
     assert!(TG_MAX_STEPS == tg_core::MAX_STEPS);
     assert!(TG_SLOTS == tg_core::SLOTS);
     assert!(TG_NUM_RATES == RATES.len());
@@ -240,7 +240,7 @@ pub(crate) fn scope_cycle_ms(inst: &Instance) -> f64 {
 }
 
 /// The transport as `trance_gate_core.h` declares it, `tg_transport_t`.
-pub use ni_dsp::ffi::CTransport as TgTransport;
+pub use st_dsp::ffi::CTransport as TgTransport;
 
 /// A new engine at `sample_rate`. Never on the audio thread: it allocates.
 #[no_mangle]
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn tg_core_process_f32_split(
 /// `tg_core_process_f32_split`, and where in the pattern's cycle each sample
 /// fell, 0..1, into `sweep` -- the scope's x-axis. A stopped or seeking
 /// transport free-runs the sweep at one cycle per cycle length (see
-/// `ni_dsp::sweep`). `sweep` may be null.
+/// `st_dsp::sweep`). `sweep` may be null.
 ///
 /// # Safety
 /// As `tg_core_process_f32_split`, and `sweep` is null or writable for `frames`
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn tg_core_phase01(c: *const TgCore) -> f64 {
 #[no_mangle]
 pub unsafe extern "C" fn tg_core_rate_label(index: c_int, buf: *mut c_char, buf_len: c_int) -> c_int {
     let Some(rate) = usize::try_from(index).ok().and_then(|i| RATES.get(i)) else { return -1 };
-    ni_dsp::ffi::copy_cstr(rate.label, buf, buf_len)
+    st_dsp::ffi::copy_cstr(rate.label, buf, buf_len)
 }
 
 /// The pattern plot's curve for the patch in `state`: `"<length>:<per_step>:"`
@@ -532,7 +532,7 @@ pub extern "C" fn tg_core_rate_default() -> c_int {
     RATE_DEFAULT as c_int
 }
 
-pub use ni_params::host::NiHostParam;
+pub use st_params::host::StHostParam;
 
 /// Host parameter `index` as the engine's schema declares it
 /// (`tg_core::schema`), into `out`: the row a plugin builds its host
@@ -544,15 +544,15 @@ pub use ni_params::host::NiHostParam;
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn tg_core_param_spec(index: c_int, out: *mut NiHostParam) -> bool {
-    ni_params::host::c_host_param(row(index).map(|s| (&s.host, s.min, s.max, s.default)), out)
+pub unsafe extern "C" fn tg_core_param_spec(index: c_int, out: *mut StHostParam) -> bool {
+    st_params::host::c_host_param(row(index).map(|s| (&s.host, s.min, s.max, s.default)), out)
 }
 
 /// Word `option` of host parameter `index` (a choice's or a toggle's), or
 /// null when it has none. The engine's, for as long as the program runs.
 #[no_mangle]
 pub extern "C" fn tg_core_param_option(index: c_int, option: c_int) -> *const c_char {
-    ni_params::host::c_host_option(row(index).map(|s| &s.host), option)
+    st_params::host::c_host_option(row(index).map(|s| &s.host), option)
 }
 
 fn row(index: c_int) -> Option<&'static tg_core::schema::Spec> {

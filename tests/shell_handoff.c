@@ -8,7 +8,7 @@
  * compiles against shell_handoff.h, which shell-capi's build.rs generates, and
  * links an archive the symbols ride in (libbus_capi.a), which is the only way
  * to notice the C side and the Rust disagreeing. And it holds what
- * NI Listen-In holds: the audio thread's half of a bus claim, whose release --
+ * Subtransient Listen-In holds: the audio thread's half of a bus claim, whose release --
  * with the main thread's writer already gone -- frees a slot, so "released
  * later" is visible as "the slot is still taken until then".
  */

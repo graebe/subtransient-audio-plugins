@@ -9,7 +9,7 @@
 
 #include <doctest.h>
 
-using namespace ni::ui::keys;
+using namespace st::ui::keys;
 
 namespace
 {

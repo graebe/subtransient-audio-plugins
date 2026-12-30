@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The envelope: the stage machine, walking `ni_dsp::curve`'s shapes.
+The envelope: the stage machine, walking `st_dsp::curve`'s shapes.
 
 Every stage has the form `f(w)` with `w = shape(env_t)` and `env_t` running
 0..1 across it:
@@ -17,7 +17,7 @@ Not tidied into a shared `lerp`: `rel_from * (1 - w)` and
 `rel_from - rel_from * w` are one number in algebra and two in floating point.
 */
 
-pub use ni_dsp::curve::{shape, shape_inv, Curve};
+pub use st_dsp::curve::{shape, shape_inv, Curve};
 
 /// Which part of the envelope is running.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

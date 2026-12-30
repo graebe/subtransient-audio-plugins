@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Listen-In's audio callback allocates nothing, on the JUCE shell.
  *
  *   li_rt <tests/fixtures/iplug2>      (run with alloc_guard inserted)
  *
@@ -78,8 +78,8 @@ int main (int argc, char* argv[])
     const auto fixtures = juce::File (argv[1]).getChildFile ("NIListenIn");
     std::printf ("li_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -97,12 +97,12 @@ int main (int argc, char* argv[])
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::li::Processor processor;
+    st::li::Processor processor;
     Transport transport;
     processor.setPlayHead (&transport);
     processor.prepareToPlay (sampleRate, blockSize);
 
-    juce::AudioBuffer<float> buffer (2, ni::li::Processor::stageFrames * 2);
+    juce::AudioBuffer<float> buffer (2, st::li::Processor::stageFrames * 2);
     juce::MidiBuffer midi;
     long allocations = 0;
     const auto play = [&] (int blocks, int frames = blockSize)
@@ -126,11 +126,11 @@ int main (int argc, char* argv[])
     allocations = 0;
     processor.serviceBus();
     play (200);
-    check (processor.status() == ni::li::Status::live, "the bus is claimed", 0);
+    check (processor.status() == st::li::Status::live, "the bus is claimed", 0);
     check (allocations == 0, "two seconds published on the bus", allocations);
 
     allocations = 0;
-    play (10, ni::li::Processor::stageFrames + 1000);
+    play (10, st::li::Processor::stageFrames + 1000);
     check (allocations == 0, "blocks longer than the stage", allocations);
 
     allocations = 0;
@@ -164,11 +164,11 @@ int main (int argc, char* argv[])
 
     allocations = 0;
     {
-        ni::li::Processor second;
+        st::li::Processor second;
         second.prepareToPlay (sampleRate, blockSize);
         second.busParameter().setPlainNotifyingHost (processor.busParameter().plain());
         second.serviceBus();
-        check (second.status() == ni::li::Status::taken, "a second instance on the same bus is refused", 0);
+        check (second.status() == st::li::Status::taken, "a second instance on the same bus is refused", 0);
         buffer.setSize (2, blockSize, false, false, true);
         buffer.clear();
         begin();

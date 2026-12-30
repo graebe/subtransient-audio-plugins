@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * Every number and word NI Sound Analysis puts on screen, as plain functions:
+ * Every number and word Subtransient Sound Analysis puts on screen, as plain functions:
  * the readouts, the crosshair, the problem list and what a problem means.
  * The things in the window that can be WRONG rather than merely ugly, so
  * tests/ui/sound-analysis_format.cpp holds them on their own.
@@ -10,7 +10,7 @@
  * An absent reading (minus infinity, or not a number) is a dash, never a
  * stale number and never "-inf". Negative numbers carry the minus sign, not
  * a hyphen, where the spectrogram's readouts do (its crosshair); the
- * loudness readouts are the kit's (LoudnessScale.h), as NI Loudness Meter
+ * loudness readouts are the kit's (LoudnessScale.h), as Subtransient Loudness Meter
  * writes them.
  */
 #pragma once
@@ -19,7 +19,7 @@
 
 #include <juce_core/juce_core.h>
 
-namespace ni::sound_analysis::format
+namespace st::sound_analysis::format
 {
 
 /* THE DETECTORS' DEFAULTS, as the manual states them: the named constants of
@@ -95,4 +95,4 @@ juce::String value (const Problem&);
  * and its threshold. `who` names the channel(s), "Kick" or "Kick and Bass". */
 juce::String explain (const Problem&, const juce::String& who, double ceiling, const Target&);
 
-} // namespace ni::sound_analysis::format
+} // namespace st::sound_analysis::format

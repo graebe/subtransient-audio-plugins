@@ -11,7 +11,7 @@
 
 #include <doctest.h>
 
-using ni::ui::zoom::Axis;
+using st::ui::zoom::Axis;
 
 namespace
 {
@@ -107,19 +107,19 @@ TEST_CASE ("zoom math: the grid keeps lines apart, by whole bars")
     a.lo = 0.0;
     a.hi = 1.0e7;
     a.show (0.0, 16.0 * 24000.0);   // sixteen beats
-    auto g = ni::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
+    auto g = st::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
     CHECK (g.every == 1);
     CHECK (g.first == 0);
     CHECK (g.count == 17);
     a.show (0.0, 400.0 * 24000.0);  // 400 beats on 800 px: 2 px a beat
-    g = ni::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
+    g = st::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
     CHECK (g.every % 4 == 0);
     CHECK ((double) g.every * 2.0 >= 12.0);
     /* A view starting between lines starts at the next one. */
     a.show (30000.0, 30000.0 + 8.0 * 24000.0);
-    g = ni::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
+    g = st::ui::zoom::grid (a, 800.0, 0.0, 24000.0, 4, 12.0);
     CHECK (g.first == 2);
-    CHECK (ni::ui::zoom::grid (a, 0.0, 0.0, 24000.0, 4, 12.0).count == 0);
-    CHECK (ni::ui::zoom::wheelFactor (0.0) == doctest::Approx (1.0));
-    CHECK (ni::ui::zoom::wheelFactor (0.125) > 1.2);
+    CHECK (st::ui::zoom::grid (a, 0.0, 0.0, 24000.0, 4, 12.0).count == 0);
+    CHECK (st::ui::zoom::wheelFactor (0.0) == doctest::Approx (1.0));
+    CHECK (st::ui::zoom::wheelFactor (0.125) > 1.2);
 }

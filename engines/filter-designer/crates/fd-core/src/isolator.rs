@@ -35,8 +35,8 @@ at full strength against each other.
 
 use crate::params::Param;
 use crate::SUB;
-use ni_dsp::smooth::glide;
-use ni_filter::{all_pass, family, Band, Cascade, Family, Prototype, State};
+use st_dsp::smooth::glide;
+use st_filter::{all_pass, family, Band, Cascade, Family, Prototype, State};
 
 /// The paths: low's two, mid's and high's.
 const LP_LO: usize = 0;

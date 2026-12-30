@@ -40,7 +40,7 @@ ducker still holding a note after a panic leaves a track silent with nothing
 playing, which is the worst way this could fail.
 
 **No Kick picture.** The plugin can draw the kick you duck against behind its
-shape, from an NI Listen-In or its sidechain key. The Move has neither, and the
+shape, from an Subtransient Listen-In or its sidechain key. The Move has neither, and the
 module has no screen picture of the duck, so there is nothing to choose.
 
 ## Choosing the trigger note
@@ -69,10 +69,10 @@ added without changing the parameter contract.
 
 The module comes with its own editor page, which looks and works like the
 plugin's editor in Live. It runs in the browser on a laptop or phone on the
-same network as the Move, and it changes the NI Side-Chain that is running on
+same network as the Move, and it changes the Subtransient Side-Chain that is running on
 the Move.
 
-1. Put NI Side-Chain on a track's audio effect slot.
+1. Put Subtransient Side-Chain on a track's audio effect slot.
 2. Open **http://move.local:7700/remote-ui** and choose that track's tab
    (**Slot 1** to **Slot 4**).
 3. The editor appears in the module's section, in place of the generic

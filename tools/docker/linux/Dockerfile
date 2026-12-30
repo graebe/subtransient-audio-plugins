@@ -150,7 +150,7 @@ RUN set -eu; \
       echo "pluginval ${PLUGINVAL_VERSION}: no Linux build for $(dpkg --print-architecture), so none in this image"; \
     fi
 
-LABEL org.opencontainers.image.title="NI cross-build: Linux" \
-      org.opencontainers.image.description="JUCE 9 + Rust plugin builds and pluginval for Linux (Neon Ingvy)"
+LABEL org.opencontainers.image.title="Subtransient cross-build: Linux" \
+      org.opencontainers.image.description="JUCE 9 + Rust plugin builds and pluginval for Linux (Subtransient)"
 
 WORKDIR /work

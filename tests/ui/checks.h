@@ -4,7 +4,7 @@
 /*
  * Checks every editor's tests make the same way.
  *
- *   NI_CHECK_INFO_LIMIT (editor);
+ *   ST_CHECK_INFO_LIMIT (editor);
  *
  * holds every info line in the tree under `editor` to the Hint's 72
  * characters (Info.h). Run it on each state an editor shows -- a line that
@@ -17,11 +17,11 @@
 
 #include <doctest.h>
 
-#define NI_CHECK_INFO_LIMIT(root)                                             \
+#define ST_CHECK_INFO_LIMIT(root)                                             \
     do {                                                                     \
-        for (const auto& niLine_ : ::ni::ui::collectInfo (root))             \
+        for (const auto& stLine_ : ::st::ui::collectInfo (root))             \
         {                                                                    \
-            CAPTURE (niLine_);                                               \
-            CHECK (niLine_.length() <= ::ni::ui::infoLimit);                 \
+            CAPTURE (stLine_);                                               \
+            CHECK (stLine_.length() <= ::st::ui::infoLimit);                 \
         }                                                                    \
     } while (false)

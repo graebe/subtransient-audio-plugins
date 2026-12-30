@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's three wells. Plots.h says what each shows.
+ * Subtransient Bit-Crusher's three wells. Plots.h says what each shows.
  */
 #include "Plots.h"
 
@@ -11,7 +11,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::bc
+namespace st::bc
 {
 
 namespace
@@ -23,7 +23,7 @@ float yOf (const juce::Rectangle<float>& area, float level, float fullScale = 1.
     return area.getCentreY() - v * 0.5f * area.getHeight();
 }
 
-using ni::ui::plot::Mark;
+using st::ui::plot::Mark;
 
 /* Room for the rulers: a column of level labels at the left, a row of
  * labels under the area. */
@@ -65,7 +65,7 @@ std::vector<Mark> roundLevelMarks (float from, float to, double fullScale)
     const float perUnit = std::abs (to - from) / (float) (2.0 * fullScale);
     double step = 1.0;
     for (const double s : { 0.05, 0.1, 0.2, 0.25, 0.5, 1.0 })
-        if (perUnit * (float) s >= ni::ui::plot::tickSpacing)
+        if (perUnit * (float) s >= st::ui::plot::tickSpacing)
         {
             step = s;
             break;
@@ -89,7 +89,7 @@ std::vector<Mark> millisecondMarks (const juce::Rectangle<float>& area, int coun
     if (count < 2 || ! (sampleRate > 0.0))
         return out;
     const double spanMs = 1000.0 * (double) (count - 1) / sampleRate;
-    for (const auto& t : ni::ui::plot::axisTicks (area.getWidth(), spanMs))
+    for (const auto& t : st::ui::plot::axisTicks (area.getWidth(), spanMs))
         out.push_back ({ area.getX() + area.getWidth() * (float) (t.ms / spanMs), t.text });
     return out;
 }
@@ -110,7 +110,7 @@ juce::String clauses (std::initializer_list<juce::String> parts)
 AmplitudePlot::AmplitudePlot (Model& m)
     : model (m), levels ((size_t) points, 0.0f), freshLevels ((size_t) points, 0.0f)
 {
-    ni::ui::setInfo (*this, info::amplitudePlot);
+    st::ui::setInfo (*this, info::amplitudePlot);
     update ({}, false, false);
     rebuild();
 }
@@ -209,17 +209,17 @@ void AmplitudePlot::rebuild()
 
 void AmplitudePlot::paintPlot (juce::Graphics& g)
 {
-    ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::bottom, xMarks);
-    ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::left, yMarks);
-    ni::ui::plot::dryLine (g, diagonal);
+    st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::bottom, xMarks);
+    st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::left, yMarks);
+    st::ui::plot::dryLine (g, diagonal);
     /* With nothing playing the staircase is lit; with a look, it is the map
      * and the dots light the stairs the signal is on. */
     if (dotsAt.empty())
-        ni::ui::plot::curve (g, curve);
+        st::ui::plot::curve (g, curve);
     else
     {
-        ni::ui::plot::unlit (g, curve);
-        ni::ui::plot::dots (g, dotsAt);
+        st::ui::plot::unlit (g, curve);
+        st::ui::plot::dots (g, dotsAt);
     }
 }
 
@@ -227,7 +227,7 @@ void AmplitudePlot::paintPlot (juce::Graphics& g)
 
 TimePlot::TimePlot (Model& m) : model (m)
 {
-    ni::ui::setInfo (*this, info::timePlot);
+    st::ui::setInfo (*this, info::timePlot);
     enableLevelRange();
     update ({}, false, false, 0.0);
 }
@@ -340,14 +340,14 @@ void TimePlot::paintPlot (juce::Graphics& g)
 {
     if (! xMarks.empty())
     {
-        ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::bottom, xMarks);
-        ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::left, yMarks);
+        st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::bottom, xMarks);
+        st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::left, yMarks);
     }
     /* As in the amplitude well: what was taken is lit, the hold between is
      * the map. */
-    ni::ui::plot::dryLine (g, inputLine);
-    ni::ui::plot::unlit (g, heldLine);
-    ni::ui::plot::dots (g, dotsAt);
+    st::ui::plot::dryLine (g, inputLine);
+    st::ui::plot::unlit (g, heldLine);
+    st::ui::plot::dots (g, dotsAt);
 }
 
 /* --------------------------------------------------------------- filter -- */
@@ -363,9 +363,9 @@ FilterPlot::FilterPlot (Model& m)
       handle (*this, cutoff, [this] (float hz, float px) { return hz * (float) std::pow (hiHz / loHz, px / plotArea().getWidth()); },
               &peak, [this] (float gainDb, float px) { return gainDb - px / plotArea().getHeight() * (topDb - bottomDb); })
 {
-    ni::ui::setInfo (*this, info::filterPlot);
+    st::ui::setInfo (*this, info::filterPlot);
     handle.setTitle ("Cutoff and peak");
-    ni::ui::setInfo (handle, info::filterHandle);
+    st::ui::setInfo (handle, info::filterHandle);
     addAndMakeVisible (handle);
     update();
     rebuild();
@@ -408,7 +408,7 @@ void FilterPlot::rebuild()
      * narrow bump, and the dot would float above a curve that missed it. */
     const double cutoffHz = juce::jlimit (loHz, hiHz, model.setting (param::cutoff));
     const juce::Point<float> knee { x (cutoffHz), y (model.filterGain (cutoffHz)) };
-    handle.setBounds (juce::Rectangle<int> (ni::ui::PlotHandle::size, ni::ui::PlotHandle::size).withCentre (knee.roundToInt()));
+    handle.setBounds (juce::Rectangle<int> (st::ui::PlotHandle::size, st::ui::PlotHandle::size).withCentre (knee.roundToInt()));
 
     curve.clear();
     bool passed = false;
@@ -453,21 +453,21 @@ void FilterPlot::rebuild()
 
 void FilterPlot::paintPlot (juce::Graphics& g)
 {
-    ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::bottom, xMarks);
-    ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::left, yMarks);
-    ni::ui::plot::dryLine (g, flat);
+    st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::bottom, xMarks);
+    st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::left, yMarks);
+    st::ui::plot::dryLine (g, flat);
     /* Lit while it acts on the sound; off, the map of what it would do. */
     if (on)
-        ni::ui::plot::curve (g, curve);
+        st::ui::plot::curve (g, curve);
     else
-        ni::ui::plot::unlit (g, curve);
+        st::ui::plot::unlit (g, curve);
 }
 
 /* --------------------------------------------------------------- signal -- */
 
 SignalPlot::SignalPlot()
 {
-    ni::ui::setInfo (*this, info::signalPlot);
+    st::ui::setInfo (*this, info::signalPlot);
     enableLevelRange();
     setCaption ("SIGNAL");
 }
@@ -533,11 +533,11 @@ void SignalPlot::paintPlot (juce::Graphics& g)
 {
     if (! xMarks.empty())
     {
-        ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::bottom, xMarks);
-        ni::ui::plot::ruler (g, plotArea(), ni::ui::plot::Side::left, yMarks);
+        st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::bottom, xMarks);
+        st::ui::plot::ruler (g, plotArea(), st::ui::plot::Side::left, yMarks);
     }
-    ni::ui::plot::dryLine (g, dryLine);
-    ni::ui::plot::curve (g, wetLine);
+    st::ui::plot::dryLine (g, dryLine);
+    st::ui::plot::curve (g, wetLine);
 }
 
-} // namespace ni::bc
+} // namespace st::bc

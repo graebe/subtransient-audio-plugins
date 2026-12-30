@@ -41,7 +41,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 /* The host parameters' indices: sc_param_t's order, so the host index is the
@@ -182,7 +182,7 @@ struct KickView
 {
     int choice = kickOff;
     KickStatus status = KickStatus::off;
-    std::vector<ni::ui::BusSource> buses;
+    std::vector<st::ui::BusSource> buses;
 };
 
 /*
@@ -201,7 +201,7 @@ struct ShapeMarks
     double floor = 0.0;
 };
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The latest `ui` readout. */
@@ -235,4 +235,4 @@ public:
     virtual ShapeMarks shapeMarks() = 0;
 };
 
-} // namespace ni::sc
+} // namespace st::sc

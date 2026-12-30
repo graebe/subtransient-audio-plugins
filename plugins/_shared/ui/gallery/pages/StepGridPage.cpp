@@ -15,12 +15,12 @@
 
 namespace
 {
-using ni::ui::Step;
-using ni::ui::StepGrid;
+using st::ui::Step;
+using st::ui::StepGrid;
 
-constexpr ni::ui::InfoText padsInfo { "Steps — click toggles, shift-click ties, drag sets the amount." };
+constexpr st::ui::InfoText padsInfo { "Steps — click toggles, shift-click ties, drag sets the amount." };
 
-struct StepGridPage final : public ni::ui::gallery::ControlsPage
+struct StepGridPage final : public st::ui::gallery::ControlsPage
 {
     StepGridPage()
     {
@@ -85,4 +85,4 @@ struct StepGridPage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Step grid", [] { return std::make_unique<StepGridPage>(); });
+ST_GALLERY_PAGE ("Controls", "Step grid", [] { return std::make_unique<StepGridPage>(); });

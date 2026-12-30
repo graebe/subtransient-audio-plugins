@@ -15,7 +15,7 @@
 
 #include <doctest.h>
 
-using ni::ui::Icon;
+using st::ui::Icon;
 namespace c = uv::tok::colour;
 
 TEST_CASE ("icon: decorative to the pointer and to assistive technology")
@@ -38,7 +38,7 @@ TEST_CASE ("icon: the glyph is 16px, centred in its box, in its control's colour
      * 9.5 and the middle of the square is empty. */
     Icon icon ("stop", c::ink);
     icon.setSize (28, 28);
-    auto img = ni::ui::test::render (icon);
+    auto img = st::ui::test::render (icon);
 
     const auto edge = img.getPixelAt (9, 14);
     CHECK (edge.getBrightness() > 0.5f);
@@ -47,7 +47,7 @@ TEST_CASE ("icon: the glyph is 16px, centred in its box, in its control's colour
 
     /* currentColor: on a lit button the same glyph is on-uv. */
     icon.setTint (c::onUv);
-    img = ni::ui::test::render (icon);
+    img = st::ui::test::render (icon);
     const auto lit = img.getPixelAt (9, 14);
     CHECK (lit.getBlue() > lit.getGreen());
     CHECK (lit.getBrightness() < edge.getBrightness());
@@ -61,13 +61,13 @@ TEST_CASE ("icon: a glyph can be changed or removed")
     CHECK (icon.getGlyph() == "power");
 
     icon.setGlyph ({});
-    const auto img = ni::ui::test::render (icon);
+    const auto img = st::ui::test::render (icon);
     for (int y = 0; y < img.getHeight(); ++y)
         for (int x = 0; x < img.getWidth(); ++x)
             REQUIRE (img.getPixelAt (x, y) == c::bg000);
 }
 
-NI_SNAPSHOT_TEST ("icon: the set, each glyph over its name")
+ST_SNAPSHOT_TEST ("icon: the set, each glyph over its name")
 {
-    NI_CHECK_PAGE ("display-icon", "icon-set");
+    ST_CHECK_PAGE ("display-icon", "icon-set");
 }

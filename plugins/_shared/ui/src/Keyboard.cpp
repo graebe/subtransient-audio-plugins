@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -136,4 +136,4 @@ void Keyboard::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -33,7 +33,7 @@ use Ninja.
 
 | preset | directory | what it is | use it |
 |---|---|---|---|
-| `dev` | `build-dev/` | this machine's architecture only, `RelWithDebInfo`, no link-time optimisation (`NI_LTO=OFF`) | while you work: `scripts/test.sh quick`, and `full --no-coverage --build build-dev` to host and validate what you changed. Its bundles pass every test and pluginval, but are never the ones released |
+| `dev` | `build-dev/` | this machine's architecture only, `RelWithDebInfo`, no link-time optimisation (`ST_LTO=OFF`) | while you work: `scripts/test.sh quick`, and `full --no-coverage --build build-dev` to host and validate what you changed. Its bundles pass every test and pluginval, but are never the ones released |
 | `release` | `build/` | universal (arm64 and x86_64), `Release`, link-time optimisation — what ships | the gate: `scripts/test.sh full`, and every bundle that is installed or released |
 | `coverage` | `build-coverage/` | `Debug`, one architecture, instrumented | `scripts/coverage.sh` alone, which configures it |
 
@@ -51,7 +51,7 @@ instrumented. Coverage runs once, at the final gate, as plain
 
 Every C, C++ and Objective-C++ compile goes through **ccache** when it is
 installed (`brew install ccache`; `-DNI_USE_CCACHE=OFF` turns it off), and its
-hits work across build directories and worktrees: `cmake/NiCcache.cmake` gives
+hits work across build directories and worktrees: `cmake/StCcache.cmake` gives
 ccache the checkout as `base_dir`, so paths are hashed relative to the build
 directory, and maps the build directory to `.` in debug info, so the compile
 directory a `-g` build records is the same in every one. A debugger then finds
@@ -68,7 +68,7 @@ every JUCE compile, so from the second day on each hit had to run the
 preprocessor over the whole module first (73% of hits were such). Nothing of
 ours reads the compile time, and the quick tier's `time_macros` test keeps it
 so. Measured on a third new build directory after the change (its own
-`CCACHE_STATSLOG`, 3093 compiles of `ni_tests`): 59% of the hits direct,
+`CCACHE_STATSLOG`, 3093 compiles of `st_tests`): 59% of the hits direct,
 against 27% before; the rest still met manifest entries written before the
 change, which go as the cache turns over.
 
@@ -109,7 +109,7 @@ ccache. Each "after" starts from an empty ccache.
 | cold build, everything (configure and build) | 3230 s | 692 s | 1045 s |
 | the same in a second new build directory | 3230 s | 127 s (98.8% hits) | 255 s (98.9% hits) |
 | rebuild after touching one kit file: everything | 104 s | 11 s | 92 s |
-| the same, the test programs only (`--target ni_tests`) | 19 s | 7 s | — |
+| the same, the test programs only (`--target st_tests`) | 19 s | 7 s | — |
 | quick tier, warm | 28 s | 16 s | — |
 | full tier `--no-coverage`, warm | 264 s¹ | 180 s | 182 s |
 
@@ -126,13 +126,13 @@ case of a new worktree, or a build directory wiped: a checkout elsewhere on
 disk hit 97.5% of the same compiles. The cache held 0.6 GiB after all of
 this, of its default 5 GiB.
 
-**The Rust suites are built once** (`cmake/NiCargoTest.cmake`). Each
+**The Rust suites are built once** (`cmake/StCargoTest.cmake`). Each
 `cargo test -p ...` used to be a build of its own, because cargo unifies
 features over the packages it is given: after a full workspace build, the
 Bit-Crusher's selection still compiled 24 crates, the Filter Designer's 20.
 Now `rust_tests_build` builds the workspace's tests once and each suite runs
 its packages' tests from it with cargo-nextest, four at a time
-(`NI_NEXTEST_THREADS`, which ctest counts as the suite's processors). The
+(`ST_NEXTEST_THREADS`, which ctest counts as the suite's processors). The
 audio bus's tests run one at a time (`.config/nextest.toml`): their slots are
 distinct within a test binary only. Measured 2026-10-18, the same machine with
 other agents building beside it (load 34-90), the quick tier's 17 Rust tests:
@@ -140,17 +140,17 @@ other agents building beside it (load 34-90), the quick tier's 17 Rust tests:
 | | before | after |
 |---|---|---|
 | warm, nothing changed (two runs each) | 64 s, 50 s | 44 s, 33 s |
-| after touching `ni-dsp` (every product depends on it)¹ | 113 s | 76 s |
+| after touching `st-dsp` (every product depends on it)¹ | 113 s | 76 s |
 
 ¹ measured before the four-at-a-time budget, with nextest at a test per core.
 
-**One product builds without the others** (`cmake/NiRust.cmake`): in a `dev`
+**One product builds without the others** (`cmake/StRust.cmake`): in a `dev`
 build an engine waits for its own cargo run and its own crate's headers, and
 for another crate's only where its C++ includes them (`USES`: the shell's
 handoff, the bus), so building one bundle no longer builds every engine. A
 universal (`release`) build still waits for them all, because its archives
 are merged across the slices. Measured 2026-10-16, the same machine and
-load, `cmake --build <dir> --target NIFilterDesigner_VST3`, the C++ from a
+load, `cmake --build <dir> --target SubtransientFilterDesigner_VST3`, the C++ from a
 warm ccache:
 
 | | before | after |
@@ -165,13 +165,13 @@ its `USES`: a header waited for by no edge would be missing there.
 
 ## Quick — the developer loop
 
-`cmake --build build-dev --target ni_tests` builds the test programs and the
+`cmake --build build-dev --target st_tests` builds the test programs and the
 engine archives they link, and no plugin bundle; then `ctest -L quick` runs:
 
 - every Rust crate's tests, built once for the whole workspace
   (`rust_tests_build`) and run product by product with
   [cargo-nextest](https://nexte.st) (`brew install cargo-nextest`;
-  `cmake/NiCargoTest.cmake` says why), the doctests once (`rust_doctests`) —
+  `cmake/StCargoTest.cmake` says why), the doctests once (`rust_doctests`) —
   among them the
   no-allocation checks, the two-thread stress runs and the property tests,
   whose seed is fixed so the tier's verdict never changes without a commit;
@@ -185,16 +185,16 @@ engine archives they link, and no plugin bundle; then `ctest -L quick` runs:
   (`engines/<product>/tests/fixtures`: `tg_curves`, `tg_envelope`, `tg_fade`,
   `sc_shape`, `sc_envelope`),
 - the C++ units: the plain helpers every processor shares (`tests/cpp`:
-  `ni_wire`), the JUCE shell's state codec over every fixture an earlier
+  `st_wire`), the JUCE shell's state codec over every fixture an earlier
   build saved (`nist_fixtures`), and each product's processor, model and editor in
   one program with its audio callback under an allocation guard (macOS) —
-  NI Trance Gate's `tg_processor` and `tg_rt`, and in `tests/<product>`
-  NI Spectrogram's (`sg_processor`, `sg_rt`, `spectro_state`,
-  `spectro_wire`), NI Listen-In's (`li_processor`, `li_rt`, on a bus
-  namespace of its own), NI Side-Chain's (`sc_processor`, `sc_rt`, its MIDI
-  and panic and its key bus included), NI Bit-Crusher's (`bc_processor`,
-  `bc_rt`), NI Filter Designer's (`fd_processor`, `fd_rt`), NI Vocalize's
-  (`vz_processor`, `vz_rt`) and NI Chord-Detector's (`cd_processor`: a chord
+  Subtransient Trance Gate's `tg_processor` and `tg_rt`, and in `tests/<product>`
+  Subtransient Spectrogram's (`sg_processor`, `sg_rt`, `spectro_state`,
+  `spectro_wire`), Subtransient Listen-In's (`li_processor`, `li_rt`, on a bus
+  namespace of its own), Subtransient Side-Chain's (`sc_processor`, `sc_rt`, its MIDI
+  and panic and its key bus included), Subtransient Bit-Crusher's (`bc_processor`,
+  `bc_rt`), Subtransient Filter Designer's (`fd_processor`, `fd_rt`), Subtransient Vocalize's
+  (`vz_processor`, `vz_rt`) and Subtransient Chord-Detector's (`cd_processor`: a chord
   named, silence out, and the lane still heard while the host bypasses it;
   `cd_rt`),
 - the Move module's editor (`tg_move_ui`): `ui_chain.js` run against
@@ -208,7 +208,7 @@ engine archives they link, and no plugin bundle; then `ctest -L quick` runs:
   `web_sc`), skipped without `node_modules`
   ([Web editors on the Move](move-web-editors.md)),
 - the native kit's and the editors' unit tests (`tests/ui`:
-  `ni_ui_tests_*_unit`) — every control, every editor on its fakes, and every
+  `st_ui_tests_*_unit`) — every control, every editor on its fakes, and every
   info line held to 72 characters; their snapshot goldens are in the full
   tier,
 - the lint-like checks over the tree: `versions`, `release` (the tag parser,
@@ -234,7 +234,7 @@ Everything quick runs, and:
 | label | what |
 |---|---|
 | `render` | the render A/B goldens: four seconds through each engine's plugin audio path, hashed against the Move module's reference |
-| `host` | every VST3 from `build/out`, hosted by JUCE as a DAW hosts it. `juce_host_*` runs, saves and opens every bundle. NI Trance Gate's (`tg_host`): its earlier class, its parameters through the controller, every earlier build's fixture reopened as Live reopens a set and saved back byte for byte, the golden render through its audio path, the host's Bypass passing the audio through bit for bit, and the window under a running transport with a set loaded on another thread. NI Spectrogram's (`sg_host`) the same, its audio through bit for bit; NI Listen-In's (`li_host`) the same, its audio read back off the bus, a reopened set's bus claimed under its name, and nothing published while bypassed; NI Side-Chain's (`sc_host`) the same, the engine's golden render through it, a note, CC 120 and CC 123 through the host's event list and MIDI-CC mapping, the Bypass passing audio while the engine still hears the notes, and a key on its sidechain bus |
+| `host` | every VST3 from `build/out`, hosted by JUCE as a DAW hosts it. `juce_host_*` runs, saves and opens every bundle. Subtransient Trance Gate's (`tg_host`): its earlier class, its parameters through the controller, every earlier build's fixture reopened as Live reopens a set and saved back byte for byte, the golden render through its audio path, the host's Bypass passing the audio through bit for bit, and the window under a running transport with a set loaded on another thread. Subtransient Spectrogram's (`sg_host`) the same, its audio through bit for bit; Subtransient Listen-In's (`li_host`) the same, its audio read back off the bus, a reopened set's bus claimed under its name, and nothing published while bypassed; Subtransient Side-Chain's (`sc_host`) the same, the engine's golden render through it, a note, CC 120 and CC 123 through the host's event list and MIDI-CC mapping, the Bypass passing audio while the engine still hears the notes, and a key on its sidechain bus |
 | `snapshot` | the kit's and every editor's snapshot goldens (`tests/ui/baselines`), drawn with JUCE's `createComponentSnapshot`; they are macOS renders |
 | `ipc` | the bus written in one process and read in another — and, on an arm64 Mac with Rosetta, between the x86_64 and arm64 slices both ways round |
 | `bundles` | per bundle: it carries its notices (`licenses_bundle_*`); its signature verifies as Live's scanner checks it (`codesign_*`: `codesign --verify --deep --strict`); its version spellings (`versions_bundle_*`); the release staging, dry-run against it (`release_bundle_*`) |
@@ -252,7 +252,7 @@ bundles in `build/out` (or `--bundles DIR`).
 **A passing run is recorded on the commit it tested.** `full` (with
 coverage) and `product <product>` append one JSON line — tier, products,
 commit, date, host, `rustc --version`, and the run's test count, duration and
-build — to a git note on `HEAD` under `refs/notes/ni-tests`
+build — to a git note on `HEAD` under `refs/notes/st-tests`
 (`scripts/release.mjs attest`). The release workflows refuse a tag whose
 commit carries no passing note for its product
 ([Build & CI — Live](ci-live.md), **The order of a release**), so a run is
@@ -266,7 +266,7 @@ own rules rather than ours: `pluginval` at strictness 10 **with its editor
 tests**, Steinberg's VST3 `validator` built from the SDK at the tag JUCE
 vendors, and on macOS `codesign --verify --deep --strict` again, on exactly
 the bundles validated — every one in the directory, or the ones named
-(`run <tools> build/out NISideChain`). pluginval is pinned to one release with a SHA-256 per
+(`run <tools> build/out SubtransientSideChain`). pluginval is pinned to one release with a SHA-256 per
 platform, and the script runs on macOS, Linux (under `xvfb-run` without a
 display) and Windows (Git Bash). Nothing they read is installed: every bundle
 is validated where the build left it.
@@ -289,8 +289,8 @@ and a test whose input is missing reports Skipped (`schwung_pin` and
 `shell_handoff` while a Listen-In in Live holds the bus slot it tests on). So
 every tier writes down what it covered.
 
-Configure records each missing capability in `<build>/ni-capabilities.txt`
-(`ni_missing_capability`, `cmake/NiTest.cmake`); ctest writes its JUnit report;
+Configure records each missing capability in `<build>/st-capabilities.txt`
+(`st_missing_capability`, `cmake/StTest.cmake`); ctest writes its JUnit report;
 and `scripts/test-summary.mjs` reads both into `<build>/test-summary.md`: the
 counts, every test that did not run and why, every capability the build
 lacked, by product, with the commit and the toolchain. A release attaches it
@@ -302,15 +302,15 @@ unless the run waived it by name:
 ```sh
 scripts/test.sh full --waive rosetta                 # a capability this Mac lacks
 scripts/test.sh full --waive schwung_pin,tg_move_ui  # several, comma-separated
-NI_WAIVE=rosetta scripts/test.sh full                # the same, from the environment
+ST_WAIVE=rosetta scripts/test.sh full                # the same, from the environment
 ```
 
 A waiver is written into the summary too, so a gap that was accepted is still
 a gap on the record. The quick tier and a product run report and do not gate.
 Nothing to read is not a clean slate: under the gate, a JUnit report with no
-test cases in it, or a build with no `ni-capabilities.txt`, fails the run,
+test cases in it, or a build with no `st-capabilities.txt`, fails the run,
 because neither can say what ran. A full or product run's note
-(`refs/notes/ni-tests`, [Build & CI](ci-live.md)) carries the verdict as
+(`refs/notes/st-tests`, [Build & CI](ci-live.md)) carries the verdict as
 well -- `gaps`, `waived` and `untested` -- so a release shows what the run it
 relies on did not test, and a release refuses a run with `gaps` above 0: the
 product run passes, but it releases nothing until every gap is waived or
@@ -324,15 +324,15 @@ scripts/test.sh product side-chain      # the versions.json key: trance-gate, sp
 
 Every test belongs to **one product**, or is **shared** (Labels, below).
 A product run builds that product's bundle and the test programs of that
-product and of the shared code — `<Bundle>_VST3`, `ni_tests_<product>` and
-`ni_tests_shared`, and nothing of another product's — then runs
+product and of the shared code — `<Bundle>_VST3`, `st_tests_<product>` and
+`st_tests_shared`, and nothing of another product's — then runs
 `ctest -L '^product:(<product>|shared)$'` over both tiers, and the validators
 over that one bundle. No coverage, no site, no other product's tests.
 
 | | belongs to |
 |---|---|
 | a product | its engine's cargo and C tests and oracles, its render A/B, its processor and audio-callback tests, its editor's units and snapshots, its Move module (`move_<product>`), and every test that opens its bundle: `juce_host_<Bundle>`, `codesign_<Bundle>`, its own host test (`sc_host` ...), and the tree checks run against the bundle (`versions_bundle_<Bundle>`, `release_bundle_<Bundle>`, `licenses_bundle_<Bundle>`) |
-| shared | what every product is built on: audio-bus, the shell plumbing, `engines/shared` (`ni_shared`, `music_core_*`), the JUCE shell's state codec over every product's fixtures (`nist_fixtures`), the plain C++ (`ni_wire`), the kit's units and snapshots and its token guard, the bus across processes, and the checks over the tree — `cargo_deny`, `versions`, `release`, `licenses`, `spdx`, `design_paths` and the rest |
+| shared | what every product is built on: audio-bus, the shell plumbing, `engines/shared` (`st_shared`, `music_core_*`), the JUCE shell's state codec over every product's fixtures (`nist_fixtures`), the plain C++ (`st_wire`), the kit's units and snapshots and its token guard, the bus across processes, and the checks over the tree — `cargo_deny`, `versions`, `release`, `licenses`, `spdx`, `design_paths` and the rest |
 
 **This is what a release runs** (`release-plugins.yml`, [Build & CI](ci-live.md)):
 a failing test of another product cannot hold a product's release, and a tag
@@ -403,13 +403,13 @@ vulnerability, a crate declared unmaintained or unsound, a yanked version.
 
 ## Labels, not lists
 
-Every test is placed in a tier and a product by `ni_test_tiers()` at the end
-of the `CMakeLists.txt` that registers it (`cmake/NiTest.cmake`), in a
+Every test is placed in a tier and a product by `st_test_tiers()` at the end
+of the `CMakeLists.txt` that registers it (`cmake/StTest.cmake`), in a
 `PRODUCT <product>` section — or `PRODUCT shared` — with the programs its
 tests run:
 
 ```cmake
-ni_test_tiers(
+st_test_tiers(
     PRODUCT side-chain
         PROGRAMS sc_processor sc_rt sc_host
         QUICK sc_processor sc_rt
@@ -420,7 +420,7 @@ A quick test carries `quick;full`, so `ctest -L full` is literally
 everything; a full-only test carries `full` and a label saying why —
 `ctest -L host` runs one kind alone. Each also carries `product:<product>`
 or `product:shared`, and `ctest -L product:side-chain` runs one product's
-alone. The programs are what `ni_tests_<product>` builds. A test placed in no
+alone. The programs are what `st_tests_<product>` builds. A test placed in no
 tier and product, a test placed twice, or a program in no product stops the
 configure: a new test is placed on purpose, never by default — and never
 into every product's release by accident.
@@ -437,7 +437,7 @@ helper, `scripts/timing.sh`:
 
 ```sh
 . scripts/timing.sh
-ni_time_stage build --build build-dev -- cmake --build build-dev
+st_time_stage build --build build-dev -- cmake --build build-dev
 ```
 
 It runs the command unchanged — its output, its exit status, `set -e` as the
@@ -446,9 +446,12 @@ checkout**, so removing a worktree or a build directory never removes it:
 
 | | |
 |---|---|
-| macOS | `~/Library/Logs/neon-ingvy/build-timings.jsonl` |
-| Linux, elsewhere | `$XDG_STATE_HOME/neon-ingvy/build-timings.jsonl` (`~/.local/state` by default) |
-| any | `NI_TIMING_LOG=<file>` instead |
+| macOS | `~/Library/Logs/subtransient/build-timings.jsonl` |
+| Linux, elsewhere | `$XDG_STATE_HOME/subtransient/build-timings.jsonl` (`~/.local/state` by default) |
+| any | `ST_TIMING_LOG=<file>` instead |
+
+Logs from before the rename are under `neon-ingvy` instead of `subtransient`;
+move the file over to keep the history.
 
 A record holds `time` (the start, UTC), `run` (one id for every stage of one
 invocation, the scripts it calls included), `sha`, `branch`, `worktree`,
@@ -461,9 +464,9 @@ the log, as `ninja/<time>-<script>-<stage>.ninja_log`, for per-target
 analysis (`ninja -t`, or ninjatracing for a Chrome trace).
 
 The log is rotated rather than left to grow: past 5 MB
-(`NI_TIMING_MAX_BYTES`) it is moved aside as `build-timings.<UTC>.jsonl`
+(`ST_TIMING_MAX_BYTES`) it is moved aside as `build-timings.<UTC>.jsonl`
 beside it and a new one begins, and only the newest 100 `.ninja_log` copies
-are kept (`NI_TIMING_KEEP_NINJA`). The summary reads the rotated files with
+are kept (`ST_TIMING_KEEP_NINJA`). The summary reads the rotated files with
 the current one.
 
 ```sh

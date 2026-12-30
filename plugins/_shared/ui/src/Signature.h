@@ -2,11 +2,11 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The publisher's signature: a 6px square lit in uv, then NEON INGVY -- the
+ * The publisher's signature: a 6px square lit in uv, then SUBTRANSIENT -- the
  * Signature card of Ultraviolet, and the web kit's Signature.jsx.
  *
- * THE CARD IS EXACT: "a 6px square lit in `uv` with `glow-led`, then NEON
- * INGVY in 10px mono, weight 500, tracked 0.2em, uppercase, `ink-muted`, 8px
+ * THE CARD IS EXACT: "a 6px square lit in `uv` with `glow-led`, then the name
+ * in 10px mono, weight 500, tracked 0.2em, uppercase, `ink-muted`, 8px
  * apart. Every plugin window carries it exactly once, at the right end of the
  * `Hint` bar, level with the hint text." So the Hint owns one (Hint.h): an
  * editor cannot forget it, put it elsewhere or show two.
@@ -15,7 +15,7 @@
  * a name parameter would be an invitation to put something else there, which
  * the same card forbids ("do not ... pair it with another logo"). What the
  * editor does provide is its info line -- a description, not a name -- with
- * ni::ui::setInfo, like every other line in the bar.
+ * st::ui::setInfo, like every other line in the bar.
  *
  * ITS LIGHT REACHES PAST ITS EDGE: glow-led around a 6px mark in a 14px line
  * is mostly outside the component, so the signature is Luminous and its
@@ -32,7 +32,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Signature final : public juce::Component, public Luminous
@@ -41,7 +41,7 @@ public:
     Signature();
 
     /* The words, as the card sets them: uppercase by the style. */
-    static constexpr const char* name = "Neon Ingvy";
+    static constexpr const char* name = "Subtransient";
 
     /* The card's type: the hint style's size and line, weight 500, 0.2em. */
     static constexpr uv::tok::TextStyle style { uv::tok::type::hint.size, uv::tok::type::hint.lineHeight,
@@ -66,4 +66,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Signature)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -9,7 +9,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui::keypaint
+namespace st::ui::keypaint
 {
 
 namespace c = uv::tok::colour;
@@ -39,4 +39,4 @@ void keyName (juce::Graphics& g, const juce::String& name, juce::Rectangle<float
     uv::type::draw (g, name, box, uv::type::font (uv::tok::type::hint), on ? c::onUv : c::inkDim, just);
 }
 
-} // namespace ni::ui::keypaint
+} // namespace st::ui::keypaint

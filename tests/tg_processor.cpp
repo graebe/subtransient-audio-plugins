@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate on the JUCE shell, its processor in the program: the
+ * Subtransient Trance Gate on the JUCE shell, its processor in the program: the
  * parameters a host sees, the state a set keeps, the slots, the editor's
  * model on the real engine, and the native editor driven by that model.
  *
@@ -64,12 +64,12 @@
 #include <thread>
 #include <vector>
 
-using namespace ni::tg;
+using namespace st::tg;
 using Bytes = std::vector<std::uint8_t>;
 
 namespace
 {
-const juce::File fixtures = juce::File (NI_FIXTURES).getChildFile ("NITranceGate");
+const juce::File fixtures = juce::File (ST_FIXTURES).getChildFile ("NITranceGate");
 
 Bytes fixture (const juce::String& scenario)
 {
@@ -318,7 +318,7 @@ TEST_CASE ("every iPlug2 fixture loads to its exact parameters, blob and bypass"
         CAPTURE (scenario);
         const auto doc = juce::JSON::parse (fixtures.getChildFile (juce::String (scenario) + ".json"));
         const auto bytes = fixture (scenario);
-        const auto decoded = ni::nist::read (layout(), bytes.data(), bytes.size());
+        const auto decoded = st::nist::read (layout(), bytes.data(), bytes.size());
         REQUIRE (decoded.has_value());
 
         Instance a;
@@ -353,7 +353,7 @@ TEST_CASE ("every iPlug2 fixture loads to its exact parameters, blob and bypass"
 TEST_CASE ("a set from the twelve-parameter builds opens, the fade at its defaults")
 {
     const auto bytes = fixture ("slots");
-    const auto decoded = ni::nist::read (layout(), bytes.data(), bytes.size());
+    const auto decoded = st::nist::read (layout(), bytes.data(), bytes.size());
     Bytes legacy;
     const auto put = [&legacy] (const void* p, std::size_t n)
     {
@@ -592,13 +592,13 @@ TEST_CASE ("every save made while the audio thread runs reopens as it was saved"
 
 TEST_CASE ("an older project loads one sound into all eight slots")
 {
-    auto state = ni::nist::defaults (layout());
+    auto state = st::nist::defaults (layout());
     state.params[kSlot] = 3.0;
     state.params[kAmount] = 70.0;
     state.params[kAttack] = 12.5;
     state.strings = { "{\"sv\":6,\"slot\":2,\"rate\":\"1/8\",\"attack\":12.50,\"amount\":0.700,"
                       "\"p0\":\"5555:0:16\",\"p2\":\"FFFF:0:8\"}" };
-    const auto chunk = ni::nist::write (layout(), state);
+    const auto chunk = st::nist::write (layout(), state);
 
     Instance b;
     b.block();
@@ -1217,7 +1217,7 @@ TEST_CASE ("the editor stays whole while a set loads on another thread")
     host.join();
     REQUIRE (done.load());
     /* The parameters' news reaches the controls on the message thread. */
-    ni::ui::test::settle();
+    st::ui::test::settle();
     a.block();
     e.tick (16.0);
     CHECK (e.ring().getCount() == 32);
@@ -1256,7 +1256,7 @@ TEST_CASE ("the Slot select on the real Slot: it shows the slot wherever it was 
     const auto slots = fixture ("slots");
     std::thread host ([&] { a.p.setStateInformation (slots.data(), (int) slots.size()); });
     host.join();
-    ni::ui::test::settle();
+    st::ui::test::settle();
     CHECK (a.value (kSlot) == 2.0);
     CHECK (shown() == "2");
 
@@ -1275,12 +1275,12 @@ TEST_CASE ("the Slot select on the real Slot: it shows the slot wherever it was 
      * engine has switched. */
     GestureEar ear;
     parameter.addListener (&ear);
-    ni::ui::gallery::Pointer().click (slot, slot.field().getCentre().toFloat());
+    st::ui::gallery::Pointer().click (slot, slot.field().getCentre().toFloat());
     REQUIRE (slot.isOpen());
     auto* list = slot.getList();
     REQUIRE (list != nullptr);
     CHECK (list->getCurrent() == 4);
-    ni::ui::gallery::Pointer().click (*list, list->rowBounds (2).getCentre().toFloat());
+    st::ui::gallery::Pointer().click (*list, list->rowBounds (2).getCentre().toFloat());
     parameter.removeListener (&ear);
     CHECK_FALSE (slot.isOpen());
     CHECK (ear.heard.joinIntoString (", ") == "begin, value 0.286, end");
@@ -1310,19 +1310,19 @@ TEST_CASE ("the window verbs copy, paste, export and import through the real eng
     e.tick (0.0);
 
     e.verbs().button (Verbs::Verb::copy).onClick();
-    ni::ui::test::settle();
+    st::ui::test::settle();
     REQUIRE (clipboard.text.has_value());
     CHECK (*clipboard.text == a.model().exportText (false));
 
     a.automate (kSlot, 2.0);
     e.verbs().button (Verbs::Verb::paste).onClick();
-    ni::ui::test::settle();
+    st::ui::test::settle();
     a.block();
     CHECK (a.follow());
     checkSound (a, 0);
 
     e.verbs().button (Verbs::Verb::exportAll).onClick();
-    ni::ui::test::settle();
+    st::ui::test::settle();
     REQUIRE (panels.asked.has_value());
     const auto bankFile = test::testFolder().getChildFile ("verbs.nitgbank");
     panels.answer (bankFile);
@@ -1334,7 +1334,7 @@ TEST_CASE ("the window verbs copy, paste, export and import through the real eng
     b.block();
     TranceGateEditor f (b.model(), clipboard, panels, [] { return 0.0; });
     f.verbs().button (Verbs::Verb::import).onClick();
-    ni::ui::test::settle();
+    st::ui::test::settle();
     REQUIRE (panels.asked.has_value());
     panels.answer (bankFile);
     b.block();

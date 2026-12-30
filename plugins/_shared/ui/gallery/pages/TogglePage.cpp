@@ -14,14 +14,14 @@
 
 namespace
 {
-using ni::ui::InfoText;
-using ni::ui::Toggle;
+using st::ui::InfoText;
+using st::ui::Toggle;
 
 constexpr InfoText joinInfo { "Join Neighbors — run each step on into the next one that is on." };
 constexpr InfoText softInfo { "Soft — the fade raises each step's amount instead of switching it." };
 constexpr InfoText holdInfo { "Hold — keep the last chord named after the keys come up." };
 
-struct TogglePage final : public ni::ui::gallery::ControlsPage
+struct TogglePage final : public st::ui::gallery::ControlsPage
 {
     TogglePage()
     {
@@ -32,13 +32,13 @@ struct TogglePage final : public ni::ui::gallery::ControlsPage
         for (int i = 0; i < 6; ++i)
         {
             auto& t = *row.add (new Toggle (labels[i]));
-            ni::ui::setInfo (t, *infos[i]);
+            st::ui::setInfo (t, *infos[i]);
             t.setBounds (x, 24, t.idealWidth(), (int) uv::tok::size::controlH);
             addAndMakeVisible (t);
             x += t.idealWidth() + 24;
         }
         row[1]->setOn (true);
-        ni::ui::gallery::Pointer pointer;
+        st::ui::gallery::Pointer pointer;
         pointer.enter (*row[2], { 14.0f, 14.0f });   // over the housing
         row[3]->setEnabled (false);
         row[4]->setEnabled (false);
@@ -56,4 +56,4 @@ struct TogglePage final : public ni::ui::gallery::ControlsPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Toggle", [] { return std::make_unique<TogglePage>(); });
+ST_GALLERY_PAGE ("Controls", "Toggle", [] { return std::make_unique<TogglePage>(); });

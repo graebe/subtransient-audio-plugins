@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -166,4 +166,4 @@ void PianoAxis::paint (juce::Graphics& g)
     }
 }
 
-} // namespace ni::ui
+} // namespace st::ui

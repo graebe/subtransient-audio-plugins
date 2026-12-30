@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's shell. Vocalize.h says what it does.
+ * Subtransient Vocalize's shell. Vocalize.h says what it does.
  */
 #include "Vocalize.h"
 
@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::vz
+namespace st::vz
 {
 
 namespace
@@ -24,9 +24,9 @@ namespace
  * changes the latency, which a host takes note of between blocks. */
 struct Table
 {
-    using Info = NiParamInfo;
+    using Info = StParamInfo;
     static bool info (int i, Info* out) { return vz_param_info (i, out); }
-    static bool isChoice (const Info& i) { return i.kind == NiParamKind_Choice; }
+    static bool isChoice (const Info& i) { return i.kind == StParamKind_Choice; }
     static int key (int i, char* b, int n) { return vz_param_key (i, b, n); }
     static int name (int i, char* b, int n) { return vz_param_name (i, b, n); }
     static int label (int i, int option, char* b, int n) { return vz_param_label (i, option, b, n); }
@@ -44,7 +44,7 @@ bool monoOrStereo (const juce::AudioChannelSet& set)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (vz_shell_create (44100.0)),
@@ -53,7 +53,7 @@ Processor::Processor()
     jassert (vz_param_count() == paramCount);
     for (int i = 0; i < paramCount; ++i)
     {
-        auto p = ni::engineParameter<Table> (i);
+        auto p = st::engineParameter<Table> (i);
         params[(size_t) i] = p.get();
         addParameter (p.release());
     }
@@ -160,7 +160,7 @@ void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuf
     const int latency = getLatencySamples();
     if (latency <= 0)
     {
-        ni::Processor::processBypassed (buffer, midi);
+        st::Processor::processBypassed (buffer, midi);
         return;
     }
     /* Each channel through its own line, `latency` samples late; the mask
@@ -185,7 +185,7 @@ void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuf
 
 bool Processor::bipolar (int index) const
 {
-    NiParamInfo info {};
+    StParamInfo info {};
     return vz_param_info (index, &info) && info.bipolar;
 }
 
@@ -230,7 +230,7 @@ void Processor::capture (const juce::File& recording)
     }
     if (captures == nullptr)
         captures = std::make_unique<juce::ThreadPool> (
-            juce::ThreadPoolOptions {}.withThreadName ("NI Vocalize capture").withNumberOfThreads (1));
+            juce::ThreadPoolOptions {}.withThreadName ("Subtransient Vocalize capture").withNumberOfThreads (1));
 
     /* Read, downmixed and analysed on the capture's thread; the answer goes
      * back to the message thread, to a processor that may be gone by then. */
@@ -468,7 +468,7 @@ const Picture& Processor::picture()
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Editor> (*this), ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<Editor> (*this), st::PluginEditor::FollowDesign {});
 }
 
 void Processor::editorOpened()
@@ -481,9 +481,9 @@ void Processor::editorClosed()
     vz_shell_post_watching (shell.get(), false);
 }
 
-} // namespace ni::vz
+} // namespace st::vz
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::vz::Processor();
+    return new st::vz::Processor();
 }

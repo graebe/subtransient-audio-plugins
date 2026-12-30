@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (ni_params::chain). This
- * says only how the grid draws NI Vocalize -- its one page, in order, and
+ * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (st_params::chain). This
+ * says only how the grid draws Subtransient Vocalize -- its one page, in order, and
  * each knob's step. src/params.rs says why the module is what it is.
  */
 
-use ni_params::chain::{self, Entry, Knob, Wire};
+use st_params::chain::{self, Entry, Knob, Wire};
 use vz_core::{Param, Unit};
 
 /// Number `p` as the engine declares it, stepping by `step`.

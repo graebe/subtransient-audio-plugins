@@ -3,8 +3,8 @@
 #
 # A Rust static library for whichever platform this CMake build targets.
 #
-#   ni_add_rust_staticlib(<target> MANIFEST <Cargo.toml> LIB <name> [INCLUDE <dir>])
-#   ni_add_rust_test(<test> MANIFEST <Cargo.toml>)
+#   st_add_rust_staticlib(<target> MANIFEST <Cargo.toml> LIB <name> [INCLUDE <dir>])
+#   st_add_rust_test(<test> MANIFEST <Cargo.toml>)
 #
 # <target> is an INTERFACE library: linking it brings the archive, the system
 # libraries the Rust standard library needs there, and the crate's C headers.
@@ -23,7 +23,7 @@
 # a Windows build of one checkout -- two of them written from inside
 # containers -- never share Rust objects.
 #
-# CARGO IS THE DEPENDENCY SCANNER, as in cmake/NiPlugin.cmake: the target
+# CARGO IS THE DEPENDENCY SCANNER, as in cmake/StPlugin.cmake: the target
 # always runs, cargo is a no-op when nothing changed, and copy_if_different
 # keeps an unchanged archive's timestamp, so nothing relinks.
 
@@ -34,7 +34,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/RustToolchain.cmake)
 
 # The Rust target triples for this build; more than one only for a universal
 # macOS build.
-function(_ni_rust_triples out)
+function(_st_rust_triples out)
     set(triples "")
     if (APPLE)
         set(archs ${CMAKE_OSX_ARCHITECTURES})
@@ -80,13 +80,13 @@ function(_ni_rust_triples out)
     set(${out} ${triples} PARENT_SCOPE)
 endfunction()
 
-function(ni_add_rust_staticlib name)
+function(st_add_rust_staticlib name)
     cmake_parse_arguments(ARG "" "MANIFEST;LIB" "INCLUDE" ${ARGN})
     if (NOT ARG_MANIFEST OR NOT ARG_LIB)
-        message(FATAL_ERROR "ni_add_rust_staticlib(${name}) needs MANIFEST and LIB")
+        message(FATAL_ERROR "st_add_rust_staticlib(${name}) needs MANIFEST and LIB")
     endif()
 
-    _ni_rust_triples(triples)
+    _st_rust_triples(triples)
     set(target_dir ${CMAKE_BINARY_DIR}/cargo)
     set(cargo_args build --release --locked --manifest-path ${ARG_MANIFEST} --target-dir ${target_dir})
     foreach(triple IN LISTS triples)
@@ -154,9 +154,9 @@ function(ni_add_rust_staticlib name)
     add_dependencies(${name} ${name}_cargo)
 endfunction()
 
-function(ni_add_rust_test name)
+function(st_add_rust_test name)
     cmake_parse_arguments(ARG "" "MANIFEST" "" ${ARGN})
-    _ni_rust_triples(triples)
+    _st_rust_triples(triples)
     # A universal build tests the slice this machine runs natively.
     if (APPLE AND CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "arm64")
         set(triple aarch64-apple-darwin)

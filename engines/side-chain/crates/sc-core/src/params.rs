@@ -46,7 +46,7 @@ use crate::shape::{Curve, Stage};
 use crate::{rates, Instance};
 use core::ffi::CStr;
 use core::fmt::Write;
-use ni_params::host::{option_of, text};
+use st_params::host::{option_of, text};
 
 /// The automatable parameters, in the order the shell declares them so a host
 /// index IS an engine index.

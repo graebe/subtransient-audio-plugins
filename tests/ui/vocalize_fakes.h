@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's plugin, faked for its editor's tests: the ten host
+ * Subtransient Vocalize's plugin, faked for its editor's tests: the ten host
  * parameters exactly as the engine's table declares them, and a model whose
  * pictures and captured voice the test sets.
  *
@@ -32,7 +32,7 @@
 #include <cmath>
 #include <vector>
 
-namespace ni::vz::test
+namespace st::vz::test
 {
 
 /* The vowels' formants in Hz, A E I O U (model.rs, VOWELS). */
@@ -58,7 +58,7 @@ inline juce::String vowelText (float v)
 }
 
 /* The ten, as the engine's table declares them. */
-inline void addParameters (ni::ui::test::FakeParameters& p)
+inline void addParameters (st::ui::test::FakeParameters& p)
 {
     const auto number = [] (const juce::String& s) { return s.getFloatValue(); };
     const auto percent = [] (bool bipolar)
@@ -125,8 +125,8 @@ public:
     FakeModel() { addParameters (common.params); }
 
     /* The shared half: the parameters. */
-    ni::ui::test::FakeEditorModel common;
-    ni::ui::test::FakeParameters& params = common.params;
+    st::ui::test::FakeEditorModel common;
+    st::ui::test::FakeParameters& params = common.params;
     Picture shown;
 
     int numParameters() const override { return common.numParameters(); }
@@ -267,4 +267,4 @@ public:
     }
 };
 
-} // namespace ni::vz::test
+} // namespace st::vz::test

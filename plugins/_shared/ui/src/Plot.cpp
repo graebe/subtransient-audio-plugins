@@ -14,7 +14,7 @@
 #include <limits>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace c = uv::tok::colour;
@@ -557,4 +557,4 @@ std::unique_ptr<juce::AccessibilityHandler> PlotWell::createAccessibilityHandler
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::image, std::move (actions));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

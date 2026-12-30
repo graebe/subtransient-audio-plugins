@@ -8,7 +8,7 @@
 
 #include <cmath>
 
-namespace ni
+namespace st
 {
 
 namespace
@@ -179,4 +179,4 @@ juce::StringArray Parameter::getAllValueStrings() const
     return out;
 }
 
-} // namespace ni
+} // namespace st

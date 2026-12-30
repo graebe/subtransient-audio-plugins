@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 namespace
@@ -62,7 +62,7 @@ bool sameSession (const Session& a, const Session& b)
 
 SpectrogramView::SpectrogramView (Model& m)
     : model (m),
-      levels ((size_t) Model::maxColumns * ni::ui::Spectrogram::defaultBands),
+      levels ((size_t) Model::maxColumns * st::ui::Spectrogram::defaultBands),
       clashLevels (levels.size())
 {
 
@@ -77,7 +77,7 @@ SpectrogramView::SpectrogramView (Model& m)
     range.setOptions (rangeNames);
     range.setFieldWidth (rangeW);
     range.setTitle ("Range");
-    ni::ui::setInfo (range, info::range);
+    st::ui::setInfo (range, info::range);
     range.onChange = [this] (int i) { chooseRange (i); };
     addAndMakeVisible (range);
 
@@ -87,7 +87,7 @@ SpectrogramView::SpectrogramView (Model& m)
     span.setIndex (0);
     span.setFieldWidth (spanW);
     span.setTitle ("Span");
-    ni::ui::setInfo (span, info::span);
+    st::ui::setInfo (span, info::span);
     span.onChange = [this] (int i) { chooseSpan (i); };
     addAndMakeVisible (span);
 
@@ -95,14 +95,14 @@ SpectrogramView::SpectrogramView (Model& m)
     grid.setOptions (gridOptions());
     grid.setFieldWidth (gridW);
     grid.setTitle ("Grid");
-    ni::ui::setInfo (grid, info::grid);
+    st::ui::setInfo (grid, info::grid);
     grid.onChange = [this] (int i) { chooseGrid (i); };
     addAndMakeVisible (grid);
 
     /* The transport's pause glyph, latched and lit while the picture is held. */
     pause.setOn (false);
     pause.setTitle (info::pauseTitle);
-    ni::ui::setInfo (pause, info::pause);
+    st::ui::setInfo (pause, info::pause);
     pause.onClick = [this] { togglePause(); };
     addAndMakeVisible (pause);
 
@@ -112,7 +112,7 @@ SpectrogramView::SpectrogramView (Model& m)
     view.setFaceWidth (viewW);
     view.setEmptyText ("no Listen-In found");
     view.setTitle ("View");
-    ni::ui::setInfo (view, info::view);
+    st::ui::setInfo (view, info::view);
     view.onChange = [this] (std::vector<int> ids) { chooseView (std::move (ids)); };
     addAndMakeVisible (view);
 
@@ -121,7 +121,7 @@ SpectrogramView::SpectrogramView (Model& m)
     addAndMakeVisible (compareCaption);
     compareA.setFieldWidth (compareW);
     compareA.setTitle ("Compare");
-    ni::ui::setInfo (compareA, info::compare);
+    st::ui::setInfo (compareA, info::compare);
     compareA.onChange = [this] (int i) { chooseCompare (i, model.session().compareB); };
     addAndMakeVisible (compareA);
 
@@ -129,22 +129,22 @@ SpectrogramView::SpectrogramView (Model& m)
 
     compareB.setFieldWidth (compareW);
     compareB.setTitle ("Against");
-    ni::ui::setInfo (compareB, info::against);
+    st::ui::setInfo (compareB, info::against);
     compareB.onChange = [this] (int i) { chooseCompare (model.session().compareA, i); };
     addAndMakeVisible (compareB);
 
-    ni::ui::setInfo (clash, info::clash);
+    st::ui::setInfo (clash, info::clash);
     clash.onChange = [this] (bool on) { chooseClash (on); };
     addAndMakeVisible (clash);
 
     /* THE DISPLAY. */
     addAndMakeVisible (scale);
-    ni::ui::setInfo (picture(), info::picture);
+    st::ui::setInfo (picture(), info::picture);
     /* The clash is data, not a state, so it is ink hatching rather than amber
      * (proposal SP4): amber is the window's one state colour, and "no signal"
      * already spends it. */
-    picture().setClashStyle (ni::ui::Spectrogram::ClashStyle::hatch);
-    picture().onHover = [this] (const std::optional<ni::ui::Spectrogram::Sample>& s) { refreshReadout (s); };
+    picture().setClashStyle (st::ui::Spectrogram::ClashStyle::hatch);
+    picture().onHover = [this] (const std::optional<st::ui::Spectrogram::Sample>& s) { refreshReadout (s); };
     addAndMakeVisible (pictureWell);
     addAndMakeVisible (axis);
     addAndMakeVisible (reading);
@@ -198,7 +198,7 @@ void SpectrogramView::update (double nowMs)
 void SpectrogramView::takeColumns (double nowMs)
 {
     const int bands = (int) shown.hz.size();
-    if (bands <= 0 || bands > ni::ui::Spectrogram::defaultBands)
+    if (bands <= 0 || bands > st::ui::Spectrogram::defaultBands)
         return;
 
     int clashCount = 0;
@@ -293,7 +293,7 @@ void SpectrogramView::syncSession (bool force)
     /* A channel the session holds whose bus is not here (compareB is 1 with
      * no Listen-In) shows as none, not as a neighbour it would be taken for;
      * picking anything then sends. */
-    const auto shownIndex = [] (const ni::ui::Select& select, int channel) {
+    const auto shownIndex = [] (const st::ui::Select& select, int channel) {
         return channel >= 0 && channel < select.getOptions().size() ? channel : -1;
     };
     compareA.setIndex (shownIndex (compareA, s.compareA));
@@ -333,7 +333,7 @@ void SpectrogramView::refreshFacts()
 }
 
 /* The three readouts say a dash with the pointer away, not a stale number. */
-void SpectrogramView::refreshReadout (const std::optional<ni::ui::Spectrogram::Sample>& s)
+void SpectrogramView::refreshReadout (const std::optional<st::ui::Spectrogram::Sample>& s)
 {
     const juce::String key = barView ? "pos" : "time";
     if (! s.has_value())
@@ -371,7 +371,7 @@ void SpectrogramView::chooseSpan (int index)
         barIndex = index - 1;
     span.setIndex (index);
     /* Both pictures were written from every column: switching loses nothing. */
-    picture().setView (barView ? ni::ui::Spectrogram::View::bars : ni::ui::Spectrogram::View::scroll);
+    picture().setView (barView ? st::ui::Spectrogram::View::bars : st::ui::Spectrogram::View::scroll);
     refreshTimeMarks();
     refreshGrid();
     refreshFacts();
@@ -387,7 +387,7 @@ void SpectrogramView::togglePause()
     pause.setTitle (paused ? info::resumeTitle : info::pauseTitle);
     /* The line under the pointer says what a press does now, as the web
      * button's tooltip did. */
-    ni::ui::setInfo (pause, paused ? info::resume : info::pause);
+    st::ui::setInfo (pause, paused ? info::resume : info::pause);
 }
 
 /* Saved with the set, as the zoom is; the picture already holds every
@@ -491,17 +491,17 @@ void SpectrogramView::resized()
 
 void SpectrogramView::paint (juce::Graphics& g)
 {
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void SpectrogramView::paintLight (juce::Graphics& g)
 {
-    ni::ui::forwardChildLights (g, *this);
+    st::ui::forwardChildLights (g, *this);
 }
 
 /* ----------------------------------------------------------------- editor */
 
-SpectrogramEditor::SpectrogramEditor (Model& m, ni::ui::EditorFrame::Clock clock)
+SpectrogramEditor::SpectrogramEditor (Model& m, st::ui::EditorFrame::Clock clock)
     : window (std::move (clock)),
       content (m)
 {
@@ -526,4 +526,4 @@ void SpectrogramEditor::resized()
     scaled.setBounds (getLocalBounds());
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

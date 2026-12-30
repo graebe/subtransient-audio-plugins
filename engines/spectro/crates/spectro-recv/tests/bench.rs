@@ -20,7 +20,7 @@
 use std::time::{Duration, Instant};
 
 use bus_core::Writer;
-use ni_spectro::{pick_fft_size, pick_hop, Config};
+use st_spectro::{pick_fft_size, pick_hop, Config};
 use spectro_recv::{Receiver, MAX_SOURCES, OWN};
 
 const SR: f32 = 96_000.0;

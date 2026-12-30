@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's window, 1168 x 532 at its design size, on Ultraviolet: the
+ * Subtransient Bit-Crusher's window, 1168 x 532 at its design size, on Ultraviolet: the
  * board "NI Bit-Crusher — proposed" on the NI Plugin Layouts canvas
  * (design/designs/BitCrusher-Proposed.dc.html), built from the kit.
  *
@@ -74,7 +74,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::bc
+namespace st::bc
 {
 
 class Editor final : public juce::Component
@@ -91,7 +91,7 @@ public:
     static constexpr int panelH = 208;
 
     /* `model` must outlive the editor; `clock` is the frame's (EditorFrame). */
-    explicit Editor (Model&, ni::ui::EditorFrame::Clock clock = {});
+    explicit Editor (Model&, st::ui::EditorFrame::Clock clock = {});
     ~Editor() override;
 
     /* One frame: the model's pictures into the wells. The FrameClock's
@@ -107,18 +107,18 @@ public:
     bool current (const Scope& candidate) const;
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     juce::Component& content() noexcept;
     AmplitudePlot& amplitudePlot() noexcept { return *amplitude; }
     TimePlot& timePlot() noexcept { return *timeCrush; }
     FilterPlot& filterPlot() noexcept { return *filterResponse; }
     SignalPlot& signalPlot() noexcept { return *signal; }
-    ni::ui::ParamSelect& refreshSelect() noexcept { return *refresh; }
-    ni::ui::Button& pauseButton() noexcept { return pause; }
-    ni::ui::Panel& panel (int index) noexcept { return *panels[(size_t) index]; }
-    ni::ui::ParamKnob& knob (int parameterIndex);
-    ni::ui::ParamToggle& toggle (int parameterIndex);
+    st::ui::ParamSelect& refreshSelect() noexcept { return *refresh; }
+    st::ui::Button& pauseButton() noexcept { return pause; }
+    st::ui::Panel& panel (int index) noexcept { return *panels[(size_t) index]; }
+    st::ui::ParamKnob& knob (int parameterIndex);
+    st::ui::ParamToggle& toggle (int parameterIndex);
 
     void resized() override;
 
@@ -128,27 +128,27 @@ private:
     void layout();
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     std::unique_ptr<AmplitudePlot> amplitude;
     std::unique_ptr<TimePlot> timeCrush;
     std::unique_ptr<SignalPlot> signal;
     std::unique_ptr<FilterPlot> filterResponse;
-    std::array<std::unique_ptr<ni::ui::Panel>, 4> panels;
-    std::vector<std::unique_ptr<ni::ui::ParamKnob>> knobs;
-    std::vector<std::unique_ptr<ni::ui::ParamToggle>> toggles;
-    std::unique_ptr<ni::ui::ParamSelect> refresh;
-    ni::ui::Button pause { {}, "pause" };
+    std::array<std::unique_ptr<st::ui::Panel>, 4> panels;
+    std::vector<std::unique_ptr<st::ui::ParamKnob>> knobs;
+    std::vector<std::unique_ptr<st::ui::ParamToggle>> toggles;
+    std::unique_ptr<st::ui::ParamSelect> refresh;
+    st::ui::Button pause { {}, "pause" };
 
     /* The look the wells show, and when it was taken. */
     Scope look;
     double lookedAt = -1.0e300;
     bool paused = false;
 
-    ni::ui::FixedDesign scaler { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::bc
+} // namespace st::bc

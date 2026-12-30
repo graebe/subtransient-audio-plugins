@@ -7,7 +7,7 @@
  */
 #include "FilePanels.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 SystemFilePanels::SystemFilePanels() = default;
@@ -83,4 +83,4 @@ std::optional<std::string> SystemFilePanels::read (const juce::File& file, std::
     return text;
 }
 
-} // namespace ni::tg
+} // namespace st::tg

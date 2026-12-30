@@ -6,7 +6,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 namespace
@@ -300,4 +300,4 @@ juce::String noReading()
     return juce::String::fromUTF8 ("\xe2\x80\x94");
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

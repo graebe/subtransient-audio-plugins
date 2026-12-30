@@ -15,7 +15,7 @@
 
 namespace
 {
-using namespace ni::ui;
+using namespace st::ui;
 
 constexpr std::uint16_t cMajor = 0b1010'1011'0101;
 
@@ -63,4 +63,4 @@ struct PianoAxisPage final : public gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Music", "Piano Axis", [] { return std::make_unique<PianoAxisPage>(); });
+ST_GALLERY_PAGE ("Music", "Piano Axis", [] { return std::make_unique<PianoAxisPage>(); });

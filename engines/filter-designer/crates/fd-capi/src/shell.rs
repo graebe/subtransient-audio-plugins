@@ -48,7 +48,7 @@ it plays (they do not commute).
 
 THE ANALYZER: the input's and the output's spectrum in the lane drawn -- the
 left, the right, the mid or the side; a stereo view's is the mid, the mono
-sum -- as ni_analyzer::Analyzer works it out: dB per band of the picture's
+sum -- as st_analyzer::Analyzer works it out: dB per band of the picture's
 frequencies, rising at once and falling over 300 ms. A read in another lane
 than the last tells the engine (`Command::Lane`), whose rings start again
 from empty, and the bands start again from the floor.
@@ -57,10 +57,10 @@ from empty, and the bands start again from the floor.
 use crate::{FdCore, FD_NODES};
 use fd_core::design::{channel_of, design, edges, globals_of, handle, is_heard, settings_of, Channel, Globals, Settings, Shape};
 use fd_core::{isolator, Lane, Param, PARAM_COUNT, RING};
-use ni_analyzer::{Analyzer, FLOOR_DB};
-use ni_filter::Complex64;
-use ni_filter_node::picture::{angle, decibels};
-use ni_dsp::ffi::drop_box;
+use st_analyzer::{Analyzer, FLOOR_DB};
+use st_filter::Complex64;
+use st_filter_node::picture::{angle, decibels};
+use st_dsp::ffi::drop_box;
 use shell_core::{capi, Bridge, Model};
 use std::sync::Mutex;
 
@@ -144,7 +144,7 @@ impl FdPicture {
 
 /// The picture's frequencies: equally spaced in pitch.
 fn frequencies() -> [f64; FD_POINTS] {
-    ni_dsp::axis::log_points(FD_LOWEST_HZ, FD_HIGHEST_HZ)
+    st_dsp::axis::log_points(FD_LOWEST_HZ, FD_HIGHEST_HZ)
 }
 
 /* ------------------------------------------------- the published frame -- */

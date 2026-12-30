@@ -1,12 +1,12 @@
 ---
 section: live
-title: NI Loudness Meter in Ableton Live
+title: Subtransient Loudness Meter in Ableton Live
 ---
 
 ## Where to put it
 
 **Last on the Main track.** That is where the song is what the listener will
-hear: after every effect and after the Main fader. Drag **NI Loudness Meter**
+hear: after every effect and after the Main fader. Drag **Subtransient Loudness Meter**
 from **Plug-Ins › VST3** onto the Main track, to the right of everything else.
 
 **On a track or a group** to measure a stem: a dialogue group, a music bus.

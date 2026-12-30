@@ -15,7 +15,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::sf
+namespace st::sf
 {
 
 namespace
@@ -35,13 +35,13 @@ constexpr int switchGap = (int) uv::tok::space::space6;
 
 /* The content: lets its controls' light reach past it. */
 class Editor::View final : public juce::Component,
-                           public ni::ui::Luminous
+                           public st::ui::Luminous
 {
 public:
     explicit View (const juce::String& title) { setTitle (title); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* A select's label over it, in the label style: ink-muted, ink-dim while
@@ -74,12 +74,12 @@ private:
 
 /* ------------------------------------------------------------- editor -- */
 
-Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
+Editor::Editor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
-      view (std::make_unique<View> ("NI " + m.productName())),
+      view (std::make_unique<View> ("Subtransient " + m.productName())),
       response (std::make_unique<ResponseWell> (m)),
-      filterPanel (std::make_unique<ni::ui::Panel> (m.productName()))
+      filterPanel (std::make_unique<st::ui::Panel> (m.productName()))
 {
     view->addAndMakeVisible (*response);
     view->addAndMakeVisible (*filterPanel);
@@ -94,7 +94,7 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
         int field;
         int width;
         const char* label;
-        ni::ui::InfoText line;
+        st::ui::InfoText line;
     } selectSpecs[] = {
         { field::family, 152, "Family", info::family },
         { field::order, 114, allPass ? "Order" : "Slope", allPass ? info::order : info::slope },
@@ -105,8 +105,8 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
         const int index = m.indexOf (spec.field);
         if (index < 0)
             continue;
-        Choice ch { spec.field, spec.width, std::make_unique<ni::ui::ParamSelect> (m.parameter (index)), std::make_unique<Caption> (spec.label) };
-        ni::ui::setInfo (*ch.control, spec.line);
+        Choice ch { spec.field, spec.width, std::make_unique<st::ui::ParamSelect> (m.parameter (index)), std::make_unique<Caption> (spec.label) };
+        st::ui::setInfo (*ch.control, spec.line);
         filterPanel->addAndMakeVisible (*ch.control);
         filterPanel->addAndMakeVisible (*ch.caption);
         choices.push_back (std::move (ch));
@@ -114,7 +114,7 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     /* A choice of Slope or Family lands on the order that plays
      * (sf_order_played): a Linkwitz-Riley cut's is even. So the field shows
      * what is heard. */
-    const auto pick = [] (ni::ui::ParamSelect& sel, int index)
+    const auto pick = [] (st::ui::ParamSelect& sel, int index)
     {
         const int last = sel.getOptions().size() - 1;
         sel.binding().commit (last > 0 ? (float) index / (float) last : 0.0f);
@@ -141,8 +141,8 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     {
         int field;
         const char* label;
-        ni::ui::InfoText line;
-        ni::ui::InfoText value;
+        st::ui::InfoText line;
+        st::ui::InfoText value;
     } knobSpecs[] = {
         { field::freq, "Freq", info::freq, info::hzValue },
         { field::gain, "Gain", info::gain, info::dbValue },
@@ -156,9 +156,9 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
         const int index = m.indexOf (spec.field);
         if (index < 0)
             continue;
-        auto k = std::make_unique<ni::ui::ParamKnob> (m.parameter (index), spec.label);
+        auto k = std::make_unique<st::ui::ParamKnob> (m.parameter (index), spec.label);
         k->setBipolar (m.bipolar (index));
-        ni::ui::setInfo (*k, spec.line);
+        st::ui::setInfo (*k, spec.line);
         k->setReadoutInfo (spec.value);
         filterPanel->addAndMakeVisible (*k);
         knobs.push_back ({ spec.field, std::move (k) });
@@ -172,12 +172,12 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     if (switchField >= 0)
     {
         const bool matched = switchField == field::matched;
-        typeSwitch = std::make_unique<ni::ui::ParamToggle> (m.parameter (m.indexOf (switchField)), matched ? "Matched" : "Adaptive");
-        ni::ui::setInfo (*typeSwitch, matched ? info::matched : info::adaptive);
+        typeSwitch = std::make_unique<st::ui::ParamToggle> (m.parameter (m.indexOf (switchField)), matched ? "Matched" : "Adaptive");
+        st::ui::setInfo (*typeSwitch, matched ? info::matched : info::adaptive);
         filterPanel->addAndMakeVisible (*typeSwitch);
     }
-    bypassSwitch = std::make_unique<ni::ui::ParamToggle> (m.bypassParameter(), "Bypass");
-    ni::ui::setInfo (*bypassSwitch, info::bypass);
+    bypassSwitch = std::make_unique<st::ui::ParamToggle> (m.bypassParameter(), "Bypass");
+    st::ui::setInfo (*bypassSwitch, info::bypass);
     filterPanel->addAndMakeVisible (*bypassSwitch);
 
     /* THE WINDOW. */
@@ -207,7 +207,7 @@ juce::Component& Editor::content() noexcept
     return *view;
 }
 
-ni::ui::ParamKnob* Editor::knobFor (int f)
+st::ui::ParamKnob* Editor::knobFor (int f)
 {
     for (auto& k : knobs)
         if (k.field == f)
@@ -215,7 +215,7 @@ ni::ui::ParamKnob* Editor::knobFor (int f)
     return nullptr;
 }
 
-ni::ui::ParamSelect* Editor::selectFor (int f)
+st::ui::ParamSelect* Editor::selectFor (int f)
 {
     for (auto& ch : choices)
         if (ch.field == f)
@@ -223,7 +223,7 @@ ni::ui::ParamSelect* Editor::selectFor (int f)
     return nullptr;
 }
 
-ni::ui::ParamToggle* Editor::toggleFor (int f)
+st::ui::ParamToggle* Editor::toggleFor (int f)
 {
     return f == switchField ? typeSwitch.get() : nullptr;
 }
@@ -261,7 +261,7 @@ void Editor::layout()
 
     const auto area = filterPanel->contentBounds();
     /* The switches, at the title's right: Bypass last. */
-    const int titleY = area.getY() - ni::ui::Panel::titleGap - ni::ui::Panel::titleLine - 6;
+    const int titleY = area.getY() - st::ui::Panel::titleGap - st::ui::Panel::titleLine - 6;
     int right = area.getRight();
     bypassSwitch->setBounds (right - bypassSwitch->idealWidth(), titleY, bypassSwitch->idealWidth(), rowH);
     right -= bypassSwitch->idealWidth() + switchGap;
@@ -283,7 +283,7 @@ void Editor::layout()
     {
         /* Output against the right edge, whatever the rounding left. */
         const int left = k.field == field::output ? area.getRight() - cell : area.getX() + column++ * (cell + knobGap);
-        k.control->setBounds (left, y, cell, ni::ui::Knob::cardHeight);
+        k.control->setBounds (left, y, cell, st::ui::Knob::cardHeight);
     }
 }
 
@@ -299,4 +299,4 @@ void Editor::resized()
     layout();
 }
 
-} // namespace ni::sf
+} // namespace st::sf

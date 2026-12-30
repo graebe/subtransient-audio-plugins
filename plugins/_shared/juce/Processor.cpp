@@ -9,7 +9,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni
+namespace st
 {
 
 HostClock readClock (juce::AudioPlayHead* head)
@@ -266,10 +266,10 @@ juce::RangedAudioParameter* Processor::parameterWithId (const juce::String& id) 
 void Processor::writeState (juce::MemoryBlock& out)
 {
     juce::XmlElement root (stateTag);
-    root.setAttribute ("product", NI_PRODUCT);
+    root.setAttribute ("product", ST_PRODUCT);
     root.setAttribute ("format", stateFormat);
     root.setAttribute ("state", stateVersion());
-    root.setAttribute ("version", NI_VERSION_STRING);
+    root.setAttribute ("version", ST_VERSION_STRING);
     for (auto* p : getParameters())
         if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (p))
         {
@@ -287,7 +287,7 @@ bool Processor::readState (const void* data, size_t size)
 {
     const auto root = getXmlFromBinary (data, (int) size);
     if (root == nullptr || ! root->hasTagName (stateTag)
-        || root->getStringAttribute ("product") != NI_PRODUCT
+        || root->getStringAttribute ("product") != ST_PRODUCT
         || root->getIntAttribute ("format") > stateFormat)
         return false;
 
@@ -323,4 +323,4 @@ void Processor::nonParameterStateChanged()
     updateHostDisplay (ChangeDetails().withNonParameterStateChanged (true));
 }
 
-} // namespace ni
+} // namespace st

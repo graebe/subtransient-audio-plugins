@@ -74,7 +74,7 @@ impl Refused {
             Refused::Damaged => write!(out, "The patch on the clipboard is damaged."),
             Refused::Newer(v) => write!(
                 out,
-                "The patch is version {v}, made by a newer NI Trance Gate. This one reads version {STATE_VERSION}."
+                "The patch is version {v}, made by a newer Subtransient Trance Gate. This one reads version {STATE_VERSION}."
             ),
         }
     }

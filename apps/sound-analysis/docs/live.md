@@ -1,15 +1,15 @@
 ---
 section: live
-title: NI Sound Analysis with Ableton Live
+title: Subtransient Sound Analysis with Ableton Live
 ---
 
 ## Setting up
 
-1. In Live, drag **NI Listen-In** from **Plug-Ins › VST3** onto each track to
+1. In Live, drag **Subtransient Listen-In** from **Plug-Ins › VST3** onto each track to
    analyse — last on the track, after its effects, so the app sees what you
-   hear. Give each its own **bus** and a **name** ([NI
+   hear. Give each its own **bus** and a **name** ([Subtransient
    Listen-In](../../../plugins/listen-in/README.md) has the details).
-2. Open **NI Sound Analysis** from your Applications folder. It does not
+2. Open **Subtransient Sound Analysis** from your Applications folder. It does not
    matter which is opened first.
 3. Play. The buses' LEDs light; flip the switch of each one to analyse.
 
@@ -28,6 +28,6 @@ To look at the whole mix, put a Listen-In last on the **Main** track too.
 
 ## Running it without Live
 
-`NI Sound Analysis.app/Contents/MacOS/NI Sound Analysis --demo` opens the
+`Subtransient Sound Analysis.app/Contents/MacOS/Subtransient Sound Analysis --demo` opens the
 window over synthetic tracks — a kick, a bass and a vocal that clash and peak
 on a twenty-second loop — to try every control without a set.

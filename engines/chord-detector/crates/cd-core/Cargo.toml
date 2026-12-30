@@ -4,7 +4,7 @@ version = "2026.10.9+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI Chord-Detector engine: what is sounding, and what it is called"
+description = "Subtransient Chord-Detector engine: what is sounding, and what it is called"
 publish.workspace = true
 
 [lib]
@@ -15,7 +15,7 @@ crate-type = ["rlib"]
 # the frequency methods are the only thing `std` adds, and nothing here asks.
 music-core = { path = "../../../shared/crates/music-core", default-features = false }
 # The shape of a parameter table, shared with every product's shell.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # MIDI bytes to messages. Core-only without its `std` feature, as sc-core takes it.
 wmidi = { workspace = true }
 

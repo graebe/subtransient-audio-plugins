@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate -- the editor, on a Move.
+ * Subtransient Trance Gate -- the editor, on a Move.
  *
  * The window, top to bottom: the ring and the envelope plot on the left with
  * the three panels beside them, the settings row, the Pattern plot, and the

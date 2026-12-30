@@ -16,7 +16,7 @@
  * which cargo never runs at the same time as these.
  */
 use bus_core::Writer;
-use ni_spectro::{pick_fft_size, pick_hop, Config};
+use st_spectro::{pick_fft_size, pick_hop, Config};
 use spectro_recv::{Receiver, MAX_SOURCES, OWN};
 
 const SR: f32 = 48_000.0;
@@ -376,11 +376,11 @@ fn several_channels_add_in_power() {
     /* -20 dB in every band, twice: two uncorrelated sources of equal level
      * measure +3 dB together. Not +6 (that assumes they are phase locked) and
      * not double the byte (that would be adding decibels). */
-    let one = vec![ni_spectro::db_to_byte(-20.0, -96.0, 0.0); bands];
+    let one = vec![st_spectro::db_to_byte(-20.0, -96.0, 0.0); bands];
     let mut out = vec![0u8; bands];
     r.sum_into(&[&one, &one], &mut out);
 
-    let got = ni_spectro::byte_to_db(out[0], -96.0, 0.0);
+    let got = st_spectro::byte_to_db(out[0], -96.0, 0.0);
     assert!((got - -17.0).abs() < 0.6, "two -20 dB sources read {got}, wanted -17");
 
     /* Silence adds nothing, and nothing at all is silence. */

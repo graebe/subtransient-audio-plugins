@@ -28,10 +28,10 @@
 
 #include <doctest.h>
 
-using namespace ni::tg;
-using namespace ni::tg::test;
-using ni::ui::gallery::key;
-using ni::ui::gallery::Pointer;
+using namespace st::tg;
+using namespace st::tg::test;
+using st::ui::gallery::key;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -56,9 +56,9 @@ struct Rig
         editor.tick (ms);
     }
 
-    ni::ui::StepGrid& grid() { return editor.pads().grid(); }
-    ni::ui::Step& pad (int i) { return grid().step (i); }
-    const ni::ui::Step::State& state (int i) { return grid().getState (i); }
+    st::ui::StepGrid& grid() { return editor.pads().grid(); }
+    st::ui::Step& pad (int i) { return grid().step (i); }
+    const st::ui::Step::State& state (int i) { return grid().getState (i); }
 };
 
 constexpr auto shift = juce::ModifierKeys::shiftModifier;
@@ -190,8 +190,8 @@ TEST_CASE ("trance-gate pads: a pad shows the pattern -- amount, tie, cursor, be
     rig.model.next.cursor = 2;
     rig.model.engineTransport = { true, 6.5, 125.0 };
     rig.frame();
-    CHECK (rig.state (0).drawn == ni::ui::Step::Drawn::on);
-    CHECK (rig.state (1).drawn == ni::ui::Step::Drawn::tie);
+    CHECK (rig.state (0).drawn == st::ui::Step::Drawn::on);
+    CHECK (rig.state (1).drawn == st::ui::Step::Drawn::tie);
     CHECK (rig.state (2).amount == doctest::Approx (0.5f));
     CHECK (rig.state (2).cursor);
     CHECK_FALSE (rig.state (0).cursor);

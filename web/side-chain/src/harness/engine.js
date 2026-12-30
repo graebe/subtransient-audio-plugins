@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's engine as the Move module runs it, in the page: the real
+ * Subtransient Side-Chain's engine as the Move module runs it, in the page: the real
  * sc_core_* C ABI compiled to wasm (engines/side-chain/crates/sc-web), behind
  * the three calls the kit's fake manager makes of a module (fake-schwung.js):
  *
@@ -16,13 +16,13 @@
  *   note(note, velocity, channel)        a MIDI note on or off, at offset 0
  *
  * AS THE MOVE RUNS IT, NOT AS THE PLUGIN DOES: 44.1 kHz in blocks of 128
- * frames (ni_schwung's), with the host's transport on every block and MIDI at
+ * frames (st_schwung's), with the host's transport on every block and MIDI at
  * offset 0 -- the v2 API has no offset to give. So the playhead the page draws
  * comes from the engine's own sweep, advancing as it does on the device.
  *
  * `web_ui` is answered here because on the Move the SHELL answers it, not the
- * engine: ni_schwung serves WEB_UI_VERSION for every module
- * (engines/shared/crates/ni-schwung/src/lib.rs).
+ * engine: st_schwung serves WEB_UI_VERSION for every module
+ * (engines/shared/crates/st-schwung/src/lib.rs).
  *
  * Plain JavaScript over capi.js, so `node --test` runs it on the same wasm.
  */
@@ -34,7 +34,7 @@ const STATE_MAX = 4096;
 const WEB_UI_VERSION = '1';
 
 /*
- * sc_transport_t (ni_dsp::ffi::CTransport), repr(C) on wasm32:
+ * sc_transport_t (st_dsp::ffi::CTransport), repr(C) on wasm32:
  *   int running @0, double beats @8, float bpm @16 -- 24 bytes.
  */
 const TRANSPORT_SIZE = 24;

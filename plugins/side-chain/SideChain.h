@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain on the JUCE shell: the iPlug2 build's identity, parameters
+ * Subtransient Side-Chain on the JUCE shell: the iPlug2 build's identity, parameters
  * and saved state, around the same Rust engine, with the native editor.
  *
  * WHAT CARRIES A LIVE SET ACROSS FROM THE iPlug2 BUILD, each in its place:
@@ -10,15 +10,15 @@
  *   the class        the iPlug2 class ID itself (CMakeLists.txt: IPLUG2_CLASS,
  *                    JUCE_VST3_COMPONENT_CLASS), so a set finds this build as
  *                    it found the old one
- *   the bundle       NISideChain.vst3, the old bundle's name, so installing
+ *   the bundle       SubtransientSideChain.vst3, the old bundle's name, so installing
  *                    this one replaces it instead of standing beside it with
  *                    the same class
  *   the parameters   the same fifteen at the same IDs (Params.h, legacy
  *                    parameter IDs), holding plain values exactly
- *                    (ni::Parameter); Bypass is the host's, ID 15 here and
+ *                    (st::Parameter); Bypass is the host's, ID 15 here and
  *                    65536 there
  *   the state        the iPlug2 chunk, fifteen values and the bypass after
- *                    them (ni::nist, Params.h's layout), read and written
+ *                    them (st::nist, Params.h's layout), read and written
  *                    byte for byte; the bypass is restored too, which iPlug2
  *                    left in its controller. The kick the plot shows (Kick.h)
  *                    rides after the values as the chunk's one string, and
@@ -61,7 +61,7 @@
 #include "Parameter.h"
 #include "Params.h"
 #include "Processor.h"
-#include "ni/Scope.h"
+#include "st/Scope.h"
 #include "sc_shell.h"
 
 #include <array>
@@ -69,12 +69,12 @@
 #include <memory>
 #include <vector>
 
-namespace ni::sc
+namespace st::sc
 {
 
 class EngineModel;
 
-class Processor final : public ni::Processor
+class Processor final : public st::Processor
 {
 public:
     /*
@@ -83,7 +83,7 @@ public:
      * 512 columns is about a pixel and a half each at the plot's width.
      */
     static constexpr int scopeColumns = 512;
-    using Scope = ni::Scope<scopeColumns>;
+    using Scope = st::Scope<scopeColumns>;
     static_assert (Kick::columns == scopeColumns, "the kick is drawn on the scope's columns");
 
     Processor();
@@ -105,7 +105,7 @@ public:
     /* ---- what the model and the tests reach */
 
     sc_shell_t* engine() const noexcept { return shell.get(); }
-    ni::Parameter& parameter (int index) const noexcept { return *params[(std::size_t) index]; }
+    st::Parameter& parameter (int index) const noexcept { return *params[(std::size_t) index]; }
     const Scope& scope() const noexcept { return capture; }
     Kick& kick() noexcept { return behind; }
     const Kick& kick() const noexcept { return behind; }
@@ -124,7 +124,7 @@ protected:
 private:
     /* One block through the engine. `heard`: the host's buffer is ducked in
      * place and the scope fed; otherwise the engine runs on a copy. */
-    void run (juce::AudioBuffer<float>&, const juce::MidiBuffer&, const ni::HostClock&, bool heard);
+    void run (juce::AudioBuffer<float>&, const juce::MidiBuffer&, const st::HostClock&, bool heard);
 
     struct ShellDeleter
     {
@@ -132,8 +132,8 @@ private:
     };
     std::unique_ptr<sc_shell_t, ShellDeleter> shell;
 
-    std::array<ni::Parameter*, kNumParams> params {};
-    ni::Parameter* bypass = nullptr;
+    std::array<st::Parameter*, kNumParams> params {};
+    st::Parameter* bypass = nullptr;
 
     Scope capture;
     Kick behind;
@@ -151,4 +151,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::sc
+} // namespace st::sc

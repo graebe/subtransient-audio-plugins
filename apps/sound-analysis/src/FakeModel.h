@@ -29,7 +29,7 @@
 #include <functional>
 #include <map>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class FakeModel final : public Model
@@ -107,4 +107,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FakeModel)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

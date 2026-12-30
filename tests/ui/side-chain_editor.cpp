@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's native editor, held to its manual (plugins/side-chain/
+ * Subtransient Side-Chain's native editor, held to its manual (plugins/side-chain/
  * docs/live.md) and to the web editor it replaces (plugins/side-chain/ui):
  *
  *   the parameters    the fifteen, in the iPlug2 order, with the plugin's text
@@ -37,10 +37,10 @@
 
 #include <doctest.h>
 
-using namespace ni::sc;
-using ni::sc::test::FakeModel;
-using ni::ui::gallery::key;
-using ni::ui::gallery::Pointer;
+using namespace st::sc;
+using st::sc::test::FakeModel;
+using st::ui::gallery::key;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -348,7 +348,7 @@ TEST_CASE ("side-chain: a double-click on the bottom corner puts Attack (2 %) an
 
     auto& h = rig.handle (Shaper::Which::bottom);
     Pointer p;
-    p.doubleClick (h, ni::ui::test::centreOf (h));
+    p.doubleClick (h, st::ui::test::centreOf (h));
     CHECK (rig.model.params.log() == "begin 4, value 4 0.010, end 4, begin 7, value 7 1.000, end 7");
 }
 
@@ -520,7 +520,7 @@ namespace
 float targetNow (FakeModel& model)
 {
     const auto& scope = model.capture;
-    return ni::ui::plot::LevelRange::targetFor (ni::ui::plot::peak (
+    return st::ui::plot::LevelRange::targetFor (st::ui::plot::peak (
         { scope.data.data(), Scope::stride, scope.count }, { Scope::dryLo, Scope::dryHi, Scope::wetLo, Scope::wetHi },
         [&scope] (int column) { return scope.isSeen (column); }));
 }
@@ -563,7 +563,7 @@ TEST_CASE ("side-chain: only what has been seen counts towards the range")
     Rig rig;
     rig.model.fillScope (512, 0, 0.8f);
     rig.frame();
-    CHECK (rig.shaper().levelRange().db() == ni::ui::plot::LevelRange::floorDb);
+    CHECK (rig.shaper().levelRange().db() == st::ui::plot::LevelRange::floorDb);
 }
 
 TEST_CASE ("side-chain: a double-click on the well holds full scale; on a handle it resets the handle")
@@ -685,7 +685,7 @@ TEST_CASE ("side-chain: the hint states the window's conventions, and nothing el
     CHECK (rig.conventions() == all);
     /* The bar has room for all three: none is cut with an ellipsis. */
     auto& bar = rig.editor.frame().hint();
-    CHECK (ni::ui::clausesWidth (bar.getConventions()) <= (float) bar.tipsBounds().getWidth());
+    CHECK (st::ui::clausesWidth (bar.getConventions()) <= (float) bar.tipsBounds().getWidth());
 }
 
 TEST_CASE ("side-chain: Time reads the stages in ms or in % of the cycle; the sound is the same")
@@ -739,13 +739,13 @@ TEST_CASE ("side-chain: typing into a stage, the unit you type wins; a bare numb
 TEST_CASE ("side-chain: every line is held to 72 characters, in every source")
 {
     Rig rig;
-    NI_CHECK_INFO_LIMIT (rig.editor);
+    ST_CHECK_INFO_LIMIT (rig.editor);
     rig.setSource (Source::midi);
-    NI_CHECK_INFO_LIMIT (rig.editor);
+    ST_CHECK_INFO_LIMIT (rig.editor);
     rig.setSource (Source::sidechain);
-    NI_CHECK_INFO_LIMIT (rig.editor);
-    CHECK (ni::ui::infoOf (rig.handle (Shaper::Which::end)).startsWith ("Release"));
-    CHECK (ni::ui::infoOf (rig.editor.knob (param::delay)).startsWith ("Delay"));
+    ST_CHECK_INFO_LIMIT (rig.editor);
+    CHECK (st::ui::infoOf (rig.handle (Shaper::Which::end)).startsWith ("Release"));
+    CHECK (st::ui::infoOf (rig.editor.knob (param::delay)).startsWith ("Delay"));
 }
 
 TEST_CASE ("side-chain: the controls are named in words, as the manual names them, and each line by its label")
@@ -761,9 +761,9 @@ TEST_CASE ("side-chain: the controls are named in words, as the manual names the
     for (const int i : { param::channel, param::velSens, param::threshold })
     {
         CAPTURE (i);
-        CHECK (ni::ui::infoOf (e.knob (i)).startsWith (e.knob (i).getLabel() + juce::String::fromUTF8 (" \xe2\x80\x94")));
+        CHECK (st::ui::infoOf (e.knob (i)).startsWith (e.knob (i).getLabel() + juce::String::fromUTF8 (" \xe2\x80\x94")));
     }
-    CHECK (ni::ui::infoOf (e.select (param::source)).startsWith ("Source"));
+    CHECK (st::ui::infoOf (e.select (param::source)).startsWith ("Source"));
 
     /* The longest, THRESHOLD, fits its card at seven knobs, and SOURCE its
      * label's width: neither runs into the next thing. */
@@ -781,15 +781,15 @@ TEST_CASE ("side-chain: each source's catch has its remedy where the control is 
 {
     Rig rig;
     /* Live routes no MIDI to an audio track; a key is routed in Live. */
-    CHECK (ni::ui::infoOf (rig.editor.select (param::source)).contains ("MIDI needs a MIDI track"));
-    CHECK (ni::ui::infoOf (rig.editor.knob (param::threshold)).contains ("route it in Live's sidechain"));
+    CHECK (st::ui::infoOf (rig.editor.select (param::source)).contains ("MIDI needs a MIDI track"));
+    CHECK (st::ui::infoOf (rig.editor.knob (param::threshold)).contains ("route it in Live's sidechain"));
 }
 
 TEST_CASE ("side-chain: no handle's line repeats the conventions' double-click")
 {
     Rig rig;
     for (const auto w : { Shaper::Which::start, Shaper::Which::bottom, Shaper::Which::holdEnd, Shaper::Which::end })
-        CHECK_FALSE (ni::ui::infoOf (rig.handle (w)).contains ("double-click"));
+        CHECK_FALSE (st::ui::infoOf (rig.handle (w)).contains ("double-click"));
     CHECK (rig.conventions().contains ("double-click to reset"));
 }
 
@@ -801,7 +801,7 @@ void playing (Rig& rig, float level);
 
 /* Three Listen-Ins: "Kick" live on 3, an unnamed one gone quiet on 5, an
  * unnamed one at 44.1 kHz on 7. */
-std::vector<ni::ui::BusSource> threeListenIns()
+std::vector<st::ui::BusSource> threeListenIns()
 {
     return { { 3, true, 48000, "Kick" }, { 5, false, 48000, {} }, { 7, true, 44100, {} } };
 }
@@ -850,7 +850,7 @@ TEST_CASE ("side-chain: the Kick sits at the shape row's far end, clear of the s
     CHECK (picker.getY() == row.getY());
     CHECK (picker.getRight() == rig.editor.content().getWidth());
     CHECK (picker.getX() > row.getRight());
-    CHECK (ni::ui::infoOf (picker).startsWith ("Kick"));
+    CHECK (st::ui::infoOf (picker).startsWith ("Kick"));
 }
 
 TEST_CASE ("side-chain: the caption says what the kick in the picture is")
@@ -918,30 +918,30 @@ void playing (Rig& rig, float level)
 }
 } // namespace
 
-NI_SNAPSHOT_TEST ("side-chain: Cycle, playing")
+ST_SNAPSHOT_TEST ("side-chain: Cycle, playing")
 {
     Rig rig;
     playing (rig, 0.8f);
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-cycle");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-cycle");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: Cycle, a quiet track at -24 dBFS, zoomed to fill the well with 3 dB to spare")
+ST_SNAPSHOT_TEST ("side-chain: Cycle, a quiet track at -24 dBFS, zoomed to fill the well with 3 dB to spare")
 {
     Rig rig;
     playing (rig, 0.063f);
     REQUIRE (rig.shaper().levelRange().label() == juce::String (juce::CharPointer_UTF8 ("\xe2\x88\x92" "21 dB")));
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-quiet");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-quiet");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: Cycle, a loud track at 0 dBFS, with 3 dB to spare")
+ST_SNAPSHOT_TEST ("side-chain: Cycle, a loud track at 0 dBFS, with 3 dB to spare")
 {
     Rig rig;
     playing (rig, 1.0f);
     REQUIRE (rig.shaper().levelRange().label() == "+3 dB");
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-loud");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-loud");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: MIDI, no note arriving")
+ST_SNAPSHOT_TEST ("side-chain: MIDI, no note arriving")
 {
     Rig rig;
     rig.setSource (Source::midi);
@@ -949,10 +949,10 @@ NI_SNAPSHOT_TEST ("side-chain: MIDI, no note arriving")
     rig.model.engine.advancing = false;
     rig.model.engine.stage = Stage::idle;
     rig.frame (1000.0);
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-midi");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-midi");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: Sidechain, no key routed, nothing coming in, the shape overrunning")
+ST_SNAPSHOT_TEST ("side-chain: Sidechain, no key routed, nothing coming in, the shape overrunning")
 {
     Rig rig;
     rig.setSource (Source::sidechain);
@@ -960,10 +960,10 @@ NI_SNAPSHOT_TEST ("side-chain: Sidechain, no key routed, nothing coming in, the 
     rig.model.engine.msPerCycle = 500.0;
     rig.model.fillScope (512, 512, 0.0f);
     rig.frame();
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-sidechain");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-sidechain");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: an early duck wrapping round the cycle, a handle with keyboard focus")
+ST_SNAPSHOT_TEST ("side-chain: an early duck wrapping round the cycle, a handle with keyboard focus")
 {
     Rig rig;
     rig.model.params[param::delay].setValueNotifyingHost (0.45f);   // -10 %: from 90 %
@@ -971,12 +971,12 @@ NI_SNAPSHOT_TEST ("side-chain: an early duck wrapping round the cycle, a handle 
     playing (rig, 0.8f);
     auto& h = rig.handle (Shaper::Which::bottom);
     h.focusGained (juce::Component::focusChangedByTabKey);
-    rig.editor.frame().infoState().focus (ni::ui::infoOf (h), &h);
+    rig.editor.frame().infoState().focus (st::ui::infoOf (h), &h);
     rig.frame();
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-focus");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-focus");
 }
 
-NI_SNAPSHOT_TEST ("side-chain: Cycle, the kick from a Listen-In in amber behind the bass")
+ST_SNAPSHOT_TEST ("side-chain: Cycle, the kick from a Listen-In in amber behind the bass")
 {
     Rig rig;
     rig.model.kickView = { 3, KickStatus::aligned, threeListenIns() };
@@ -988,7 +988,7 @@ NI_SNAPSHOT_TEST ("side-chain: Cycle, the kick from a Listen-In in amber behind 
     rig.model.engine.stage = Stage::release;
     rig.frames (60);
     REQUIRE (rig.shaper().showsKick());
-    NI_CHECK_SNAPSHOT (rig.editor, "side-chain-kick");
+    ST_CHECK_SNAPSHOT (rig.editor, "side-chain-kick");
 }
 
 /* ---------------------------------------------------------------- Space -- */
@@ -999,6 +999,6 @@ TEST_CASE ("side-chain: Space is the host's, wherever a click leaves the keyboar
 {
     Rig rig;
     rig.frame();
-    const auto users = ni::ui::test::spaceUsersAfterClicks (rig.editor);
+    const auto users = st::ui::test::spaceUsersAfterClicks (rig.editor);
     CHECK_MESSAGE (users.isEmpty(), users.joinIntoString ("\n").toStdString());
 }

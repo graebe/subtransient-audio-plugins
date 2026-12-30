@@ -69,7 +69,7 @@
 #include <functional>
 #include <memory>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Popup;
@@ -226,4 +226,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Select)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

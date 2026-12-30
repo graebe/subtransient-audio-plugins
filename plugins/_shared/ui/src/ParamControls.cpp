@@ -6,7 +6,7 @@
  */
 #include "ParamControls.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 /* ----------------------------------------------------------- ParamKnob -- */
@@ -99,4 +99,4 @@ void ParamToggle::refresh()
     setOn (bound.value() >= 0.5f);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

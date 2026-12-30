@@ -1,16 +1,16 @@
 ---
-title: NI Sound Analysis
+title: Subtransient Sound Analysis
 tagline: A window of its own beside Live — spectrograms of any number of tracks, the full loudness meter for each, any two compared, and the places where something is wrong.
 order: 1
 platforms: [macOS]
 engine: engines/sound-analysis
-crates: [sa-core, sa-capi, sa-cli, ni-loudness, ni-spectro, bus-core]
-tests: [ni_ui_tests_sound_analysis_unit, ni_ui_tests_sound_analysis_snapshots, sound_analysis_smoke, sound_analysis_smoke_demo]
+crates: [sa-core, sa-capi, sa-cli, st-loudness, st-spectro, bus-core]
+tests: [st_ui_tests_sound_analysis_unit, st_ui_tests_sound_analysis_snapshots, sound_analysis_smoke, sound_analysis_smoke_demo]
 ---
 
-# NI Sound Analysis
+# Subtransient Sound Analysis
 
-Put **NI Listen-In** on the tracks you want to look at, open **NI Sound
+Put **Subtransient Listen-In** on the tracks you want to look at, open **Subtransient Sound
 Analysis**, and tick them. Each gets a spectrogram, a loudness meter and a lane
 in a timeline that marks every place where something is wrong: a peak over the
 ceiling, two tracks fighting for the same band, a mix that falls apart in mono.
@@ -21,11 +21,11 @@ Live's audio, and Live cannot stall it. It only ever listens.
 
 ## Three ideas first
 
-**Buses.** NI Listen-In sends the audio of the track it sits on to one of
+**Buses.** Subtransient Listen-In sends the audio of the track it sits on to one of
 sixteen *buses*: a shared piece of memory on your Mac that any program of
-yours may read. NI Spectrogram reads them inside Live; NI Sound Analysis reads
+yours may read. Subtransient Spectrogram reads them inside Live; Subtransient Sound Analysis reads
 them from outside. A bus has a number (1 to 16) and the name you gave it in
-Listen-In. See [NI Listen-In](../../plugins/listen-in/README.md).
+Listen-In. See [Subtransient Listen-In](../../plugins/listen-in/README.md).
 
 **Watching.** The app sees every bus that exists, but analyses only the ones
 you tick. Each ticked bus is a *channel*: it is measured, drawn and checked
@@ -39,12 +39,12 @@ where Live's playhead is.
 
 ### 1. Send the tracks
 
-In Live, put **NI Listen-In** on each track you want to see — say Kick, Bass
+In Live, put **Subtransient Listen-In** on each track you want to see — say Kick, Bass
 and Vocals — and give each its own bus and a name. Play the song.
 
 ### 2. Open the app and tick the buses
 
-Open **NI Sound Analysis**. The list on the left shows all sixteen slots:
+Open **Subtransient Sound Analysis**. The list on the left shows all sixteen slots:
 
 | What the row shows | What it means |
 |---|---|
@@ -56,7 +56,7 @@ Flip the switch of **Kick**, **Bass** and **Vocals**. A Listen-In removed and
 added again in Live is followed by itself; a bus that disappears stays ticked
 until you let it go.
 
-With no Listen-In anywhere, the middle of the window says *Put NI Listen-In on
+With no Listen-In anywhere, the middle of the window says *Put Subtransient Listen-In on
 a track in Live and pick a bus*; it finds the first one within a second.
 
 ### 3. Read the spectrograms
@@ -90,7 +90,7 @@ for on every pair, chosen or not.
 ### 5. Read the loudness panel
 
 Click a tile (or a problem) to select its channel. The panel on the right
-reads it the way [NI Loudness Meter](../../plugins/loudness-meter/README.md)
+reads it the way [Subtransient Loudness Meter](../../plugins/loudness-meter/README.md)
 does:
 
 | Reading | What it is |
@@ -171,13 +171,13 @@ warning (the mono sum 3 LU quieter) points at the moment to listen to in mono.
 
 ## From the command line
 
-The same engine without the window: `ni-sound-analysis`. It is for a quick
+The same engine without the window: `st-sound-analysis`. It is for a quick
 look from a terminal, and for scripts — a check that fails when a bounce
 clips, a loop over takes. Build it once:
 
 ```sh
-cargo build -p sa-cli --release          # target/release/ni-sound-analysis
-cmake --build build --target ni_sound_analysis_cli   # or: a copy in build/out
+cargo build -p sa-cli --release          # target/release/st-sound-analysis
+cmake --build build --target st_sound_analysis_cli   # or: a copy in build/out
 ```
 
 **Name a bus by its number or its label.** `3`, `Vocals`, `vocals` and `voc`
@@ -188,14 +188,14 @@ that names them both — the program never guesses.
 ### What is there
 
 ```text
-$ ni-sound-analysis buses
+$ st-sound-analysis buses
 slot  state      rate  label
    1  live   48.0 kHz  Kick
    2  live   48.0 kHz  Bass
    3  live   48.0 kHz  Vocals
 ```
 
-`ni-sound-analysis targets` lists the loudness targets, numbered; `--target`
+`st-sound-analysis targets` lists the loudness targets, numbered; `--target`
 takes the number or the name (`--target spotify`).
 
 ### Measure, then report
@@ -205,8 +205,8 @@ runs — and then prints every reading, every problem with what fired and why,
 and the pairs that mask each other:
 
 ```text
-$ ni-sound-analysis analyse kick bass --seconds 4 --target spotify
-NI Sound Analysis v2026.12.17.1 -- 4.0 s asked for, 0:04.1 on the session clock
+$ st-sound-analysis analyse kick bass --seconds 4 --target spotify
+Subtransient Sound Analysis v2026.12.17.1 -- 4.0 s asked for, 0:04.1 on the session clock
 Target Spotify (-14.0 LUFS, ±1.0 LU, -1.0 dBTP); ceiling -1.0 dBTP
 
 slot  label               M      S      I   LRA  TPmax   PLR   PSR   corr     DC  mono  verdict
@@ -236,7 +236,7 @@ same report as one JSON document, a missing reading as `null`.
 | 2 | it could not measure as asked: a usage error, a bus that does not exist |
 
 ```sh
-ni-sound-analysis analyse Main --seconds 30 --target spotify --json > report.json || echo "check report.json"
+st-sound-analysis analyse Main --seconds 30 --target spotify --json > report.json || echo "check report.json"
 ```
 
 ### Watch live
@@ -249,7 +249,7 @@ ends it with the same summary `analyse` prints; `--seconds` ends it by
 itself.
 
 ```text
-$ ni-sound-analysis watch kick vocals --seconds 2 --interval 1 | cat
+$ st-sound-analysis watch kick vocals --seconds 2 --interval 1 | cat
 0:00.3 opened warning  True-peak over on Vocals, 0:00.2 (still open). True peak reached -0.2 dBTP, above the -1.0 dBTP ceiling: a lossy encoder may clip it (critical above 0.0 dBTP).
 0:00.4 opened critical Clipping on Vocals, 0:00.3 (still open). 3 or more samples in a row at full scale (|x| ≥ 0.999): the signal is clipped.
 0:01.0  1 Kick           M -18.1 S — I -18.9 LRA — TPmax -4.9 corr +1.00 not yet
@@ -260,7 +260,7 @@ $ ni-sound-analysis watch kick vocals --seconds 2 --interval 1 | cat
 
 ## With an AI assistant (MCP)
 
-`ni-sound-analysis mcp` speaks the [Model Context
+`st-sound-analysis mcp` speaks the [Model Context
 Protocol](https://modelcontextprotocol.io) on its input and output, so an
 assistant such as Claude can listen along: *"Is anything clipping?"*, *"Is
 the kick masking the bass?"*, *"How far is the mix from Spotify's target?"*.
@@ -269,7 +269,7 @@ It reads the buses read-only, as the app does.
 **Register it once.** In Claude Code:
 
 ```sh
-claude mcp add ni-sound-analysis -- /path/to/ni-sound-analysis mcp
+claude mcp add st-sound-analysis -- /path/to/st-sound-analysis mcp
 ```
 
 In Claude Desktop, add it to `claude_desktop_config.json` (Settings ›
@@ -278,8 +278,8 @@ Developer › Edit Config) and restart:
 ```json
 {
   "mcpServers": {
-    "ni-sound-analysis": {
-      "command": "/path/to/ni-sound-analysis",
+    "st-sound-analysis": {
+      "command": "/path/to/st-sound-analysis",
       "args": ["mcp"]
     }
   }
@@ -308,7 +308,7 @@ the replies shortened):
 
 ```text
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"by-hand","version":"1"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"NI Sound Analysis","version":"v2026.12.17.1",…},"instructions":"NI Sound Analysis listens to the audio buses …"}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"Subtransient Sound Analysis","version":"v2026.12.17.1",…},"instructions":"Subtransient Sound Analysis listens to the audio buses …"}}
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 → {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"watch","arguments":{"buses":["vocals","bass"],"target":"spotify"}}}
 ← … {"watching":[{"slot":3,"label":"Vocals","exists":true,"live":true},{"slot":2,"label":"Bass",…}],"target":{"name":"Spotify","loudness_lufs":-14.0,…},"ceiling_dbtp":-1.0}
@@ -327,8 +327,8 @@ The server ends when its input closes. Why it is built this way is
 
 The engine is Rust: `sa-core` (`engines/sound-analysis`) runs one worker
 thread that reads every watched bus every 10 ms, measures each channel with
-`ni-loudness` (the same code as NI Loudness Meter), draws it with
-`ni-spectro` (the same analyzer as NI Spectrogram) and runs the detectors on
+`st-loudness` (the same code as Subtransient Loudness Meter), draws it with
+`st-spectro` (the same analyzer as Subtransient Spectrogram) and runs the detectors on
 100 ms blocks; `sa-capi` gives it a C ABI. The window is a JUCE 9 application
 built from the native Ultraviolet kit, and reads the engine at 30 frames a
 second on its own thread. Nothing is shared between the two but lock-free
@@ -337,5 +337,5 @@ rings. The design is [ADR 0009](../../docs/adr/0009-sound-analysis-app.md).
 The app is not sandboxed: a sandboxed program cannot open the buses. It reads
 them read-only, and only your own user's.
 
-See [NI Sound Analysis with Ableton Live](docs/live.md) for setting it up, and
+See [Subtransient Sound Analysis with Ableton Live](docs/live.md) for setting it up, and
 [the problems](docs/problems.md) for every rule.

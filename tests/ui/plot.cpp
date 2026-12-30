@@ -20,7 +20,7 @@
 #include <cmath>
 #include <vector>
 
-using namespace ni::ui;
+using namespace st::ui;
 namespace c = uv::tok::colour;
 
 namespace
@@ -628,7 +628,7 @@ TEST_CASE ("plot: assistive technology presses a level range's well to hold it a
     CHECK_FALSE (none->getActions().contains (juce::AccessibilityActionType::press));
 }
 
-NI_SNAPSHOT_TEST ("plot: envelope, signal, and a capture filling past its step")
+ST_SNAPSHOT_TEST ("plot: envelope, signal, and a capture filling past its step")
 {
-    NI_CHECK_PAGE ("display-plot", "plot-wells");
+    ST_CHECK_PAGE ("display-plot", "plot-wells");
 }

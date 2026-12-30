@@ -3,14 +3,14 @@
 
 /*!
 The cycle table: how often the duck fires, in beats per cycle. The parsing is
-`ni_dsp::rate`'s; the list is this product's, and its order is the wire.
+`st_dsp::rate`'s; the list is this product's, and its order is the wire.
 
 Unlike the Trance Gate's table, `1/1` is here and first: one duck per bar is
 the long swell under a build. So the indices differ between the two products,
 and `RATE_DEFAULT` is an index into THIS table.
 */
 
-pub use ni_dsp::rate::Rate;
+pub use st_dsp::rate::Rate;
 
 pub static RATES: &[Rate] = &[
     Rate { label: "1/1",   beats: 4.0 },
@@ -36,7 +36,7 @@ pub const RATE_DEFAULT: usize = 4;
 
 /// A label, a bare number as an index, or [`RATE_DEFAULT`].
 pub fn index_from(val: &str) -> usize {
-    ni_dsp::rate::index_from(RATES, RATE_DEFAULT, val)
+    st_dsp::rate::index_from(RATES, RATE_DEFAULT, val)
 }
 
 #[cfg(test)]

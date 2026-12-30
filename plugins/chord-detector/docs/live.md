@@ -1,11 +1,11 @@
 ---
 section: live
-title: NI Chord-Detector in Ableton Live
+title: Subtransient Chord-Detector in Ableton Live
 ---
 
 ## Where to put it
 
-NI Chord-Detector is an **instrument**, because Live gives a plugin the notes of
+Subtransient Chord-Detector is an **instrument**, because Live gives a plugin the notes of
 a MIDI track only when it is an instrument. It makes no sound, so it goes where
 it can hear the notes without taking the place of the synth that plays them.
 
@@ -13,13 +13,13 @@ it can hear the notes without taking the place of the synth that plays them.
 
 1. Group your synth into an Instrument Rack: select it and press **⌘G**
    (**Ctrl+G** on Windows).
-2. Open the rack's chain list and drag **NI Chord-Detector** into the empty
+2. Open the rack's chain list and drag **Subtransient Chord-Detector** into the empty
    space under the synth's chain. It becomes a second chain.
-3. Play. Both chains get every note: the synth sounds, NI Chord-Detector names.
+3. Play. Both chains get every note: the synth sounds, Subtransient Chord-Detector names.
 
 **On its own track.** To watch a track without touching it:
 
-1. Make a new MIDI track and put NI Chord-Detector on it.
+1. Make a new MIDI track and put Subtransient Chord-Detector on it.
 2. Set its **MIDI From** to the track you want to watch, and its monitoring to
    **In**.
 
@@ -64,7 +64,7 @@ names appear above the staff where each chord began.
 
 ## When it shows nothing
 
-- **Nothing at all:** NI Chord-Detector is on an audio track, or the track is not
+- **Nothing at all:** Subtransient Chord-Detector is on an audio track, or the track is not
   monitoring. It needs MIDI: put it on a MIDI track, in an Instrument Rack, or
   set **MIDI From** as above.
 - **It stops naming after Stop:** Live's Stop sends *All Notes Off*, and every
@@ -75,21 +75,23 @@ names appear above the staff where each chord began.
 1. **Quit Live completely** — Live keeps every plugin it has loaded in memory
    until it quits, so a bundle replaced while it runs is not the one you see.
 2. Download `chord-detector-<version>-macOS.zip` from the release (universal: Apple
-   silicon and Intel) and copy `NIChordDetector.vst3` from it into
+   silicon and Intel) and copy `SubtransientChordDetector.vst3` from it into
    `~/Library/Audio/Plug-Ins/VST3`, replacing the one there.
+   Delete an `NIChordDetector.vst3` you find there: it is this plugin under its
+   former name, and two bundles with one ID confuse Live. Sets open unchanged.
 
 3. A bundle that is not notarised is refused until its quarantine
    attribute is removed:
 
    ```sh
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NIChordDetector.vst3
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientChordDetector.vst3
    ```
 
 4. Start Live, open **Settings → Plug-Ins**, turn on **Use VST3 Plug-In System
-   Folders** if it is off, and press **Rescan**. NI Chord-Detector appears in
-   the browser as an instrument under **Neon Ingvy**.
+   Folders** if it is off, and press **Rescan**. Subtransient Chord-Detector appears in
+   the browser as an instrument under **Subtransient**.
 
-NI Chord-Detector is a VST3, for macOS; Linux and Windows follow in a
+Subtransient Chord-Detector is a VST3, for macOS; Linux and Windows follow in a
 later release.
 
 The licence notices travel with the plugin: the bundle carries `LICENSE`,

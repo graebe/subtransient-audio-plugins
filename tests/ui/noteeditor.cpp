@@ -16,8 +16,8 @@
 
 #include <doctest.h>
 
-using namespace ni::ui;
-using ni::ui::gallery::Pointer;
+using namespace st::ui;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -250,7 +250,7 @@ TEST_CASE ("overview: content to x and back; a press centres the view there")
     p.up();
 }
 
-NI_SNAPSHOT_TEST ("note editor: ruler, rows, note bars and the overview")
+ST_SNAPSHOT_TEST ("note editor: ruler, rows, note bars and the overview")
 {
-    NI_CHECK_PAGE ("Note Editor", "music-note-editor");
+    ST_CHECK_PAGE ("Note Editor", "music-note-editor");
 }

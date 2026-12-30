@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The words NI Vocalize's window writes: what every control does, the panels
+ * The words Subtransient Vocalize's window writes: what every control does, the panels
  * and the plots, and the hint bar's conventions -- together, so they can be
  * read, reviewed and edited in one place, in one voice.
  *
@@ -16,10 +16,10 @@
 
 #include "Info.h"
 
-namespace ni::vz::info
+namespace st::vz::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* THE PANELS: which vowel, how far, and what comes out. */
 inline constexpr InfoText vowelPanel { "Vowel — which vowel, and whose voice sings it." };
@@ -54,6 +54,6 @@ inline constexpr InfoText percentValue { "Value — click to type a percentage; 
 inline constexpr InfoText dbValue { "Value — click to type a level in dB, such as -6." };
 
 /* The window's own: the signature in the hint bar. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
-} // namespace ni::vz::info
+} // namespace st::vz::info

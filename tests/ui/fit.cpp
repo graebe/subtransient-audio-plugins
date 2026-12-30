@@ -9,7 +9,7 @@
 
 #include <doctest.h>
 
-using namespace ni::ui;
+using namespace st::ui;
 
 TEST_CASE ("fit: the scale fits the design width into the viewport")
 {

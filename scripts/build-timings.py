@@ -8,8 +8,8 @@
                              [--script TEXT] [--slowest N] [--json]
 
 Reads the JSON lines scripts/timing.sh appends (one per stage; the log is
-~/Library/Logs/neon-ingvy/build-timings.jsonl on macOS,
-$XDG_STATE_HOME/neon-ingvy/build-timings.jsonl elsewhere, NI_TIMING_LOG or
+~/Library/Logs/subtransient/build-timings.jsonl on macOS,
+$XDG_STATE_HOME/subtransient/build-timings.jsonl elsewhere, ST_TIMING_LOG or
 --log another, read with every file it was rotated into, build-timings.<UTC
 time>.jsonl beside it) and prints:
 
@@ -39,13 +39,13 @@ from collections import OrderedDict, defaultdict
 
 
 def default_log():
-    if os.environ.get("NI_TIMING_LOG"):
-        return os.environ["NI_TIMING_LOG"]
+    if os.environ.get("ST_TIMING_LOG"):
+        return os.environ["ST_TIMING_LOG"]
     home = os.path.expanduser("~")
     if platform.system() == "Darwin":
-        return os.path.join(home, "Library", "Logs", "neon-ingvy", "build-timings.jsonl")
+        return os.path.join(home, "Library", "Logs", "subtransient", "build-timings.jsonl")
     state = os.environ.get("XDG_STATE_HOME") or os.path.join(home, ".local", "state")
-    return os.path.join(state, "neon-ingvy", "build-timings.jsonl")
+    return os.path.join(state, "subtransient", "build-timings.jsonl")
 
 
 def log_files(path):

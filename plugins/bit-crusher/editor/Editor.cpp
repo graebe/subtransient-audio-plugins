@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Bit-Crusher's window. Editor.h has its layout and its rules.
+ * Subtransient Bit-Crusher's window. Editor.h has its layout and its rules.
  */
 #include "Editor.h"
 
@@ -14,7 +14,7 @@
 #include "ParamChoiceKnob.h"
 #include "UvTokens.h"
 
-namespace ni::bc
+namespace st::bc
 {
 
 namespace
@@ -31,7 +31,7 @@ constexpr int refreshFieldW = 72;
 struct Group
 {
     const char* title;
-    ni::ui::InfoText line;
+    st::ui::InfoText line;
     std::array<int, 3> knobs;
     std::vector<int> toggles;
 };
@@ -50,8 +50,8 @@ const std::array<Group, 4>& groups()
 struct Labels
 {
     const char* label;
-    ni::ui::InfoText line;
-    ni::ui::InfoText value;
+    st::ui::InfoText line;
+    st::ui::InfoText value;
 };
 
 /* A knob's label and lines, or a switch's label and line. */
@@ -85,18 +85,18 @@ Labels labelsOf (int index)
 /* The content: lets its controls' light -- a knob's focus ring at a panel's
  * edge -- reach past it. */
 class Editor::View final : public juce::Component,
-                           public ni::ui::Luminous
+                           public st::ui::Luminous
 {
 public:
-    View() { setTitle ("NI Bit-Crusher"); }
+    View() { setTitle ("Subtransient Bit-Crusher"); }
 
-    void paint (juce::Graphics& g) override { ni::ui::paintChildLights (g, *this); }
-    void paintLight (juce::Graphics& g) override { ni::ui::forwardChildLights (g, *this); }
+    void paint (juce::Graphics& g) override { st::ui::paintChildLights (g, *this); }
+    void paintLight (juce::Graphics& g) override { st::ui::forwardChildLights (g, *this); }
 };
 
 /* ------------------------------------------------------------- editor -- */
 
-Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
+Editor::Editor (Model& m, st::ui::EditorFrame::Clock clock)
     : model (m),
       window (std::move (clock)),
       view (std::make_unique<View>()),
@@ -113,7 +113,7 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
     for (size_t p = 0; p < groups().size(); ++p)
     {
         const auto& group = groups()[p];
-        panels[p] = std::make_unique<ni::ui::Panel> (group.title);
+        panels[p] = std::make_unique<st::ui::Panel> (group.title);
         panels[p]->setTitleInfo (group.line);
         view->addAndMakeVisible (*panels[p]);
 
@@ -122,13 +122,13 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
             const auto words = labelsOf (index);
             /* A choice -- Slope -- turns option by option. */
             auto& parameter = model.parameter (index);
-            std::unique_ptr<ni::ui::ParamKnob> k;
+            std::unique_ptr<st::ui::ParamKnob> k;
             if (dynamic_cast<juce::AudioParameterChoice*> (&parameter) != nullptr)
-                k = std::make_unique<ni::ui::ParamChoiceKnob> (parameter, words.label);
+                k = std::make_unique<st::ui::ParamChoiceKnob> (parameter, words.label);
             else
-                k = std::make_unique<ni::ui::ParamKnob> (parameter, words.label);
+                k = std::make_unique<st::ui::ParamKnob> (parameter, words.label);
             k->setBipolar (model.bipolar (index));
-            ni::ui::setInfo (*k, words.line);
+            st::ui::setInfo (*k, words.line);
             k->setReadoutInfo (words.value);
             panels[p]->addAndMakeVisible (*k);
             knobs.push_back (std::move (k));
@@ -136,21 +136,21 @@ Editor::Editor (Model& m, ni::ui::EditorFrame::Clock clock)
         for (const int index : group.toggles)
         {
             const auto words = labelsOf (index);
-            auto t = std::make_unique<ni::ui::ParamToggle> (model.parameter (index), words.label);
-            ni::ui::setInfo (*t, words.line);
+            auto t = std::make_unique<st::ui::ParamToggle> (model.parameter (index), words.label);
+            st::ui::setInfo (*t, words.line);
             panels[p]->addAndMakeVisible (*t);
             toggles.push_back (std::move (t));
         }
     }
 
     /* WHAT THE PICTURES SHOW, AND HOW OFTEN: in the Level panel's free row. */
-    refresh = std::make_unique<ni::ui::ParamSelect> (model.parameter (param::refresh));
+    refresh = std::make_unique<st::ui::ParamSelect> (model.parameter (param::refresh));
     refresh->setLabel ("Refresh", refreshLabelW);
     refresh->setFieldWidth (refreshFieldW);
-    ni::ui::setInfo (*refresh, info::refresh);
+    st::ui::setInfo (*refresh, info::refresh);
     panels[2]->addAndMakeVisible (*refresh);
     pause.setTitle (info::pauseTitle);
-    ni::ui::setInfo (pause, info::pause);
+    st::ui::setInfo (pause, info::pause);
     pause.setOn (false);
     pause.onClick = [this] { setPaused (! paused); };
     panels[2]->addAndMakeVisible (pause);
@@ -179,7 +179,7 @@ juce::Component& Editor::content() noexcept
     return *view;
 }
 
-ni::ui::ParamKnob& Editor::knob (int parameterIndex)
+st::ui::ParamKnob& Editor::knob (int parameterIndex)
 {
     for (auto& k : knobs)
         if (k->binding().parameter().getParameterIndex() == parameterIndex)
@@ -188,7 +188,7 @@ ni::ui::ParamKnob& Editor::knob (int parameterIndex)
     return *knobs.front();
 }
 
-ni::ui::ParamToggle& Editor::toggle (int parameterIndex)
+st::ui::ParamToggle& Editor::toggle (int parameterIndex)
 {
     for (auto& t : toggles)
         if (t->binding().parameter().getParameterIndex() == parameterIndex)
@@ -216,11 +216,11 @@ void Editor::layout()
         const int cell = (area.getWidth() - 2 * knobGap) / 3;
         for (size_t i = 0; i < group.knobs.size(); ++i)
             knob (group.knobs[i]).setBounds (area.getX() + (int) i * (cell + knobGap), area.getY(), cell,
-                                             ni::ui::Knob::cardHeight);
+                                             st::ui::Knob::cardHeight);
 
         /* The switches under them, left to right at their own width. */
         int x = area.getX();
-        const int y = area.getY() + ni::ui::Knob::cardHeight + rowGap;
+        const int y = area.getY() + st::ui::Knob::cardHeight + rowGap;
         for (const int index : group.toggles)
         {
             auto& t = toggle (index);
@@ -231,7 +231,7 @@ void Editor::layout()
 
     /* Refresh from the left of the Level panel's row, Pause at its right. */
     const auto level = panels[2]->contentBounds();
-    const int y = level.getY() + ni::ui::Knob::cardHeight + rowGap;
+    const int y = level.getY() + st::ui::Knob::cardHeight + rowGap;
     refresh->setBounds (level.getX(), y, refresh->idealWidth(), rowH);
     pause.setBounds (level.getRight() - rowH, y, rowH, rowH);
 }
@@ -277,7 +277,7 @@ void Editor::setPaused (bool on)
     paused = on;
     pause.setOn (on);
     pause.setTitle (on ? info::resumeTitle : info::pauseTitle);
-    ni::ui::setInfo (pause, on ? info::resume : info::pause);
+    st::ui::setInfo (pause, on ? info::resume : info::pause);
     /* Let go, the next look is taken at once. */
     if (! on)
         lookedAt = -1.0e300;
@@ -289,4 +289,4 @@ void Editor::resized()
     layout();
 }
 
-} // namespace ni::bc
+} // namespace st::bc

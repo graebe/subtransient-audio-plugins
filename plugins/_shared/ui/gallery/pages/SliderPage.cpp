@@ -12,9 +12,9 @@
 
 namespace
 {
-using ni::ui::Slider;
+using st::ui::Slider;
 
-struct SliderPage final : public ni::ui::gallery::ControlsPage
+struct SliderPage final : public st::ui::gallery::ControlsPage
 {
     SliderPage()
     {
@@ -44,4 +44,4 @@ struct SliderPage final : public ni::ui::gallery::ControlsPage
 };
 } // namespace
 
-NI_GALLERY_PAGE ("Controls", "Slider", [] { return std::make_unique<SliderPage>(); });
+ST_GALLERY_PAGE ("Controls", "Slider", [] { return std::make_unique<SliderPage>(); });

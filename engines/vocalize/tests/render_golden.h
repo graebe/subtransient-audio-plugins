@@ -5,7 +5,7 @@
 #define VZ_RENDER_GOLDEN_H
 
 /*
- * NI VOCALIZE'S GOLDEN RENDERS, for every renderer held to them: render_ab.c
+ * Subtransient VOCALIZE'S GOLDEN RENDERS, for every renderer held to them: render_ab.c
  * through the engine's C ABI, where the plugin's path and the Move's are
  * compared, and tests/vocalize/vz_host.cpp through the built VST3 the way a
  * DAW hosts it. Each renders a patch for four seconds of the same input, at

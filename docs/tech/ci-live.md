@@ -69,7 +69,7 @@ tier, and **tsan** builds the tests under ThreadSanitizer and runs them.
 | `versions` | every spelling of a product's version agrees with `versions.json`: the build, the bundle's plist and moduleinfo.json, module.json and every crate |
 | `release` | a tag means what the release workflows think it means |
 | `licenses` | everything that ships has a notice, and every bundle carries them (`licenses_bundle_*`) |
-| `ni_shared`, `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing — the analyzer's (ni-spectro) in `ni_shared`, the receiver's and the C ABI's in `spectro_core` |
+| `st_shared`, `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing — the analyzer's (st-spectro) in `st_shared`, the receiver's and the C ABI's in `spectro_core` |
 
 The JS suites skip rather than fail when node is absent: a C++ developer building
 the plugin should not need a JS toolchain to run the C tests.
@@ -89,7 +89,7 @@ parsed by `scripts/release.mjs`, which both release workflows use and
 git status                                # clean: nothing uncommitted, nothing untracked
 scripts/test.sh product side-chain        # or scripts/test.sh full -- on the commit to be tagged
 git push origin main
-git push origin refs/notes/ni-tests       # the proof that run passed, BEFORE the tag
+git push origin refs/notes/st-tests       # the proof that run passed, BEFORE the tag
 git tag side-chain-v2026.10.10.2
 git push origin side-chain-v2026.10.10.2
 ```
@@ -104,7 +104,7 @@ commit you tested:
 tested=$(git rev-parse HEAD)
 git pull --no-rebase origin main          # brings in release.json, nothing else
 git push origin main
-git push origin refs/notes/ni-tests
+git push origin refs/notes/st-tests
 git tag side-chain-v2026.10.10.2 "$tested"
 git push origin side-chain-v2026.10.10.2
 ```
@@ -122,7 +122,7 @@ and tested locally and GitHub Actions publish, and a workflow cannot see a
 local run — so the run leaves its proof on the commit. When
 `scripts/test.sh full` (with coverage) or `scripts/test.sh product <product>`
 passes on a clean tree, it appends one JSON line to a git note on `HEAD`
-under its own ref, `refs/notes/ni-tests`:
+under its own ref, `refs/notes/st-tests`:
 
 ```json
 {"tier":"product","products":["side-chain"],"sha":"…","date":"…","host":"…",
@@ -131,7 +131,7 @@ under its own ref, `refs/notes/ni-tests`:
             "gaps":0,"waived":"docker","untested":"docker"}}
 ```
 
-`git notes --ref=ni-tests show HEAD` prints them. Nothing is recorded for a
+`git notes --ref=st-tests show HEAD` prints them. Nothing is recorded for a
 tree with uncommitted or untracked changes (at the start or the end of the
 run), a `HEAD` that moved during it, `full --no-coverage`, or a run on a
 GitHub runner; the run says so in its last lines and stays green. Both release
@@ -158,9 +158,9 @@ them, then push again — each line is one run, so concatenating is the whole
 merge:
 
 ```sh
-git fetch origin refs/notes/ni-tests:refs/notes/ni-tests-origin
-git notes --ref=ni-tests merge -s cat_sort_uniq refs/notes/ni-tests-origin
-git push origin refs/notes/ni-tests
+git fetch origin refs/notes/st-tests:refs/notes/st-tests-origin
+git notes --ref=st-tests merge -s cat_sort_uniq refs/notes/st-tests-origin
+git push origin refs/notes/st-tests
 ```
 
 ### What the workflow does
@@ -218,7 +218,7 @@ never links it, and a Move module's beta goes to its `beta` channel
 CFBundleVersion is `y.m.(day*8+n)`: the subversion lives in the last field's
 three low bits, so `n` runs `.1` to `.7` — **at most seven releases of a
 product a day**. An eighth would wrap into the next day's number and read as
-older than it is, so configure refuses it (`cmake/NiJucePlugin.cmake`) and
+older than it is, so configure refuses it (`cmake/StJucePlugin.cmake`) and
 `ctest -R versions` does too. Release it as the next day's `.1`.
 
 ## Rolling back
@@ -260,7 +260,7 @@ build gave it, and the release notes carry the one command that gets macOS to
 load it:
 
 ```sh
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NITranceGate.vst3
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientTranceGate.vst3
 ```
 
 ## Deploying this site
@@ -288,4 +288,4 @@ site uses the checkout's tags instead.
   besides `main`, **allow the release tags** (`*-v*`). A deploy called from a
   release runs on the tag's ref, and the environment refuses any ref it does
   not list. Or:
-  `gh api -X POST repos/graebe/neon-ingvy-audio-plugins/environments/github-pages/deployment-branch-policies -f name='*-v*' -f type=tag`
+  `gh api -X POST repos/graebe/subtransient-audio-plugins/environments/github-pages/deployment-branch-policies -f name='*-v*' -f type=tag`

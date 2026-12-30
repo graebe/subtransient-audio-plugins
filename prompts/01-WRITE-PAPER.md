@@ -24,7 +24,7 @@ Principles
 - Dont use copyrighted code, focus on open research
 
 Format
-- Write the paper in neon-ingvy-audio-plugins in the section papers/<papername>
+- Write the paper in subtransient-audio-plugins in the section papers/<papername>
 - Use markdown (not tex) to write the paper
 - Properly write out equations in Latex style (within markdown)
 

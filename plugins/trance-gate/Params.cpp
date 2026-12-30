@@ -2,21 +2,21 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's host parameters. Params.h says what they must stay.
+ * Subtransient Trance Gate's host parameters. Params.h says what they must stay.
  */
 #include "Params.h"
 
 #include "HostTable.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
 {
 static_assert ((int) ParamSpec::Kind::integer == 0 && (int) ParamSpec::Kind::choice == 1
                    && (int) ParamSpec::Kind::toggle == 2 && (int) ParamSpec::Kind::continuous == 3,
-               "NiHostParam's kinds are ParamSpec's, in order");
+               "StHostParam's kinds are ParamSpec's, in order");
 
 /*
  * THE ENGINE'S SCHEMA, ROW FOR ROW (tg_core_param_spec, HostTable.h). This
@@ -26,9 +26,9 @@ static_assert ((int) ParamSpec::Kind::integer == 0 && (int) ParamSpec::Kind::cho
  * parameters.json by the schema's own test and by this product's
  * (tests/tg_processor.cpp).
  */
-const HostTable<NiHostParam, kNumParams>& table()
+const HostTable<StHostParam, kNumParams>& table()
 {
-    static const HostTable<NiHostParam, kNumParams> t (tg_core_param_spec, tg_core_param_option);
+    static const HostTable<StHostParam, kNumParams> t (tg_core_param_spec, tg_core_param_option);
     return t;
 }
 
@@ -81,15 +81,15 @@ bool sameInEngine (int index, double plain, double engine)
 std::string percentText (double plain)
 {
     std::string out;
-    ni::wire::append_fixed (out, plain, 2);
+    st::wire::append_fixed (out, plain, 2);
     return out + " %";
 }
 
 bool parsePercent (const std::string& text, double& plain)
 {
-    if (! ni::wire::starts_with_number (text))
+    if (! st::wire::starts_with_number (text))
         return false;
-    plain = ni::wire::parse_number (text);
+    plain = st::wire::parse_number (text);
     return true;
 }
 
@@ -103,18 +103,18 @@ std::string formatStage (double pct, bool ms, double widthMs)
     std::string out;
     if (ms && widthMs > 0.0)
     {
-        ni::wire::append_fixed (out, pct / 100.0 * widthMs, 1);
+        st::wire::append_fixed (out, pct / 100.0 * widthMs, 1);
         return out + " ms";
     }
-    ni::wire::append_fixed (out, pct, 2);
+    st::wire::append_fixed (out, pct, 2);
     return out + " %";
 }
 
 bool parseStage (const std::string& text, bool ms, double widthMs, double& pct)
 {
-    if (! ni::wire::starts_with_number (text))
+    if (! st::wire::starts_with_number (text))
         return false;
-    const double v = ni::wire::parse_number (text);
+    const double v = st::wire::parse_number (text);
     /* The unit typed wins over the mode: "40 ms" means milliseconds even
      * while the readout shows percent, and "25 %" the other way round. */
     const bool saysMs = text.find ("ms") != std::string::npos;
@@ -127,4 +127,4 @@ bool parseStage (const std::string& text, bool ms, double widthMs, double& pct)
     return true;
 }
 
-} // namespace ni::tg
+} // namespace st::tg

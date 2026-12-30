@@ -1,5 +1,5 @@
 {
-  "name": "neon-ingvy-audio-plugins",
+  "name": "subtransient-audio-plugins",
   "private": true,
   "description": "Audio plugins and Schwung modules around shared Rust engines; this workspace is the documentation site and the Move's web editors.",
   "license": "GPL-3.0-or-later",

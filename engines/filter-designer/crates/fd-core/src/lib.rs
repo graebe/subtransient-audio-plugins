@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Filter Designer's engine: a filter design tool you play as an equaliser.
+Subtransient Filter Designer's engine: a filter design tool you play as an equaliser.
 
 ```text
   in ── isolator ── node 1 ── node 2 ── … ── node 16 ── Output ── out
@@ -11,7 +11,7 @@ NI Filter Designer's engine: a filter design tool you play as an equaliser.
 
 SIXTEEN NODES, each a bell, a shelf, a high-pass, a low-pass, a band-pass, a
 notch, an all-pass or a tilt -- the high-pass, low-pass, band-pass and notch
-in six families at orders 1 to 8, with Q, ripple and stopband (ni-filter;
+in six families at orders 1 to 8, with Q, ripple and stopband (st-filter;
 design.rs says what each type uses). In front of them an ISOLATOR, a DJ
 mixer's three bands with their kills (isolator.rs). Minimum phase, no latency.
 
@@ -20,9 +20,9 @@ the nodes' and the crossovers' glides move and their cascades are designed
 again where anything moved (node.rs). Counted from the first sample, not
 from the block, so a render is the same bits at any block size.
 
-A NODE IS SHARED: its design and the way it plays (ni-filter-node, `design`
+A NODE IS SHARED: its design and the way it plays (st-filter-node, `design`
 and `node` here) run in the single-filter products too, and the analyzer's
-rings (ni-analyzer) with them. What is Filter Designer's own is the table,
+rings (st-analyzer) with them. What is Filter Designer's own is the table,
 the isolator, sixteen nodes in a chain, and the picture's total.
 
 NOTHING CLICKS. Numbers glide; what a node or the isolator IS fades over 20
@@ -42,17 +42,17 @@ THE AUDIO THREAD ALLOCATES NOTHING: every buffer is made in `new`
 pub mod design;
 pub mod isolator;
 pub mod params;
-pub use ni_filter_node::node;
+pub use st_filter_node::node;
 
 use core::fmt::Write;
 use design::{target_of, Globals};
 use isolator::Isolator;
-use ni_analyzer::Rings;
-use ni_dsp::fmt::Buf;
-use ni_dsp::smooth::{coef, glide};
+use st_analyzer::Rings;
+use st_dsp::fmt::Buf;
+use st_dsp::smooth::{coef, glide};
 use node::{control_in_turn, Budget, Node, FADE_MS};
-pub use ni_analyzer::{Lane, RING};
-pub use ni_filter_node::SUB;
+pub use st_analyzer::{Lane, RING};
+pub use st_filter_node::SUB;
 pub use params::{Field, Info, Kind, Param, Unit, NODES, NODE_BASE, NODE_FIELDS, PARAM_COUNT};
 
 /// The sample rate when none is given.

@@ -4,7 +4,7 @@ version = "2026.10.11+1"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI Vocalize DSP engine: any sound, more and more a voice singing a vowel"
+description = "Subtransient Vocalize DSP engine: any sound, more and more a voice singing a vowel"
 publish.workspace = true
 
 [lib]
@@ -22,15 +22,15 @@ capture = ["dep:num-complex"]
 [dependencies]
 # The DSP the products share: the parameter glide, C-compatible text, and the
 # antialiased soft clip Excite is made of.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # What a parameter is, and the arithmetic every shell reads one with: the
 # table's shape, shared by every product.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # MIDI bytes to messages, for the panic (CC 120/123), as sc-core takes it:
 # core-only without its default `std` feature.
 wmidi = { workspace = true }
 # The Spectral engine's transforms (src/spectral.rs), with the SIMD paths
-# ni-spectro takes: AVX and SSE on x86_64, NEON on aarch64.
+# st-spectro takes: AVX and SSE on x86_64, NEON on aarch64.
 realfft = { workspace = true, optional = true, features = ["avx", "sse", "neon"] }
 # Complex numbers for the predictor's roots, which a capture reads formants
 # from (src/voice.rs). `std` for the transcendental functions.

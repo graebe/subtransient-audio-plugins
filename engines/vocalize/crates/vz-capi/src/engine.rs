@@ -10,8 +10,8 @@ calls what.
 use std::os::raw::{c_char, c_int};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use ni_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
-pub use ni_params::{NiParamInfo, NiParamKind};
+use st_dsp::ffi::{byte_slice, cstr, drop_box, f32_block, i16_block, usable_rate};
+pub use st_params::{StParamInfo, StParamKind};
 use vz_core::model::{Formants, VowelTable, FORMANTS};
 use vz_core::{latency, Engine, Mode, Param, PARAM_COUNT};
 
@@ -201,11 +201,11 @@ pub unsafe extern "C" fn vz_core_reset(core: *mut VzCore) {
 
 /* ------------------------------------------------------ the parameter table */
 
-/* What a parameter is, in C, is ni-params' `NiParamInfo`, shared by every
+/* What a parameter is, in C, is st-params' `StParamInfo`, shared by every
  * product: build.rs names its source beside this file's. Every entry point
- * below is one line around a ni-params helper. */
+ * below is one line around a st-params helper. */
 
-fn kind(index: i32) -> Option<ni_params::Kind> {
+fn kind(index: i32) -> Option<st_params::Kind> {
     Param::from_i32(index).map(|p| p.info().kind)
 }
 
@@ -222,8 +222,8 @@ pub extern "C" fn vz_param_count() -> i32 {
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn vz_param_info(index: i32, out: *mut NiParamInfo) -> bool {
-    ni_params::c_info(kind(index), out)
+pub unsafe extern "C" fn vz_param_info(index: i32, out: *mut StParamInfo) -> bool {
+    st_params::c_info(kind(index), out)
 }
 
 /// Parameter `index`'s stable key, as a saved state and the Move name it,
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn vz_param_info(index: i32, out: *mut NiParamInfo) -> boo
 /// `out` is null or has room for `cap` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn vz_param_key(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().key), out, cap)
 }
 
 /// Parameter `index`'s display name, as `vz_param_key`.
@@ -243,7 +243,7 @@ pub unsafe extern "C" fn vz_param_key(index: i32, out: *mut c_char, cap: c_int) 
 /// As `vz_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn vz_param_name(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().name), out, cap)
 }
 
 /// Parameter `index`'s unit ("%", "dB"; "" for the vowel and a choice), as
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn vz_param_name(index: i32, out: *mut c_char, cap: c_int)
 /// As `vz_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn vz_param_unit(index: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(Param::from_i32(index).map(|p| p.info().unit.map_or("", |u| u.label())), out, cap)
+    st_params::c_text(Param::from_i32(index).map(|p| p.info().unit.map_or("", |u| u.label())), out, cap)
 }
 
 /// Choice parameter `index`'s label number `option` ("Time", "Spectral",
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn vz_param_unit(index: i32, out: *mut c_char, cap: c_int)
 /// As `vz_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn vz_param_label(index: i32, option: i32, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
+    st_params::c_text(kind(index).and_then(|k| k.label(option)), out, cap)
 }
 
 /// `value` of parameter `index` as every shell prints it ("80 %", "-6.0 dB",
@@ -273,7 +273,7 @@ pub unsafe extern "C" fn vz_param_label(index: i32, option: i32, out: *mut c_cha
 /// As `vz_param_key`.
 #[no_mangle]
 pub unsafe extern "C" fn vz_param_text(index: i32, value: f64, out: *mut c_char, cap: c_int) -> c_int {
-    ni_params::c_written(Param::from_i32(index).map(|p| move |w: &mut dyn core::fmt::Write| p.write_value(w, value)), out, cap)
+    st_params::c_written(Param::from_i32(index).map(|p| move |w: &mut dyn core::fmt::Write| p.write_value(w, value)), out, cap)
 }
 
 /// What a user typed, read as parameter `index`'s value into `out`, clamped

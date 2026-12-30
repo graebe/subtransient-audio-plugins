@@ -15,7 +15,7 @@
 
 #include <doctest.h>
 
-using ni::ui::Signature;
+using st::ui::Signature;
 namespace c = uv::tok::colour;
 
 namespace
@@ -33,7 +33,7 @@ struct Bar final : public juce::Component
     void paint (juce::Graphics& g) override
     {
         g.fillAll (c::bg000);
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
     Signature sig;
 };
@@ -50,11 +50,11 @@ TEST_CASE ("signature: the card's geometry, sized by itself")
     Signature sig;
     CHECK (sig.getHeight() == 14);
 
-    /* The mark, 8px of gap, then NEON INGVY in the card's tracked capitals. */
-    const float words = uv::type::width (uv::type::font (Signature::style), "NEON INGVY");
+    /* The mark, 8px of gap, then SUBTRANSIENT in the card's tracked capitals. */
+    const float words = uv::type::width (uv::type::font (Signature::style), "SUBTRANSIENT");
     CHECK (sig.getWidth() == (int) std::ceil (6.0f + 8.0f + words));
-    /* JetBrains Mono's 0.6em advance and 0.2em of tracking, ten letters. */
-    CHECK (words == doctest::Approx (80.0f).epsilon (0.02));
+    /* JetBrains Mono's 0.6em advance and 0.2em of tracking, twelve letters. */
+    CHECK (words == doctest::Approx (96.0f).epsilon (0.02));
 
     CHECK (sig.markBounds() == juce::Rectangle<float> (0.0f, 4.0f, 6.0f, 6.0f));
 }
@@ -62,7 +62,7 @@ TEST_CASE ("signature: the card's geometry, sized by itself")
 TEST_CASE ("signature: the mark is lit in uv, and its halo falls outside the signature")
 {
     Bar bar;
-    const auto img = ni::ui::test::render (bar);
+    const auto img = st::ui::test::render (bar);
 
     /* The mark: uv, near-white. */
     CHECK (img.getPixelAt (43, 20) == c::uv);
@@ -80,15 +80,15 @@ TEST_CASE ("signature: assistive technology hears the name and the editor's line
     const auto handler = sig.createAccessibilityHandler();
     REQUIRE (handler != nullptr);
     CHECK (handler->getRole() == juce::AccessibilityRole::staticText);
-    CHECK (handler->getTitle() == "Neon Ingvy");
+    CHECK (handler->getTitle() == "Subtransient");
 
-    const auto line = juce::String::fromUTF8 ("Neon Ingvy \xe2\x80\x94 the publisher of this plugin.");
-    ni::ui::setInfo (sig, line);
+    const auto line = juce::String::fromUTF8 ("Subtransient \xe2\x80\x94 the publisher of this plugin.");
+    st::ui::setInfo (sig, line);
     CHECK (sig.getDescription() == line);
-    CHECK (ni::ui::infoOf (sig) == line);
+    CHECK (st::ui::infoOf (sig) == line);
 }
 
-NI_SNAPSHOT_TEST ("signature: at its size, and twice it for inspection")
+ST_SNAPSHOT_TEST ("signature: at its size, and twice it for inspection")
 {
-    NI_CHECK_PAGE ("display-signature", "signature");
+    ST_CHECK_PAGE ("display-signature", "signature");
 }

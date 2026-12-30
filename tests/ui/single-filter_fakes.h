@@ -19,7 +19,7 @@
 
 #include <cmath>
 
-namespace ni::sf::test
+namespace st::sf::test
 {
 
 class FakeModel final : public Model
@@ -30,7 +30,7 @@ public:
         const int n = sf_param_count ((uint32_t) s);
         for (int i = 0; i < n; ++i)
         {
-            NiParamInfo info {};
+            StParamInfo info {};
             sf_param_info ((uint32_t) s, i, &info);
             const auto text = [s, i] (int which, double v, int option) {
                 char b[64] {};
@@ -44,7 +44,7 @@ public:
                     sf_param_text ((uint32_t) s, i, v, b, sizeof b);
                 return juce::String::fromUTF8 (b);
             };
-            if (info.kind == NiParamKind_Choice)
+            if (info.kind == StParamKind_Choice)
             {
                 juce::StringArray labels;
                 for (int o = 0; o <= (int) info.max; ++o)
@@ -67,14 +67,14 @@ public:
             }
         }
         count = n;
-        /* The shell's Bypass, after the table (ni::bypassSpec). */
+        /* The shell's Bypass, after the table (st::bypassSpec). */
         params.addBool ("bypass", "Bypass", false);
     }
 
     ~FakeModel() override { sf_shell_destroy (shell); }
 
-    ni::ui::test::FakeEditorModel common;
-    ni::ui::test::FakeParameters& params = common.params;
+    st::ui::test::FakeEditorModel common;
+    st::ui::test::FakeParameters& params = common.params;
 
     int shape() const override { return product; }
     juce::String productName() const override
@@ -89,7 +89,7 @@ public:
 
     bool bipolar (int i) const override
     {
-        NiParamInfo info {};
+        StParamInfo info {};
         return sf_param_info ((uint32_t) product, i, &info) && info.bipolar;
     }
 
@@ -133,4 +133,4 @@ private:
     Picture shown;
 };
 
-} // namespace ni::sf::test
+} // namespace st::sf::test

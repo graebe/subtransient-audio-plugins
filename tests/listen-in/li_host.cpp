@@ -2,11 +2,11 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NIListenIn.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientListenIn.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources -- and the
  * bus read back through its own C ABI, as a Spectrogram reads it.
  *
- *   li_host <NIListenIn.vst3> <tests/fixtures/iplug2>
+ *   li_host <SubtransientListenIn.vst3> <tests/fixtures/iplug2>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after li_processor has held the processor:
  *
@@ -333,7 +333,7 @@ int main (int argc, char** argv)
 {
     if (argc != 3)
     {
-        std::fprintf (stderr, "usage: li_host <NIListenIn.vst3> <fixtures-dir>\n");
+        std::fprintf (stderr, "usage: li_host <SubtransientListenIn.vst3> <fixtures-dir>\n");
         return 2;
     }
     /* A bus namespace of this process's own, which the plugin loaded into it
@@ -354,7 +354,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Listen-In" && d.manufacturerName == "Neon Ingvy", "NI Listen-In, from Neon Ingvy",
+    check (d.name == "Subtransient Listen-In" && d.manufacturerName == "Subtransient", "Subtransient Listen-In, from Subtransient",
            d.name + " / " + d.manufacturerName);
     check (d.category == "Fx|Tools", "filed as Fx|Tools, as the iPlug2 build was", d.category);
 

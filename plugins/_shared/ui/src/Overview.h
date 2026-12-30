@@ -23,7 +23,7 @@
 #include <functional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Overview : public juce::Component
@@ -78,4 +78,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Overview)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

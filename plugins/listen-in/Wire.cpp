@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's name and bus number. Wire.h says why each rule exists.
+ * Subtransient Listen-In's name and bus number. Wire.h says why each rule exists.
  *
  * audio_bus.h only for ABUS_MAX_SLOT, a macro: nothing is linked.
  */
@@ -10,7 +10,7 @@
 
 #include "audio_bus.h"
 
-namespace ni::li::wire
+namespace st::li::wire
 {
 
 int parse_label (const char* in, char* out, int cap)
@@ -68,4 +68,4 @@ int clamp_slot (int slot)
     return slot;
 }
 
-} // namespace ni::li::wire
+} // namespace st::li::wire

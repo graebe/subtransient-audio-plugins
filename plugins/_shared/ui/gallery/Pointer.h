@@ -13,7 +13,7 @@
  * control's mouseDown, mouseDrag, mouseUp ... itself, with the events JUCE
  * would have built, from the left button unless told otherwise.
  *
- *   ni::ui::gallery::Pointer p;
+ *   st::ui::gallery::Pointer p;
  *   p.down (knob, { 24, 24 }, juce::ModifierKeys::shiftModifier);
  *   p.drag ({ 24, 4 });          // 20px up, in the knob's coordinates
  *   p.up();
@@ -26,7 +26,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui::gallery
+namespace st::ui::gallery
 {
 
 class Pointer
@@ -126,4 +126,4 @@ inline bool key (juce::Component& c, int code, juce::ModifierKeys mods = {})
     return c.keyPressed (juce::KeyPress (code, mods, 0));
 }
 
-} // namespace ni::ui::gallery
+} // namespace st::ui::gallery

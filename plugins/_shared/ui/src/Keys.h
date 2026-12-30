@@ -39,7 +39,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui::keys
+namespace st::ui::keys
 {
 
 /* A step, a fine step and a page, as shares of a range. */
@@ -104,4 +104,4 @@ std::optional<int> tabMove (Key, int index, int count);
 std::optional<int> countKey (const juce::KeyPress&, int value, int min, int max, int page = 4,
                              const std::vector<double>& detents = {});
 
-} // namespace ni::ui::keys
+} // namespace st::ui::keys

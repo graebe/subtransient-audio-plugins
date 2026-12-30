@@ -7,7 +7,7 @@ No dependencies, `no_std` by default, and nothing here allocates. Every type is
 `Copy` and small enough to pass around without thinking about it.
 
 This is the layer underneath [`neo-riemann`](https://codeberg.org/graebe/neo-riemann),
-which adds the PLR transformation group on top, and the theory NI Chord-Detector
+which adds the PLR transformation group on top, and the theory Subtransient Chord-Detector
 names chords with. Nothing here knows about that theory, which is
 the point of the separation.
 

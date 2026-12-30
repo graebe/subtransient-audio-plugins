@@ -16,7 +16,7 @@
  *   }
  *
  * THE TRANSPORT IS THE C STRUCT, laid out by hand: tg_transport_t is
- * ni_dsp::ffi::CTransport, #[repr(C)] { running: c_int, beats: f64, bpm: f32 },
+ * st_dsp::ffi::CTransport, #[repr(C)] { running: c_int, beats: f64, bpm: f32 },
  * which on wasm32 is running at 0, beats at 8 (f64's alignment), bpm at 16,
  * 24 bytes in all.
  */

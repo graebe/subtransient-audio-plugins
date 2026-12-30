@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The rolling picture of NI Spectrogram -- the web kit's Spectrogram.jsx,
+ * The rolling picture of Subtransient Spectrogram -- the web kit's Spectrogram.jsx,
  * natively. It draws columns of levels the analyzer measured; what a band, a
  * column or a slot MEANS (a frequency, a time, a bar) is the editor's, which
  * owns the axis the plugin sent.
@@ -87,7 +87,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Spectrogram final : public juce::Component,
@@ -282,4 +282,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Spectrogram)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

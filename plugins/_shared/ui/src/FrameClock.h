@@ -25,7 +25,7 @@
  * and lets it go when it stops. With no subscribers the timer is stopped and
  * vblanks are ignored.
  *
- *   ni::ui::FrameClock clock { *this };                 // in the editor's root
+ *   st::ui::FrameClock clock { *this };                 // in the editor's root
  *   auto sub = clock.subscribe ([this] (double ms) { if (moved()) repaint(); });
  *
  * Message thread only. tick() is public so a test can drive frames by hand,
@@ -39,7 +39,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class FrameClock final : private juce::Timer
@@ -123,4 +123,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (FrameClock)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

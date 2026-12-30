@@ -150,7 +150,7 @@ fn every_entry_point_takes_null() {
 }
 
 #[test]
-fn the_tables_are_ni_loudness_s_and_the_names_are_static() {
+fn the_tables_are_st_loudness_s_and_the_names_are_static() {
     assert_eq!(sa_target_count(), TARGETS.len() as u32);
     unsafe {
         let mut name = [0 as c_char; 64];

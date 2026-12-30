@@ -1,5 +1,5 @@
 ---
-title: NI High Shelf
+title: Subtransient High Shelf
 tagline: One high shelf — ±30 dB above Freq, 6 to 24 dB/oct, Q for the overshoot.
 order: 16
 hosts: [live, move]
@@ -9,14 +9,14 @@ crates: [sf-core, sf-capi, sf-move, sf-move-high-shelf]
 tests: [sf_core_rs, sf_move_rs, sf_core, sf_render_ab, sf_processor, sf_rt, sf_host_high-shelf]
 ---
 
-# NI High Shelf
+# Subtransient High Shelf
 
 A **high shelf** raises or lowers everything above its frequency by the same
 amount and leaves what is below: air over a vocal, a dull recording opened up,
-a harsh one darkened. One NI Filter Designer filter as a plugin of its own.
+a harsh one darkened. One Subtransient Filter Designer filter as a plugin of its own.
 
 It is the same filter, sample for sample, as a high shelf in
-[NI Filter Designer](../filter-designer/README.md): the same design, the
+[Subtransient Filter Designer](../filter-designer/README.md): the same design, the
 same glides and crossfades, the same words for every value. A VST3 for macOS
 with a native editor, and a Schwung module for the Ableton Move.
 
@@ -27,11 +27,11 @@ with a native editor, and a Schwung module for the Ableton Move.
 
 ## How it is built
 
-NI High Shelf is one of nine single filters (NI High Pass, NI Low Pass, NI Band
-Pass, NI Notch, NI Bell, NI Low Shelf, NI High Shelf, NI Tilt, NI All Pass)
-built on one Rust engine, `engines/single-filter`. Its filter is NI Filter
-Designer's own node (`engines/shared/crates/ni-filter-node`): a cascade of
-TPT state-variable sections designed in `ni-filter`, whose numbers glide,
+Subtransient High Shelf is one of nine single filters (Subtransient High Pass, Subtransient Low Pass, Subtransient Band
+Pass, Subtransient Notch, Subtransient Bell, Subtransient Low Shelf, Subtransient High Shelf, Subtransient Tilt, Subtransient All Pass)
+built on one Rust engine, `engines/single-filter`. Its filter is Subtransient Filter
+Designer's own node (`engines/shared/crates/st-filter-node`): a cascade of
+TPT state-variable sections designed in `st-filter`, whose numbers glide,
 whose design morphs when its family changes and crossfades when its slope or
 channel does, so nothing clicks. The plugin is the shared JUCE shell in
 `plugins/_shared/single-filter` with this product's shape in it; the Move

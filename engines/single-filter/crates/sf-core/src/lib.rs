@@ -2,16 +2,16 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The single-filter engine: ONE NI Filter Designer filter as a product of its
-own -- NI High Pass, NI Low Pass, NI Band Pass, NI Notch, NI Bell, NI Low
-Shelf, NI High Shelf, NI Tilt, NI All Pass.
+The single-filter engine: ONE Subtransient Filter Designer filter as a product of its
+own -- Subtransient High Pass, Subtransient Low Pass, Subtransient Band Pass, Subtransient Notch, Subtransient Bell, Subtransient Low
+Shelf, Subtransient High Shelf, Subtransient Tilt, Subtransient All Pass.
 
 ```text
   in ── the filter ── Output ── out
         in Stereo, Left, Right, Mid or Side
 ```
 
-THE FILTER IS FILTER DESIGNER'S NODE (ni-filter-node): the same design, the
+THE FILTER IS FILTER DESIGNER'S NODE (st-filter-node): the same design, the
 same glides, morphs and fades, the same budget -- so a single filter sounds,
 sample for sample, as a node of that type does. What it is is fixed when the
 engine is made ([`Engine::new`]); its parameters are the ones that type uses
@@ -36,14 +36,14 @@ THE AUDIO THREAD ALLOCATES NOTHING: every buffer is made in `new`
 pub mod params;
 
 use core::fmt::Write;
-use ni_analyzer::Rings;
-use ni_dsp::fmt::Buf;
-use ni_dsp::smooth::{coef, glide};
-use ni_filter::Family;
-use ni_filter_node::node::{Budget, Node, FADE_MS};
-use ni_filter_node::{Channel, Globals, Settings, Target};
-pub use ni_analyzer::{Lane, RING};
-pub use ni_filter_node::{Shape, SUB};
+use st_analyzer::Rings;
+use st_dsp::fmt::Buf;
+use st_dsp::smooth::{coef, glide};
+use st_filter::Family;
+use st_filter_node::node::{Budget, Node, FADE_MS};
+use st_filter_node::{Channel, Globals, Settings, Target};
+pub use st_analyzer::{Lane, RING};
+pub use st_filter_node::{Shape, SUB};
 pub use params::{Field, Info, FIELDS, SHAPES};
 
 /// The sample rate when none is given.
@@ -97,7 +97,7 @@ pub fn tail_seconds(shape: Shape, values: &[f64; FIELDS], fs: f64) -> f64 {
         return 0.0;
     }
     let g = Globals { scale: 1.0, adaptive: adaptive_of(values) };
-    let decay = ni_filter_node::design::decay_samples(&target_of(shape, values).settings, g, fs, 60.0);
+    let decay = st_filter_node::design::decay_samples(&target_of(shape, values).settings, g, fs, 60.0);
     (decay / fs).min(TAIL_MAX_SECONDS)
 }
 

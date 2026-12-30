@@ -9,7 +9,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -91,4 +91,4 @@ void TimeView::mouseDrag (const juce::MouseEvent& e)
         onPan (*pressStart - (double) e.getDistanceFromDragStartX() * axis.perPx ((double) getWidth()));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

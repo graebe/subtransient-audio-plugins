@@ -11,7 +11,7 @@
 #
 #   scripts/validate-plugins.sh run <tools-dir> [bundle-dir [<bundle>...]]
 #       Validate every .vst3 in bundle-dir (default build/out), or only the
-#       named ones (NITranceGate for NITranceGate.vst3, as a product's release
+#       named ones (SubtransientTranceGate for SubtransientTranceGate.vst3, as a product's release
 #       validates its own): pluginval at strictness 10 with its editor tests,
 #       Steinberg's validator, and -- on macOS -- `codesign --verify --deep
 #       --strict`, the check Live's scanner makes. Exits non-zero if any of
@@ -162,19 +162,19 @@ run() {
         name=$(basename "$bundle" .vst3)
 
         echo "::group::pluginval $name.vst3"
-        ni_time_stage "pluginval $name" -- ${gui[@]+"${gui[@]}"} "$pluginval" \
+        st_time_stage "pluginval $name" -- ${gui[@]+"${gui[@]}"} "$pluginval" \
             --strictness-level 10 --timeout-ms 300000 --validate "$bundle" \
             || failed+=("pluginval $name.vst3")
         echo "::endgroup::"
 
         echo "::group::vst3-validator $name.vst3"
-        ni_time_stage "vst3-validator $name" -- "$vst3val" "$bundle" \
+        st_time_stage "vst3-validator $name" -- "$vst3val" "$bundle" \
             || failed+=("vst3-validator $name.vst3")
         echo "::endgroup::"
 
         if [ "$OS" = macos ]; then
             echo "::group::codesign --verify --deep --strict $name.vst3"
-            ni_time_stage "codesign $name" -- codesign --verify --deep --strict --verbose=2 "$bundle" \
+            st_time_stage "codesign $name" -- codesign --verify --deep --strict --verbose=2 "$bundle" \
                 || failed+=("codesign $name.vst3")
             echo "::endgroup::"
         fi
@@ -189,7 +189,7 @@ run() {
 
 case "${1:-}" in
     fetch) [ $# -eq 2 ] || { echo "usage: $0 fetch <tools-dir>" >&2; exit 2; }
-           ni_time_stage fetch -- fetch "$2" ;;
+           st_time_stage fetch -- fetch "$2" ;;
     fetched) [ $# -eq 2 ] || { echo "usage: $0 fetched <tools-dir>" >&2; exit 2; }; fetched "$2" ;;
     run)   [ $# -ge 2 ] || { echo "usage: $0 run <tools-dir> [bundle-dir [<bundle>...]]" >&2; exit 2; }
            shift; run "$@" ;;

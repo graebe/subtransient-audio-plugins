@@ -1,6 +1,6 @@
 ---
 section: live
-title: NI Listen-In in Ableton Live
+title: Subtransient Listen-In in Ableton Live
 ---
 
 ## Where to put it
@@ -11,7 +11,7 @@ bit for bit, so it can sit in the middle of a chain without changing what comes
 out of it. **Latency is zero** — a tap that made the track arrive late would be
 a tap nobody leaves in place.
 
-Put it *after* whatever you want to hear. An NI Listen-In before the compressor
+Put it *after* whatever you want to hear. An Subtransient Listen-In before the compressor
 publishes the uncompressed signal, which is sometimes what you want and is
 almost never what you meant.
 
@@ -32,13 +32,13 @@ Repeat on a second track with a different bus number. That is the setup the
 overlaid spectra need.
 
 The window does not repeat the plugin's name — Live already shows it in the
-title bar. The **Neon Ingvy** mark sits at the right end of the hint bar.
+title bar. The **Subtransient** mark sits at the right end of the hint bar.
 
 ## Who reads it
 
-- **NI Spectrogram** draws a bus's spectrum beside its own track's, and
+- **Subtransient Spectrogram** draws a bus's spectrum beside its own track's, and
   compares two for the frequencies they fight over.
-- **NI Side-Chain** draws a bus behind its duck: put an NI Listen-In on the
+- **Subtransient Side-Chain** draws a bus behind its duck: put an Subtransient Listen-In on the
   kick, choose it as the Side-Chain's **Kick**, and the kick appears in amber
   under the shape, where it sounded
   ([Seeing the kick](../../side-chain/docs/live.md#seeing-the-kick)).
@@ -54,22 +54,22 @@ shows why in the hint bar (a screen reader reads the same line):
 
 | light | its line | what to do |
 |---|---|---|
-| amber, `slot taken` | bus *N* is taken: another Listen-In holds it. | another NI Listen-In already holds that number, on another track or in another open set. Pick a free number; if you removed the other one, move Bus off the number and back to claim it |
+| amber, `slot taken` | bus *N* is taken: another Listen-In holds it. | another Subtransient Listen-In already holds that number, on another track or in another open set. Pick a free number; if you removed the other one, move Bus off the number and back to claim it |
 | red, `unavailable` | bus unavailable: the host may be sandboxed. | the bus could not be opened at all. Live does not sandbox VST3 plugins, so in Live this is worth reporting |
 | dark, `idle` | starting: no audio yet; press play. | the plugin has not been given audio yet — press play |
 
-A slot is never shared, and never taken over silently: the second NI Listen-In
+A slot is never shared, and never taken over silently: the second Subtransient Listen-In
 on a number waits, idle, until you give it one of its own.
 
 ## After a restart
 
-Nothing to do. Reopen the set and every NI Listen-In claims its saved bus
+Nothing to do. Reopen the set and every Subtransient Listen-In claims its saved bus
 number again under its saved name. A Spectrogram reading it reconnects by
 itself.
 
 ## Checking it is really routing
 
-NI Spectrogram is the everyday way to see a bus. Without one, the test tool
+Subtransient Spectrogram is the everyday way to see a bus. Without one, the test tool
 `abus_tap` (built with the repository's tests) confirms the tap end works
 against real audio:
 
@@ -84,7 +84,7 @@ at zero.
 ## What Live will not do for you
 
 The bus number lives in the **plugin**, not in the track. Duplicating a track
-duplicates the NI Listen-In on it, bus number and all — so the copy lands on a bus
+duplicates the Subtransient Listen-In on it, bus number and all — so the copy lands on a bus
 that is already taken and says so. Change it, which is one click and is
 preferable to a silent second sender fighting the first.
 
@@ -93,27 +93,29 @@ preferable to a silent second sender fighting the first.
 1. **Quit Live completely** — Live keeps every plugin it has loaded in memory
    until it quits, so a bundle replaced while it runs is not the one you hear.
 2. Download `listen-in-<version>-macOS.zip` from the release (universal: Apple
-   silicon and Intel) and copy `NIListenIn.vst3` from it into
+   silicon and Intel) and copy `SubtransientListenIn.vst3` from it into
    `~/Library/Audio/Plug-Ins/VST3`, replacing the one there.
+   Delete an `NIListenIn.vst3` you find there: it is this plugin under its
+   former name, and two bundles with one ID confuse Live. Sets open unchanged.
 
 3. A bundle that is not notarised is refused until its quarantine
    attribute is removed:
 
    ```sh
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NIListenIn.vst3
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientListenIn.vst3
    ```
 
 4. Start Live, open **Settings → Plug-Ins**, turn on **Use VST3 Plug-In System
-   Folders** if it is off, and press **Rescan**. NI Listen-In appears in the browser
-   under **Neon Ingvy**.
+   Folders** if it is off, and press **Rescan**. Subtransient Listen-In appears in the browser
+   under **Subtransient**.
 
-NI Listen-In is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
+Subtransient Listen-In is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
 later release. **Updating from a release before v2026.10.08.2?** The
 [changelog](../../../CHANGELOG.md) says which older bundles to delete, and what a set
 that used one of them needs.
 
-**v2026.10.10.2 changes the bus format, so update NI Listen-In, NI
-Spectrogram and NI Side-Chain together and quit Live fully before you do.** An old and a new
+**v2026.10.10.2 changes the bus format, so update Subtransient Listen-In, Subtransient
+Spectrogram and Subtransient Side-Chain together and quit Live fully before you do.** An old and a new
 build cannot share a slot: whichever claims a number second replaces the
 other's bus, and a Spectrogram does not list a bus written by a build other
 than its own. If Live is still running with the old plugin loaded while the
@@ -123,7 +125,7 @@ every instance the new one.
 
 **Sets saved with an earlier version open as they were saved**: the plugin
 keeps the identity, the Bus parameter and the saved state of every earlier
-VST3 build, so each NI Listen-In claims its bus again under its name, and Bus
+VST3 build, so each Subtransient Listen-In claims its bus again under its name, and Bus
 automation still follows its lane. One thing moved: the plugin's own **Bypass**
 parameter has a new number inside the plugin (1, where it was 65536). A set
 that never automated it notices nothing; an automation lane drawn on that

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's model with nothing behind it, for the editor's tests:
+ * Subtransient Filter Designer's model with nothing behind it, for the editor's tests:
  * the 175 parameters as the engine's table declares them (fd-core's
  * params.rs), and a picture made up of the parameters -- each handle where
  * the engine's design::handle puts it, each Bell's edges where design::edges
@@ -19,7 +19,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::fd::test
+namespace st::fd::test
 {
 
 inline juce::NormalisableRange<float> logRange (float lo, float hi)
@@ -31,7 +31,7 @@ inline juce::NormalisableRange<float> logRange (float lo, float hi)
 }
 
 /* The table, in its order, with the engine's labels and ranges. */
-inline void addParameters (ni::ui::test::FakeParameters& p)
+inline void addParameters (st::ui::test::FakeParameters& p)
 {
     const auto number = [] (const juce::String& s) { return s.getFloatValue(); };
     const auto db = [] (float v) { return (v > 0.0f ? "+" : "") + juce::String (v, 1) + " dB"; };
@@ -73,7 +73,7 @@ inline void addParameters (ni::ui::test::FakeParameters& p)
         p.addChoice (key + "channel", name + "Channel", { "Stereo", "Left", "Right", "Mid", "Side" }, 0);
     }
     p.addChoice ("matched_cuts", "Matched Cuts", offOn, 0);
-    /* The shell's Bypass, after the table (ni::bypassSpec). */
+    /* The shell's Bypass, after the table (st::bypassSpec). */
     p.addBool ("bypass", "Bypass", false);
 }
 
@@ -88,8 +88,8 @@ public:
         shown.sampleRate = 48000.0;
     }
 
-    ni::ui::test::FakeEditorModel common;
-    ni::ui::test::FakeParameters& params = common.params;
+    st::ui::test::FakeEditorModel common;
+    st::ui::test::FakeParameters& params = common.params;
     Picture shown;
     int lanesAsked = -1;
 
@@ -167,4 +167,4 @@ public:
     int typeForNew (double hz) const override { return hz < 30.0 ? type::highPass : hz > 15000.0 ? type::lowPass : type::bell; }
 };
 
-} // namespace ni::fd::test
+} // namespace st::fd::test

@@ -9,7 +9,7 @@
 #include <cmath>
 #include <cstring>
 
-namespace ni::nist
+namespace st::nist
 {
 
 namespace
@@ -226,4 +226,4 @@ State defaults (const Layout& layout)
     return s;
 }
 
-} // namespace ni::nist
+} // namespace st::nist

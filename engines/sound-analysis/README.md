@@ -1,14 +1,14 @@
 # sound-analysis
 
-NI Sound Analysis's engine: any number of NI Listen-In buses, each **measured**
-the way NI Loudness Meter measures, **drawn** the way NI Spectrogram draws, any
+Subtransient Sound Analysis's engine: any number of Subtransient Listen-In buses, each **measured**
+the way Subtransient Loudness Meter measures, **drawn** the way Subtransient Spectrogram draws, any
 two **compared**, and all of them **watched for problems**. The app around it
 is `apps/sound-analysis`; the decision is
 [ADR 0009](../../docs/adr/0009-sound-analysis-app.md).
 
 GPL-3.0-or-later, © 2026 Torben Gräber. The measurement is
-[`ni-loudness`](../shared/crates/ni-loudness), the analyzer
-[`ni-spectro`](../shared/crates/ni-spectro), the transport
+[`st-loudness`](../shared/crates/st-loudness), the analyzer
+[`st-spectro`](../shared/crates/st-spectro), the transport
 [`audio-bus`](../audio-bus); between threads it uses
 [rtrb](https://crates.io/crates/rtrb) and
 [triple_buffer](https://crates.io/crates/triple_buffer)
@@ -21,15 +21,15 @@ the official MCP SDK [rmcp](https://crates.io/crates/rmcp) and
 ```
 cargo test -p sa-core -p sa-capi -p sa-cli --release  # every rule, the engine over real buses, the C ABI, the CLI and MCP server
 cargo llvm-cov -p sa-core -p sa-capi -p sa-cli --summary-only
-cargo build -p sa-cli --release                # target/release/ni-sound-analysis
+cargo build -p sa-cli --release                # target/release/st-sound-analysis
 ctest --test-dir build-dev -R "^sa_core"       # the same, and the header from C
 ```
 
 ## Why it is an engine of its own
 
-It depends on `bus-core`, `ni-loudness`, `ni-spectro` and crates.io, and on no
-product: the house rule (docs/tech/structure.md). What it shares with NI
-Loudness Meter and NI Spectrogram it shares through `engines/shared`, where
+It depends on `bus-core`, `st-loudness`, `st-spectro` and crates.io, and on no
+product: the house rule (docs/tech/structure.md). What it shares with Subtransient
+Loudness Meter and Subtransient Spectrogram it shares through `engines/shared`, where
 ADR 0009 moved their cores unchanged.
 
 ## The shape of it
@@ -43,7 +43,7 @@ ADR 0009 moved their cores unchanged.
 | `sa-core/src/engine.rs` | the worker's `Core` (every channel, pair and ring end it writes) and the message thread's `Engine` (the other ends, and the commands) |
 | `sa-core/src/worker.rs` | the thread: one `Core::tick` every 10 ms |
 | `crates/sa-capi` | the C ABI; the `sa_capi.h` its `build.rs` generates is the contract |
-| `crates/sa-cli` | `ni-sound-analysis`: the command line and the MCP server, on `sa-core` directly ([ADR 0010](../../docs/adr/0010-sound-analysis-cli-mcp.md)) |
+| `crates/sa-cli` | `st-sound-analysis`: the command line and the MCP server, on `sa-core` directly ([ADR 0010](../../docs/adr/0010-sound-analysis-cli-mcp.md)) |
 | `sa-cli/src/session.rs` | one engine and what it delivered: rings drained every 50 ms, problems by id, the last second of columns; "N seconds" counted in the stream's own seconds |
 | `sa-cli/src/report.rs`, `words.rs` | the report and its exit code; the app's words for every problem (`Format.cpp`, ported) |
 | `sa-cli/src/mcp.rs` | the MCP tools, on rmcp over stdio, around one long-lived session |
@@ -85,14 +85,14 @@ steps on the streams' time too, so it judges the same moments.
 ## Measuring
 
 - **Blocks are the meter's hops.** A feature block closes at round(k * rate /
-  10) frames, where ni-loudness's 100 ms gating hop ends, so its momentary,
+  10) frames, where st-loudness's 100 ms gating hop ends, so its momentary,
   short-term and true peak describe the same samples.
 - **Band levels are the spectrogram's columns,** averaged in power over the
   block, not a second transform: the rules judge exactly what the picture
   shows, the spectral cost is one 8192-point FFT per hop per channel, and a
   column byte's 0.38 dB step is far finer than any threshold. The analyzer's
   171 ms window makes band levels trail by about 85 ms, which no rule measured
-  over a second or more notices. ni-spectro reduces a band by its peak bin, so
+  over a second or more notices. st-spectro reduces a band by its peak bin, so
   a band level is a level per FFT bin; the low-end rule weighs it by the
   band's width to get energy.
 - **The mono sum is (L + R) / sqrt 2** on both loudspeakers, the equal-power
@@ -139,7 +139,7 @@ the silence rule reports).
 
 `sa_set_compare(a, b)` names two channels; the pair is remembered by slot. The
 clash picture is one column for each of A's columns, against B's newest, in
-NI Spectrogram's two numbers (`CLASH_FLOOR_DB` -60, `CLASH_BALANCE_DB` 12) so
+Subtransient Spectrogram's two numbers (`CLASH_FLOOR_DB` -60, `CLASH_BALANCE_DB` 12) so
 it reads as it does there. Masking, the rule, runs on every watched pair
 whether or not it is compared.
 

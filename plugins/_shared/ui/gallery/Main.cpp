@@ -5,8 +5,8 @@
  * The gallery application: one window with every registered page, or, from
  * the command line, every page as a PNG.
  *
- *   "NI UI Gallery" [--page <id or name>]
- *   "NI UI Gallery" --shots <dir> [--scale <n>]
+ *   "Subtransient UI Gallery" [--page <id or name>]
+ *   "Subtransient UI Gallery" --shots <dir> [--scale <n>]
  *
  * --shots renders each page where the window shows it -- on the ground, right
  * of the list -- with JUCE's software renderer at --scale (default 2), writes
@@ -30,11 +30,11 @@ class Window final : public juce::DocumentWindow
 {
 public:
     explicit Window (const juce::String& page)
-        : juce::DocumentWindow ("NI UI Gallery", uv::tok::colour::bg000, juce::DocumentWindow::closeButton)
+        : juce::DocumentWindow ("Subtransient UI Gallery", uv::tok::colour::bg000, juce::DocumentWindow::closeButton)
     {
         setUsingNativeTitleBar (true);
 
-        auto frame = std::make_unique<ni::ui::gallery::Frame> (ni::ui::gallery::pages());
+        auto frame = std::make_unique<st::ui::gallery::Frame> (st::ui::gallery::pages());
         if (! (page.isNotEmpty() && frame->show (page)) && frame->numPages() > 0)
             frame->show (0);
 
@@ -56,8 +56,8 @@ int writeShots (const juce::File& dir, float scale)
     if (! dir.createDirectory())
         return 1;
 
-    const auto list = ni::ui::gallery::pages();
-    ni::ui::gallery::Frame frame (list);
+    const auto list = st::ui::gallery::pages();
+    st::ui::gallery::Frame frame (list);
     int failed = 0;
 
     for (int i = 0; i < frame.numPages(); ++i)
@@ -72,7 +72,7 @@ int writeShots (const juce::File& dir, float scale)
 
         const auto image = frame.createComponentSnapshot (page->getBounds(), true, scale,
                                                           juce::SoftwareImageType());
-        const auto file = dir.getChildFile (ni::ui::gallery::idOf (list[(size_t) i]) + ".png");
+        const auto file = dir.getChildFile (st::ui::gallery::idOf (list[(size_t) i]) + ".png");
         file.deleteFile();
         juce::FileOutputStream out (file);
         juce::PNGImageFormat png;
@@ -87,7 +87,7 @@ int writeShots (const juce::File& dir, float scale)
 class App final : public juce::JUCEApplication
 {
 public:
-    const juce::String getApplicationName() override    { return "NI UI Gallery"; }
+    const juce::String getApplicationName() override    { return "Subtransient UI Gallery"; }
     const juce::String getApplicationVersion() override { return uv::tok::release; }
     bool moreThanOneInstanceAllowed() override          { return true; }
 

@@ -54,9 +54,9 @@ dependencies = [
  "assert_no_alloc",
  "bc-core",
  "cbindgen",
- "ni-dsp",
- "ni-params",
  "shell-core",
+ "st-dsp",
+ "st-params",
 ]
 
 [[package]]
@@ -66,10 +66,10 @@ dependencies = [
  "assert_no_alloc",
  "biquad",
  "fastrand",
- "ni-dsp",
- "ni-params",
  "proptest",
  "realfft",
+ "st-dsp",
+ "st-params",
  "wmidi",
 ]
 
@@ -80,10 +80,10 @@ dependencies = [
  "assert_no_alloc",
  "bc-capi",
  "bc-core",
- "ni-dsp",
- "ni-params",
- "ni-schwung",
  "serde_json",
+ "st-dsp",
+ "st-params",
+ "st-schwung",
 ]
 
 [[package]]
@@ -123,8 +123,8 @@ dependencies = [
  "assert_no_alloc",
  "bus-core",
  "cbindgen",
- "ni-dsp",
  "shell-capi",
+ "st-dsp",
 ]
 
 [[package]]
@@ -169,10 +169,10 @@ dependencies = [
  "cbindgen",
  "cd-core",
  "music-core",
- "ni-dsp",
- "ni-params",
  "rtrb",
  "shell-core",
+ "st-dsp",
+ "st-params",
 ]
 
 [[package]]
@@ -181,9 +181,9 @@ version = "2026.10.9+1"
 dependencies = [
  "assert_no_alloc",
  "music-core",
- "ni-params",
  "proptest",
  "rstest",
+ "st-params",
  "wmidi",
 ]
 
@@ -367,13 +367,13 @@ dependencies = [
  "assert_no_alloc",
  "cbindgen",
  "fd-core",
- "ni-analyzer",
- "ni-dsp",
- "ni-filter",
- "ni-filter-node",
- "ni-params",
  "proptest",
  "shell-core",
+ "st-analyzer",
+ "st-dsp",
+ "st-filter",
+ "st-filter-node",
+ "st-params",
 ]
 
 [[package]]
@@ -382,13 +382,13 @@ version = "2026.10.12+1"
 dependencies = [
  "assert_no_alloc",
  "divan",
- "ni-analyzer",
- "ni-dsp",
- "ni-filter",
- "ni-filter-node",
- "ni-params",
  "proptest",
  "realfft",
+ "st-analyzer",
+ "st-dsp",
+ "st-filter",
+ "st-filter-node",
+ "st-params",
  "wmidi",
 ]
 
@@ -399,10 +399,10 @@ dependencies = [
  "assert_no_alloc",
  "fd-capi",
  "fd-core",
- "ni-dsp",
- "ni-params",
- "ni-schwung",
  "serde_json",
+ "st-dsp",
+ "st-params",
+ "st-schwung",
 ]
 
 [[package]]
@@ -685,11 +685,11 @@ version = "2026.12.17+1"
 dependencies = [
  "assert_no_alloc",
  "cbindgen",
- "ni-dsp",
- "ni-loudness",
- "ni-params",
  "rtrb",
  "shell-core",
+ "st-dsp",
+ "st-loudness",
+ "st-params",
 ]
 
 [[package]]
@@ -722,77 +722,6 @@ dependencies = [
  "divan",
  "proptest",
  "rstest",
-]
-
-[[package]]
-name = "ni-analyzer"
-version = "2026.10.18+1"
-dependencies = [
- "assert_no_alloc",
- "realfft",
-]
-
-[[package]]
-name = "ni-dsp"
-version = "2026.10.9+1"
-dependencies = [
- "arrayvec",
- "assert_no_alloc",
- "lexical-core",
-]
-
-[[package]]
-name = "ni-filter"
-version = "2026.10.12+1"
-dependencies = [
- "assert_no_alloc",
- "num-complex",
- "proptest",
- "realfft",
-]
-
-[[package]]
-name = "ni-filter-node"
-version = "2026.10.18+1"
-dependencies = [
- "assert_no_alloc",
- "ni-dsp",
- "ni-filter",
- "ni-params",
-]
-
-[[package]]
-name = "ni-loudness"
-version = "2026.12.17+1"
-dependencies = [
- "assert_no_alloc",
- "proptest",
-]
-
-[[package]]
-name = "ni-params"
-version = "2026.10.10+1"
-dependencies = [
- "ni-dsp",
-]
-
-[[package]]
-name = "ni-schwung"
-version = "2026.10.9+1"
-dependencies = [
- "ni-dsp",
-]
-
-[[package]]
-name = "ni-spectro"
-version = "2026.10.10+2"
-dependencies = [
- "assert_no_alloc",
- "atomic_float",
- "fastrand",
- "realfft",
- "rtrb",
- "rustfft",
 ]
 
 [[package]]
@@ -1179,8 +1108,8 @@ version = "2026.12.17+1"
 dependencies = [
  "bus-core",
  "cbindgen",
- "ni-loudness",
  "sa-core",
+ "st-loudness",
 ]
 
 [[package]]
@@ -1190,12 +1119,12 @@ dependencies = [
  "bus-core",
  "clap",
  "ctrlc",
- "ni-loudness",
- "ni-spectro",
  "rmcp",
  "sa-core",
  "serde",
  "serde_json",
+ "st-loudness",
+ "st-spectro",
  "tokio",
 ]
 
@@ -1206,9 +1135,9 @@ dependencies = [
  "assert_no_alloc",
  "bus-core",
  "fastrand",
- "ni-loudness",
- "ni-spectro",
  "rtrb",
+ "st-loudness",
+ "st-spectro",
  "triple_buffer",
 ]
 
@@ -1220,10 +1149,10 @@ dependencies = [
  "bus-capi",
  "bus-core",
  "cbindgen",
- "ni-dsp",
- "ni-params",
  "sc-core",
  "shell-core",
+ "st-dsp",
+ "st-params",
 ]
 
 [[package]]
@@ -1231,9 +1160,9 @@ name = "sc-core"
 version = "2026.10.10+2"
 dependencies = [
  "assert_no_alloc",
- "ni-dsp",
- "ni-params",
  "serde_json",
+ "st-dsp",
+ "st-params",
  "wmidi",
 ]
 
@@ -1242,11 +1171,11 @@ name = "sc-move"
 version = "2026.10.10+2"
 dependencies = [
  "assert_no_alloc",
- "ni-params",
- "ni-schwung",
  "sc-capi",
  "sc-core",
  "serde_json",
+ "st-params",
+ "st-schwung",
 ]
 
 [[package]]
@@ -1356,14 +1285,14 @@ version = "2026.10.18+1"
 dependencies = [
  "assert_no_alloc",
  "cbindgen",
- "ni-analyzer",
- "ni-dsp",
- "ni-filter",
- "ni-filter-node",
- "ni-params",
  "proptest",
  "sf-core",
  "shell-core",
+ "st-analyzer",
+ "st-dsp",
+ "st-filter",
+ "st-filter-node",
+ "st-params",
 ]
 
 [[package]]
@@ -1371,12 +1300,12 @@ name = "sf-core"
 version = "2026.10.18+1"
 dependencies = [
  "assert_no_alloc",
- "ni-analyzer",
- "ni-dsp",
- "ni-filter",
- "ni-filter-node",
- "ni-params",
  "proptest",
+ "st-analyzer",
+ "st-dsp",
+ "st-filter",
+ "st-filter-node",
+ "st-params",
  "wmidi",
 ]
 
@@ -1385,84 +1314,84 @@ name = "sf-move"
 version = "2026.10.18+1"
 dependencies = [
  "assert_no_alloc",
- "ni-dsp",
- "ni-filter-node",
- "ni-params",
- "ni-schwung",
  "serde_json",
  "sf-core",
+ "st-dsp",
+ "st-filter-node",
+ "st-params",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-all-pass"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-band-pass"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-bell"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-high-pass"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-high-shelf"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-low-pass"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-low-shelf"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-notch"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
 name = "sf-move-tilt"
 version = "2026.10.18+1"
 dependencies = [
- "ni-schwung",
  "sf-move",
+ "st-schwung",
 ]
 
 [[package]]
@@ -1479,9 +1408,9 @@ version = "2026.10.9+1"
 dependencies = [
  "assert_no_alloc",
  "basedrop",
- "ni-dsp",
  "proptest",
  "rtrb",
+ "st-dsp",
  "triple_buffer",
 ]
 
@@ -1507,9 +1436,9 @@ version = "2026.10.10+2"
 dependencies = [
  "assert_no_alloc",
  "cbindgen",
- "ni-spectro",
  "shell-capi",
  "spectro-recv",
+ "st-spectro",
 ]
 
 [[package]]
@@ -1519,8 +1448,79 @@ dependencies = [
  "assert_no_alloc",
  "bus-core",
  "fastrand",
- "ni-spectro",
  "rtrb",
+ "st-spectro",
+]
+
+[[package]]
+name = "st-analyzer"
+version = "2026.10.18+1"
+dependencies = [
+ "assert_no_alloc",
+ "realfft",
+]
+
+[[package]]
+name = "st-dsp"
+version = "2026.10.9+1"
+dependencies = [
+ "arrayvec",
+ "assert_no_alloc",
+ "lexical-core",
+]
+
+[[package]]
+name = "st-filter"
+version = "2026.10.12+1"
+dependencies = [
+ "assert_no_alloc",
+ "num-complex",
+ "proptest",
+ "realfft",
+]
+
+[[package]]
+name = "st-filter-node"
+version = "2026.10.18+1"
+dependencies = [
+ "assert_no_alloc",
+ "st-dsp",
+ "st-filter",
+ "st-params",
+]
+
+[[package]]
+name = "st-loudness"
+version = "2026.12.17+1"
+dependencies = [
+ "assert_no_alloc",
+ "proptest",
+]
+
+[[package]]
+name = "st-params"
+version = "2026.10.10+1"
+dependencies = [
+ "st-dsp",
+]
+
+[[package]]
+name = "st-schwung"
+version = "2026.10.9+1"
+dependencies = [
+ "st-dsp",
+]
+
+[[package]]
+name = "st-spectro"
+version = "2026.10.10+2"
+dependencies = [
+ "assert_no_alloc",
+ "atomic_float",
+ "fastrand",
+ "realfft",
+ "rtrb",
+ "rustfft",
 ]
 
 [[package]]
@@ -1576,9 +1576,9 @@ version = "2026.10.10+1"
 dependencies = [
  "assert_no_alloc",
  "cbindgen",
- "ni-dsp",
- "ni-params",
  "shell-core",
+ "st-dsp",
+ "st-params",
  "tg-core",
 ]
 
@@ -1589,12 +1589,12 @@ dependencies = [
  "arrayvec",
  "assert_no_alloc",
  "fastrand",
- "ni-dsp",
- "ni-params",
  "proptest",
  "realfft",
  "serde",
  "serde_json",
+ "st-dsp",
+ "st-params",
  "wmidi",
 ]
 
@@ -1604,8 +1604,8 @@ version = "2026.10.10+1"
 dependencies = [
  "assert_no_alloc",
  "atomic_float",
- "ni-schwung",
  "serde_json",
+ "st-schwung",
  "tg-capi",
  "tg-core",
 ]
@@ -1813,9 +1813,9 @@ version = "2026.10.11+1"
 dependencies = [
  "assert_no_alloc",
  "cbindgen",
- "ni-dsp",
- "ni-params",
  "shell-core",
+ "st-dsp",
+ "st-params",
  "vz-core",
 ]
 
@@ -1825,11 +1825,11 @@ version = "2026.10.11+1"
 dependencies = [
  "assert_no_alloc",
  "fastrand",
- "ni-dsp",
- "ni-params",
  "num-complex",
  "proptest",
  "realfft",
+ "st-dsp",
+ "st-params",
  "wmidi",
 ]
 
@@ -1838,10 +1838,10 @@ name = "vz-move"
 version = "2026.10.11+1"
 dependencies = [
  "assert_no_alloc",
- "ni-dsp",
- "ni-params",
- "ni-schwung",
  "serde_json",
+ "st-dsp",
+ "st-params",
+ "st-schwung",
  "vz-capi",
  "vz-core",
 ]

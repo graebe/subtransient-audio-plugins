@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Side-Chain's audio callback allocates nothing, on the JUCE shell.
  *
  *   sc_rt <tests/fixtures/iplug2>      (run with alloc_guard inserted)
  *
@@ -78,8 +78,8 @@ int main (int argc, char* argv[])
     const auto fixtures = juce::File (argv[1]).getChildFile ("NISideChain");
     std::printf ("sc_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -97,7 +97,7 @@ int main (int argc, char* argv[])
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::sc::Processor processor;
+    st::sc::Processor processor;
     auto layout = processor.getBusesLayout();
     layout.inputBuses.getReference (1) = juce::AudioChannelSet::stereo();
     if (! processor.setBusesLayout (layout))
@@ -165,7 +165,7 @@ int main (int argc, char* argv[])
      * reader is opened on this, the message, thread (the model's frame), and
      * the sender publishes between the blocks, outside the watch. */
     allocations = 0;
-    processor.chooseKick (ni::sc::kick::key);
+    processor.chooseKick (st::sc::kick::key);
     play (60, none);
     check (allocations == 0, "the key drawn behind the duck", allocations);
 
@@ -188,13 +188,13 @@ int main (int argc, char* argv[])
             processor.model().kick();
     }
     check (allocations == 0, "a Listen-In's kick drained and filed behind the duck", allocations);
-    processor.chooseKick (ni::sc::kick::off);
+    processor.chooseKick (st::sc::kick::off);
     processor.model().kick();
     abus_pusher_release (pusher);
     abus_writer_release (writer);
 
     allocations = 0;
-    processor.parameter (ni::sc::kSource).setPlainNotifyingHost (1.0);
+    processor.parameter (st::sc::kSource).setPlainNotifyingHost (1.0);
     play (20, notes);
     play (2, panic);
     check (allocations == 0, "MIDI notes and a panic", allocations);

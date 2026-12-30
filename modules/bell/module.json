@@ -1,12 +1,12 @@
 {
-  "id": "ni-bell",
-  "name": "NI Bell",
+  "id": "st-bell",
+  "name": "Subtransient Bell",
   "abbrev": "BL",
   "version": "2026.10.18.1",
   "description": "A bell: a boost or cut around Freq",
-  "author": "Neon Ingvy",
+  "author": "Subtransient",
   "license": "GPL-3.0-or-later",
-  "dsp": "ni-bell.so",
+  "dsp": "st-bell.so",
   "api_version": 2,
   "capabilities": {
     "chainable": true,

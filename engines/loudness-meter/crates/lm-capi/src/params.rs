@@ -16,7 +16,7 @@ state.
 APPEND ONLY. The index is what a host stores in a session.
 */
 
-use ni_loudness::TARGETS;
+use st_loudness::TARGETS;
 
 /// The parameters, in the order the shell declares them.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -45,7 +45,7 @@ pub enum Param {
 /// How many parameters there are.
 pub const PARAM_COUNT: usize = 9;
 
-pub use ni_params::Kind;
+pub use st_params::Kind;
 
 /// What a shell needs to declare one parameter.
 #[derive(Clone, Copy, Debug)]

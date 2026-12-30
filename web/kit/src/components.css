@@ -325,8 +325,8 @@
  * It lived in the Trance Gate's app.css, which was fine while that editor was
  * the only one with a plot. The moment Well moved into the kit, a second editor
  * could use it and get an SVG <text> with no fill -- black on bg-000, which
- * reads as a caption that is not there rather than as a missing stylesheet. NI
- * NI Side-Chain's first screenshot had exactly that.
+ * reads as a caption that is not there rather than as a missing stylesheet. Subtransient
+ * Subtransient Side-Chain's first screenshot had exactly that.
  *
  * `fill` and not `color`: this is SVG.
  */

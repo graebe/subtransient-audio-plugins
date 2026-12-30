@@ -4,7 +4,7 @@
 /*
  * The envelope curves, as the engines shape a stage -- the one copy in the UI.
  *
- * A PORT OF ni_dsp::curve (engines/shared), which both engines use. It was two
+ * A PORT OF st_dsp::curve (engines/shared), which both engines use. It was two
  * copies -- the Trance Gate's curves.js and Side-Chain's shape.js -- and it is
  * one now, still pinned to the engines' OWN output: each editor's test compares
  * it with the table its engine generates (tg_shape_table, sc_shape_table).

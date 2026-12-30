@@ -62,7 +62,7 @@ struct StockWidgetsPage final : public juce::Component
             auto& b = *buttons.add (new ForcedButton (names[i], i == 1, i == 2));
             b.setClickingTogglesState (false);
             b.setToggleState (i == 3, juce::dontSendNotification);
-            b.getProperties().set ("ni.primary", i == 4);
+            b.getProperties().set ("st.primary", i == 4);
             b.setEnabled (i != 5);
             b.setBounds (i * 104, 24, 96, (int) uv::tok::size::controlH);
             addAndMakeVisible (b);
@@ -75,7 +75,7 @@ struct StockWidgetsPage final : public juce::Component
             t.setToggleState (i == 1 || i == 3, juce::dontSendNotification);
             t.setEnabled (i != 2);
             if (i == 3)
-                t.getProperties().set (ni::ui::focusVisibleProperty, true);
+                t.getProperties().set (st::ui::focusVisibleProperty, true);
             t.setBounds (i * 156, 96, 140, (int) uv::tok::size::controlH);
             addAndMakeVisible (t);
         }
@@ -88,7 +88,7 @@ struct StockWidgetsPage final : public juce::Component
             s.setSelectedId (2, juce::dontSendNotification);
             s.setEnabled (i != 2);
             if (i == 1)
-                s.getProperties().set (ni::ui::focusVisibleProperty, true);
+                s.getProperties().set (st::ui::focusVisibleProperty, true);
             s.setBounds (i * 120, 168, 104, (int) uv::tok::size::controlH);
             addAndMakeVisible (s);
         }
@@ -111,8 +111,8 @@ struct StockWidgetsPage final : public juce::Component
                 return i == 1 ? juce::String ((v - 0.5) * 200.0, 0) + " %"
                               : juce::String (v * 100.0, 1) + " ms";
             };
-            k.getProperties().set ("ni.bipolar", i == 1);
-            k.getProperties().set ("ni.large", i == 2);
+            k.getProperties().set ("st.bipolar", i == 1);
+            k.getProperties().set ("st.large", i == 2);
             k.setEnabled (i != 3);
             const int size = i == 2 ? (int) uv::tok::size::knobLg : (int) uv::tok::size::knob;
             k.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 64, (int) uv::tok::size::controlH);
@@ -167,4 +167,4 @@ struct StockWidgetsPage final : public juce::Component
 
 } // namespace
 
-NI_GALLERY_PAGE ("Foundation", "Stock widgets", [] { return std::make_unique<StockWidgetsPage>(); });
+ST_GALLERY_PAGE ("Foundation", "Stock widgets", [] { return std::make_unique<StockWidgetsPage>(); });

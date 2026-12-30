@@ -14,7 +14,7 @@ use std::sync::Arc;
 use std::thread::Thread;
 
 use bus_core::Reader;
-use ni_spectro::Producer;
+use st_spectro::Producer;
 
 use crate::ring::MonoConsumer;
 

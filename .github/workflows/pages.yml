@@ -19,7 +19,7 @@
 # tree builds, which runs ahead of what is released and may be a beta; the
 # site links each product's newest published, non-prerelease release
 # (scripts/release.mjs, latestStableRelease), read here from GitHub as
-# NI_RELEASES.
+# ST_RELEASES.
 name: Pages
 
 on:
@@ -92,7 +92,7 @@ jobs:
 
       - name: Build
         env:
-          NI_RELEASES: ${{ runner.temp }}/releases.json
+          ST_RELEASES: ${{ runner.temp }}/releases.json
         run: npm run build --workspace site
 
       # Before upload, not after: a broken internal link should stop the deploy

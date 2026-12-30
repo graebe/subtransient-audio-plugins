@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-The `sa_*` C ABI: NI Sound Analysis's engine as its JUCE app holds it. The
+The `sa_*` C ABI: Subtransient Sound Analysis's engine as its JUCE app holds it. The
 contract is docs/adr/0009-sound-analysis-app.md's ABI block; this file is it.
 
 WHAT THIS CRATE IS ALLOWED TO DO: null-check, bound-check, copy into C memory,
@@ -36,7 +36,7 @@ EVERY POINTER MAY BE NULL: a null handle or buffer does nothing and returns
 
 use std::os::raw::c_char;
 
-use ni_loudness::TARGETS;
+use st_loudness::TARGETS;
 use sa_core::{Engine, HistoryPoint, Kind, Problem, Reading, SlotInfo, BANDS};
 
 /// Slots a bus can be on: 1 ..= SA_MAX_SLOTS.
@@ -163,7 +163,7 @@ pub enum SaSeverity {
     Critical = 2,
 }
 
-/// A delivery target, as ni-loudness's table states it.
+/// A delivery target, as st-loudness's table states it.
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct SaTarget {
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn sa_set_compare(e: *mut sa_engine_t, a: i32, b: i32) {
 
 /// The clash picture's new columns, `sa_bands` bytes each, one for each of
 /// A's columns and in step with them: where A and B are both present and
-/// within 12 dB of each other, as NI Spectrogram paints it. Returns how many.
+/// within 12 dB of each other, as Subtransient Spectrogram paints it. Returns how many.
 ///
 /// # Safety
 /// `e` is null or live; `out` is null or has room for `max_cols` columns.

@@ -12,7 +12,7 @@
 
 #include <doctest.h>
 
-using namespace ni::ui;
+using namespace st::ui;
 
 namespace
 {

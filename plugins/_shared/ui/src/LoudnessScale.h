@@ -4,7 +4,7 @@
 /*
  * The loudness scale and the numbers on it: what the history, the bars and a
  * readout share, so the three can never disagree about where -23 is or how
- * it is written. NI Loudness Meter's and NI Sound Analysis's alike (the
+ * it is written. Subtransient Loudness Meter's and Subtransient Sound Analysis's alike (the
  * kit's rule for anything two products draw).
  *
  * THE EBU SCALES FOLLOW THE TARGET (EBU Tech 3341): EBU +9 runs from 18 LU
@@ -23,7 +23,7 @@
 #include <cmath>
 #include <limits>
 
-namespace ni::ui::loudness
+namespace st::ui::loudness
 {
 
 /* A reading that does not exist yet. */
@@ -103,4 +103,4 @@ inline juce::String duration (double seconds)
     return juce::String::formatted ("%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60);
 }
 
-} // namespace ni::ui::loudness
+} // namespace st::ui::loudness

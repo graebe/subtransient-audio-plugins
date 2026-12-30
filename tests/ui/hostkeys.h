@@ -35,7 +35,7 @@
 #include <typeinfo>
 #include <vector>
 
-namespace ni::ui::test
+namespace st::ui::test
 {
 
 /* Space as the peer builds it: the key, and the character it types. */
@@ -205,4 +205,4 @@ inline juce::StringArray modifiedUsers (juce::Component& root, const std::vector
     return users;
 }
 
-} // namespace ni::ui::test
+} // namespace st::ui::test

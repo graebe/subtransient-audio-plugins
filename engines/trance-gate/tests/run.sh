@@ -39,7 +39,7 @@ mkdir -p "$OUT"
 # the target directory it was built with. include/ holds only Schwung's own
 # headers now, vendored for the Move-side tests below.
 CAPI="$ROOT/target/capi-include"
-NI_CAPI_INCLUDE_DIR="$CAPI" cargo build --release -p tg-move
+ST_CAPI_INCLUDE_DIR="$CAPI" cargo build --release -p tg-move
 # ONE staticlib carries both surfaces -- the Schwung vtable and the tg_core_*
 # ABI -- because two would each bundle a copy of the Rust runtime and collide.
 #

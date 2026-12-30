@@ -18,15 +18,15 @@
 
 #include <doctest.h>
 
-using ni::ui::PianoAxis;
-using ni::ui::PitchView;
+using st::ui::PianoAxis;
+using st::ui::PitchView;
 namespace c = uv::tok::colour;
 
 namespace
 {
-ni::ui::zoom::Axis view (double from, double to)
+st::ui::zoom::Axis view (double from, double to)
 {
-    ni::ui::zoom::Axis a;
+    st::ui::zoom::Axis a;
     a.lo = 0.0;
     a.hi = 127.0;
     a.minSpan = 6.0;
@@ -104,7 +104,7 @@ TEST_CASE ("piano axis: a black key is its row from the back, a white one takes 
     CHECK (k.rowBounds (60) == juce::Rectangle<float> (0.0f, 260.0f, 32.0f, 20.0f));
 
     const auto cSharp = k.keyBounds (61);
-    CHECK (cSharp == juce::Rectangle<float> (0.0f, 240.0f, 32.0f * ni::ui::keypaint::blackShare, 20.0f));
+    CHECK (cSharp == juce::Rectangle<float> (0.0f, 240.0f, 32.0f * st::ui::keypaint::blackShare, 20.0f));
 
     /* C: up to the middle of C#, down to B's edge; the 1px gap at its top. */
     CHECK (k.keyBounds (60) == juce::Rectangle<float> (0.0f, 251.0f, 32.0f, 29.0f));
@@ -137,7 +137,7 @@ TEST_CASE ("piano axis: nothing past MIDI's ends; zoomed right out, no gaps, nam
 
     /* A scale on keys too thin for a mark paints no mark. */
     keys.setScale (cMajor, 0);
-    const auto image = ni::ui::test::render (keys);
+    const auto image = st::ui::test::render (keys);
     const auto row = keys.rowBounds (62);
     CHECK (near (image.getPixelAt (32 - 5, (int) row.getCentreY()), c::bg300));
 }
@@ -146,7 +146,7 @@ TEST_CASE ("piano axis: lit keys in uv (uv-deep dimmed), the scale's dots, the t
 {
     Axis20 a;
     auto& k = a.keys;
-    ni::ui::music::NoteSet lit;
+    st::ui::music::NoteSet lit;
     lit.set (64);   // E
     lit.set (61);   // C#
     k.setLit (lit);
@@ -161,7 +161,7 @@ TEST_CASE ("piano axis: lit keys in uv (uv-deep dimmed), the scale's dots, the t
     /* The front of a white key, clear of its mark and name. */
     const auto front = [&] (int m) { return juce::Point<float> (24.0f, k.rowBounds (m).getY() + 3.0f); };
 
-    auto image = ni::ui::test::render (k);
+    auto image = st::ui::test::render (k);
     CHECK (near (pixel (image, front (64)), c::uv));                                   // E lit
     CHECK (near (pixel (image, front (62)), c::bg300));                                // D not
     CHECK (near (pixel (image, k.keyBounds (61).getCentre()), c::uv));                  // C# lit
@@ -177,17 +177,17 @@ TEST_CASE ("piano axis: lit keys in uv (uv-deep dimmed), the scale's dots, the t
 
     k.setDimmed (true);
     CHECK (k.isDimmed());
-    image = ni::ui::test::render (k);
+    image = st::ui::test::render (k);
     CHECK (near (pixel (image, front (64)), c::uvDeep));
     CHECK (near (pixel (image, k.keyBounds (61).getCentre()), c::uvDeep));
 
     /* No scale, no marks; a tonic outside 0..11 is none. */
     k.setScale (0, 0);
-    image = ni::ui::test::render (k);
+    image = st::ui::test::render (k);
     CHECK (near (pixel (image, k.markBounds (62).getCentre()), c::bg300));
     k.setScale (cMajor, 12);
     CHECK (k.getTonic() == -1);
-    image = ni::ui::test::render (k);
+    image = st::ui::test::render (k);
     CHECK (near (pixel (image, k.markBounds (60).getCentre()), c::inkDim));
 }
 
@@ -205,15 +205,15 @@ TEST_CASE ("piano axis: it takes no pointer and no keyboard")
 
 TEST_CASE ("key paint: lit is uv, or uv-deep dimmed")
 {
-    CHECK (ni::ui::keypaint::litColour (false) == c::uv);
-    CHECK (ni::ui::keypaint::litColour (true) == c::uvDeep);
+    CHECK (st::ui::keypaint::litColour (false) == c::uv);
+    CHECK (st::ui::keypaint::litColour (true) == c::uvDeep);
 }
 
-NI_SNAPSHOT_TEST ("piano axis: three zooms beside the pitch rows")
+ST_SNAPSHOT_TEST ("piano axis: three zooms beside the pitch rows")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("music-piano-axis")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "music-piano-axis");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "music-piano-axis");
 }

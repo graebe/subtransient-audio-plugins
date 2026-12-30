@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Torben Gräber
 #
-# sc_core.h, from src/engine.rs and ni-dsp's transport (build.rs). The
+# sc_core.h, from src/engine.rs and st-dsp's transport (build.rs). The
 # Trance Gate's trance_gate_core.toml explains the settings every capi header
 # shares.
 
@@ -15,7 +15,7 @@ include_guard = "SC_CORE_H"
 header = """// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Torben Gräber
 
-// sc_core.h -- NI Side-Chain's C ABI over the Rust ducker engine, `sc_core_*`.
+// sc_core.h -- Subtransient Side-Chain's C ABI over the Rust ducker engine, `sc_core_*`.
 //
 // GENERATED at build time by cbindgen from
 // engines/side-chain/crates/sc-capi/src/engine.rs, whose doc comments are the

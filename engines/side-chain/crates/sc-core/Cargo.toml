@@ -4,7 +4,7 @@ version = "2026.10.10+2"
 edition = "2021"
 authors = ["Torben Gräber"]
 license = "GPL-3.0-or-later"
-description = "NI Side-Chain DSP engine: a cycle-, MIDI- or sidechain-triggered ducker"
+description = "Subtransient Side-Chain DSP engine: a cycle-, MIDI- or sidechain-triggered ducker"
 publish.workspace = true
 
 [lib]
@@ -12,9 +12,9 @@ crate-type = ["rlib"]
 
 [dependencies]
 # The DSP the products share; product-free. See the workspace Cargo.toml.
-ni-dsp = { path = "../../../shared/crates/ni-dsp" }
+st-dsp = { path = "../../../shared/crates/st-dsp" }
 # The host column's shape (src/schema.rs), shared with Trance Gate.
-ni-params = { path = "../../../shared/crates/ni-params" }
+st-params = { path = "../../../shared/crates/st-params" }
 # MIDI bytes to messages, for the MIDI trigger (src/midi.rs). Without its
 # default `std` feature it is core-only: that feature adds an owned SysEx and
 # io::Read, and a ducker has a use for neither.

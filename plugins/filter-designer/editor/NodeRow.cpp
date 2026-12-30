@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's node row. NodeRow.h says what it shows.
+ * Subtransient Filter Designer's node row. NodeRow.h says what it shows.
  */
 #include "NodeRow.h"
 
@@ -12,7 +12,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::fd
+namespace st::fd
 {
 
 namespace
@@ -50,7 +50,7 @@ class NodeRow::Cell final : public juce::Button
 public:
     Cell (NodeRow& r, int i) : juce::Button ("Filter " + juce::String (i + 1)), owner (r), index (i)
     {
-        ni::ui::setInfo (*this, i == param::nodes ? info::isoCell : info::cell);
+        st::ui::setInfo (*this, i == param::nodes ? info::isoCell : info::cell);
         setWantsKeyboardFocus (true);
     }
 
@@ -163,4 +163,4 @@ void NodeRow::resized()
     row[(size_t) param::nodes]->setBounds (getWidth() - cell, 0, cell, cell);
 }
 
-} // namespace ni::fd
+} // namespace st::fd

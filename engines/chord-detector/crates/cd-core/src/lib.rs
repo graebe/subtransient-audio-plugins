@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Chord-Detector's engine: MIDI in, the name of what is sounding out.
+Subtransient Chord-Detector's engine: MIDI in, the name of what is sounding out.
 
 It makes no sound. The plugin is a silent instrument whose only output is
 what its window shows, so the engine's whole job is three readings of one

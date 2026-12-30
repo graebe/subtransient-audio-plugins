@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's window. Editor.h has its layout and its rules.
+ * Subtransient Chord-Detector's window. Editor.h has its layout and its rules.
  */
 #include "Editor.h"
 
@@ -14,13 +14,13 @@
 
 #include <cmath>
 
-namespace ni::chord_detector
+namespace st::chord_detector
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* The window's lines: what each control does, at most 72 characters. */
 constexpr InfoText keyLine { "Key — click a key on the circle, or step it a fifth with the arrows." };
@@ -33,13 +33,13 @@ constexpr InfoText zoomLine { "Zoom — the window's size." };
 
 /* Where things are, in design pixels. */
 const juce::Rectangle<int> circleArea { 32, 32, 232, 232 };
-const juce::Rectangle<int> readoutArea { 296, 32, 432, ni::ui::ChordReadout::idealHeight };
+const juce::Rectangle<int> readoutArea { 296, 32, 432, st::ui::ChordReadout::idealHeight };
 constexpr int controlsTop = 236;
 constexpr int historyTop = 288;
 const juce::Rectangle<int> historyWell { 32, 324, 696, 136 };
 const juce::Rectangle<int> keyboardWell { 32, 476, 696, 72 };
 const juce::Rectangle<int> keyboardArea { 44, 480, 672, 62 };
-constexpr int hintTop = Editor::height - 16 - ni::ui::Hint::height;
+constexpr int hintTop = Editor::height - 16 - st::ui::Hint::height;
 constexpr int right = 728;
 constexpr int rowH = (int) uv::tok::size::controlH;
 constexpr int gap6 = (int) uv::tok::space::space6;
@@ -73,16 +73,16 @@ Editor::Editor (Model& m) : model (m)
     setWantsKeyboardFocus (false);
 
     for (int i = 0; i < paramCount; ++i)
-        bindings[(size_t) i] = std::make_unique<ni::ui::ParamBinding> (model.parameter (i), [this] { showParameters(); });
+        bindings[(size_t) i] = std::make_unique<st::ui::ParamBinding> (model.parameter (i), [this] { showParameters(); });
 
     /* The circle, and the mode in its centre. */
-    ni::ui::setInfo (circle, keyLine);
+    st::ui::setInfo (circle, keyLine);
     circle.onTonicSelected = [this] (int pc) { commit (Param::tonic, pc); };
     addAndMakeVisible (circle);
     bind (modeBox, Param::mode);
     modeBox.setTitle ("Mode");
     modeBox.setFieldWidth (104);
-    ni::ui::setInfo (modeBox, modeLine);
+    st::ui::setInfo (modeBox, modeLine);
 
     addAndMakeVisible (readout);
 
@@ -94,24 +94,24 @@ Editor::Editor (Model& m) : model (m)
         b.setText (spellingLabels[i]);
         b.setSize (std::max (40, b.idealWidth()), rowH);
         b.onClick = [this, i] { commit (Param::spelling, i); };
-        ni::ui::setInfo (b, spellingLine);
+        st::ui::setInfo (b, spellingLine);
         spellingGroup.add (b);
     }
     spellingGroup.setTitle ("Spelling");
     addAndMakeVisible (spellingGroup);
     holdToggle.onChange = [this] (bool on) { commit (Param::hold, on ? 1 : 0); };
-    ni::ui::setInfo (holdToggle, holdLine);
+    st::ui::setInfo (holdToggle, holdLine);
     addAndMakeVisible (holdToggle);
 
     /* The history's header, and its two views. */
     bind (zoomBox, Param::zoom);
     zoomBox.setLabel ("Zoom");
     zoomBox.setFieldWidth (88);
-    ni::ui::setInfo (zoomBox, zoomLine);
+    st::ui::setInfo (zoomBox, zoomLine);
     bind (spanBox, Param::historySpan);
     spanBox.setLabel ("Span");
     spanBox.setFieldWidth (104);
-    ni::ui::setInfo (spanBox, spanLine);
+    st::ui::setInfo (spanBox, spanLine);
     const char* viewLabels[] = { "Staff", "MIDI" };
     for (int i = 0; i < 2; ++i)
     {
@@ -119,7 +119,7 @@ Editor::Editor (Model& m) : model (m)
         b.setText (viewLabels[i]);
         b.setSize (std::max (56, b.idealWidth()), rowH);
         b.onClick = [this, i] { commit (Param::historyView, i); };
-        ni::ui::setInfo (b, viewLine);
+        st::ui::setInfo (b, viewLine);
         viewGroup.add (b);
     }
     viewGroup.setTitle ("History");
@@ -127,7 +127,7 @@ Editor::Editor (Model& m) : model (m)
 
     staff.setWriter ([this] (int midi) {
         const auto w = model.write (midi);
-        return ni::ui::GrandStaff::Written { w.staffStep, w.accidental };
+        return st::ui::GrandStaff::Written { w.staffStep, w.accidental };
     });
     roll.setNamer ([this] (int midi) { return model.write (midi).name; });
     addChildComponent (staff);
@@ -179,7 +179,7 @@ void Editor::commit (Param p, int choice)
     b.commit ((float) choice / (float) (steps - 1));
 }
 
-void Editor::bind (ni::ui::Select& select, Param p)
+void Editor::bind (st::ui::Select& select, Param p)
 {
     select.setOptions (binding (p).choices());
     select.onChange = [this, p] (int index) { commit (p, index); };
@@ -216,7 +216,7 @@ double Editor::spanQuarters (const Reading& r) const
 void Editor::reconcile (const Reading& r)
 {
     const auto& sounding = r.sounding;
-    ni::ui::music::NoteSet known;
+    st::ui::music::NoteSet known;
     for (const auto& n : history.notes())
         if (n.sounding())
             known.set ((size_t) n.midi);
@@ -278,7 +278,7 @@ void Editor::showReading (const Reading& r)
 
     const bool held = r.held;
 
-    ni::ui::ChordReadout::State words;
+    st::ui::ChordReadout::State words;
     words.name = r.name;
     words.degree = r.degree;
     words.description = r.description;
@@ -290,7 +290,7 @@ void Editor::showReading (const Reading& r)
     /* The circle: the key from the parameters (Model::key), what sounds from
      * the reading. */
     const auto key = model.key();
-    ni::ui::CircleOfFifths::State ring;
+    st::ui::CircleOfFifths::State ring;
     ring.tonic = choiceOf (Param::tonic);
     ring.scale = key.scale;
     ring.lit = r.pitchClasses;
@@ -303,11 +303,11 @@ void Editor::showReading (const Reading& r)
     staff.setSignature (key.signature);
 
     /* The keyboard: what sounds; under Hold, after release, what was held. */
-    ni::ui::Keyboard::State keys = keyboard.getState();
+    st::ui::Keyboard::State keys = keyboard.getState();
     keys.lit = held ? r.notes : r.sounding;
     keys.dimmed = held;
     keys.bass = r.bass;
-    keys.lowest = ni::ui::Keyboard::lowestToShow (keys.lit, keys.octaves, keys.lowest);
+    keys.lowest = st::ui::Keyboard::lowestToShow (keys.lit, keys.octaves, keys.lowest);
     keyboard.setState (keys);
 
     /* A new name is a mark on the history, where the chord began. */
@@ -358,7 +358,7 @@ void Editor::paint (juce::Graphics& g)
         g.drawRect (well.toFloat(), uv::tok::stroke::strokeHair);
     }
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void Editor::resized()
@@ -379,7 +379,7 @@ void Editor::resized()
     staff.setBounds (historyWell);
     roll.setBounds (historyWell);
     keyboard.setBounds (keyboardArea);
-    bar.setBounds (0, hintTop, width, ni::ui::Hint::height);
+    bar.setBounds (0, hintTop, width, st::ui::Hint::height);
 }
 
-} // namespace ni::chord_detector
+} // namespace st::chord_detector

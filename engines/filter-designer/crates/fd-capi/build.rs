@@ -13,8 +13,8 @@ fn main() {
     capi_header::generate(&[
         Header {
             name: "fd_core.h",
-            /* NiParamInfo, which a table is declared with, is ni-params'. */
-            sources: &["src/engine.rs", "../../../shared/crates/ni-params/src/lib.rs"],
+            /* StParamInfo, which a table is declared with, is st-params'. */
+            sources: &["src/engine.rs", "../../../shared/crates/st-params/src/lib.rs"],
         },
         Header {
             name: "fd_shell.h",

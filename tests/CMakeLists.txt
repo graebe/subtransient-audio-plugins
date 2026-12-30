@@ -2,15 +2,15 @@
 # Copyright (C) 2026 Torben Gräber
 #
 # The cross-cutting suite. Every C test links the same engine archives the
-# plugins link (cmake/NiRust.cmake), so what passes here is what ships; the
+# plugins link (cmake/StRust.cmake), so what passes here is what ships; the
 # plain-C tests against each engine's ABI are what check the SOUND.
 #
 # -DNI_SANITIZE=thread|address|undefined instruments every C/C++ target in this
 # directory and tests/cpp -- the tests, never the plugins. cmake/Sanitize.cmake.
-ni_sanitize_here()
+st_sanitize_here()
 
-# The Rust suites: ni_cargo_test, rust_tests_build and rust_doctests.
-include(${CMAKE_SOURCE_DIR}/cmake/NiCargoTest.cmake)
+# The Rust suites: st_cargo_test, rust_tests_build and rust_doctests.
+include(${CMAKE_SOURCE_DIR}/cmake/StCargoTest.cmake)
 
 set(TG_ENGINE ${CMAKE_SOURCE_DIR}/engines/trance-gate)
 
@@ -160,7 +160,7 @@ if (TG_NODE)
              COMMAND ${TG_NODE} --test ${CMAKE_SOURCE_DIR}/tests/toolchain.test.mjs)
 
     # NO BUILD READS THE CLOCK, so ccache may ignore __DATE__ and __TIME__
-    # (cmake/NiCcache.cmake): no owned source names one.
+    # (cmake/StCcache.cmake): no owned source names one.
     add_test(NAME time_macros
              COMMAND ${TG_NODE} --test ${CMAKE_SOURCE_DIR}/tests/time_macros.test.mjs)
 
@@ -191,7 +191,7 @@ if (TG_NODE)
              COMMAND ${TG_NODE} --test
                      ${CMAKE_SOURCE_DIR}/tests/product_matrix.test.mjs)
 
-    # THE SITE'S OWN RENDER A/B. It is served from /neon-ingvy-audio-plugins/, so a
+    # THE SITE'S OWN RENDER A/B. It is served from /subtransient-audio-plugins/, so a
     # hand-written href="/tech/" works in every local preview -- astro applies
     # the base there too -- and 404s only once deployed, only for whoever clicks
     # it. This walks the built HTML instead of trusting that nobody did it.
@@ -226,12 +226,12 @@ if (TG_NODE)
         endif()
     endforeach()
 else()
-    ni_missing_capability(node "the checks over the tree (versions, licences, tokens, the site) are not registered")
+    st_missing_capability(node "the checks over the tree (versions, licences, tokens, the site) are not registered")
 endif()
 
 # The bundles this build wrote: every test that hosts one loads it from here,
 # by path, and never looks at what is installed.
-set(NI_BUNDLES ${CMAKE_BINARY_DIR}/out)
+set(ST_BUNDLES ${CMAKE_BINARY_DIR}/out)
 
 # ------------------------------------------------------------ the native kit
 
@@ -241,7 +241,7 @@ add_subdirectory(ui)
 
 # ------------------------------------------------------------ the JUCE bundles
 
-# EVERY BUNDLE BUILT ON THE JUCE SHELL (cmake/NiJucePlugin.cmake), hosted as a
+# EVERY BUNDLE BUILT ON THE JUCE SHELL (cmake/StJucePlugin.cmake), hosted as a
 # DAW hosts it: juce_host.cpp loads the .vst3 from build/out with JUCE's own
 # VST3 host, runs it with MIDI, round-trips its state through a second
 # instance and opens its editor. And its signature, checked as Live's scanner
@@ -266,24 +266,24 @@ target_link_libraries(juce_host PRIVATE
 # Info.plist and moduleinfo.json say (versions_bundle_*), the release staging
 # dry-run against it -- its notices and binary where its zip expects them,
 # and both slices when the build made both (release_bundle_*) -- and the
-# notices inside it (licenses_bundle_*). NI_PRODUCT, or --product, is the one
+# notices inside it (licenses_bundle_*). ST_PRODUCT, or --product, is the one
 # product a check looks at. Each belongs to its bundle's product.
 if ("arm64" IN_LIST CMAKE_OSX_ARCHITECTURES AND "x86_64" IN_LIST CMAKE_OSX_ARCHITECTURES)
-    set(_ni_universal 1)
+    set(_st_universal 1)
 else()
-    set(_ni_universal 0)
+    set(_st_universal 0)
 endif()
-get_property(_ni_juce GLOBAL PROPERTY NI_JUCE_BUNDLES)
-set(_ni_juce_tiers)
-foreach(bundle IN LISTS _ni_juce)
-    get_property(_name GLOBAL PROPERTY NI_JUCE_NAME_${bundle})
-    get_property(_product GLOBAL PROPERTY NI_JUCE_PRODUCT_${bundle})
-    add_test(NAME juce_host_${bundle} COMMAND juce_host ${NI_BUNDLES}/${bundle}.vst3 "${_name}")
+get_property(_st_juce GLOBAL PROPERTY ST_JUCE_BUNDLES)
+set(_st_juce_tiers)
+foreach(bundle IN LISTS _st_juce)
+    get_property(_name GLOBAL PROPERTY ST_JUCE_NAME_${bundle})
+    get_property(_product GLOBAL PROPERTY ST_JUCE_PRODUCT_${bundle})
+    add_test(NAME juce_host_${bundle} COMMAND juce_host ${ST_BUNDLES}/${bundle}.vst3 "${_name}")
     set_tests_properties(juce_host_${bundle} PROPERTIES ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}")
     set(_full juce_host_${bundle}:host)
     if (APPLE)
         add_test(NAME codesign_${bundle}
-                 COMMAND codesign --verify --deep --strict ${NI_BUNDLES}/${bundle}.vst3)
+                 COMMAND codesign --verify --deep --strict ${ST_BUNDLES}/${bundle}.vst3)
         list(APPEND _full codesign_${bundle}:bundles)
     endif()
     if (TG_NODE)
@@ -292,84 +292,84 @@ foreach(bundle IN LISTS _ni_juce)
         add_test(NAME release_bundle_${bundle}
                  COMMAND ${TG_NODE} --test ${CMAKE_SOURCE_DIR}/tests/release.test.mjs)
         set_tests_properties(versions_bundle_${bundle} release_bundle_${bundle} PROPERTIES
-            ENVIRONMENT "NI_BUNDLES=${NI_BUNDLES};NI_PRODUCT=${_product};NI_UNIVERSAL=${_ni_universal}")
+            ENVIRONMENT "ST_BUNDLES=${ST_BUNDLES};ST_PRODUCT=${_product};ST_UNIVERSAL=${_st_universal}")
         add_test(NAME licenses_bundle_${bundle}
                  COMMAND ${RUST_ENV} ${TG_NODE} ${CMAKE_SOURCE_DIR}/scripts/check-licenses.mjs
-                         --bundles ${NI_BUNDLES} --product ${_product})
+                         --bundles ${ST_BUNDLES} --product ${_product})
         list(APPEND _full versions_bundle_${bundle}:bundles release_bundle_${bundle}:bundles
                           licenses_bundle_${bundle}:bundles)
     endif()
-    list(APPEND _ni_juce_tiers PRODUCT ${_product} FULL ${_full})
+    list(APPEND _st_juce_tiers PRODUCT ${_product} FULL ${_full})
 endforeach()
 
 # THE JUCE SHELL'S STATE CODEC (plugins/_shared/juce/Nist.h) against every
 # iPlug2 fixture of every product -- decoded as captured, written back byte
 # for byte -- and the Trance Gate's legacy layouts and refusals on its real
 # table. The codec is plain C++; juce_core reads the fixtures' JSON.
-set(NI_JUCE_SHELL ${CMAKE_SOURCE_DIR}/plugins/_shared/juce)
-set(NI_TG ${CMAKE_SOURCE_DIR}/plugins/trance-gate)
-set(NI_FIXTURES ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/iplug2)
+set(ST_JUCE_SHELL ${CMAKE_SOURCE_DIR}/plugins/_shared/juce)
+set(ST_TG ${CMAKE_SOURCE_DIR}/plugins/trance-gate)
+set(ST_FIXTURES ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/iplug2)
 juce_add_console_app(nist_fixtures PRODUCT_NAME nist_fixtures)
 target_sources(nist_fixtures PRIVATE nist_fixtures.cpp
-    ${NI_JUCE_SHELL}/Nist.cpp ${NI_TG}/Params.cpp ${CMAKE_SOURCE_DIR}/plugins/_shared/ni/Wire.cpp)
-target_include_directories(nist_fixtures PRIVATE ${NI_JUCE_SHELL} ${NI_TG} ${CMAKE_SOURCE_DIR}/plugins/_shared)
+    ${ST_JUCE_SHELL}/Nist.cpp ${ST_TG}/Params.cpp ${CMAKE_SOURCE_DIR}/plugins/_shared/st/Wire.cpp)
+target_include_directories(nist_fixtures PRIVATE ${ST_JUCE_SHELL} ${ST_TG} ${CMAKE_SOURCE_DIR}/plugins/_shared)
 target_include_directories(nist_fixtures SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/external/doctest)
 target_compile_definitions(nist_fixtures PRIVATE
-    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 "NI_FIXTURES=\"${NI_FIXTURES}\"")
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 "ST_FIXTURES=\"${ST_FIXTURES}\"")
 target_link_libraries(nist_fixtures PRIVATE
     tg_engine juce::juce_core juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 add_test(NAME nist_fixtures COMMAND nist_fixtures)
 
-# NI TRANCE GATE'S PROCESSOR, ITS MODEL AND ITS EDITOR, IN ONE PROGRAM: the
+# Subtransient TRANCE GATE'S PROCESSOR, ITS MODEL AND ITS EDITOR, IN ONE PROGRAM: the
 # product's sources and the shell's compiled in, as the plugin compiles them,
 # with the definitions its build gives them, around the real engine.
 # tg_processor.cpp says what it holds; tests/ui holds the editor on fakes.
-file(GLOB _ni_shell_sources CONFIGURE_DEPENDS ${NI_JUCE_SHELL}/*.cpp)
+file(GLOB _st_shell_sources CONFIGURE_DEPENDS ${ST_JUCE_SHELL}/*.cpp)
 juce_add_console_app(tg_processor PRODUCT_NAME tg_processor)
-target_sources(tg_processor PRIVATE tg_processor.cpp ${_ni_shell_sources}
-    ${NI_TG}/TranceGate.cpp ${NI_TG}/Params.cpp ${NI_TG}/EngineModel.cpp ${NI_TG}/Window.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/_shared/ni/Wire.cpp)
+target_sources(tg_processor PRIVATE tg_processor.cpp ${_st_shell_sources}
+    ${ST_TG}/TranceGate.cpp ${ST_TG}/Params.cpp ${ST_TG}/EngineModel.cpp ${ST_TG}/Window.cpp
+    ${CMAKE_SOURCE_DIR}/plugins/_shared/st/Wire.cpp)
 target_include_directories(tg_processor PRIVATE
-    ${NI_TG} ${NI_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared ${CMAKE_CURRENT_SOURCE_DIR}/ui)
+    ${ST_TG} ${ST_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared ${CMAKE_CURRENT_SOURCE_DIR}/ui)
 target_include_directories(tg_processor SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/external/doctest)
 target_compile_definitions(tg_processor PRIVATE
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_USE_WEBP=0
     # A test may run the message loop for a moment to let a timer fire.
     JUCE_MODAL_LOOPS_PERMITTED=1
-    "JucePlugin_Name=\"NI Trance Gate\"" JucePlugin_WantsMidiInput=0
-    "NI_PRODUCT=\"trance-gate\"" "NI_VERSION_STRING=\"tg_processor\""
-    "NI_FIXTURES=\"${NI_FIXTURES}\"")
+    "JucePlugin_Name=\"Subtransient Trance Gate\"" JucePlugin_WantsMidiInput=0
+    "ST_PRODUCT=\"trance-gate\"" "ST_VERSION_STRING=\"tg_processor\""
+    "ST_FIXTURES=\"${ST_FIXTURES}\"")
 target_link_libraries(tg_processor PRIVATE
-    tg_engine ni_editor_trance_gate juce::juce_audio_processors
+    tg_engine st_editor_trance_gate juce::juce_audio_processors
     juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 add_test(NAME tg_processor COMMAND tg_processor)
 
-# NI TRANCE GATE'S AUDIO CALLBACK ALLOCATES NOTHING: the processor under
+# Subtransient TRANCE GATE'S AUDIO CALLBACK ALLOCATES NOTHING: the processor under
 # alloc_guard.c, which counts every malloc of the calling thread -- C++, JUCE
 # and the Rust engine alike. The guard is a dyld interposer, so macOS only;
 # the engines' own no-allocation tests (assert_no_alloc) run everywhere.
 if (APPLE)
-    add_library(ni_alloc_guard SHARED alloc_guard.c)
+    add_library(st_alloc_guard SHARED alloc_guard.c)
     juce_add_console_app(tg_rt PRODUCT_NAME tg_rt)
-    target_sources(tg_rt PRIVATE tg_rt.cpp ${_ni_shell_sources}
-        ${NI_TG}/TranceGate.cpp ${NI_TG}/Params.cpp ${NI_TG}/EngineModel.cpp ${NI_TG}/Window.cpp
-        ${CMAKE_SOURCE_DIR}/plugins/_shared/ni/Wire.cpp)
+    target_sources(tg_rt PRIVATE tg_rt.cpp ${_st_shell_sources}
+        ${ST_TG}/TranceGate.cpp ${ST_TG}/Params.cpp ${ST_TG}/EngineModel.cpp ${ST_TG}/Window.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/_shared/st/Wire.cpp)
     target_include_directories(tg_rt PRIVATE
-        ${NI_TG} ${NI_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
+        ${ST_TG} ${ST_JUCE_SHELL} ${CMAKE_SOURCE_DIR}/plugins/_shared)
     target_compile_definitions(tg_rt PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_USE_WEBP=0
-        "JucePlugin_Name=\"NI Trance Gate\"" JucePlugin_WantsMidiInput=0
-        "NI_PRODUCT=\"trance-gate\"" "NI_VERSION_STRING=\"tg_rt\"")
+        "JucePlugin_Name=\"Subtransient Trance Gate\"" JucePlugin_WantsMidiInput=0
+        "ST_PRODUCT=\"trance-gate\"" "ST_VERSION_STRING=\"tg_rt\"")
     target_link_libraries(tg_rt PRIVATE
-        tg_engine ni_editor_trance_gate juce::juce_audio_processors
+        tg_engine st_editor_trance_gate juce::juce_audio_processors
         juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-    add_dependencies(tg_rt ni_alloc_guard)
-    add_test(NAME tg_rt COMMAND tg_rt ${NI_FIXTURES})
+    add_dependencies(tg_rt st_alloc_guard)
+    add_test(NAME tg_rt COMMAND tg_rt ${ST_FIXTURES})
     set_tests_properties(tg_rt PROPERTIES
-        ENVIRONMENT "DYLD_INSERT_LIBRARIES=$<TARGET_FILE:ni_alloc_guard>")
+        ENVIRONMENT "DYLD_INSERT_LIBRARIES=$<TARGET_FILE:st_alloc_guard>")
 endif()
 
-# THE BUILT NITranceGate.vst3, AS A DAW HOSTS IT: the iPlug2 class, the
+# THE BUILT SubtransientTranceGate.vst3, AS A DAW HOSTS IT: the iPlug2 class, the
 # parameters through the controller, every fixture reopened as Live reopens a
 # set and saved back byte for byte, the golden render through the VST3's audio
 # path (tg_render_golden.h, the Move module's reference), and the window open
@@ -382,13 +382,13 @@ target_compile_definitions(tg_host PRIVATE
     JUCE_MODAL_LOOPS_PERMITTED=1)
 target_link_libraries(tg_host PRIVATE
     tg_engine juce::juce_audio_processors juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-add_test(NAME tg_host COMMAND tg_host ${NI_BUNDLES}/NITranceGate.vst3 ${NI_FIXTURES})
+add_test(NAME tg_host COMMAND tg_host ${ST_BUNDLES}/SubtransientTranceGate.vst3 ${ST_FIXTURES})
 
 # EVERY OTHER PRODUCT: its processor, its audio callback and its built bundle,
 # in a directory of its own (tests/<product>) with its own tiers -- found by
 # the root build's product list, so a new product's tests join by existing.
-# NI Trance Gate's are here, beside the JUCE shell's own.
-foreach(product IN LISTS NI_PRODUCTS)
+# Subtransient Trance Gate's are here, beside the JUCE shell's own.
+foreach(product IN LISTS ST_PRODUCTS)
     if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${product}/CMakeLists.txt)
         add_subdirectory(${product})
     endif()
@@ -403,14 +403,14 @@ add_subdirectory(single-filter)
 # into one picture, the worker, and a counting global allocator proving the
 # audio path allocates nothing. Run from here rather than left to be
 # remembered. The analyzer's own (the FFT against a naive DFT, the band
-# mapping) are ni_shared's: it is engines/shared/crates/ni-spectro.
+# mapping) are st_shared's: it is engines/shared/crates/st-spectro.
 #
 # RUST_ENV and RUST_CARGO come from cmake/RustToolchain.cmake, which found the
 # toolchain the hard way (rustup's shims are often not on PATH).
 # -p, not --manifest-path: there is ONE workspace and it is at the repository
 # root, so the crates are selected by name rather than by pointing cargo at a
 # per-engine Cargo.toml that no longer exists.
-ni_cargo_test(spectro_core spectro-recv spectro-capi)
+st_cargo_test(spectro_core spectro-recv spectro-capi)
 
 # The same claims through the C ABI the plugin links, because a hand-written
 # header can drift from its implementation without either side failing to
@@ -451,7 +451,7 @@ add_test(NAME srecv_api COMMAND srecv_api)
 # label seqlock, and a counting global allocator proving the audio path
 # allocates nothing.
 #
-ni_cargo_test(abus_core bus-core bus-capi)
+st_cargo_test(abus_core bus-core bus-capi)
 
 # The same claims through the C ABI the plugins link, because a hand-written
 # header can drift from its implementation without either side failing to
@@ -465,26 +465,26 @@ add_test(NAME abus_roundtrip COMMAND abus_roundtrip)
 # no-allocation check. Each product's bridge over it lives in that product's
 # capi crate, and is tested with it (tg_core_rs, sc_core_rs: a capi crate's
 # default features include its `shell`).
-ni_cargo_test(shell_core shell-core shell-capi)
+st_cargo_test(shell_core shell-core shell-capi)
 
 # THE SHARED CRATES' OWN TESTS. Every product's goldens cover them through the
 # products; these pin each piece on its own -- the analyzer with its editor's
 # half (the spectrum), which the workspace's features switch on (the shells'
 # capi crates ask for it); the loudness measurement with EBU Tech 3341's and
 # 3342's conformance cases; the spectrogram analyzer's FFT against a naive DFT.
-ni_cargo_test(ni_shared ni-dsp ni-schwung ni-params ni-filter ni-filter-node ni-analyzer
-              ni-loudness ni-spectro)
+st_cargo_test(st_shared st-dsp st-schwung st-params st-filter st-filter-node st-analyzer
+              st-loudness st-spectro)
 
-# THE SCHWUNG HOST'S TABLES, FROM ITS OWN HEADERS. ni-schwung mirrors
+# THE SCHWUNG HOST'S TABLES, FROM ITS OWN HEADERS. st-schwung mirrors
 # host_api_v1_t and audio_fx_api_v2_t in Rust; abi/layout.def writes their
-# offsets, sizes and version numbers down once, ni_shared holds the mirrors to
+# offsets, sizes and version numbers down once, st_shared holds the mirrors to
 # it and this holds the vendored C headers to it -- every entry a
 # _Static_assert, so a disagreeing header does not build.
-set(NI_SCHWUNG ${CMAKE_SOURCE_DIR}/engines/shared/crates/ni-schwung)
-add_executable(ni_schwung_abi ${NI_SCHWUNG}/abi/layout.c)
-target_include_directories(ni_schwung_abi PRIVATE ${TG_ENGINE}/include ${NI_SCHWUNG}/abi)
-add_test(NAME ni_schwung_abi COMMAND ni_schwung_abi)
-set_tests_properties(ni_schwung_abi PROPERTIES SKIP_RETURN_CODE 77)
+set(ST_SCHWUNG ${CMAKE_SOURCE_DIR}/engines/shared/crates/st-schwung)
+add_executable(st_schwung_abi ${ST_SCHWUNG}/abi/layout.c)
+target_include_directories(st_schwung_abi PRIVATE ${TG_ENGINE}/include ${ST_SCHWUNG}/abi)
+add_test(NAME st_schwung_abi COMMAND st_schwung_abi)
+set_tests_properties(st_schwung_abi PROPERTIES SKIP_RETURN_CODE 77)
 
 # ...AND THOSE HEADERS ARE THE PINNED SCHWUNG'S, byte for byte: the version
 # modules/_shared/schwung.version names, fetched once into a cache outside the
@@ -497,7 +497,7 @@ set_tests_properties(schwung_pin PROPERTIES SKIP_RETURN_CODE 77)
 # method set that only ever loses the two frequency methods without `std`, and
 # a build that is never made without it is a promise nobody checks. The README
 # runs as doctests in both, so the front page cannot drift either.
-ni_cargo_test(music_core_rs music-core)
+st_cargo_test(music_core_rs music-core)
 add_test(NAME music_core_no_std
          COMMAND ${RUST_ENV} ${RUST_CARGO} test --manifest-path
                  ${CMAKE_SOURCE_DIR}/Cargo.toml -p music-core --no-default-features)
@@ -510,7 +510,7 @@ add_test(NAME paper_subsynth
          COMMAND ${RUST_ENV} ${RUST_CARGO} test --locked --manifest-path
                  ${CMAKE_SOURCE_DIR}/papers/subtractive-synthesis/code/Cargo.toml)
 
-# ------------------------------------------------------------ NI Chord-Detector
+# ------------------------------------------------------------ Subtransient Chord-Detector
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: what is named for every kind of
 # voicing, the pedal, Hold, the panic, the history's clock that never goes
@@ -525,15 +525,15 @@ if (NOT WIN32)
 endif()
 add_test(NAME cd_core COMMAND cd_core_tests)
 
-ni_cargo_test(cd_core_rs cd-core cd-capi)
+st_cargo_test(cd_core_rs cd-core cd-capi)
 
-# ------------------------------------------------------------ NI Loudness Meter
+# ------------------------------------------------------------ Subtransient Loudness Meter
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: the parameter table, the
 # readings and the history through the shell, and a counting allocator over
 # everything the audio thread calls. The measurement's own (the K-weighting,
 # the true peak, the gates, EBU Tech 3341's and 3342's conformance cases) are
-# ni_shared's: it is engines/shared/crates/ni-loudness. The C ABI from C,
+# st_shared's: it is engines/shared/crates/st-loudness. The C ABI from C,
 # against the header cbindgen writes (lm-capi/build.rs) and the real archive.
 add_executable(lm_core_tests ${CMAKE_SOURCE_DIR}/engines/loudness-meter/tests/test_core.c)
 target_link_libraries(lm_core_tests PRIVATE lm_engine)
@@ -542,15 +542,15 @@ if (NOT WIN32)
 endif()
 add_test(NAME lm_core COMMAND lm_core_tests)
 
-ni_cargo_test(lm_core_rs lm-capi)
+st_cargo_test(lm_core_rs lm-capi)
 
-# ------------------------------------------------------------ NI Sound Analysis
+# ------------------------------------------------------------ Subtransient Sound Analysis
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: every detector against
 # synthetic signals with known answers, the event lifecycle, the engine end to
 # end over real buses in-process (a sender that quits and returns, a new
 # sample rate, lost frames), the C ABI with its worker thread, and the
-# worker's steady state under the allocation guard; and ni-sound-analysis,
+# worker's steady state under the allocation guard; and st-sound-analysis,
 # the command line and MCP server (sa-cli), its built binary run end to end
 # over real buses -- analyse, watch --ndjson, and the MCP protocol spoken over
 # its stdin and stdout. The C ABI from C, against
@@ -562,7 +562,7 @@ if (NOT WIN32)
 endif()
 add_test(NAME sa_core COMMAND sa_core_tests)
 
-ni_cargo_test(sa_core_rs sa-core sa-capi sa-cli)
+st_cargo_test(sa_core_rs sa-core sa-capi sa-cli)
 
 # Both claim buses: each on a namespace of its own (see EACH CARGO SUITE ON
 # BUSES OF ITS OWN, below).
@@ -570,7 +570,7 @@ foreach(t sa_core sa_core_rs)
     set_property(TEST ${t} APPEND PROPERTY ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}/${t}")
 endforeach()
 
-# The handoff's seam, holding a real bus writer the way NI Listen-In does.
+# The handoff's seam, holding a real bus writer the way Subtransient Listen-In does.
 # The shell_handoff_* symbols ride in libbus_capi.a, so that is what it links.
 add_executable(shell_handoff shell_handoff.c)
 target_link_libraries(shell_handoff PRIVATE audio_bus_engine shell_engine)
@@ -603,8 +603,8 @@ if (APPLE AND CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "arm64"
     AND "arm64" IN_LIST CMAKE_OSX_ARCHITECTURES
     AND "x86_64" IN_LIST CMAKE_OSX_ARCHITECTURES)
     execute_process(COMMAND /usr/bin/arch -x86_64 /usr/bin/true
-                    RESULT_VARIABLE _ni_rosetta OUTPUT_QUIET ERROR_QUIET)
-    if (_ni_rosetta EQUAL 0)
+                    RESULT_VARIABLE _st_rosetta OUTPUT_QUIET ERROR_QUIET)
+    if (_st_rosetta EQUAL 0)
         add_test(NAME abus_ipc_rosetta
                  COMMAND abus_ipc --sender-arch x86_64)
         add_test(NAME abus_ipc_rosetta_reader
@@ -613,7 +613,7 @@ if (APPLE AND CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "arm64"
         set_tests_properties(abus_ipc_rosetta abus_ipc_rosetta_reader
                              PROPERTIES TIMEOUT 60)
     else()
-        ni_missing_capability(rosetta "the cross-architecture bus tests (abus_ipc_rosetta*) are not registered")
+        st_missing_capability(rosetta "the cross-architecture bus tests (abus_ipc_rosetta*) are not registered")
     endif()
 endif()
 
@@ -653,8 +653,8 @@ add_test(NAME cargo_deny
                  --config ${CMAKE_SOURCE_DIR}/deny.toml --locked
                  check licenses bans sources)
 execute_process(COMMAND ${RUST_ENV} ${RUST_CARGO} deny --version
-                RESULT_VARIABLE _ni_cargo_deny OUTPUT_QUIET ERROR_QUIET)
-if (NOT _ni_cargo_deny EQUAL 0)
+                RESULT_VARIABLE _st_cargo_deny OUTPUT_QUIET ERROR_QUIET)
+if (NOT _st_cargo_deny EQUAL 0)
     message(WARNING "cargo-deny is not installed, so the cargo_deny test will fail. "
                     "Install it at its pin: scripts/licence-tools.sh install cargo-deny")
 endif()
@@ -676,14 +676,14 @@ add_test(NAME cargo_deny_advisories
 # two variables were already in scope; nothing was using them. A suite that only
 # runs when somebody types `cargo test` in the right directory is, as run.sh
 # puts it, the same as not being run.
-ni_cargo_test(tg_core_rs tg-core tg-capi tg-move tg-web)
+st_cargo_test(tg_core_rs tg-core tg-capi tg-move tg-web)
 
 # ---------------------------------------------------------------- The C++
 # The plain C++ every processor shares, with no JUCE and no engine:
 # tests/cpp/CMakeLists.txt.
 add_subdirectory(cpp)
 
-# --------------------------------------------------------------- NI Side-Chain
+# --------------------------------------------------------------- Subtransient Side-Chain
 
 # The engine's C tests, compiled against the header sc-capi's build.rs
 # generates and linked to the real library. The header is the Rust's own
@@ -707,7 +707,7 @@ add_test(NAME sc_core COMMAND sc_core_tests)
 # not, that the viz group stays contiguous (the host DROPS a graphic whose
 # members are not adjacent), and that the Sidechain source is absent where the
 # hardware has no aux input to feed it.
-ni_cargo_test(sc_core_rs sc-core sc-capi sc-move sc-web)
+st_cargo_test(sc_core_rs sc-core sc-capi sc-move sc-web)
 
 # THE CURVE ORACLE: the engine's duck shape against a table it generated, for
 # the reason the Trance Gate's is (tg_curves). Regenerate with
@@ -756,7 +756,7 @@ if (NOT WIN32)
 endif()
 add_test(NAME sc_render_ab COMMAND sc_render_ab)
 
-# --------------------------------------------------------------- NI Bit-Crusher
+# --------------------------------------------------------------- Subtransient Bit-Crusher
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: the staircase and its
 # antiderivative, the hold's clock, the filters, the glides and crossfades, the
@@ -764,7 +764,7 @@ add_test(NAME sc_render_ab COMMAND sc_render_ab)
 # no allocation on any audio path -- and bc-move's `chain_params` held to the
 # engine's table, through the vtable the device calls.
 set(BC_ENGINE ${CMAKE_SOURCE_DIR}/engines/bit-crusher)
-ni_cargo_test(bc_core_rs bc-core bc-capi bc-move)
+st_cargo_test(bc_core_rs bc-core bc-capi bc-move)
 
 # The C ABI from C: compiled against both headers cbindgen writes
 # (bc-capi/build.rs) and linked to the plugin's real archive.
@@ -785,7 +785,7 @@ if (NOT WIN32)
 endif()
 add_test(NAME bc_render_ab COMMAND bc_render_ab)
 
-# ----------------------------------------------------------------- NI Vocalize
+# ----------------------------------------------------------------- Subtransient Vocalize
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: the vowel model and its filter
 # measured against its curve, linear prediction against a known process, the
@@ -802,7 +802,7 @@ add_test(NAME bc_render_ab COMMAND bc_render_ab)
 #                     their features -- its `chain_params` held to the
 #                     engine's table through the vtable the device calls
 set(VZ_ENGINE ${CMAKE_SOURCE_DIR}/engines/vocalize)
-ni_cargo_test(vz_core_rs vz-core vz-capi)
+st_cargo_test(vz_core_rs vz-core vz-capi)
 add_test(NAME vz_core_time_only
          COMMAND ${RUST_ENV} ${RUST_CARGO} test --manifest-path
                  ${CMAKE_SOURCE_DIR}/Cargo.toml -p vz-core --no-default-features)
@@ -830,17 +830,17 @@ if (NOT WIN32)
 endif()
 add_test(NAME vz_render_ab COMMAND vz_render_ab)
 
-# ---------------------------------------------------------- NI Filter Designer
+# ---------------------------------------------------------- Subtransient Filter Designer
 
 # THE ENGINE'S OWN CLAIMS, which are cargo's: every node's sound against its
 # design, the same bits at any block size, an empty instance bit-exact, no
 # click when what a node is changes, the isolator flat at 0 dB and its kills
 # deep, mid and side kept apart, the panic, the parameter table and its text,
 # the picture against the design and the analyzer against a sine, no
-# allocation on any audio path. (ni-filter's, ni-filter-node's and
-# ni-analyzer's own tests are ni_shared's.)
+# allocation on any audio path. (st-filter's, st-filter-node's and
+# st-analyzer's own tests are st_shared's.)
 set(FD_ENGINE ${CMAKE_SOURCE_DIR}/engines/filter-designer)
-ni_cargo_test(fd_core_rs fd-core fd-capi)
+st_cargo_test(fd_core_rs fd-core fd-capi)
 
 # The C ABI from C: compiled against both headers cbindgen writes
 # (fd-capi/build.rs) and linked to the plugin's real archive.
@@ -878,7 +878,7 @@ add_test(NAME fd_render_ab COMMAND fd_render_ab)
 # two of them in one namespace claim and unlink each other's slots (abus_core
 # failed "slot 8 could not be claimed" so). Set here, the variable wins over
 # the config's, which never forces it.
-foreach(t tg_core_rs spectro_core abus_core shell_core ni_shared sc_core_rs)
+foreach(t tg_core_rs spectro_core abus_core shell_core st_shared sc_core_rs)
     set_property(TEST ${t} APPEND PROPERTY ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}/${t}")
 endforeach()
 
@@ -897,51 +897,51 @@ endforeach()
 # time: both build into target/aarch64-unknown-linux-gnu/ from one container
 # each, and two cargos in one target directory across two containers is not a
 # lock worth relying on.
-set(_ni_move_tiers)
-file(GLOB _ni_module_envs ${CMAKE_SOURCE_DIR}/modules/*/module.env)
-foreach(env IN LISTS _ni_module_envs)
+set(_st_move_tiers)
+file(GLOB _st_module_envs ${CMAKE_SOURCE_DIR}/modules/*/module.env)
+foreach(env IN LISTS _st_module_envs)
     get_filename_component(_dir ${env} DIRECTORY)
     get_filename_component(_module ${_dir} NAME)
-    list(APPEND _ni_move_tiers PRODUCT ${_module} FULL move_${_module}:move)
+    list(APPEND _st_move_tiers PRODUCT ${_module} FULL move_${_module}:move)
     if (SCHWUNG_DOCKER)
         add_test(NAME move_${_module}
                  COMMAND ${CMAKE_SOURCE_DIR}/modules/_shared/test.sh ${_module})
-        set_tests_properties(move_${_module} PROPERTIES RESOURCE_LOCK ni_move_target)
+        set_tests_properties(move_${_module} PROPERTIES RESOURCE_LOCK st_move_target)
     endif()
 endforeach()
 if (NOT SCHWUNG_DOCKER)
-    ni_missing_capability(docker "the Move modules' tests (move_*) are not registered or built")
+    st_missing_capability(docker "the Move modules' tests (move_*) are not registered or built")
 endif()
 
 # ====================================================== THE TIERS, BY PRODUCT
 #
-# cmake/NiTest.cmake says what the tiers and the products mean, and checks that
+# cmake/StTest.cmake says what the tiers and the products mean, and checks that
 # this list is exhaustive: every test here in a tier and a product, every
 # program in the product whose tests run it. tests/ui, tests/cpp and
 # tests/<product> place their own.
-# NI SOUND ANALYSIS, the application (apps/sound-analysis): the built app
+# Subtransient SOUND ANALYSIS, the application (apps/sound-analysis): the built app
 # over the real engine, its window hidden, pumped for a second -- it scans,
 # draws and exits 0 -- and the same over its demo model. In a bus namespace
 # of this build's own, so it never reads a Live session's buses.
-add_test(NAME sound_analysis_smoke COMMAND NISoundAnalysis --smoke)
-add_test(NAME sound_analysis_smoke_demo COMMAND NISoundAnalysis --smoke --demo)
+add_test(NAME sound_analysis_smoke COMMAND SubtransientSoundAnalysis --smoke)
+add_test(NAME sound_analysis_smoke_demo COMMAND SubtransientSoundAnalysis --smoke --demo)
 set_tests_properties(sound_analysis_smoke sound_analysis_smoke_demo PROPERTIES
     ENVIRONMENT "NIA_BUS_NS=${CMAKE_BINARY_DIR}/sound_analysis_smoke")
 
-ni_test_tiers(
+st_test_tiers(
     PRODUCT shared
-        PROGRAMS juce_host nist_fixtures ni_alloc_guard abus_roundtrip abus_ipc abus_tap
-                 shell_handoff ni_schwung_abi
+        PROGRAMS juce_host nist_fixtures st_alloc_guard abus_roundtrip abus_ipc abus_tap
+                 shell_handoff st_schwung_abi
         QUICK
             # Rust: the shared crates' unit tests, and the licence gate over
             # the whole graph
-            abus_core shell_core ni_shared music_core_rs music_core_no_std
-            # every suite's build (cmake/NiCargoTest.cmake), and the doctests
+            abus_core shell_core st_shared music_core_rs music_core_no_std
+            # every suite's build (cmake/StCargoTest.cmake), and the doctests
             rust_tests_build rust_doctests
             cargo_deny
             # the Schwung host's tables: the vendored headers against the
             # layout the Rust mirrors are held to, and against the pinned host
-            ni_schwung_abi schwung_pin schwung_versions
+            st_schwung_abi schwung_pin schwung_versions
             # C against the shared ABIs: the bus and the handoff
             abus_roundtrip shell_handoff
             # lint-like checks over the tree
@@ -992,15 +992,15 @@ ni_test_tiers(
         QUICK vz_core_rs vz_core_time_only vz_move_rs vz_core
         FULL vz_render_ab:render
     PRODUCT sound-analysis
-        PROGRAMS NISoundAnalysis sa_core_tests
+        PROGRAMS SubtransientSoundAnalysis sa_core_tests
         QUICK sa_core_rs sa_core sound_analysis_smoke sound_analysis_smoke_demo
     PRODUCT filter-designer
         PROGRAMS fd_core_tests fd_render_ab
         QUICK fd_core_rs fd_move_rs fd_core
         FULL fd_render_ab:render fd_soak_rs:soak
     # every bundle's host, signature and tree checks, and every Move module
-    ${_ni_juce_tiers}
-    ${_ni_move_tiers})
+    ${_st_juce_tiers}
+    ${_st_move_tiers})
 
-# What builds them: ni_tests, and ni_tests_<product> for one product's run.
-ni_test_targets()
+# What builds them: st_tests, and st_tests_<product> for one product's run.
+st_test_targets()

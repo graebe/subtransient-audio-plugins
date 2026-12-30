@@ -21,7 +21,7 @@ if (bridge) {
 } else {
   render(() => (
     <p class="no-bridge t-value">
-      NI Trance Gate's editor runs on a Move, in Schwung's web manager: open the
+      Subtransient Trance Gate's editor runs on a Move, in Schwung's web manager: open the
       module's slot there.
     </p>
   ), root);

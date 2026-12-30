@@ -2,19 +2,19 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate on the JUCE shell. TranceGate.h says what it keeps and where.
+ * Subtransient Trance Gate on the JUCE shell. TranceGate.h says what it keeps and where.
  */
 #include "TranceGate.h"
 
 #include "EngineModel.h"
 #include "PluginEditor.h"
 #include "Window.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <cstring>
 #include <string>
 
-namespace ni::tg
+namespace st::tg
 {
 
 namespace
@@ -32,16 +32,16 @@ juce::StringArray rateLabels()
     return out;
 }
 
-std::unique_ptr<ni::Parameter> make (int index)
+std::unique_ptr<st::Parameter> make (int index)
 {
     const auto& spec = specOf (index);
     if (index == kRate)
-        return std::make_unique<ni::Parameter> (spec, rateLabels());
+        return std::make_unique<st::Parameter> (spec, rateLabels());
     if (spec.kind != ParamSpec::Kind::continuous)
-        return std::make_unique<ni::Parameter> (spec);
+        return std::make_unique<st::Parameter> (spec);
     /* Every continuous one is a percentage at the host, the stages included:
      * their milliseconds are the editor's reading (Params.h). */
-    return std::make_unique<ni::Parameter> (
+    return std::make_unique<st::Parameter> (
         spec, juce::StringArray(), [] (double v) { return juce::String (percentText (v)); },
         [] (const juce::String& text) -> std::optional<double>
         {
@@ -54,7 +54,7 @@ std::unique_ptr<ni::Parameter> make (int index)
 } // namespace
 
 Processor::Processor()
-    : ni::Processor (BusesProperties()
+    : st::Processor (BusesProperties()
                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       shell (tg_shell_create (44100.0))
@@ -68,7 +68,7 @@ Processor::Processor()
         addParameter (p.release());
     }
     /* LAST, so its index -- and VST3 ID -- is 15. */
-    auto b = std::make_unique<ni::Parameter> (ni::bypassSpec());
+    auto b = std::make_unique<st::Parameter> (st::bypassSpec());
     bypass = b.get();
     addParameter (b.release());
 
@@ -113,14 +113,14 @@ void Processor::engineValues (double (&out)[kNumParams]) const noexcept
  * over it, the transport and meter go in, and the engine gates the two
  * channels -- in chunks of what was reserved, should a host hand over more,
  * and split again where the host's loop wraps, so the frames after its end
- * are gated from its start (ni::wire::for_each_span).
+ * are gated from its start (st::wire::for_each_span).
  */
 void Processor::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
     run (buffer, readClock (getPlayHead()), true);
 }
 
-void Processor::run (juce::AudioBuffer<float>& buffer, const ni::HostClock& clock, bool heard)
+void Processor::run (juce::AudioBuffer<float>& buffer, const st::HostClock& clock, bool heard)
 {
     const int frames = buffer.getNumSamples();
     const int cap = (int) juce::jmin (juce::jmin (dry.size(), sweep.size()), juce::jmin (copyL.size(), copyR.size()));
@@ -133,15 +133,15 @@ void Processor::run (juce::AudioBuffer<float>& buffer, const ni::HostClock& cloc
     tg_shell_push (shell.get(), core, values, kNumParams);
 
     /* What a missing tempo or position means is decided once, for every
-     * shell: a NaN position is none (ni::readClock), a missing meter 4/4. */
-    auto host = ni::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
-    const auto loop = ni::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
+     * shell: a NaN position is none (st::readClock), a missing meter 4/4. */
+    auto host = st::wire::host_transport (clock.known && clock.playing, clock.bpm, clock.ppq);
+    const auto loop = st::wire::host_loop (clock.looping, clock.loopStart, clock.loopEnd);
     tg_core_set_meter (core, clock.numerator > 0 ? clock.numerator : 4, clock.denominator > 0 ? clock.denominator : 4);
 
     const bool tap = capturing.load (std::memory_order_relaxed);
     float* left = buffer.getWritePointer (0);
     float* right = buffer.getWritePointer (1);
-    ni::wire::for_each_span (frames, cap, host, loop, sampleRate, [&] (int off, int n)
+    st::wire::for_each_span (frames, cap, host, loop, sampleRate, [&] (int off, int n)
     {
         tg_transport_t transport { host.running, host.beats, host.bpm };
         const auto bytes = sizeof (float) * (std::size_t) n;
@@ -170,7 +170,7 @@ void Processor::run (juce::AudioBuffer<float>& buffer, const ni::HostClock& cloc
 void Processor::processBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     run (buffer, readClock (getPlayHead()), false);
-    ni::Processor::processBypassed (buffer, midi);
+    st::Processor::processBypassed (buffer, midi);
 }
 
 /*
@@ -196,7 +196,7 @@ bool Processor::followEngine()
 
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ni::PluginEditor (*this, std::make_unique<Window> (*editorModel), ni::PluginEditor::FollowDesign {});
+    return new st::PluginEditor (*this, std::make_unique<Window> (*editorModel), st::PluginEditor::FollowDesign {});
 }
 
 /* While a window shows it: the Signal capture. */
@@ -275,9 +275,9 @@ bool Processor::readState (const void* data, size_t size)
     return true;
 }
 
-} // namespace ni::tg
+} // namespace st::tg
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ni::tg::Processor();
+    return new st::tg::Processor();
 }

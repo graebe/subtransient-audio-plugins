@@ -14,7 +14,7 @@
 
 #include <doctest.h>
 
-using ni::ui::Led;
+using st::ui::Led;
 namespace c = uv::tok::colour;
 
 namespace
@@ -31,14 +31,14 @@ struct Row final : public juce::Component
     void paint (juce::Graphics& g) override
     {
         g.fillAll (c::bg000);
-        ni::ui::paintChildLights (g, *this);
+        st::ui::paintChildLights (g, *this);
     }
     Led led { "Listening" };
 };
 
 juce::Colour lensCentre (Row& row)
 {
-    const auto img = ni::ui::test::render (row);
+    const auto img = st::ui::test::render (row);
     const auto centre = row.led.lens().getCentre() + row.led.getPosition().toFloat();
     return img.getPixelAt ((int) centre.x, (int) centre.y);
 }
@@ -86,15 +86,15 @@ TEST_CASE ("led: lit, its halo reaches past the row; off, it is dark")
     /* Left of the LED, outside its bounds: only the parent paints there. */
     const juce::Point<int> outside { 17, 24 };
 
-    auto img = ni::ui::test::render (row);
+    auto img = st::ui::test::render (row);
     CHECK (img.getPixelAt (outside.x, outside.y) == c::bg000);
 
     row.led.setStatus (Led::Status::on);
-    img = ni::ui::test::render (row);
+    img = st::ui::test::render (row);
     CHECK (img.getPixelAt (outside.x, outside.y).getBlue() > c::bg000.getBlue() + 10);
 
     row.led.setStatus (Led::Status::warn);
-    img = ni::ui::test::render (row);
+    img = st::ui::test::render (row);
     CHECK (img.getPixelAt (outside.x, outside.y).getRed() > c::bg000.getRed() + 10);
 }
 
@@ -107,7 +107,7 @@ TEST_CASE ("led: a screen reader reads its label")
     CHECK (handler->getTitle() == "Slot taken");
 }
 
-NI_SNAPSHOT_TEST ("led: off, on, warn and clip")
+ST_SNAPSHOT_TEST ("led: off, on, warn and clip")
 {
-    NI_CHECK_PAGE ("display-led", "led-states");
+    ST_CHECK_PAGE ("display-led", "led-states");
 }

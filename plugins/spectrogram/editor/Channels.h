@@ -20,7 +20,7 @@
 
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 /* Buses this window reads at once beside its own input: the receiver's
@@ -29,8 +29,8 @@ inline constexpr int maxListen = 3;
 
 /* The live buses, in slot order: channel n is the (n-1)-th of these; and a
  * bus's name in the picker (BusSource.h). */
-using ni::ui::liveBuses;
-inline juce::String sourceName (const Source& s) { return ni::ui::busName (s); }
+using st::ui::liveBuses;
+inline juce::String sourceName (const Source& s) { return st::ui::busName (s); }
 
 /* "input", then each live bus: "input" rather than "this track", because it
  * has to fit a 112 px field. */
@@ -45,7 +45,7 @@ juce::String viewSummary (const std::vector<int>& view, const juce::StringArray&
 
 /* The View list's rows: every channel, a bus at another rate shown and
  * refused, with its rate as the hint ("96k"). */
-std::vector<ni::ui::CheckList::Option> viewOptions (const std::vector<Source>& sources, int rate);
+std::vector<st::ui::CheckList::Option> viewOptions (const std::vector<Source>& sources, int rate);
 
 /* The buses to open: every bus the view shows, and both ends of the
  * comparison while the clash is on -- at most maxListen, the lowest
@@ -53,4 +53,4 @@ std::vector<ni::ui::CheckList::Option> viewOptions (const std::vector<Source>& s
 std::vector<int> listenSlots (const std::vector<int>& view, int compareA, int compareB, bool clash,
                               const std::vector<Source>& sources);
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

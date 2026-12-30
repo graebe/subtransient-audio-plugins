@@ -5,7 +5,7 @@
  * A product's saved state, frozen: what every set saved by a released build
  * holds, kept as a file, and loaded by every later build.
  *
- * The products on the shell's own XML state (ni::Processor::writeState) have
+ * The products on the shell's own XML state (st::Processor::writeState) have
  * no older bundle whose chunks were captured, so each keeps one fixture per
  * state version it has released: tests/fixtures/<product>/v<N>.state, saved
  * with a set of values far from the defaults, one in every kind of
@@ -24,7 +24,7 @@
  *                      whatever the instance held
  *
  * RECORDING. A fixture is written once, when its version is released, by
- * running the test with NI_UPDATE_FIXTURES=1; after that it is never
+ * running the test with ST_UPDATE_FIXTURES=1; after that it is never
  * rewritten, so a build that reads it differently fails. A missing fixture
  * fails and says how to record it.
  */
@@ -40,7 +40,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::test
+namespace st::test
 {
 struct Setting
 {
@@ -92,7 +92,7 @@ inline juce::MemoryBlock rewritten (const juce::MemoryBlock& chunk, const std::f
 inline void checkStateFixture (const std::function<std::unique_ptr<juce::AudioProcessor>()>& make,
                                const juce::File& fixture, std::initializer_list<Setting> settings)
 {
-    if (juce::SystemStats::getEnvironmentVariable ("NI_UPDATE_FIXTURES", {}).isNotEmpty())
+    if (juce::SystemStats::getEnvironmentVariable ("ST_UPDATE_FIXTURES", {}).isNotEmpty())
     {
         auto recorder = make();
         for (const auto& s : settings)
@@ -107,7 +107,7 @@ inline void checkStateFixture (const std::function<std::unique_ptr<juce::AudioPr
     }
     juce::MemoryBlock chunk;
     REQUIRE_MESSAGE (fixture.loadFileAsData (chunk),
-                     ("no fixture at " + fixture.getFullPathName() + ": record it with NI_UPDATE_FIXTURES=1").toStdString());
+                     ("no fixture at " + fixture.getFullPathName() + ": record it with ST_UPDATE_FIXTURES=1").toStdString());
 
     /* The fixture loads: the listed values, every other parameter at its
      * default -- into an instance whose values were all moved first, so a
@@ -147,7 +147,7 @@ inline void checkStateFixture (const std::function<std::unique_ptr<juce::AudioPr
     for (auto* each : later->getParameters())
         after.push_back (each->getValue());
     CHECK (after == values);
-    auto* shell = dynamic_cast<ni::Processor*> (later.get());
+    auto* shell = dynamic_cast<st::Processor*> (later.get());
     REQUIRE (shell != nullptr);
     CHECK (shell->stateUnread());
     CHECK (saved (*later) == newer);
@@ -183,4 +183,4 @@ inline void checkStateFixture (const std::function<std::unique_ptr<juce::AudioPr
     }));
     CHECK (plainOf (*p) == doctest::Approx (p->convertFrom0to1 (p->getDefaultValue())).epsilon (1e-6));
 }
-} // namespace ni::test
+} // namespace st::test

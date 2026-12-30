@@ -35,7 +35,7 @@
  * NOT A TAB STOP. The control above it is: a knob takes the keyboard and opens
  * its readout with Enter (the Interaction conventions), so Tab never stops on
  * the number under it as well. onClose lets that control take the focus back.
- * Its info line is set like any other (ni::ui::setInfo), and says what it
+ * Its info line is set like any other (st::ui::setInfo), and says what it
  * accepts ("Rate value — click to type a division, such as 1/16 or 1/8T.").
  * To assistive technology it is what the web made it: a button that reads its
  * value and, pressed, opens the field.
@@ -53,7 +53,7 @@
 #include <functional>
 #include <memory>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Readout : public juce::Component, public Luminous, private juce::TextEditor::Listener
@@ -108,4 +108,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Readout)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

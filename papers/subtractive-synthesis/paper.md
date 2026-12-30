@@ -2,7 +2,7 @@
 
 ### Alias-free oscillators, zero-delay filters and the voice around them: a survey with tested Rust implementations
 
-**Torben Gräber** (Neon Ingvy) · version v2026.10.09.1 · October 2026
+**Torben Gräber** (Subtransient) · version v2026.10.09.1 · October 2026
 
 Text © 2026 Torben Gräber. Code ([`code/`](code/)) GPL-3.0-or-later.
 
@@ -402,11 +402,11 @@ This section builds the voice of a Vital/Serum-class synthesizer, one block
 at a time. Each block gives its equations and the Rust code that implements
 them.
 
-All the code lives in [`code/`](code/), the crate `ni-paper-subsynth`, at
+All the code lives in [`code/`](code/), the crate `st-paper-subsynth`, at
 `f32` precision as in a plugin:
 
 - every listing is a region of that crate, named in the listing's first line;
-- `cargo test -p ni-paper-subsynth` compiles and tests it, and fails if any
+- `cargo test -p st-paper-subsynth` compiles and tests it, and fails if any
   listing here differs from its source;
 - a test with an allocator that refuses (`tests/no_alloc.rs`) checks that
   nothing in this section allocates memory while rendering.
@@ -1013,7 +1013,7 @@ so every stage lasts its stated time, to the sample.
 **Retrigger.** A retrigger starts the attack from the current level, so the
 envelope does not click, and Eq. (14) shortens the attack to the share that
 remains. The coefficient $c$ comes from the repository's shared one-pole
-helper, `ni_dsp::onepole::coeff`.
+helper, `st_dsp::onepole::coeff`.
 
 ```rust
 // code/src/voice/adsr.rs#adsr
@@ -1168,7 +1168,7 @@ up one voice. Two details carry most of the "analog feel":
   $f_c = f_{c,0}\, 2^{a\,e}$, for envelope level $e$ and amount $a$ in octaves.
   A sweep in hertz spends nearly all its time at the top.
 - **A smoothed knob.** The cutoff knob's value glides through the repository's
-  5 ms one-pole (`ni_dsp::smooth`), so turning the knob is not a staircase. The
+  5 ms one-pole (`st_dsp::smooth`), so turning the knob is not a staircase. The
   filter is re-tuned every sample, which the TPT structure allows (section 3.5).
 
 ```rust
@@ -1209,7 +1209,7 @@ The listings follow four rules, and the crate enforces the first:
 ## 4. Potential Problems & Merits
 
 Every number in this section is produced by
-`cargo run --release -p ni-paper-subsynth --example figures` (Appendix E). The
+`cargo run --release -p st-paper-subsynth --example figures` (Appendix E). The
 figures are drawn from the same data.
 
 ### 4.1 Method
@@ -1441,7 +1441,7 @@ Serum's "High" quality is 2× [S3].
 
 ### 4.6 Cost
 
-Median time per sample for each block, from `cargo bench -p ni-paper-subsynth`
+Median time per sample for each block, from `cargo bench -p st-paper-subsynth`
 (divan, blocks of 4096 samples), on an Apple M1 Pro, single thread, scalar
 `f32`, release build:
 
@@ -1671,9 +1671,9 @@ generates and the half-sample delay [25].
 From the repository root:
 
 ```sh
-cargo test  -p ni-paper-subsynth                          # unit, snippet and no-allocation tests
-cargo run   -p ni-paper-subsynth --release --example figures   # figures/*.svg and figures/results.md
-cargo bench -p ni-paper-subsynth                          # the cost table of section 4.6
+cargo test  -p st-paper-subsynth                          # unit, snippet and no-allocation tests
+cargo run   -p st-paper-subsynth --release --example figures   # figures/*.svg and figures/results.md
+cargo bench -p st-paper-subsynth                          # the cost table of section 4.6
 ```
 
 **Measurement parameters:**
@@ -1722,7 +1722,7 @@ allowlist:
 |---|---|---|
 | `realfft` | MIT | FFTs |
 | `rustfft` and its own dependencies | MIT OR Apache-2.0 | `realfft`'s engine |
-| `ni-dsp` | GPL-3.0-or-later | this repository's shared DSP helpers |
+| `st-dsp` | GPL-3.0-or-later | this repository's shared DSP helpers |
 | `assert_no_alloc` | BSD-1-Clause | tests only |
 | `divan` | MIT OR Apache-2.0 | benchmarks only |
 

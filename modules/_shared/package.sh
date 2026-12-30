@@ -17,7 +17,7 @@
 # packaged its LICENSE after an `&&` list that ended the script under `set -e`.
 #
 # THE SECOND OF TWO TARGETS AROUND ONE CORE. Each plugin links its engine's
-# `*-capi` crate (see cmake/NiRust.cmake); this builds the `*-move`
+# `*-capi` crate (see cmake/StRust.cmake); this builds the `*-move`
 # crate, the Schwung audio_fx v2 vtable. Both are members of the repository's
 # single Cargo workspace and both reach the engine's `*-core` by relative path,
 # so what ships here and what ships in the VST3 are the same DSP compiled
@@ -45,9 +45,9 @@ fi
 # shellcheck source=./container.sh
 . "$SHARED_DIR/container.sh"
 
-if ! ni_in_module_container; then
+if ! st_in_module_container; then
     echo "=== $MODULE_TITLE module (via Docker) ==="
-    ni_module_container "$MODULE" modules/_shared/package.sh "$MODULE"
+    st_module_container "$MODULE" modules/_shared/package.sh "$MODULE"
     echo "=== Done ==="
     exit 0
 fi
@@ -80,7 +80,7 @@ echo "Compiling the Schwung wrapper (Rust)..."
 # licence gate checked and the notices below list. A manifest edited past its
 # lock stops the build here, where cargo would otherwise re-resolve, rewrite
 # the lock and ship crates nothing has checked.
-ni_time_stage "cargo $MODULE_CRATE" -- \
+st_time_stage "cargo $MODULE_CRATE" -- \
     cargo build --locked --release -p "$MODULE_CRATE" --target aarch64-unknown-linux-gnu
 
 # THE .so NAME IS LOAD-BEARING. For component_type audio_fx the chain host

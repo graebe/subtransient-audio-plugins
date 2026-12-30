@@ -8,13 +8,13 @@
 
 #include <algorithm>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
 {
 const Reading nothing {};
-const std::vector<ni::ui::loudness::Hop> noHistory {};
+const std::vector<st::ui::loudness::Hop> noHistory {};
 const Target fallbackTarget {};
 } // namespace
 
@@ -143,7 +143,7 @@ const Reading& Session::reading (int slot) const
     return it == readings.end() ? nothing : it->second;
 }
 
-const std::vector<ni::ui::loudness::Hop>& Session::history (int slot) const
+const std::vector<st::ui::loudness::Hop>& Session::history (int slot) const
 {
     const auto it = histories.find (slot);
     return it == histories.end() ? noHistory : it->second;
@@ -229,4 +229,4 @@ bool Session::pull (const Sink& sink)
     return axisChanged;
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

@@ -10,7 +10,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::sc
+namespace st::sc
 {
 
 bool hasInput (const Scope& scope)
@@ -108,13 +108,13 @@ juce::String kickClause (const KickView& k)
         case KickStatus::otherRate:
             for (const auto& bus : k.buses)
                 if (bus.slot == k.choice)
-                    return "KICK AT " + ni::ui::rateHint (bus.sampleRate).toUpperCase() + ", NOT DRAWN";
+                    return "KICK AT " + st::ui::rateHint (bus.sampleRate).toUpperCase() + ", NOT DRAWN";
             return "KICK AT ANOTHER RATE, NOT DRAWN";
     }
     return {};
 }
 
-std::vector<ni::ui::Clause> conventions()
+std::vector<st::ui::Clause> conventions()
 {
     return { { "drag", "a handle to shape the duck" }, { "shift", "for fine" }, { "double-click", "to reset" } };
 }
@@ -162,4 +162,4 @@ double landmarkMs (const ShapeMarks& marks, double msPerCycle)
     return marks.bottom > 0.0 && marks.bottom <= 100.0 ? marks.bottom / 100.0 * msPerCycle : 0.0;
 }
 
-} // namespace ni::sc
+} // namespace st::sc

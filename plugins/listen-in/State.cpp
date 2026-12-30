@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Listen-In's parameter, state layout and name session. State.h says what
+ * Subtransient Listen-In's parameter, state layout and name session. State.h says what
  * they must stay.
  */
 #include "State.h"
@@ -11,7 +11,7 @@
 
 #include <utility>
 
-namespace ni::li
+namespace st::li
 {
 
 namespace
@@ -68,4 +68,4 @@ bool Session::take (std::string& label, bool& wasLoaded)
     return true;
 }
 
-} // namespace ni::li
+} // namespace st::li

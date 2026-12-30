@@ -4,14 +4,14 @@
 /*!
 The Schwung shell for the Trance Gate: its `chain_params` and a [`Module`]
 impl over [`tg_core`]. The vtable, the transport and the entry points are
-`ni_schwung`'s; the gate itself is the core's, the same one the plugin links.
+`st_schwung`'s; the gate itself is the core's, the same one the plugin links.
 */
 
 /* Forces the tg_core_* C ABI into this staticlib: without it nothing here
  * references tg-capi and the linker drops its #[no_mangle] symbols. */
 extern crate tg_capi as _tg_capi;
 
-use ni_schwung::Module;
+use st_schwung::Module;
 use std::ffi::c_int;
 use tg_core::{Instance, Transport};
 
@@ -41,7 +41,7 @@ impl Module for Gate {
     }
 }
 
-ni_schwung::export_audio_fx!(Gate);
+st_schwung::export_audio_fx!(Gate);
 
 #[cfg(test)]
 mod no_alloc;
@@ -60,7 +60,7 @@ mod render_ab;
 mod tests {
     use super::*;
     use atomic_float::AtomicF64;
-    use ni_schwung::{AudioFxApiV2, HostApiV1};
+    use st_schwung::{AudioFxApiV2, HostApiV1};
     use std::ffi::CString;
     use std::sync::atomic::Ordering;
     use std::sync::{Mutex, MutexGuard};
@@ -88,7 +88,7 @@ mod tests {
 
     /* The vtable, from the init the device calls, with this file's clock.
      * The table is a constant, and init copies the host's two clock functions
-     * and its rate and keeps nothing else (ni_schwung's keep_host) -- so the
+     * and its rate and keeps nothing else (st_schwung's keep_host) -- so the
      * host table can be a local, every test asks, and two asking at once
      * store the same clock. */
     pub(crate) fn api() -> &'static AudioFxApiV2 {
@@ -206,7 +206,7 @@ mod tests {
         let declared: Vec<serde_json::Value> = serde_json::from_str(params::CHAIN_PARAMS).unwrap();
         let keys: Vec<&str> = declared.iter().filter_map(|d| d["key"].as_str()).collect();
         let last = declared.last().unwrap();
-        assert_eq!(last["key"], ni_schwung::WEB_UI_KEY);
+        assert_eq!(last["key"], st_schwung::WEB_UI_KEY);
         assert_eq!(last["access"], "read");
         let feeds: Vec<&str> = last["extra_keys"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
         assert!(!feeds.is_empty() && feeds.len() <= 4, "the host takes at most four per declaration");
@@ -218,7 +218,7 @@ mod tests {
             let mut buf = vec![0 as std::ffi::c_char; 65536];
             (api.get_param.unwrap())(inst, k.as_ptr(), buf.as_mut_ptr(), buf.len() as std::ffi::c_int)
         };
-        assert!(get(ni_schwung::WEB_UI_KEY) > 0);
+        assert!(get(st_schwung::WEB_UI_KEY) > 0);
         for f in feeds {
             assert!(!keys.contains(&f), "{f} is declared, so the page would never see it move");
             assert!(get(f) > 0, "the module does not answer {f}");

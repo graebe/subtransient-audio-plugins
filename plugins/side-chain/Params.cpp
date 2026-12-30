@@ -2,21 +2,21 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Side-Chain's host parameters. Params.h says what they must stay.
+ * Subtransient Side-Chain's host parameters. Params.h says what they must stay.
  */
 #include "Params.h"
 
 #include "HostTable.h"
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
 {
 static_assert ((int) ParamSpec::Kind::integer == 0 && (int) ParamSpec::Kind::choice == 1
                    && (int) ParamSpec::Kind::toggle == 2 && (int) ParamSpec::Kind::continuous == 3,
-               "NiHostParam's kinds are ParamSpec's, in order");
+               "StHostParam's kinds are ParamSpec's, in order");
 
 /*
  * THE ENGINE'S SCHEMA, ROW FOR ROW (sc_core_param_spec, HostTable.h): the
@@ -25,9 +25,9 @@ static_assert ((int) ParamSpec::Kind::integer == 0 && (int) ParamSpec::Kind::cho
  * that build's parameters.json; what each range means is said there
  * (sc-core/src/schema.rs).
  */
-const HostTable<NiHostParam, kNumParams>& table()
+const HostTable<StHostParam, kNumParams>& table()
 {
-    static const HostTable<NiHostParam, kNumParams> t (sc_core_param_spec, sc_core_param_option);
+    static const HostTable<StHostParam, kNumParams> t (sc_core_param_spec, sc_core_param_option);
     return t;
 }
 
@@ -76,7 +76,7 @@ std::string rateLabel (int index)
     if (sc_core_rate_label (index, label, (int) sizeof label) > 0)
         return label;
     std::string out;
-    ni::wire::append_int (out, index);
+    st::wire::append_int (out, index);
     return out;
 }
 
@@ -85,7 +85,7 @@ std::string noteName (int note)
     static const char* const pitch[] { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
     const int n = note < 0 ? 0 : note > 127 ? 127 : note;
     std::string out (pitch[n % 12]);
-    ni::wire::append_int (out, n / 12 - 2);
+    st::wire::append_int (out, n / 12 - 2);
     return out;
 }
 
@@ -96,15 +96,15 @@ std::string valueText (int index, double plain)
     {
         if (plain <= -60.0)
             return "-inf dB";
-        ni::wire::append_fixed (out, plain, 1);
+        st::wire::append_fixed (out, plain, 1);
         return out + " dB";
     }
     if (index == kLockout)
     {
-        ni::wire::append_fixed (out, plain, 0);
+        st::wire::append_fixed (out, plain, 0);
         return out + " ms";
     }
-    ni::wire::append_fixed (out, plain, isPercent (index) ? 1 : 2);
+    st::wire::append_fixed (out, plain, isPercent (index) ? 1 : 2);
     return isPercent (index) ? out + " %" : out;
 }
 
@@ -117,10 +117,10 @@ bool parseValue (int index, const std::string& text, double& plain)
         plain = text.find ('-') != std::string::npos ? specOf (kThreshold).min : specOf (kThreshold).max;
         return true;
     }
-    if (! ni::wire::starts_with_number (text))
+    if (! st::wire::starts_with_number (text))
         return false;
-    plain = ni::wire::parse_number (text);
+    plain = st::wire::parse_number (text);
     return true;
 }
 
-} // namespace ni::sc
+} // namespace st::sc

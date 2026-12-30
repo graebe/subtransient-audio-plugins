@@ -44,7 +44,7 @@
 
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Pressable;
@@ -120,4 +120,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Pressable)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

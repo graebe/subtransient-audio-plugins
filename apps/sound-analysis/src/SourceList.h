@@ -29,7 +29,7 @@
 #include <functional>
 #include <memory>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class SourceList final : public juce::Component
@@ -52,8 +52,8 @@ public:
     std::function<void (int slot, bool on)> onToggle;
 
     /* For the tests. */
-    ni::ui::Toggle& toggle (int slot);
-    ni::ui::Led& led (int slot);
+    st::ui::Toggle& toggle (int slot);
+    st::ui::Led& led (int slot);
     const SlotInfo& slotInfo (int slot) const;
 
     void paint (juce::Graphics&) override;
@@ -63,8 +63,8 @@ private:
     struct Row
     {
         SlotInfo info;
-        ni::ui::Toggle tick;
-        ni::ui::Led lamp;
+        st::ui::Toggle tick;
+        st::ui::Led lamp;
         bool watched = false;
     };
 
@@ -75,4 +75,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (SourceList)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

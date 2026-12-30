@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-`chain_params` -- how Schwung's knob grid draws NI Vocalize.
+`chain_params` -- how Schwung's knob grid draws Subtransient Vocalize.
 
 THE STRIPPED-DOWN MODULE. Seven knobs, one page: how far the sound has become
 the vowel (Vocal), which vowel (Vowel), the voice (Size, Resonance), what a
@@ -18,7 +18,7 @@ THE VOWEL IS A NUMBER HERE: 0 A, 1 E, 2 I, 3 O, 4 U, and the way between --
 a float knob, so a turn sweeps through the vowels as the plugin's does.
 
 WRITTEN BY build.rs FROM THE ENGINE'S TABLE (vz_core::Param::info, through
-ni_params::chain), so every range, default and unit is the engine's; build.rs
+st_params::chain), so every range, default and unit is the engine's; build.rs
 says only the order and each knob's step. THE TESTS BELOW still hold the
 result to the engine: every key is one the engine answers to, every range
 and default the engine's own.

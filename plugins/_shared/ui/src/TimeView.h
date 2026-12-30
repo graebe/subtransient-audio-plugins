@@ -31,7 +31,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class TimeView : public juce::Component
@@ -85,4 +85,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (TimeView)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

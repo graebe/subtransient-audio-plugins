@@ -60,7 +60,7 @@ export const INFO = {
   velSensValue: 'Velocity value — click to type a percentage; Enter sets it.',
 
   /* The window's own: the signature in the hint bar. */
-  signature: 'Neon Ingvy — the publisher of this module.',
+  signature: 'Subtransient — the publisher of this module.',
 };
 
 /*

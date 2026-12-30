@@ -38,7 +38,7 @@ test('the built page paints on the Move\'s bridge, and a write reaches it', asyn
     contentType: 'text/javascript', body: bridge(readChainParams('tg-move')),
   }));
   await page.goto(PAGE);
-  await expect(page).toHaveTitle('NI Trance Gate');
+  await expect(page).toHaveTitle('Subtransient Trance Gate');
   await expect(page.locator('.pad')).toHaveCount(16);
   await expect(page.locator('.pad.on')).toHaveCount(8);
   await expect(page.getByRole('slider', { name: 'Rate' })).toHaveAttribute('aria-valuetext', '1/16');

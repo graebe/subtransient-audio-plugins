@@ -37,8 +37,8 @@ APPEND ONLY. The index is what a host stores in a session.
 */
 
 use core::fmt::{self, Write};
-use ni_filter_node::words;
-pub use ni_params::{Kind, Travel};
+use st_filter_node::words;
+pub use st_params::{Kind, Travel};
 
 /// How many nodes there are.
 pub const NODES: usize = 16;
@@ -56,8 +56,8 @@ pub const APPENDED: usize = NODE_BASE + NODES * NODE_FIELDS;
 pub const PARAM_COUNT: usize = APPENDED + 1;
 
 /// The equaliser's labels: the switch's, the analyzer's, a node's family,
-/// order and channel (ni_filter_node::words).
-pub use ni_filter_node::words::{ANALYZER_LABELS, CHANNEL_LABELS, FAMILY_LABELS, ORDER_LABELS, SWITCH_LABELS};
+/// order and channel (st_filter_node::words).
+pub use st_filter_node::words::{ANALYZER_LABELS, CHANNEL_LABELS, FAMILY_LABELS, ORDER_LABELS, SWITCH_LABELS};
 /// The isolator's crossover slopes: Linkwitz-Riley of order 4 or 8.
 pub const SLOPE_LABELS: [&str; 2] = ["LR4 24 dB/oct", "LR8 48 dB/oct"];
 /// A node's types; Empty is no filter.
@@ -125,7 +125,7 @@ pub enum Param {
     /// Node `slot` (0..16)'s `field`.
     Node(u8, Field),
     /// Every high-pass and low-pass matched to its analog magnitude
-    /// (ni_filter::family_matched) instead of the bilinear transform.
+    /// (st_filter::family_matched) instead of the bilinear transform.
     MatchedCuts,
 }
 
@@ -148,7 +148,7 @@ const GLOBAL: [Param; NODE_BASE] = [
 
 /// A float's unit: what it is printed with and how typing is read -- the
 /// equaliser's words, shared with the single-filter products.
-pub use ni_filter_node::words::Unit;
+pub use st_filter_node::words::Unit;
 
 /// What a shell needs to declare one parameter.
 #[derive(Clone, Copy, Debug)]
@@ -315,7 +315,7 @@ impl Param {
     }
 
     /// The value as every shell prints it: "+3.0 dB", "-inf dB", "1.20 kHz",
-    /// "250 Hz", "0.71", "100 %", "Notch" (ni_filter_node::words).
+    /// "250 Hz", "0.71", "100 %", "Notch" (st_filter_node::words).
     pub fn write_value(self, out: &mut dyn Write, v: f64) -> fmt::Result {
         let info = self.info();
         words::write(info.kind, info.unit, out, v)

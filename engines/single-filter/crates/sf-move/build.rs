@@ -3,7 +3,7 @@
 
 /*
  * EACH PRODUCT'S `chain_params`, WRITTEN FROM ITS TABLE (sf_core::params,
- * through ni_params::chain) into OUT_DIR as chain_params_<product>.json.
+ * through st_params::chain) into OUT_DIR as chain_params_<product>.json.
  * The knobs are the product's parameters in its order, but for two: the
  * Analyzer, a view the Move has no screen for, is left out; and Matched, a
  * cut's design switch, goes last, so Output sits on the first page with the
@@ -11,8 +11,8 @@
  * as the Move's own steps (src/steps.rs), sent by name.
  */
 
-use ni_filter_node::words::Unit;
-use ni_params::chain::{self, Entry, Knob, Wire};
+use st_filter_node::words::Unit;
+use st_params::chain::{self, Entry, Knob, Wire};
 use sf_core::params::{self, Field};
 use sf_core::{Shape, SHAPES};
 

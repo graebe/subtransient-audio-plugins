@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's two wells. Plots.h says what each shows.
+ * Subtransient Vocalize's two wells. Plots.h says what each shows.
  */
 #include "Plots.h"
 
@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::vz
+namespace st::vz
 {
 
 namespace
@@ -41,7 +41,7 @@ juce::Path dotPath (juce::Point<float> p, float radius)
 
 VowelChart::VowelChart (Model& m) : model (m), along ((size_t) pathPoints)
 {
-    ni::ui::setInfo (*this, info::vowelChart);
+    st::ui::setInfo (*this, info::vowelChart);
     update();
 }
 
@@ -121,7 +121,7 @@ void VowelChart::rebuild()
 
 void VowelChart::paintPlot (juce::Graphics& g)
 {
-    ni::ui::plot::ghost (g, path);
+    st::ui::plot::ghost (g, path);
 
     /* The letters sit beside their vowel, away from the path's middle. */
     const auto font = uv::type::label();
@@ -143,8 +143,8 @@ void VowelChart::paintPlot (juce::Graphics& g)
     }
 
     const auto d = dotPath (now, 5.0f);
-    ni::ui::plot::under (g, d);
-    ni::ui::plot::curve (g, d);
+    st::ui::plot::under (g, d);
+    st::ui::plot::curve (g, d);
 
     if (dropping)
     {
@@ -157,7 +157,7 @@ void VowelChart::paintPlot (juce::Graphics& g)
 
 EnvelopePlot::EnvelopePlot (Model& m) : model (m)
 {
-    ni::ui::setInfo (*this, info::envelopePlot);
+    st::ui::setInfo (*this, info::envelopePlot);
     setCaption ("ENVELOPE");
 }
 
@@ -218,9 +218,9 @@ void EnvelopePlot::paintPlot (juce::Graphics& g)
 {
     const auto area = contentBounds();
     for (int k = 0; k < 2; ++k)
-        ni::ui::plot::rule (g, xOf (marks[(size_t) k]), area.getY(), area.getBottom());
-    ni::ui::plot::ghost (g, inputLine);
-    ni::ui::plot::curve (g, outputLine);
+        st::ui::plot::rule (g, xOf (marks[(size_t) k]), area.getY(), area.getBottom());
+    st::ui::plot::ghost (g, inputLine);
+    st::ui::plot::curve (g, outputLine);
 }
 
-} // namespace ni::vz
+} // namespace st::vz

@@ -27,7 +27,7 @@ sets it in a host, so plugins use the real names.
 `docs/tech/structure.md` says a crate belongs to exactly one product and the
 engines never depend on each other. That rule is about **product** engines and
 it still holds. This one is the house transport — the Rust counterpart of
-the native UI kit (`plugins/_shared/ui`) — and it exists so that two products can share one thing: NI Listen-In
+the native UI kit (`plugins/_shared/ui`) — and it exists so that two products can share one thing: Subtransient Listen-In
 publishes, a Spectrogram will read. It depends on no product in return, which is
 the direction that matters.
 
@@ -113,7 +113,7 @@ A claim returns two handles, a `Writer` for the main thread and a `Pusher` for
 the audio thread, and each mutates only through `&mut self` — so safe Rust
 cannot push from two threads at once. The C ABI hands out the same two
 halves, `abus_writer_t` and `abus_pusher_t`, and the slot is released with the
-last of them; NI Listen-In keeps the writer and lends the pusher to its audio
+last of them; Subtransient Listen-In keeps the writer and lends the pusher to its audio
 thread through `shell_handoff.h`. A sample-rate change is **posted**: the
 main thread leaves a request and the next `push` applies it, because the
 restart resets the frame count that only the audio thread may write.
@@ -214,11 +214,11 @@ in a ring of 1024 stamps after the audio, each its own small seqlock. A reader
 asks `Reader::stamp_at(frame)` which run holds a frame it read, and so where
 that frame sat on the sender's timeline. Live runs tracks on parallel threads,
 so arrival time cannot say which of a reader's own frames a bus frame sounded
-with; the timeline can, exactly, while the transport runs. NI Side-Chain lines
+with; the timeline can, exactly, while the transport runs. Subtransient Side-Chain lines
 a kick up with its duck this way. A stopped transport publishes unstamped runs.
 
 The stamps make the segment longer. A v2 segment is therefore *shorter* than
 this build expects: a reader refuses it, and a claim replaces it (POSIX) the
 way it replaces any segment it cannot interpret. A v2 and a v3 plugin do not
-see each other's buses — NI Listen-In, NI Spectrogram and NI Side-Chain are
+see each other's buses — Subtransient Listen-In, Subtransient Spectrogram and Subtransient Side-Chain are
 updated together.

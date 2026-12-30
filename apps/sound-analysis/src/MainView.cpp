@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Sound Analysis's window. MainView.h has its layout and its rules.
+ * Subtransient Sound Analysis's window. MainView.h has its layout and its rules.
  */
 #include "MainView.h"
 
@@ -12,13 +12,13 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 namespace
 {
 namespace c = uv::tok::colour;
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 constexpr InfoText targetLine { "Target — the standard or service the programme is delivered to." };
 constexpr InfoText ceilingLine { "Ceiling — the true peak above which an over is reported." };
@@ -61,7 +61,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
         state.setTarget (i);
         show();
     };
-    ni::ui::setInfo (targetBox, targetLine);
+    st::ui::setInfo (targetBox, targetLine);
     addAndMakeVisible (targetBox);
 
     juce::StringArray ceilingNames;
@@ -80,7 +80,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
         state.setCeiling (ceilings[(size_t) juce::jlimit (0, (int) std::size (ceilings) - 1, i)]);
         show();
     };
-    ni::ui::setInfo (ceilingBox, ceilingLine);
+    st::ui::setInfo (ceilingBox, ceilingLine);
     addAndMakeVisible (ceilingBox);
     state.setTarget (0);
     state.setCeiling (ceilings[(size_t) ceilingIndex]);
@@ -89,7 +89,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
     resetBtn.setIcon ("reset");
     resetBtn.setSize (std::max (72, resetBtn.idealWidth()), rowH);
     resetBtn.onClick = [this] { reset(); };
-    ni::ui::setInfo (resetBtn, resetLine);
+    st::ui::setInfo (resetBtn, resetLine);
     addAndMakeVisible (resetBtn);
 
     pauseBtn.setText ("Pause");
@@ -97,7 +97,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
     pauseBtn.setSize (std::max (72, pauseBtn.idealWidth()), rowH);
     pauseBtn.setOn (false);
     pauseBtn.onClick = [this] { setPaused (! paused); };
-    ni::ui::setInfo (pauseBtn, pauseLine);
+    st::ui::setInfo (pauseBtn, pauseLine);
     addAndMakeVisible (pauseBtn);
 
     const char* layoutNames[] { "Grid", "Stack" };
@@ -107,7 +107,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
         b.setText (layoutNames[i]);
         b.setSize (std::max (56, b.idealWidth()), rowH);
         b.onClick = [this, i] { setLayout (i == 0 ? TileArea::Layout::grid : TileArea::Layout::stack); };
-        ni::ui::setInfo (b, layoutLine);
+        st::ui::setInfo (b, layoutLine);
         layoutGroup.add (b);
     }
     layoutGroup.setTitle ("Layout");
@@ -127,7 +127,7 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
         refreshCompare();
         refreshTiles();
     };
-    ni::ui::setInfo (compareA, compareALine);
+    st::ui::setInfo (compareA, compareALine);
     addAndMakeVisible (compareA);
     compareB.setLabel ("vs", 28);
     compareB.setFieldWidth (140);
@@ -137,14 +137,14 @@ MainView::MainView (Model& m, bool live) : model (m), state (m)
         refreshCompare();
         refreshTiles();
     };
-    ni::ui::setInfo (compareB, compareBLine);
+    st::ui::setInfo (compareB, compareBLine);
     addAndMakeVisible (compareB);
     clashShown.setOn (true);
     clashShown.onChange = [this] (bool on) {
         clashShown.setOn (on);
         refreshTiles();
     };
-    ni::ui::setInfo (clashShown, clashLine);
+    st::ui::setInfo (clashShown, clashLine);
     addAndMakeVisible (clashShown);
 
     addAndMakeVisible (panel);
@@ -289,7 +289,7 @@ void MainView::refreshTiles()
 void MainView::refreshEmpty()
 {
     if (! state.anyBus())
-        tileArea.setEmptyText ("Put NI Listen-In on a track in Live and pick a bus.",
+        tileArea.setEmptyText ("Put Subtransient Listen-In on a track in Live and pick a bus.",
                                "Every bus it sends on shows up on the left within a second.");
     else
         tileArea.setEmptyText ("Tick a bus on the left to analyse it.",
@@ -363,7 +363,7 @@ void MainView::paint (juce::Graphics& g)
     uv::type::draw (g, uv::type::cased (label, paused ? "Paused" : "Session"), box.withTrimmedRight (valueW + 8.0f),
                     uv::type::font (label), paused ? c::amber : c::inkMuted, juce::Justification::centredRight);
 
-    ni::ui::paintChildLights (g, *this);
+    st::ui::paintChildLights (g, *this);
 }
 
 void MainView::resized()
@@ -381,8 +381,8 @@ void MainView::resized()
     x = pauseBtn.getRight() + 2 * gap;
     layoutGroup.setBounds (layoutGroup.idealSize().withPosition (x, topY));
 
-    const int hintY = h - hintGap - ni::ui::Hint::height;
-    bar.setBounds (0, hintY, w, ni::ui::Hint::height);
+    const int hintY = h - hintGap - st::ui::Hint::height;
+    bar.setBounds (0, hintY, w, st::ui::Hint::height);
 
     const int panelX = w - pad - panelW;
     const int bottom = hintY - hintGap;
@@ -406,4 +406,4 @@ void MainView::resized()
     clashShown.setBounds (x, compareY, clashShown.idealWidth(), rowH);
 }
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

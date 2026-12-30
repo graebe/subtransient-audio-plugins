@@ -1,9 +1,9 @@
 # Loudness Measurement in Practice
 
 A paper on loudness and true-peak measurement (ITU-R BS.1770, EBU R 128),
-written as the design document of the measurement NI Loudness Meter's engine
+written as the design document of the measurement Subtransient Loudness Meter's engine
 is built on,
-[`engines/shared/crates/ni-loudness`](../../engines/shared/crates/ni-loudness).
+[`engines/shared/crates/st-loudness`](../../engines/shared/crates/st-loudness).
 
 | File | What it is |
 |---|---|
@@ -13,8 +13,8 @@ is built on,
 | [figures/plot.py](figures/plot.py) | Turns `data.csv` into the figures and `results.md` (Python standard library only) |
 
 The measurements come from
-[`examples/paper_figures.rs`](../../engines/shared/crates/ni-loudness/examples/paper_figures.rs)
-in the measurement crate. It uses only `std` and `ni-loudness`.
+[`examples/paper_figures.rs`](../../engines/shared/crates/st-loudness/examples/paper_figures.rs)
+in the measurement crate. It uses only `std` and `st-loudness`.
 
 ## Running the code
 
@@ -22,8 +22,8 @@ From the repository root:
 
 ```sh
 . scripts/rust-env.sh
-cargo test -p ni-loudness --release                               # unit, EBU conformance and no-allocation tests
-cargo run  -p ni-loudness --release --example paper_figures \
+cargo test -p st-loudness --release                               # unit, EBU conformance and no-allocation tests
+cargo run  -p st-loudness --release --example paper_figures \
     > papers/loudness-measurement/figures/data.csv                # about 15 s
 python3 papers/loudness-measurement/figures/plot.py              # figures/*.svg and figures/results.md
 ```

@@ -17,9 +17,9 @@
 
 #include <doctest.h>
 
-using ni::ui::Button;
-using ni::ui::ButtonGroup;
-using ni::ui::gallery::Pointer;
+using st::ui::Button;
+using st::ui::ButtonGroup;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -80,17 +80,17 @@ TEST_CASE ("button: Enter presses at once; Space goes to the host and presses no
 {
     Counted b;
 
-    CHECK (ni::ui::gallery::key (b.button, juce::KeyPress::returnKey));
+    CHECK (st::ui::gallery::key (b.button, juce::KeyPress::returnKey));
     CHECK (b.clicks == 1);
 
     /* Space down, a repeat, then up: none of it is the button's. */
-    CHECK_FALSE (ni::ui::test::windowUses (b.button, ni::ui::test::spaceKey));
-    CHECK_FALSE (ni::ui::test::windowUses (b.button, ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (b.button, st::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (b.button, st::ui::test::spaceKey));
     CHECK_FALSE (b.button.isPressed());
     CHECK (b.clicks == 1);
 
     /* A key that is not a press is not taken: Tab goes through. */
-    CHECK_FALSE (ni::ui::gallery::key (b.button, juce::KeyPress::tabKey));
+    CHECK_FALSE (st::ui::gallery::key (b.button, juce::KeyPress::tabKey));
 }
 
 TEST_CASE ("button: disabled, nothing presses it and it shows no hover")
@@ -100,7 +100,7 @@ TEST_CASE ("button: disabled, nothing presses it and it shows no hover")
     b.button.setEnabled (false);
 
     p.click (b.button, { 50, 14 });
-    ni::ui::gallery::key (b.button, juce::KeyPress::returnKey);
+    st::ui::gallery::key (b.button, juce::KeyPress::returnKey);
     b.button.press();
     CHECK (b.clicks == 0);
     CHECK_FALSE (b.button.isLit());
@@ -180,10 +180,10 @@ TEST_CASE ("button: the square is control-h; a word is padding, glyph, gap and w
 
 TEST_CASE ("button: a screen reader hears the verb, the line, and a latching button's state")
 {
-    constexpr ni::ui::InfoText info { "Copy slot — put this slot, pattern and sound, on the clipboard." };
+    constexpr st::ui::InfoText info { "Copy slot — put this slot, pattern and sound, on the clipboard." };
     Button copy ({}, "copy");
     copy.setTitle ("Copy slot");
-    ni::ui::setInfo (copy, info);
+    st::ui::setInfo (copy, info);
 
     auto handler = accessibilityOf (copy);
     REQUIRE (handler != nullptr);
@@ -290,11 +290,11 @@ TEST_CASE ("button group: a stack is as wide as its widest, space-2 apart, words
 
 /* ------------------------------------------------------------ picture -- */
 
-NI_SNAPSHOT_TEST ("button: every state, both shapes, and the Actions groups")
+ST_SNAPSHOT_TEST ("button: every state, both shapes, and the Actions groups")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-button")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-button");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-button");
 }

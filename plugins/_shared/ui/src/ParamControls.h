@@ -38,7 +38,7 @@
 #include <functional>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class ParamKnob : public Knob
@@ -109,4 +109,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ParamToggle)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

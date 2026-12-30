@@ -6,11 +6,11 @@
  */
 #include "Kick.h"
 
-#include "ni/Wire.h"
+#include "st/Wire.h"
 
 #include <algorithm>
 
-namespace ni::sc
+namespace st::sc
 {
 
 namespace
@@ -37,7 +37,7 @@ std::string toText (int choice)
     if (choice > 0)
     {
         std::string out = "bus:";
-        ni::wire::append_int (out, choice);
+        st::wire::append_int (out, choice);
         return out;
     }
     return {};
@@ -48,7 +48,7 @@ int fromText (const std::string& text)
     if (text == "key")
         return key;
     int slot = 0;
-    if (text.rfind ("bus:", 0) == 0 && ni::wire::parse_int (text.substr (4), slot) && slot >= 1
+    if (text.rfind ("bus:", 0) == 0 && st::wire::parse_int (text.substr (4), slot) && slot >= 1
         && slot <= ABUS_MAX_SLOT)
         return slot;
     return off;
@@ -179,4 +179,4 @@ void Kick::drain()
     shell_handoff_release (handoff);
 }
 
-} // namespace ni::sc
+} // namespace st::sc

@@ -26,7 +26,7 @@
 #include <functional>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class PitchView : public juce::Component
@@ -72,4 +72,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (PitchView)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

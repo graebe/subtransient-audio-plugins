@@ -1,4 +1,4 @@
-# NI Trance Gate on the Move: the web editor
+# Subtransient Trance Gate on the Move: the web editor
 
 The Trance Gate's window from Ableton Live — the ring, the envelope, the
 panels, the pattern and the pads — running on an Ableton Move, in a browser
@@ -12,9 +12,9 @@ GPL-3.0-or-later, like everything else in this repository.
 
 ## Opening it on a Move
 
-1. Install the NI Trance Gate module (a build of this repository's
+1. Install the Subtransient Trance Gate module (a build of this repository's
    `trance-gate` module that includes the page — see *Building* below).
-2. Load **NI Trance Gate** as an audio effect on a track (or on the Master FX)
+2. Load **Subtransient Trance Gate** as an audio effect on a track (or on the Master FX)
    on the Move.
 3. On a computer or phone on the same network, open Schwung's manager at
    <http://move.local:7700> and go to **Remote UI**. The track's section for

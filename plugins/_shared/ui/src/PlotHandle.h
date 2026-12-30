@@ -53,7 +53,7 @@
 #include <functional>
 #include <optional>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class PlotHandle : public juce::Component
@@ -132,4 +132,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (PlotHandle)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram on the JUCE shell: the iPlug2 build's identity and saved
+ * Subtransient Spectrogram on the JUCE shell: the iPlug2 build's identity and saved
  * session, around the same Rust analyzer, with the native editor.
  *
  * WHAT CARRIES A LIVE SET ACROSS FROM THE iPlug2 BUILD, each in its place:
@@ -10,7 +10,7 @@
  *   the class        the iPlug2 class ID itself (CMakeLists.txt: IPLUG2_CLASS,
  *                    JUCE_VST3_COMPONENT_CLASS), so a set finds this build as
  *                    it found the old one
- *   the bundle       NISpectrogram.vst3, the old bundle's name, so installing
+ *   the bundle       SubtransientSpectrogram.vst3, the old bundle's name, so installing
  *                    this one replaces it instead of standing beside it with
  *                    the same class
  *   the parameters   none but the host's Bypass: ID 0 here, 65536 there, which
@@ -55,12 +55,12 @@
 #include <memory>
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 class EngineModel;
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         private juce::Timer,
                         private spectro::state::Session::Sink
 {
@@ -107,7 +107,7 @@ public:
     /* The host's clock as the audio thread last published it. Any thread. */
     Transport transport() const noexcept;
 
-    ni::Parameter& bypassParameter() const noexcept { return *bypass; }
+    st::Parameter& bypassParameter() const noexcept { return *bypass; }
     EngineModel& model() noexcept { return *editorModel; }
     bool editorOpen() const noexcept { return showing; }
 
@@ -131,7 +131,7 @@ private:
     void applyClash (float floorDb, float balanceDb) override;
     void applyRange (float lo, float hi) override;
 
-    ni::Parameter* bypass = nullptr;
+    st::Parameter* bypass = nullptr;
 
     spectro::state::Session look;
 
@@ -173,4 +173,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

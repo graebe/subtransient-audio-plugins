@@ -5,7 +5,7 @@
 # [workspace] below makes this its own root, so it never enters the products'
 # Cargo.lock and `cargo test` at the root never builds it.
 [package]
-name = "ni-cross-smoke"
+name = "st-cross-smoke"
 version = "0.0.0"
 edition = "2021"
 authors = ["Torben Gräber"]
@@ -13,7 +13,7 @@ license = "GPL-3.0-or-later"
 publish = false
 
 [lib]
-name = "ni_cross_smoke"
+name = "st_cross_smoke"
 crate-type = ["staticlib"]
 
 [workspace]

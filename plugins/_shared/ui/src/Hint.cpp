@@ -9,7 +9,7 @@
 #include "ChildLights.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -237,4 +237,4 @@ std::unique_ptr<juce::AccessibilityHandler> Hint::createAccessibilityHandler()
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::staticText);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

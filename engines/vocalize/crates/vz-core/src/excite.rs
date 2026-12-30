@@ -12,13 +12,13 @@ harmonics -- the more Excite, the harder the clip and the more of them.
 THE SAME AT EVERY LEVEL. The clip works on the input divided by its own peak
 envelope (instant attack, 50 ms release) and the result is multiplied back:
 a quiet note is excited as much as a loud one, and the level stays the
-input's. The curve is tanh, antialiased (ni_dsp::shaper), driven from 1 to 8
+input's. The curve is tanh, antialiased (st_dsp::shaper), driven from 1 to 8
 and normalised so a peak stays a peak.
 
 At 0 % the input passes exactly: `x + 0 * (...)` is `x`.
 */
 
-use ni_dsp::shaper::AdaaTanh;
+use st_dsp::shaper::AdaaTanh;
 
 /// The envelope's release, in ms.
 const RELEASE_MS: f64 = 50.0;

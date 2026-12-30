@@ -39,7 +39,7 @@ question about waveforms, answered here. The LOCKOUT decides how close two
 triggers may be -- a question about music, answered by the user.
 */
 
-use ni_dsp::onepole::coeff;
+use st_dsp::onepole::coeff;
 
 /// Detector rise time. Short enough that the edge is not audibly late behind
 /// the transient that caused it.

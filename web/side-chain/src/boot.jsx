@@ -32,10 +32,10 @@ import { declarationOf } from './lib/declaration.js';
 function NoBridge() {
   return (
     <main class="no-bridge">
-      <p class="t-title">NI Side-Chain</p>
+      <p class="t-title">Subtransient Side-Chain</p>
       <p class="t-hint">
         This is the module's editor for Schwung's web manager on an Ableton Move. Open the
-        manager's Remote UI (move.local:7700/remote-ui) with NI Side-Chain on a track, and it
+        manager's Remote UI (move.local:7700/remote-ui) with Subtransient Side-Chain on a track, and it
         appears in the module's section.
       </p>
     </main>

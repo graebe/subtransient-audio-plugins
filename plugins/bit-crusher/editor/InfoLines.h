@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The words NI Bit-Crusher's window writes: what every control does, the
+ * The words Subtransient Bit-Crusher's window writes: what every control does, the
  * panels and the plots, and the hint bar's conventions -- together, so they
  * can be read, reviewed and edited in one place, in one voice.
  *
@@ -16,10 +16,10 @@
 
 #include "Info.h"
 
-namespace ni::bc::info
+namespace st::bc::info
 {
 
-using ni::ui::InfoText;
+using st::ui::InfoText;
 
 /* THE PANELS: the three things a crusher does to a signal -- it makes the
  * amplitude discrete, it makes time discrete, and it is driven and mixed. */
@@ -77,6 +77,6 @@ inline constexpr InfoText octaveValue { "Octave value — click to type octaves,
 inline constexpr InfoText dbValue { "Value — click to type a level in dB, such as -6." };
 
 /* The window's own: the signature in the hint bar. */
-inline constexpr InfoText signature { "Neon Ingvy — the publisher of this plugin." };
+inline constexpr InfoText signature { "Subtransient — the publisher of this plugin." };
 
-} // namespace ni::bc::info
+} // namespace st::bc::info

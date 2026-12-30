@@ -9,7 +9,7 @@ The window is one picture over one panel.
   becomes -- over the spectrum of the signal.
 - **Band Pass**: every control the filter has, and **Bypass**.
 
-## Part 1 — what NI Band Pass does
+## Part 1 — what Subtransient Band Pass does
 
 **Freq** is the centre of the band, where the filter passes at 0 dB. **Q** is
 the centre over the bandwidth between the two -3 dB edges: Q 1 is a band about
@@ -93,7 +93,7 @@ where the sample rate limits the filter (near Nyquist).
 The plugin adds no latency. Live receives the filter's tail -- how long it
 rings after the input stops -- when it sets the device up, and automation
 lands once per audio block: both are limits of the plugin framework, as
-NI Filter Designer's manual explains.
+Subtransient Filter Designer's manual explains.
 
 ## Examples
 

@@ -14,7 +14,7 @@ in the repository so they can rejoin later, and then only as part of the full
 build. One command builds a JUCE plugin project for
 each platform, runs its tests, validates every VST3 it produced with
 pluginval, and sums up. For the products the repository's own CMake project
-builds (`NI_PRODUCTS`):
+builds (`ST_PRODUCTS`):
 
 ```sh
 scripts/build-all.sh . -- -L full -LE 'move|site' -E '^cargo_deny$'
@@ -72,7 +72,7 @@ every product, or the smoke plugin. Each script configures
 it, or what the arguments after `--` select — then runs pluginval on every
 `.vst3` the build produced and exits non-zero if any of that failed, having
 run all of it. A project that collects its bundles in `<build>/out`, as
-`ni_add_juce_plugin` does, is validated there, so JUCE's own copy in the
+`st_add_juce_plugin` does, is validated there, so JUCE's own copy in the
 artefacts directory is not validated twice. `build-all.sh` runs the three in
 turn and ends with a table:
 
@@ -159,7 +159,7 @@ snapshot's own, and nothing of it lands in the image.
 JUCE signs a bundle ad hoc and then writes `Contents/Resources/moduleinfo.json`
 into it, which breaks the seal. pluginval loads such a bundle; Live's scanner
 rejects it ("a sealed resource is missing or invalid"). So a project signs as
-the last of its bundle's post-build steps — `ni_add_juce_plugin` does it for
+the last of its bundle's post-build steps — `st_add_juce_plugin` does it for
 every product, and the smoke plugin does the same — and `build-macos.sh` holds
 every bundle to `codesign --verify --deep --strict` before pluginval runs, so a
 project that forgets fails here rather than in a host.
@@ -216,7 +216,7 @@ the C++: a project on the static runtime (`CMAKE_MSVC_RUNTIME_LIBRARY` without
 `DLL`, as the smoke plugin and every plugin here) gets Rust built with
 `+crt-static`, or the link would pull in both runtimes. cargo's target
 directory is the build directory's own, so the three platforms' builds of one
-checkout never share objects. `ni_add_rust_test` adds the crate's `cargo test`,
+checkout never share objects. `st_add_rust_test` adds the crate's `cargo test`,
 for the same target, to ctest.
 
 ## The Microsoft licence
@@ -305,10 +305,10 @@ JUCE's recommended flags turn on link-time optimisation.
 
 Build directories are `build-macos-*/`, `build-linux-*/` and `build-windows-*/`
 inside the project, ignored by git; delete them freely. Images are
-`ni-cross-linux:*` and `ni-cross-windows:*`, one per Dockerfile version:
+`st-cross-linux:*` and `st-cross-windows:*`, one per Dockerfile version:
 
 ```sh
-docker images 'ni-cross-*'
+docker images 'st-cross-*'
 docker image rm <image>            # an old version
 docker builder prune -a            # the build cache too (every project's)
 ```

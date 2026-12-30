@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Torben Gräber
 #
 # The plain C++ the processors share, on doctest, with no JUCE and no engine:
-# ni::wire and ni::Scope (plugins/_shared/ni). A product's processor, its
+# st::wire and st::Scope (plugins/_shared/st). A product's processor, its
 # model and its editor are tested where JUCE is linked: tests/tg_processor.cpp
 # and tests/<product>/.
 #
@@ -17,15 +17,15 @@ if (NOT EXISTS ${DOCTEST_DIR}/doctest.h)
         "See THIRD_PARTY_LICENSES.md for the version and provenance.")
 endif()
 
-set(NI_SHARED ${CMAKE_SOURCE_DIR}/plugins/_shared)
+set(ST_SHARED ${CMAKE_SOURCE_DIR}/plugins/_shared)
 
 # What every processor does to a block, a clock or a number: the quantisers,
 # the transport, the chunking, the scope capture and the numbers -- the last
 # under a comma-decimal locale too.
-add_executable(ni_wire ni_wire.cpp ${NI_SHARED}/ni/Wire.cpp)
-target_include_directories(ni_wire PRIVATE ${DOCTEST_DIR} ${NI_SHARED})
-add_test(NAME ni_wire COMMAND ni_wire)
+add_executable(st_wire st_wire.cpp ${ST_SHARED}/st/Wire.cpp)
+target_include_directories(st_wire PRIVATE ${DOCTEST_DIR} ${ST_SHARED})
+add_test(NAME st_wire COMMAND st_wire)
 
 # Quick: a doctest binary over plain C++, with no bundle, host or second
-# process; shared, as the code is. cmake/NiTest.cmake.
-ni_test_tiers(PRODUCT shared PROGRAMS ni_wire QUICK ni_wire)
+# process; shared, as the code is. cmake/StTest.cmake.
+st_test_tiers(PRODUCT shared PROGRAMS st_wire QUICK st_wire)

@@ -48,7 +48,7 @@
 
 #include <array>
 
-namespace ni::tg
+namespace st::tg
 {
 
 class StepEdits final
@@ -116,4 +116,4 @@ private:
     bool dragOn = false;
 };
 
-} // namespace ni::tg
+} // namespace st::tg

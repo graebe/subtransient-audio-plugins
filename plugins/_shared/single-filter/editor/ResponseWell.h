@@ -38,10 +38,10 @@
 #include <memory>
 #include <optional>
 
-namespace ni::sf
+namespace st::sf
 {
 
-class ResponseWell final : public ni::ui::FrequencyResponse
+class ResponseWell final : public st::ui::FrequencyResponse
 {
 public:
     explicit ResponseWell (Model&);
@@ -52,7 +52,7 @@ public:
     void update();
 
     /* What the tests reach. */
-    ni::ui::PlotHandle& handle() noexcept { return *dot; }
+    st::ui::PlotHandle& handle() noexcept { return *dot; }
     const Picture& shownPicture() const noexcept { return shown; }
     bool drawsPhase() const noexcept { return hasPhaseScale(); }
     /* Where the handle's centre is, in the well's coordinates. */
@@ -73,9 +73,9 @@ private:
 
     Model& model;
     const int qIndex, gainIndex;
-    ni::ui::ParamBinding freq;
-    std::unique_ptr<ni::ui::ParamBinding> vertical, alt;
-    std::unique_ptr<ni::ui::PlotHandle> dot;
+    st::ui::ParamBinding freq;
+    std::unique_ptr<st::ui::ParamBinding> vertical, alt;
+    std::unique_ptr<st::ui::PlotHandle> dot;
 
     Picture shown;
     std::array<double, 16> values {};
@@ -87,4 +87,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ResponseWell)
 };
 
-} // namespace ni::sf
+} // namespace st::sf

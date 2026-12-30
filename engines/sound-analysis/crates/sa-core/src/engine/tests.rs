@@ -3,7 +3,7 @@
 
 /*
  * The engine end to end over real buses, in-process: a bus_core::Writer
- * publishes as NI Listen-In does, and the engine's core is ticked on this
+ * publishes as Subtransient Listen-In does, and the engine's core is ticked on this
  * thread at session times the test chooses -- so what the worker would do
  * every 10 ms happens exactly when the test says.
  *

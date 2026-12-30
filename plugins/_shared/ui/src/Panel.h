@@ -39,7 +39,7 @@
 
 #include <memory>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Panel : public juce::Component
@@ -92,4 +92,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Panel)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

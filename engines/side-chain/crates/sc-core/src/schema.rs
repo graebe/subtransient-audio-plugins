@@ -25,7 +25,7 @@ note's name -- is the surface's.
 
 use core::ffi::CStr;
 
-use ni_params::host::{host, percent, words, Host, HostKind};
+use st_params::host::{host, percent, words, Host, HostKind};
 
 use crate::params::{Param, LOCKOUT_MAX_MS, PARAM_COUNT, THRESHOLD_MAX_DB, THRESHOLD_MIN_DB};
 use crate::{rates, DELAY_RANGE_PCT, STAGE_MAX_PCT};

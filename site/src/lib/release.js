@@ -12,7 +12,7 @@
  * which runs ahead of what is released whenever a bump is not tagged yet and
  * may be a beta -- a link to a release that did not exist, or a beta offered
  * as the download. The releases are GitHub's on the Pages runner
- * (NI_RELEASES, .github/workflows/pages.yml) and the checkout's tags in a
+ * (ST_RELEASES, .github/workflows/pages.yml) and the checkout's tags in a
  * local build.
  *
  * release.json is the Move module's contract with the Schwung catalog: the
@@ -25,7 +25,7 @@ import versions from '../../../versions.json' with { type: 'json' };
 import release from '../../../release.json' with { type: 'json' };
 import { latestStableRelease, publishedReleases } from '../../../scripts/release.mjs';
 
-const REPO = 'https://github.com/graebe/neon-ingvy-audio-plugins';
+const REPO = 'https://github.com/graebe/subtransient-audio-plugins';
 
 /*
  * The bundle zips for a product, one per OS, as release-plugins.yml names

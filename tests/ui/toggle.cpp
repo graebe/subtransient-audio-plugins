@@ -15,8 +15,8 @@
 
 #include <doctest.h>
 
-using ni::ui::Toggle;
-using ni::ui::gallery::Pointer;
+using st::ui::Toggle;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -69,15 +69,15 @@ TEST_CASE ("toggle: it does not flip itself -- a model that refuses keeps it whe
 TEST_CASE ("toggle: Enter flips it from the keyboard, Space is the host's; disabled, nothing does")
 {
     Switched s;
-    ni::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
+    st::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
     CHECK (s.toggle.isOn());
-    CHECK_FALSE (ni::ui::test::windowUses (s.toggle, ni::ui::test::spaceKey));
+    CHECK_FALSE (st::ui::test::windowUses (s.toggle, st::ui::test::spaceKey));
     CHECK (s.toggle.isOn());
-    ni::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
+    st::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
     CHECK_FALSE (s.toggle.isOn());
 
     s.toggle.setEnabled (false);
-    ni::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
+    st::ui::gallery::key (s.toggle, juce::KeyPress::returnKey);
     Pointer p;
     p.click (s.toggle, { 10, 14 });
     CHECK (s.asked.size() == 2);
@@ -131,11 +131,11 @@ TEST_CASE ("toggle: a screen reader hears a toggle, its label and its state")
     CHECK (asked);
 }
 
-NI_SNAPSHOT_TEST ("toggle: every state of the switch")
+ST_SNAPSHOT_TEST ("toggle: every state of the switch")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-toggle")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-toggle");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-toggle");
 }

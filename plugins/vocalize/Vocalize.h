@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize: any sound, more and more a voice singing A, E, I, O or U.
+ * Subtransient Vocalize: any sound, more and more a voice singing A, E, I, O or U.
  *
  * THE ENGINE IS RUST (engines/vocalize): the vowel, both engines, the
  * parameter table and its text. This file is the shell around it, and does
@@ -11,7 +11,7 @@
  *   parameters    declared from the engine's table (vz_param_*): seven
  *                 numbers printed and read in the engine's words, and Mode, a
  *                 choice of its labels that a host may not automate. The IDs
- *                 are the engine's keys, the state the default ni::Processor
+ *                 are the engine's keys, the state the default st::Processor
  *                 one (every parameter by its ID)
  *   the buses     mono in to mono out, or stereo to stereo; no MIDI, no
  *                 sidechain
@@ -70,10 +70,10 @@
 #include <optional>
 #include <vector>
 
-namespace ni::vz
+namespace st::vz
 {
 
-class Processor final : public ni::Processor,
+class Processor final : public st::Processor,
                         public Model,
                         private juce::Timer
 {
@@ -115,7 +115,7 @@ public:
     static constexpr double longestRecordingS = 120.0;
 
 protected:
-    /* The shell's prepareToPlay calls this first (ni::Processor). */
+    /* The shell's prepareToPlay calls this first (st::Processor). */
     void prepare (double sampleRate, int maximumBlockSize) override;
     void process (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
     /* The captured voice beside the parameters, as <voice>; none, none. */
@@ -185,4 +185,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
 };
 
-} // namespace ni::vz
+} // namespace st::vz

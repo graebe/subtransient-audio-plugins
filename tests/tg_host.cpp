@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NITranceGate.vst3, hosted the way a DAW hosts it: JUCE's own VST3
+ * The built SubtransientTranceGate.vst3, hosted the way a DAW hosts it: JUCE's own VST3
  * host, the bundle from build/out, nothing of the plugin's sources.
  *
- *   tg_host <NITranceGate.vst3> <tests/fixtures/iplug2>
+ *   tg_host <SubtransientTranceGate.vst3> <tests/fixtures/iplug2>
  *
  * WHAT ONLY THE BUNDLE CAN SHOW, after tg_processor has held the processor:
  *
@@ -431,7 +431,7 @@ int main (int argc, char** argv)
 {
     if (argc != 3)
     {
-        std::fprintf (stderr, "usage: tg_host <NITranceGate.vst3> <fixtures-dir>\n");
+        std::fprintf (stderr, "usage: tg_host <SubtransientTranceGate.vst3> <fixtures-dir>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -447,7 +447,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Trance Gate" && d.manufacturerName == "Neon Ingvy", "NI Trance Gate, from Neon Ingvy",
+    check (d.name == "Subtransient Trance Gate" && d.manufacturerName == "Subtransient", "Subtransient Trance Gate, from Subtransient",
            d.name + " / " + d.manufacturerName);
 
     checkClass (bundle, fixtures);

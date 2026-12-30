@@ -19,9 +19,9 @@
 
 #include <cmath>
 
-using ni::ui::Ring;
-using ni::ui::gallery::Pointer;
-using ni::ui::gallery::key;
+using st::ui::Ring;
+using st::ui::gallery::Pointer;
+using st::ui::gallery::key;
 
 namespace
 {
@@ -162,14 +162,14 @@ TEST_CASE ("ring: a step not heard yet is hollow, a hole still heard is filled a
         const auto p = at (radius, ((float) step + 0.5f) / 16.0f);
         return img.getPixelAt ((int) p.x, (int) p.y);
     };
-    const auto img = ni::ui::test::render (rig.ring);
+    const auto img = st::ui::test::render (rig.ring);
 
     /* Pending: the rail inside a uv outline, and nothing lit. */
     CHECK (pixel (img, mid, 2) == c::line200);
     CHECK (pixel (img, b.outer - 0.5f, 2).getBrightness() > c::line200.getBrightness() + 0.2f);
     /* Filled: uv at 0.55 over the rail up to its level, the rail past it;
      * no outline at the outer edge. */
-    const auto lit = c::line200.overlaidWith (c::uv.withMultipliedAlpha (ni::ui::Step::filledAlpha));
+    const auto lit = c::line200.overlaidWith (c::uv.withMultipliedAlpha (st::ui::Step::filledAlpha));
     CHECK (pixel (img, b.inner + (b.outer - b.inner) * 0.25f, 4).getBrightness()
            == doctest::Approx (lit.getBrightness()).epsilon (0.02));
     CHECK (pixel (img, b.inner + (b.outer - b.inner) * 0.75f, 4) == c::line200);
@@ -179,11 +179,11 @@ TEST_CASE ("ring: a step not heard yet is hollow, a hole still heard is filled a
     CHECK (pixel (img, mid, 6) == c::line200);
 }
 
-NI_SNAPSHOT_TEST ("ring: on, partial, tie, cursor, playhead; 128 steps with focus")
+ST_SNAPSHOT_TEST ("ring: on, partial, tie, cursor, playhead; 128 steps with focus")
 {
-    ni::ui::gallery::Frame frame (ni::ui::gallery::pages());
+    st::ui::gallery::Frame frame (st::ui::gallery::pages());
     REQUIRE (frame.show (juce::String ("controls-ring")));
     REQUIRE (frame.page() != nullptr);
-    NI_CHECK_INFO_LIMIT (*frame.page());
-    NI_CHECK_SNAPSHOT (*frame.page(), "controls-ring");
+    ST_CHECK_INFO_LIMIT (*frame.page());
+    ST_CHECK_SNAPSHOT (*frame.page(), "controls-ring");
 }

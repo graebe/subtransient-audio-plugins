@@ -3,7 +3,7 @@
 
 /*
  * What a single filter's editor needs from its plugin, and all it may ask --
- * one interface for the nine products (NI High Pass ... NI All Pass).
+ * one interface for the nine products (Subtransient High Pass ... Subtransient All Pass).
  *
  * EVERY CONTROL IS A HOST PARAMETER, the product's own few in its table's
  * order (sf_param_*); which field sits where is the engine's to say
@@ -32,7 +32,7 @@
 #include <array>
 #include <cstdint>
 
-namespace ni::sf
+namespace st::sf
 {
 
 /* A single filter's fields (sf_core.h SF_FIELD_*): where each sits is the
@@ -109,7 +109,7 @@ enum : unsigned
 };
 } // namespace uses
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
     /* The product's shape (shape::*), and its name: "High Pass". */
@@ -119,7 +119,7 @@ public:
     /* Where the product declares `field` (field::*); -1 when it has none. */
     virtual int indexOf (int field) const = 0;
 
-    /* The shell's Bypass (ni::bypassSpec): the host's own bypass, which the
+    /* The shell's Bypass (st::bypassSpec): the host's own bypass, which the
      * window shows as a switch. Not one of the engine's parameters. */
     virtual juce::RangedAudioParameter& bypassParameter() = 0;
 
@@ -140,4 +140,4 @@ public:
     virtual double qForEdge (double freq, double edgeHz) const = 0;
 };
 
-} // namespace ni::sf
+} // namespace st::sf

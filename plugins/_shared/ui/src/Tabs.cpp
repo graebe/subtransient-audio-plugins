@@ -14,7 +14,7 @@
 #include "UvTokens.h"
 #include "UvType.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -196,4 +196,4 @@ std::unique_ptr<juce::AccessibilityHandler> Tabs::createAccessibilityHandler()
     return std::make_unique<juce::AccessibilityHandler> (*this, juce::AccessibilityRole::group);
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -276,7 +276,7 @@ fn the_rate_table_is_the_engines_own() {
             let n = tg_core_rate_label(i, label.as_mut_ptr(), 32);
             assert!(n > 0, "rate {i} has no label");
             set(c, "rate", &i.to_string());
-            assert_eq!(get(c, "rate").as_deref(), Some(ni_dsp::ffi::cstr(label.as_ptr())));
+            assert_eq!(get(c, "rate").as_deref(), Some(st_dsp::ffi::cstr(label.as_ptr())));
         }
         assert_eq!(tg_core_rate_label(NUM_RATES, label.as_mut_ptr(), 32), -1, "nothing past the end");
         assert_eq!(tg_core_rate_label(-1, label.as_mut_ptr(), 32), -1);
@@ -418,7 +418,7 @@ fn the_param_spec_rows_are_the_schemas_in_host_units() {
     use tg_core::schema::{text, PARAMS};
     let c = |ptr: *const c_char| unsafe { CStr::from_ptr(ptr) }.to_str().unwrap();
     for (i, p) in PARAMS.iter().enumerate() {
-        let mut row: NiHostParam = unsafe { std::mem::zeroed() };
+        let mut row: StHostParam = unsafe { std::mem::zeroed() };
         assert!(unsafe { tg_core_param_spec(i as c_int, &mut row) });
         assert_eq!(c(row.id), text(p.host.id));
         assert_eq!(c(row.name), text(p.host.name));
@@ -432,7 +432,7 @@ fn the_param_spec_rows_are_the_schemas_in_host_units() {
         }
         assert!(tg_core_param_option(i as c_int, row.num_texts).is_null());
     }
-    let mut row: NiHostParam = unsafe { std::mem::zeroed() };
+    let mut row: StHostParam = unsafe { std::mem::zeroed() };
     assert!(!unsafe { tg_core_param_spec(PARAMS.len() as c_int, &mut row) });
     assert!(!unsafe { tg_core_param_spec(-1, &mut row) });
     assert!(!unsafe { tg_core_param_spec(0, std::ptr::null_mut()) });

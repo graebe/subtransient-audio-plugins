@@ -28,7 +28,7 @@
 #include <functional>
 #include <vector>
 
-namespace ni::sound_analysis
+namespace st::sound_analysis
 {
 
 class ProblemTimeline final : public juce::Component
@@ -99,4 +99,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (ProblemTimeline)
 };
 
-} // namespace ni::sound_analysis
+} // namespace st::sound_analysis

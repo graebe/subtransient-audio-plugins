@@ -29,7 +29,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=./timing.sh
 . "$ROOT/scripts/timing.sh"
-export NI_TIMING_PRESET=coverage
+export ST_TIMING_PRESET=coverage
 BUILD="$ROOT/build-coverage"
 OUT="$ROOT/build/coverage"
 PROF="$BUILD/profraw"
@@ -92,17 +92,17 @@ mkdir -p "$OUT" "$PROF"
 echo "==> building instrumented (build-coverage)"
 # Nothing is deployed: an instrumented plugin must never land in
 # ~/Library/Audio/Plug-Ins, where a running host would pick it up, and
-# NI_DEPLOY_PLUGINS is off in every preset. Nothing here reads from there
+# ST_DEPLOY_PLUGINS is off in every preset. Nothing here reads from there
 # either: the bundle tests load build-coverage/out's bundles by path.
 #
 # The coverage preset (CMakePresets.json) configures a new one; one that
 # exists is configured again as it was, whatever generator it was made with.
 if [ -f "$BUILD/CMakeCache.txt" ]; then
-    ni_time_stage configure --build "$BUILD" -- cmake -S "$ROOT" -B "$BUILD" >/dev/null
+    st_time_stage configure --build "$BUILD" -- cmake -S "$ROOT" -B "$BUILD" >/dev/null
 else
-    ni_time_stage configure --build "$BUILD" -- cmake --preset coverage >/dev/null
+    st_time_stage configure --build "$BUILD" -- cmake --preset coverage >/dev/null
 fi
-ni_time_stage build --build "$BUILD" -- \
+st_time_stage build --build "$BUILD" -- \
     cmake --build "$BUILD" -j"$(sysctl -n hw.ncpu 2>/dev/null || nproc)" >/dev/null
 
 echo "==> running the suite"
@@ -118,7 +118,7 @@ echo "==> running the suite"
 # missing one. It is registered with ctest so `ctest -R coverage_floor` works
 # once a report exists, and it is run below, after there is one.
 suite_status=0
-ni_time_stage ctest -- env LLVM_PROFILE_FILE="$PROF/%p-%m.profraw" \
+st_time_stage ctest -- env LLVM_PROFILE_FILE="$PROF/%p-%m.profraw" \
     ctest --test-dir "$BUILD" -E '^coverage_floor$' --output-on-failure \
         > "$OUT/ctest.log" 2>&1 || suite_status=$?
 tail -3 "$OUT/ctest.log" | sed 's/^/    /'
@@ -134,7 +134,7 @@ if [ ${#profraw[@]} -eq 0 ]; then
     exit 1
 fi
 
-ni_time_stage "merge profiles" -- \
+st_time_stage "merge profiles" -- \
     "$LLVM_PROFDATA" merge -sparse "${profraw[@]}" -o "$PROF/merged.profdata"
 
 # One -object per instrumented binary. The test executables are what ran, so
@@ -144,7 +144,7 @@ for f in "$BUILD"/tests/* "$BUILD"/tests/cpp/*; do
     [ -f "$f" ] && [ -x "$f" ] && objects+=( -object "$f" )
 done
 # JUCE puts a console app in <name>_artefacts/<config>/: the host tests and
-# NI Trance Gate's processor tests here, the native kit's and the editors'
+# Subtransient Trance Gate's processor tests here, the native kit's and the editors'
 # (tests/ui), and every other product's (tests/<product>).
 for f in "$BUILD"/tests/*_artefacts/*/* "$BUILD"/tests/*/*_artefacts/*/*; do
     [ -f "$f" ] && [ -x "$f" ] && objects+=( -object "$f" )
@@ -158,7 +158,7 @@ for b in "$BUILD"/out/*.vst3; do
     done
 done
 
-ni_time_stage "export native" -- "$LLVM_COV" export "${objects[@]}" \
+st_time_stage "export native" -- "$LLVM_COV" export "${objects[@]}" \
     -instr-profile="$PROF/merged.profdata" \
     -format=lcov > "$OUT/native.info" 2>/dev/null
 
@@ -174,7 +174,7 @@ llvm_cov() {
         cargo llvm-cov "$@" --lcov --output-path "$out"
     }
 }
-ni_time_stage "rust workspace" -- llvm_cov "$OUT/rust.info" --workspace
+st_time_stage "rust workspace" -- llvm_cov "$OUT/rust.info" --workspace
 
 # EACH C ABI CRATE AGAIN, FROM ITS OWN TEST BINARY. A capi crate's #[no_mangle]
 # functions are also compiled into every product archive that links it -- the
@@ -194,7 +194,7 @@ capi_info=()
 for dir in engines/*/crates/*-capi; do
     crate="$(basename "$dir")"
     CARGO_TARGET_DIR="$BUILD/cargo-capi/$crate" \
-        ni_time_stage "rust $crate" -- llvm_cov "$OUT/rust-$crate.info" -p "$crate"
+        st_time_stage "rust $crate" -- llvm_cov "$OUT/rust-$crate.info" -p "$crate"
     capi_info+=( "$OUT/rust-$crate.info" )
 done
 
@@ -204,7 +204,7 @@ echo "==> report"
 tracefiles=( "$OUT/native.info" "$OUT/rust.info" "${capi_info[@]}" )
 cat "${tracefiles[@]}" > "$OUT/lcov.info" 2>/dev/null || true
 
-ni_time_stage report -- env COVERAGE_ROOT="$ROOT" COVERAGE_OUT="$OUT" COVERAGE_FLOOR="$FLOOR" \
+st_time_stage report -- env COVERAGE_ROOT="$ROOT" COVERAGE_OUT="$OUT" COVERAGE_FLOOR="$FLOOR" \
     node "$ROOT/scripts/coverage-report.mjs" "${tracefiles[@]}"
 
 # ------------------------------------------------------------------- floor

@@ -33,7 +33,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class Led final : public juce::Component, public Luminous
@@ -82,4 +82,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (Led)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

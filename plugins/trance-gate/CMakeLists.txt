@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Torben Gräber
 #
-# NI Trance Gate, on the JUCE shell (cmake/NiJucePlugin.cmake).
+# Subtransient Trance Gate, on the JUCE shell (cmake/StJucePlugin.cmake).
 #
-# NITranceGate.vst3 is the iPlug2 bundle's name, so installing this build
+# SubtransientTranceGate.vst3 is the iPlug2 bundle's name, so installing this build
 # replaces that one rather than standing beside it with the same class; the
 # class is the iPlug2 one (IPLUG2_CLASS), and the parameters keep their
 # iPlug2 indices as their VST3 IDs (LEGACY_PARAM_IDS). The editor is
 # editor/, on the native kit. The shell's numbers and its scope are
-# plugins/_shared/ni's, the plain C++ every processor shares.
-ni_add_juce_plugin(trance-gate
-    TARGET NITranceGate
-    NAME "NI Trance Gate"
+# plugins/_shared/st's, the plain C++ every processor shares.
+st_add_juce_plugin(trance-gate
+    TARGET SubtransientTranceGate
+    NAME "Subtransient Trance Gate"
     CODE TrGt
     CATEGORIES Fx Modulation
-    IPLUG2_CLASS
+    IPLUG2_CLASS NITranceGate
     LEGACY_PARAM_IDS
     EDITOR
     ENGINE tg_engine
@@ -23,5 +23,5 @@ ni_add_juce_plugin(trance-gate
         Params.cpp Params.h
         EngineModel.cpp EngineModel.h
         Window.cpp Window.h
-        ${CMAKE_SOURCE_DIR}/plugins/_shared/ni/Wire.cpp)
-target_include_directories(NITranceGate PRIVATE ${CMAKE_SOURCE_DIR}/plugins/_shared)
+        ${CMAKE_SOURCE_DIR}/plugins/_shared/st/Wire.cpp)
+target_include_directories(SubtransientTranceGate PRIVATE ${CMAKE_SOURCE_DIR}/plugins/_shared)

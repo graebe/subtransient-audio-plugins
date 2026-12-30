@@ -31,7 +31,7 @@ export function Hint(props) {
       {/*
         * THE TIPS ARE WRAPPED SO THEY CAN GIVE WAY, and the Signature cannot.
         *
-        * NI Listen-In's window is 360px wide. Three clauses and a ~110px
+        * Subtransient Listen-In's window is 360px wide. Three clauses and a ~110px
         * signature do not fit in the 296 that leaves, and unwrapped spans in a
         * flex row have nothing to shrink -- the row simply overflowed the
         * window. Wrapping them gives the row one shrinkable child.

@@ -13,7 +13,7 @@
 
 #include <cmath>
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
@@ -262,4 +262,4 @@ std::unique_ptr<juce::AccessibilityHandler> CircleOfFifths::createAccessibilityH
         juce::AccessibilityHandler::Interfaces { std::make_unique<TonicValue> (*this) });
 }
 
-} // namespace ni::ui
+} // namespace st::ui

@@ -7,7 +7,7 @@ The whole interface is the picture. There are no parameters to automate and
 nothing to set up: insert it, and it draws what is passing through.
 
 The window does not repeat the plugin's name — Live already shows it in the
-title bar. The **Neon Ingvy** mark sits at the right end of the hint bar at
+title bar. The **Subtransient** mark sits at the right end of the hint bar at
 the bottom.
 
 ## It remembers how you left it
@@ -117,7 +117,7 @@ that is early starts left of its line, and a swung one sits between two lines.
 
 ## Listening in on other tracks
 
-Put an **NI Listen-In** on the track you want and give it a name. The
+Put an **Subtransient Listen-In** on the track you want and give it a name. The
 Spectrogram then lists every bus that exists, by that name, in two separate
 controls — and they are separate on purpose, because they answer different
 questions. It reads up to three buses at once beside its own input.
@@ -238,28 +238,30 @@ never shows two scales at once.
 1. **Quit Live completely** — Live keeps every plugin it has loaded in memory
    until it quits, so a bundle replaced while it runs is not the one you hear.
 2. Download `spectrogram-<version>-macOS.zip` from the release (universal: Apple
-   silicon and Intel) and copy `NISpectrogram.vst3` from it into
+   silicon and Intel) and copy `SubtransientSpectrogram.vst3` from it into
    `~/Library/Audio/Plug-Ins/VST3`, replacing the one there.
+   Delete an `NISpectrogram.vst3` you find there: it is this plugin under its
+   former name, and two bundles with one ID confuse Live. Sets open unchanged.
 
 3. A bundle that is not notarised is refused until its quarantine
    attribute is removed:
 
    ```sh
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NISpectrogram.vst3
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SubtransientSpectrogram.vst3
    ```
 
 4. Start Live, open **Settings → Plug-Ins**, turn on **Use VST3 Plug-In System
-   Folders** if it is off, and press **Rescan**. NI Spectrogram appears in the browser
-   under **Neon Ingvy**.
+   Folders** if it is off, and press **Rescan**. Subtransient Spectrogram appears in the browser
+   under **Subtransient**.
 
-NI Spectrogram is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
+Subtransient Spectrogram is a VST3, and only a VST3, for macOS; Linux and Windows follow in a
 later release. **Updating from a release before v2026.10.08.2?** The
 [changelog](../../../CHANGELOG.md) says which older bundles to delete, and what a set
 that used one of them needs.
 
-Update NI Listen-In at the same time — and NI Side-Chain, which reads the same
+Update Subtransient Listen-In at the same time — and Subtransient Side-Chain, which reads the same
 buses: a Spectrogram reads buses only from a Listen-In of the same bus format,
-which changed in v2026.10.10.2 (see the NI Listen-In manual).
+which changed in v2026.10.10.2 (see the Subtransient Listen-In manual).
 
 **On an Intel Mac**, reading Listen-In buses now works. Older builds could not
 open an existing bus there, so the View list stayed at `no Listen-In found`;
@@ -267,7 +269,7 @@ if that is what you saw, updating both plugins fixes it.
 
 **Sets saved with an earlier version open as they were saved**: the plugin
 keeps the identity and the saved session of every earlier VST3 build, so each
-NI Spectrogram comes back looking at the buses, the view, the comparison, the
+Subtransient Spectrogram comes back looking at the buses, the view, the comparison, the
 clash and the zoom it was saved with. One thing moved: the plugin's own
 **Bypass** has a new number inside the plugin (0, where it was 65536). A set
 that never automated it notices nothing; an automation lane drawn on that

@@ -40,7 +40,7 @@ pub struct TargetInfo {
 
 impl TargetInfo {
     pub fn of(index: usize) -> TargetInfo {
-        let t = &ni_loudness::TARGETS[index.min(ni_loudness::TARGETS.len() - 1)];
+        let t = &st_loudness::TARGETS[index.min(st_loudness::TARGETS.len() - 1)];
         TargetInfo {
             index,
             name: t.name,
@@ -53,7 +53,7 @@ impl TargetInfo {
     }
 
     pub fn all() -> Vec<TargetInfo> {
-        (0..ni_loudness::TARGETS.len())
+        (0..st_loudness::TARGETS.len())
             .map(TargetInfo::of)
             .collect()
     }
@@ -337,7 +337,7 @@ impl Report {
             None => "until stopped".to_string(),
         };
         o += &format!(
-            "NI Sound Analysis {} -- {span}, {} on the session clock{}\n",
+            "Subtransient Sound Analysis {} -- {span}, {} on the session clock{}\n",
             house_version(),
             words::clock(self.session_s),
             if self.complete { "" } else { " (incomplete)" }
@@ -619,7 +619,7 @@ pub(crate) mod tests {
         assert_eq!(parts.len(), 4, "{v}");
         assert!(parts.iter().all(|p| p.parse::<u32>().is_ok()), "{v}");
         assert_eq!(version().replace('+', "."), v);
-        assert_eq!(TargetInfo::all().len(), ni_loudness::TARGETS.len());
+        assert_eq!(TargetInfo::all().len(), st_loudness::TARGETS.len());
         assert_eq!(TargetInfo::of(1).max_short_term_lufs, Some(-18.0));
         assert!(TargetInfo::of(11).service);
         assert_eq!(name(4, ""), "slot 4");

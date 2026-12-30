@@ -96,7 +96,7 @@ fn run_paced(
 fn version_targets_and_usage_errors() {
     let v = run(&["--version"]);
     assert!(v.status.success());
-    assert!(String::from_utf8_lossy(&v.stdout).starts_with("ni-sound-analysis v20"));
+    assert!(String::from_utf8_lossy(&v.stdout).starts_with("st-sound-analysis v20"));
 
     let t = run(&["targets", "--json"]);
     assert!(t.status.success());

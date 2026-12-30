@@ -7,7 +7,7 @@
 #include <cmath>
 #include <set>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 juce::StringArray channelNames (const std::vector<Source>& sources)
@@ -40,17 +40,17 @@ juce::String viewSummary (const std::vector<int>& view, const juce::StringArray&
     return joined.length() <= 17 ? joined : shown[0] + " +" + juce::String (shown.size() - 1);
 }
 
-std::vector<ni::ui::CheckList::Option> viewOptions (const std::vector<Source>& sources, int rate)
+std::vector<st::ui::CheckList::Option> viewOptions (const std::vector<Source>& sources, int rate)
 {
     const auto buses = liveBuses (sources);
-    std::vector<ni::ui::CheckList::Option> out;
+    std::vector<st::ui::CheckList::Option> out;
     out.push_back ({ 0, "input", {}, false });
     for (size_t i = 0; i < buses.size(); ++i)
     {
         const auto& bus = buses[i];
         const bool off = bus.sampleRate != rate;
         out.push_back ({ (int) i + 1, sourceName (bus),
-                         off ? ni::ui::rateHint (bus.sampleRate) : juce::String(),
+                         off ? st::ui::rateHint (bus.sampleRate) : juce::String(),
                          off });
     }
     return out;
@@ -83,4 +83,4 @@ std::vector<int> listenSlots (const std::vector<int>& view, int compareA, int co
     return slots;
 }
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

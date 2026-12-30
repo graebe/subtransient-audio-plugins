@@ -21,7 +21,7 @@
 
 #include <juce_graphics/juce_graphics.h>
 
-namespace ni::ui::keypaint
+namespace st::ui::keypaint
 {
 
 /* A black key's share of a white key's length, and of its width. */
@@ -43,4 +43,4 @@ void blackKey (juce::Graphics&, juce::Rectangle<float> key, bool on, juce::Colou
 void keyName (juce::Graphics&, const juce::String& name, juce::Rectangle<float> box, bool on,
               juce::Justification just = juce::Justification::centred);
 
-} // namespace ni::ui::keypaint
+} // namespace st::ui::keypaint

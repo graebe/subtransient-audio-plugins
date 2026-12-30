@@ -22,12 +22,12 @@ ONE HEADER, ONE MODULE TREE. cbindgen follows `mod` declarations from the file
 it is given, so a header is the `pub extern "C"` items of one source file and
 the modules below it -- `src/shell.rs` is tg_shell.h, for instance -- and its
 configuration is `cbindgen/<header stem>.toml` beside Cargo.toml. A type that
-lives in another crate (the transport struct, which is ni-dsp's) comes in as a
+lives in another crate (the transport struct, which is st-dsp's) comes in as a
 further source file.
 
 WHERE THEY GO. Always into OUT_DIR, so a plain `cargo build` or `cargo test`
 proves every header still generates. And, when the build that wants them says
-where with NI_CAPI_INCLUDE_DIR -- CMake does, and so does the Trance Gate's
+where with ST_CAPI_INCLUDE_DIR -- CMake does, and so does the Trance Gate's
 tests/run.sh -- into that directory too, rewritten only when the text changed:
 a C file that includes an unchanged header is not recompiled because the Rust
 beside it was. Two builds may run this at once (one per architecture slice),
@@ -57,9 +57,9 @@ pub struct Header<'a> {
 pub fn generate(headers: &[Header]) {
     let crate_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
-    let include_dir = env::var_os("NI_CAPI_INCLUDE_DIR").map(PathBuf::from);
+    let include_dir = env::var_os("ST_CAPI_INCLUDE_DIR").map(PathBuf::from);
 
-    println!("cargo:rerun-if-env-changed=NI_CAPI_INCLUDE_DIR");
+    println!("cargo:rerun-if-env-changed=ST_CAPI_INCLUDE_DIR");
     // The whole src/ tree, not just the named files: cbindgen follows their
     // `mod` declarations, and a module added under one of them is read too.
     println!("cargo:rerun-if-changed={}", crate_dir.join("src").display());

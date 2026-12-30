@@ -81,7 +81,7 @@ fn the_phase_converges_at_the_same_rate_whatever_the_block_size() {
      */
     for frames in [1usize, 32, 128, 4096] {
         let (e0, e, dt) = track(frames, 0.1, 0.1 + 0.3, "1/16");
-        let want = (-dt / ni_dsp::phase::TRACK_TAU_S).exp();
+        let want = (-dt / st_dsp::phase::TRACK_TAU_S).exp();
         let got = e / e0;
         assert!(
             got > 0.0 && (got / want - 1.0).abs() < 0.05,
@@ -122,7 +122,7 @@ fn the_playhead_never_runs_backwards() {
 #[test]
 fn a_position_the_host_cannot_give_is_no_position() {
     /*
-     * JUCE'S SHELL SAYS "NO MUSICAL POSITION" WITH NaN (ni::readClock), where
+     * JUCE'S SHELL SAYS "NO MUSICAL POSITION" WITH NaN (st::readClock), where
      * iPlug2's said -1; and a host may report an infinity. Each must play
      * exactly as a stopped transport does -- the cycle open, the playhead
      * parked -- never as a position the phase loop chases.

@@ -9,7 +9,7 @@
 /// # Safety
 /// `samples` must be null or point to `len` writable `f32`s.
 #[no_mangle]
-pub unsafe extern "C" fn ni_smoke_apply_gain(samples: *mut f32, len: usize, gain: f32) {
+pub unsafe extern "C" fn st_smoke_apply_gain(samples: *mut f32, len: usize, gain: f32) {
     if samples.is_null() {
         return;
     }
@@ -23,8 +23,8 @@ mod tests {
     #[test]
     fn scales_in_place_and_ignores_null() {
         let mut block = [1.0_f32, -0.5, 0.25];
-        unsafe { super::ni_smoke_apply_gain(block.as_mut_ptr(), block.len(), 0.5) };
+        unsafe { super::st_smoke_apply_gain(block.as_mut_ptr(), block.len(), 0.5) };
         assert_eq!(block, [0.5, -0.25, 0.125]);
-        unsafe { super::ni_smoke_apply_gain(core::ptr::null_mut(), 3, 0.5) };
+        unsafe { super::st_smoke_apply_gain(core::ptr::null_mut(), 3, 0.5) };
     }
 }

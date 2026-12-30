@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*!
-NI Side-Chain's `sc_core_*` C ABI over the Rust ducker engine, and the source
+Subtransient Side-Chain's `sc_core_*` C ABI over the Rust ducker engine, and the source
 of sc_core.h, which build.rs generates from this file (cbindgen's
 configuration is cbindgen/sc_core.toml). What is declared here is what C sees:
 every `pub const` a `#define`, [`ScParam`] the `sc_param_t` enum, each
@@ -26,7 +26,7 @@ WHAT THE ENGINE DOES NOT KNOW: buses, plugin formats, editors, or which host it
 is in. It is handed audio, optionally a key signal, optionally a transport, and
 MIDI with sample offsets.
 
-THE TRANSPORT (`sc_transport_t`, ni-dsp's [`CTransport`]). `beats` IS QUARTER
+THE TRANSPORT (`sc_transport_t`, st-dsp's [`CTransport`]). `beats` IS QUARTER
 NOTES SINCE THE START OF THE TIMELINE, and a NEGATIVE value means "no
 transport" -- which is not the same as beat zero. A stopped host must never
 report a stale position: pass running = 0 and beats = -1. Passing NULL for the
@@ -35,7 +35,7 @@ last tempo it saw, which is what lets a MIDI- or sidechain-triggered duck work
 in a session with the timeline parked.
 */
 
-use ni_dsp::ffi::{cstr as s, CTransport};
+use st_dsp::ffi::{cstr as s, CTransport};
 use sc_core::params::{Param, PARAM_COUNT};
 use sc_core::rates::{RATES, RATE_DEFAULT};
 use sc_core::schema::PARAMS;
@@ -131,7 +131,7 @@ const _: () = {
 pub struct ScCore(pub(crate) Instance);
 
 /// The transport as `sc_core.h` declares it, `sc_transport_t`.
-pub use ni_dsp::ffi::CTransport as ScTransport;
+pub use st_dsp::ffi::CTransport as ScTransport;
 
 /* ----------------------------------------------------------- lifecycle */
 
@@ -475,7 +475,7 @@ pub unsafe extern "C" fn sc_core_set_param(
 /// -- a short buffer looks exactly like a short value. Pass SC_STATE_MAX,
 /// which is sized for the longest readout here, and treat a result of
 /// buf_len - 1 as a bug in the caller rather than a value. (`Buf` in
-/// ni_dsp::fmt does track the would-have-fit length. It is deliberately not
+/// st_dsp::fmt does track the would-have-fit length. It is deliberately not
 /// returned, matching tg_core_get_param, so that both engines' ABIs answer
 /// this question the same way. Do not "fix" one of them alone.)
 ///
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn sc_core_get_param(
 
 /* ------------------------------------------------------- the host table */
 
-pub use ni_params::host::NiHostParam;
+pub use st_params::host::StHostParam;
 
 /// Host parameter `index` as the engine's schema declares it
 /// (`sc_core::schema`), into `out`: the row a plugin builds its host
@@ -541,15 +541,15 @@ pub use ni_params::host::NiHostParam;
 /// # Safety
 /// `out` is null or writable.
 #[no_mangle]
-pub unsafe extern "C" fn sc_core_param_spec(index: c_int, out: *mut NiHostParam) -> bool {
-    ni_params::host::c_host_param(row(index).map(|s| (&s.host, s.min, s.max, s.default)), out)
+pub unsafe extern "C" fn sc_core_param_spec(index: c_int, out: *mut StHostParam) -> bool {
+    st_params::host::c_host_param(row(index).map(|s| (&s.host, s.min, s.max, s.default)), out)
 }
 
 /// Word `option` of host parameter `index` (a choice's), or null when it has
 /// none. The engine's, for as long as the program runs.
 #[no_mangle]
 pub extern "C" fn sc_core_param_option(index: c_int, option: c_int) -> *const c_char {
-    ni_params::host::c_host_option(row(index).map(|s| &s.host), option)
+    st_params::host::c_host_option(row(index).map(|s| &s.host), option)
 }
 
 fn row(index: c_int) -> Option<&'static sc_core::schema::Spec> {
@@ -567,7 +567,7 @@ fn row(index: c_int) -> Option<&'static sc_core::schema::Spec> {
 #[no_mangle]
 pub unsafe extern "C" fn sc_core_rate_label(index: c_int, buf: *mut c_char, buf_len: c_int) -> c_int {
     let Some(rate) = usize::try_from(index).ok().and_then(|i| RATES.get(i)) else { return -1 };
-    ni_dsp::ffi::copy_cstr(rate.label, buf, buf_len)
+    st_dsp::ffi::copy_cstr(rate.label, buf, buf_len)
 }
 
 /// The rate a fresh instance plays, as an index into the table.

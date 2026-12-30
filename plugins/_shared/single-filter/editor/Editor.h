@@ -40,7 +40,7 @@
 #include <memory>
 #include <vector>
 
-namespace ni::sf
+namespace st::sf
 {
 
 class Editor final : public juce::Component
@@ -56,7 +56,7 @@ public:
     static constexpr int columns = 6;
 
     /* `model` must outlive the editor; `clock` is the frame's (EditorFrame). */
-    explicit Editor (Model&, ni::ui::EditorFrame::Clock clock = {});
+    explicit Editor (Model&, st::ui::EditorFrame::Clock clock = {});
     ~Editor() override;
 
     /* One frame: the picture and the controls' states. Public so a test can
@@ -64,16 +64,16 @@ public:
     void tick (double nowMs);
 
     /* ---- what the tests reach */
-    ni::ui::EditorFrame& frame() noexcept { return window; }
-    ni::ui::FixedDesign& fit() noexcept { return scaler; }
+    st::ui::EditorFrame& frame() noexcept { return window; }
+    st::ui::FixedDesign& fit() noexcept { return scaler; }
     juce::Component& content() noexcept;
     ResponseWell& well() noexcept { return *response; }
-    ni::ui::Panel& panel() noexcept { return *filterPanel; }
+    st::ui::Panel& panel() noexcept { return *filterPanel; }
     /* The controls, by field (field::*); null for one the product lacks. */
-    ni::ui::ParamKnob* knobFor (int field);
-    ni::ui::ParamSelect* selectFor (int field);
-    ni::ui::ParamToggle* toggleFor (int field);
-    ni::ui::ParamToggle& bypass() noexcept { return *bypassSwitch; }
+    st::ui::ParamKnob* knobFor (int field);
+    st::ui::ParamSelect* selectFor (int field);
+    st::ui::ParamToggle* toggleFor (int field);
+    st::ui::ParamToggle& bypass() noexcept { return *bypassSwitch; }
 
     void resized() override;
 
@@ -84,13 +84,13 @@ private:
     struct Knob
     {
         int field;
-        std::unique_ptr<ni::ui::ParamKnob> control;
+        std::unique_ptr<st::ui::ParamKnob> control;
     };
     struct Choice
     {
         int field;
         int width;
-        std::unique_ptr<ni::ui::ParamSelect> control;
+        std::unique_ptr<st::ui::ParamSelect> control;
         std::unique_ptr<Caption> caption;
     };
 
@@ -99,23 +99,23 @@ private:
     int plain (int field) const;
 
     Model& model;
-    ni::ui::EditorFrame window;
+    st::ui::EditorFrame window;
     std::unique_ptr<View> view;
     std::unique_ptr<ResponseWell> response;
-    std::unique_ptr<ni::ui::Panel> filterPanel;
+    std::unique_ptr<st::ui::Panel> filterPanel;
     std::vector<Knob> knobs;
     std::vector<Choice> choices;
     /* The type's switch (Matched or Adaptive), if it has one, and Bypass. */
     int switchField = -1;
-    std::unique_ptr<ni::ui::ParamToggle> typeSwitch, bypassSwitch;
+    std::unique_ptr<st::ui::ParamToggle> typeSwitch, bypassSwitch;
 
     /* What the controls were last lit for: order, family. */
     std::array<int, 2> shownFor { -1, -1 };
 
-    ni::ui::FixedDesign scaler { window, designWidth, designHeight };
-    ni::ui::FrameClock::Subscription frames;
+    st::ui::FixedDesign scaler { window, designWidth, designHeight };
+    st::ui::FrameClock::Subscription frames;
 
     JUCE_DECLARE_NON_COPYABLE (Editor)
 };
 
-} // namespace ni::sf
+} // namespace st::sf

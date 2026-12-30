@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * What NI Filter Designer's editor needs from its plugin, and all it may ask.
+ * What Subtransient Filter Designer's editor needs from its plugin, and all it may ask.
  *
  * EVERY CONTROL IS A HOST PARAMETER, the engine's 175 in its table's order
  * (fd_param_*): parameter(param::node (2, param::freq)) is the third node's
@@ -31,7 +31,7 @@
 #include <array>
 #include <cstdint>
 
-namespace ni::fd
+namespace st::fd
 {
 
 /* The host parameters' indices: the engine table's order. */
@@ -158,10 +158,10 @@ enum : unsigned
 };
 } // namespace uses
 
-class Model : public ni::ui::EditorModel
+class Model : public st::ui::EditorModel
 {
 public:
-    /* The shell's Bypass (ni::bypassSpec): the host's own bypass, which the
+    /* The shell's Bypass (st::bypassSpec): the host's own bypass, which the
      * window shows as a switch. Not one of the engine's 175. */
     virtual juce::RangedAudioParameter& bypassParameter() = 0;
 
@@ -187,4 +187,4 @@ public:
     virtual int typeForNew (double hz) const = 0;
 };
 
-} // namespace ni::fd
+} // namespace st::fd

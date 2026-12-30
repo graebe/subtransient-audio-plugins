@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Vocalize's processor on the real engine: what only the shell around it
+ * Subtransient Vocalize's processor on the real engine: what only the shell around it
  * can get wrong.
  *
  *   the parameters  declared from the engine's table: its keys as IDs, its
@@ -61,8 +61,8 @@
 #include <functional>
 #include <set>
 
-using ni::vz::Processor;
-namespace param = ni::vz::param;
+using st::vz::Processor;
+namespace param = st::vz::param;
 
 namespace
 {
@@ -182,7 +182,7 @@ TEST_CASE ("the parameters are the engine's table, in its order and words")
     {
         auto& prm = a.p.parameter (i);
         CAPTURE (i);
-        NiParamInfo info {};
+        StParamInfo info {};
         REQUIRE (vz_param_info (i, &info));
         CHECK (prm.getParameterIndex() == i);
         CHECK (prm.isAutomatable() == info.automatable);
@@ -650,15 +650,15 @@ TEST_CASE ("the model: the envelopes are worked out only while a window watches;
 
 namespace
 {
-using ni::vz::Voice;
-using Status = ni::vz::Voice::Status;
+using st::vz::Voice;
+using Status = st::vz::Voice::Status;
 
 /* The singer every capture here hears: A, I and U at 140 Hz, 0.6 s each, a
  * voice 1.15 times the textbook's -- E and O never sung. */
 constexpr double singerScale = 1.15;
 const std::vector<float>& singer()
 {
-    static const auto x = ni::vz::test::sing ({ 0, 2, 4 }, singerScale, 140.0, 0.6, rate);
+    static const auto x = st::vz::test::sing ({ 0, 2, 4 }, singerScale, 140.0, 0.6, rate);
     return x;
 }
 
@@ -684,7 +684,7 @@ VzVoice measured()
  * 2500, 3500 and 4500 Hz -- F1 and F2 far from any vowel's. */
 const std::vector<float>& noVowel()
 {
-    static const auto x = ni::vz::test::singFormants ({ { 1500.0, 1700.0, 2500.0, 3500.0, 4500.0 } }, 140.0, 1.5, rate);
+    static const auto x = st::vz::test::singFormants ({ { 1500.0, 1700.0, 2500.0, 3500.0, 4500.0 } }, 140.0, 1.5, rate);
     return x;
 }
 
@@ -708,9 +708,9 @@ bool awaitCapture (Processor& p)
 }
 
 /* The textbook's formants at `vowel`, Size and Resonance as `p` holds them. */
-ni::vz::Formants textbookAt (Processor& p, double vowel)
+st::vz::Formants textbookAt (Processor& p, double vowel)
 {
-    ni::vz::Formants f {};
+    st::vz::Formants f {};
     vz_formants (nullptr, 100.0, vowel, p.plain (param::size), p.plain (param::resonance), f.data());
     return f;
 }
@@ -743,7 +743,7 @@ void load (Processor& p, const juce::MemoryBlock& state)
 /* A processor that has captured the singer, from `file`. */
 void captureSinger (Processor& p, const juce::File& file)
 {
-    REQUIRE (ni::vz::test::writeWav (file, singer(), rate));
+    REQUIRE (st::vz::test::writeWav (file, singer(), rate));
     p.capture (file);
     REQUIRE (awaitCapture (p));
     REQUIRE (p.voice().status == Status::captured);
@@ -751,7 +751,7 @@ void captureSinger (Processor& p, const juce::File& file)
 
 /* The local peak of `out` between `lo` and `hi` Hz, by the picture's
  * frequencies: where a formant is drawn. */
-double peakHz (const ni::vz::Picture& pic, double lo, double hi)
+double peakHz (const st::vz::Picture& pic, double lo, double hi)
 {
     double best = -1.0e9, at = 0.0;
     for (int i = 1; i + 1 < pic.count(); ++i)
@@ -771,7 +771,7 @@ double peakHz (const ni::vz::Picture& pic, double lo, double hi)
 
 TEST_CASE ("a recording captures a voice: the vowels sung are measured, the rest filled in for that singer")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     HostListener host;
     a.p.addListener (&host);
@@ -780,7 +780,7 @@ TEST_CASE ("a recording captures a voice: the vowels sung are measured, the rest
     CHECK (a.p.recordingWildcard().contains ("*.aif"));
 
     const auto file = scratch / "My Voice.wav";
-    REQUIRE (ni::vz::test::writeWav (file, singer(), rate));
+    REQUIRE (st::vz::test::writeWav (file, singer(), rate));
     const auto before = a.p.voice().serial;
     a.p.capture (file);
     /* Under way at once, on a thread of its own. */
@@ -807,11 +807,11 @@ TEST_CASE ("a recording captures a voice: the vowels sung are measured, the rest
         const auto f = a.p.formants (vowel);
         for (int k = 0; k < VZ_FORMANTS; ++k)
             CHECK (f[(size_t) k] == want[k]);
-        CHECK (f[0] / (ni::vz::test::textbook[vowel][0] * singerScale) == doctest::Approx (1.0).epsilon (0.1));
-        CHECK (f[1] / (ni::vz::test::textbook[vowel][1] * singerScale) == doctest::Approx (1.0).epsilon (0.06));
+        CHECK (f[0] / (st::vz::test::textbook[vowel][0] * singerScale) == doctest::Approx (1.0).epsilon (0.1));
+        CHECK (f[1] / (st::vz::test::textbook[vowel][1] * singerScale) == doctest::Approx (1.0).epsilon (0.06));
     }
     /* E, never sung: the textbook's, scaled to the singer. */
-    CHECK (a.p.formants (1.0)[1] == doctest::Approx (ni::vz::test::textbook[1][1] * direct.scale));
+    CHECK (a.p.formants (1.0)[1] == doctest::Approx (st::vz::test::textbook[1][1] * direct.scale));
 
     /* At Voice 0 the textbook's, exactly; between, between. */
     a.set (param::voice, 0.0);
@@ -827,7 +827,7 @@ TEST_CASE ("a recording captures a voice: the vowels sung are measured, the rest
 
 TEST_CASE ("the engine sings the captured voice: its vowel drawn where it was sung, and none of it at Voice 0")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     const auto file = scratch / "singer.wav";
 
     /* Vowel A, all the way: the picture's curve is the vowel's filter --
@@ -848,7 +848,7 @@ TEST_CASE ("the engine sings the captured voice: its vowel drawn where it was su
     const double f2Sung = peakHz (sung.p.picture(), 1000.0, 2200.0);
     CAPTURE (f2Book);
     CAPTURE (f2Sung);
-    CHECK (f2Book == doctest::Approx (ni::vz::test::textbook[0][1]).epsilon (0.06));
+    CHECK (f2Book == doctest::Approx (st::vz::test::textbook[0][1]).epsilon (0.06));
     CHECK (f2Sung / f2Book == doctest::Approx (singerScale).epsilon (0.08));
 
     /* At Voice 0 a captured voice is the textbook's, bit for bit, once the
@@ -884,7 +884,7 @@ TEST_CASE ("the engine sings the captured voice: its vowel drawn where it was su
 
 TEST_CASE ("a saved set keeps the voice -- fifty numbers, not the recording -- and reopens it")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     const auto state = stateOf (a.p);
@@ -932,7 +932,7 @@ TEST_CASE ("a saved set keeps the voice -- fifty numbers, not the recording -- a
 
 TEST_CASE ("a set without a voice, or with one that is not a voice, forgets the voice held")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     const auto good = stateOf (a.p);
@@ -1010,7 +1010,7 @@ TEST_CASE ("a set without a voice, or with one that is not a voice, forgets the 
 
 TEST_CASE ("forgetting the voice by hand sings the textbook's again, and marks the set unsaved")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     HostListener host;
@@ -1029,7 +1029,7 @@ TEST_CASE ("forgetting the voice by hand sings the textbook's again, and marks t
 
 TEST_CASE ("what cannot be read, what has no singing in it and what has no vowels capture nothing, and say which")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
 
     const auto notes = scratch / "notes.wav";
@@ -1044,7 +1044,7 @@ TEST_CASE ("what cannot be read, what has no singing in it and what has no vowel
     CHECK (a.p.voice().status == Status::unreadable);
 
     const auto silence = scratch / "silence.wav";
-    REQUIRE (ni::vz::test::writeWav (silence, std::vector<float> ((size_t) rate, 0.0f), rate));
+    REQUIRE (st::vz::test::writeWav (silence, std::vector<float> ((size_t) rate, 0.0f), rate));
     a.p.capture (silence);
     REQUIRE (awaitCapture (a.p));
     CHECK (a.p.voice().status == Status::unsung);
@@ -1053,7 +1053,7 @@ TEST_CASE ("what cannot be read, what has no singing in it and what has no vowel
     /* Sung, clearly -- a voice's pulses -- but through resonances at 1500
      * and 1700 Hz, near no vowel at all. */
     const auto hum = scratch / "hum.wav";
-    REQUIRE (ni::vz::test::writeWav (hum, noVowel(), rate));
+    REQUIRE (st::vz::test::writeWav (hum, noVowel(), rate));
     a.p.capture (hum);
     REQUIRE (awaitCapture (a.p));
     CHECK (a.p.voice().status == Status::noVowels);
@@ -1066,7 +1066,7 @@ TEST_CASE ("what cannot be read, what has no singing in it and what has no vowel
 
 TEST_CASE ("a capture that fails after one that worked: what is sung is what is shown")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     const auto notes = scratch / "notes.wav";
@@ -1093,12 +1093,12 @@ TEST_CASE ("a capture that fails after one that worked: what is sung is what is 
 
 TEST_CASE ("a second capture while one runs is ignored")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     const auto first = scratch / "first.wav";
     const auto second = scratch / "second.wav";
-    REQUIRE (ni::vz::test::writeWav (first, singer(), rate));
-    REQUIRE (ni::vz::test::writeWav (second, std::vector<float> ((size_t) rate, 0.0f), rate));
+    REQUIRE (st::vz::test::writeWav (first, singer(), rate));
+    REQUIRE (st::vz::test::writeWav (second, std::vector<float> ((size_t) rate, 0.0f), rate));
     a.p.capture (first);
     const auto serial = a.p.voice().serial;
     a.p.capture (second);
@@ -1111,7 +1111,7 @@ TEST_CASE ("a second capture while one runs is ignored")
 
 TEST_CASE ("each vowel's confidence reaches the model and the set, and comes back with it")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     const auto direct = measured();
@@ -1151,17 +1151,17 @@ TEST_CASE ("each vowel's confidence reaches the model and the set, and comes bac
 
 TEST_CASE ("five vowels sung in order are told apart by their order, and the set says so")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
 
     /* A, E, I, O, U, one after the other: five stretches. */
-    const auto five = ni::vz::test::sing ({ 0, 1, 2, 3, 4 }, singerScale, 140.0, 0.6, rate);
+    const auto five = st::vz::test::sing ({ 0, 1, 2, 3, 4 }, singerScale, 140.0, 0.6, rate);
     const auto [how, direct] = measure (five);
     REQUIRE (how == VzCaptured_Voice);
     CHECK (direct.by_order);
     CHECK_FALSE (measured().by_order);
 
     const auto file = scratch / "AEIOU.wav";
-    REQUIRE (ni::vz::test::writeWav (file, five, rate));
+    REQUIRE (st::vz::test::writeWav (file, five, rate));
     Instance a;
     a.p.capture (file);
     REQUIRE (awaitCapture (a.p));
@@ -1183,7 +1183,7 @@ TEST_CASE ("five vowels sung in order are told apart by their order, and the set
 
 TEST_CASE ("Forget keeps the voice for one Restore -- until another voice is sung or a set is read")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     Instance a;
     captureSinger (a.p, scratch / "My Voice.wav");
     const auto sung = a.p.formants (0.0);
@@ -1216,7 +1216,7 @@ TEST_CASE ("Forget keeps the voice for one Restore -- until another voice is sun
     a.p.forgetVoice();
     REQUIRE (a.p.voice().restorable);
     const auto five = scratch / "AEIOU.wav";
-    REQUIRE (ni::vz::test::writeWav (five, ni::vz::test::sing ({ 0, 1, 2, 3, 4 }, 0.95, 120.0, 0.6, rate), rate));
+    REQUIRE (st::vz::test::writeWav (five, st::vz::test::sing ({ 0, 1, 2, 3, 4 }, 0.95, 120.0, 0.6, rate), rate));
     a.p.capture (five);
     REQUIRE (awaitCapture (a.p));
     REQUIRE (a.p.voice().sung);
@@ -1237,9 +1237,9 @@ TEST_CASE ("Forget keeps the voice for one Restore -- until another voice is sun
 
 TEST_CASE ("a set read while a capture runs wins: the capture's answer is dropped, and nothing says capturing")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     const auto take = scratch / "long.wav";
-    REQUIRE (ni::vz::test::writeWav (take, longTake (20.0), rate));
+    REQUIRE (st::vz::test::writeWav (take, longTake (20.0), rate));
 
     SUBCASE ("a set without a voice")
     {
@@ -1287,10 +1287,10 @@ TEST_CASE ("a set read while a capture runs wins: the capture's answer is droppe
 
 TEST_CASE ("a processor closed while a capture runs calls it off, and closes at once")
 {
-    ni::vz::test::Scratch scratch ("vz_processor");
+    st::vz::test::Scratch scratch ("vz_processor");
     const auto file = scratch / "long.wav";
     /* The longest recording a capture reads: two minutes. */
-    REQUIRE (ni::vz::test::writeWav (file, longTake (Processor::longestRecordingS), rate));
+    REQUIRE (st::vz::test::writeWav (file, longTake (Processor::longestRecordingS), rate));
 
     auto p = std::make_unique<Processor>();
     p->prepareToPlay (rate, block);
@@ -1414,8 +1414,8 @@ TEST_CASE ("the window opens at the design's size")
     Instance a;
     std::unique_ptr<juce::AudioProcessorEditor> editor (a.p.createEditorAndMakeActive());
     REQUIRE (editor != nullptr);
-    CHECK (editor->getWidth() == ni::vz::Editor::designWidth);
-    CHECK (editor->getHeight() == ni::vz::Editor::designHeight);
+    CHECK (editor->getWidth() == st::vz::Editor::designWidth);
+    CHECK (editor->getHeight() == st::vz::Editor::designHeight);
     a.run (0.2f, 4);
     editor.reset();
 }
@@ -1423,7 +1423,7 @@ TEST_CASE ("the window opens at the design's size")
 TEST_CASE ("on the real model the envelope names the engine drawing it, and its latency")
 {
     Instance a;
-    ni::vz::Editor editor (a.p);
+    st::vz::Editor editor (a.p);
     auto& plot = editor.envelopePlot();
     CHECK_FALSE (plot.hasPicture());
 
@@ -1452,13 +1452,13 @@ int main (int argc, char** argv)
 
 TEST_CASE ("the state saved at version 1 loads; a newer one is refused; a missing value is its default")
 {
-    ni::test::checkStateFixture (
+    st::test::checkStateFixture (
         [] {
             auto p = std::make_unique<Processor>();
             p->prepareToPlay (48000.0, 512);
             return std::unique_ptr<juce::AudioProcessor> (std::move (p));
         },
-        juce::File (NI_FIXTURES).getChildFile ("vocalize/v1.state"),
+        juce::File (ST_FIXTURES).getChildFile ("vocalize/v1.state"),
         { { "vocal", 40.0 }, { "mode", 1.0 }, { "vowel", 2.0 }, { "size", -50.0 }, { "excite", 25.0 },
           { "output", -3.0 }, { "ceiling", 0.0 } });
 }

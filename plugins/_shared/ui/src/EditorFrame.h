@@ -64,7 +64,7 @@
 #include <optional>
 #include <vector>
 
-namespace ni::ui
+namespace st::ui
 {
 
 class EditorFrame final : public juce::Component,
@@ -109,7 +109,7 @@ public:
 
     /* The Signature's line in every window, which the frame gives it: the
      * Hint card's one voice. */
-    static constexpr InfoText signatureInfo { "Neon Ingvy — the publisher of this plugin." };
+    static constexpr InfoText signatureInfo { "Subtransient — the publisher of this plugin." };
 
     /* The Signature's line, for an editor that has a reason to say it
      * otherwise (signatureInfo until then). */
@@ -173,4 +173,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EditorFrame)
 };
 
-} // namespace ni::ui
+} // namespace st::ui

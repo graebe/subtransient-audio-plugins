@@ -91,7 +91,7 @@ fn anything_else_is_refused_with_a_reason() {
         ("{}".into(), Refused::NotTranceGate),
         ("{\"slot\":0}".into(), Refused::NotTranceGate),
         ("{\"name\":\"x\",\"p0\":\"FFFF:0:16\"}".into(), Refused::NotTranceGate),
-        ("{\"format\": \"ni-spectrogram\", \"version\": 1}".into(), Refused::NotTranceGate),
+        ("{\"format\": \"st-spectrogram\", \"version\": 1}".into(), Refused::NotTranceGate),
         ("[1, 2, 3]".into(), Refused::NotTranceGate),
         ("x".repeat(slotfile::MAX_BYTES + 1), Refused::NotTranceGate),
         (" ".repeat(slotfile::MAX_BYTES + 1), Refused::NotTranceGate),

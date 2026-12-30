@@ -16,7 +16,7 @@ so a retrigger from wherever the level is takes the remaining share of the
 attack, not all of it, and starts from that level: no click.
 */
 
-use ni_dsp::onepole::coeff;
+use st_dsp::onepole::coeff;
 
 /// Where the attack aims, as a fraction past full scale.
 pub const OVERSHOOT: f32 = 0.2;

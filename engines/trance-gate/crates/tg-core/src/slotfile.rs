@@ -45,6 +45,8 @@ use crate::state::{read_pattern, write_pattern};
 use crate::{rates, Instance, Pattern, MAX_STEPS, SLOTS};
 use core::fmt::Write;
 
+/* The publisher's former prefix, kept: slot files on users' disks say it, and
+ * an older build opens a file this one writes. The extensions keep it too. */
 pub const SLOT_FORMAT: &str = "ni-trance-gate-slot";
 pub const BANK_FORMAT: &str = "ni-trance-gate-bank";
 /// The version this build writes, and the newest it reads.
@@ -95,7 +97,7 @@ impl Error {
             }
             Error::Newer(v) => write!(
                 out,
-                "The file is version {v}, made by a newer NI Trance Gate. This one reads version {VERSION}."
+                "The file is version {v}, made by a newer Subtransient Trance Gate. This one reads version {VERSION}."
             ),
             Error::BadVersion => write!(out, "The file's version is not a number."),
             Error::UnknownKey => write!(out, "The file has a field this format does not have."),

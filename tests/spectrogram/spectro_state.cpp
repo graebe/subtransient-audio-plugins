@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's saved session, on its own: State.cpp's chunk and its
+ * Subtransient Spectrogram's saved session, on its own: State.cpp's chunk and its
  * Session, with no JUCE and no plugin around them.
  *
  *   the chunk     what the iPlug2 build wrote (tests/fixtures/iplug2/FORMAT.md):
@@ -47,7 +47,7 @@ namespace
 
 Bytes fixture (const char* scenario)
 {
-    std::ifstream in (std::string (NI_FIXTURES) + "/NISpectrogram/" + scenario + ".component.bin",
+    std::ifstream in (std::string (ST_FIXTURES) + "/SubtransientSpectrogram/" + scenario + ".component.bin",
                       std::ios::binary);
     REQUIRE (in.good());
     return Bytes (std::istreambuf_iterator<char> (in), std::istreambuf_iterator<char>());
@@ -90,9 +90,9 @@ Bytes withGrid (Bytes chunk)
 }
 
 /* What the iPlug2 build, and every JUCE build before the grid, read. */
-const ni::nist::Layout& fiveStrings()
+const st::nist::Layout& fiveStrings()
 {
-    static const ni::nist::Layout l { nullptr, 0, {}, 1, 5 };
+    static const st::nist::Layout l { nullptr, 0, {}, 1, 5 };
     return l;
 }
 
@@ -147,11 +147,11 @@ TEST_CASE ("a reader of five strings reads what this build writes: the same sess
     {
         CAPTURE (scenario);
         const auto old = fixture (scenario);
-        const auto before = ni::nist::read (fiveStrings(), old.data(), old.size());
+        const auto before = st::nist::read (fiveStrings(), old.data(), old.size());
         auto f = reread (old)->fields;
         f.grid = 5;
         const auto now = st::write (f, true);
-        const auto after = ni::nist::read (fiveStrings(), now.data(), now.size());
+        const auto after = st::nist::read (fiveStrings(), now.data(), now.size());
         REQUIRE (before.has_value());
         REQUIRE (after.has_value());
         CHECK (after->strings == before->strings);

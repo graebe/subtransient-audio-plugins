@@ -1,40 +1,40 @@
-# neon-ingvy-audio-plugins
+# subtransient-audio-plugins
 
 Audio plugins for Ableton Live and Schwung modules for the Ableton Move, by
-Neon Ingvy, built from shared Rust engines, a JUCE shell and one native UI kit.
+Subtransient, built from shared Rust engines, a JUCE shell and one native UI kit.
 Every plugin is a VST3 for macOS; Linux and Windows follow in a later release.
 A monorepo: everything that ships from here is in here. Free software under the
 GPL-3.0-or-later.
 
 | product | ships as | engine |
 |---|---|---|
-| [NI Trance Gate](plugins/trance-gate/README.md) | VST3 · a Schwung module for the Move | `engines/trance-gate` |
-| [NI Spectrogram](plugins/spectrogram/README.md) | VST3 | `engines/spectro` |
-| [NI Listen-In](plugins/listen-in/README.md) | VST3 | `engines/audio-bus` |
-| [NI Side-Chain](plugins/side-chain/README.md) | VST3 · a Schwung module for the Move | `engines/side-chain` |
-| [NI Chord-Detector](plugins/chord-detector/README.md) | VST3 | `engines/chord-detector` |
-| [NI Bit-Crusher](plugins/bit-crusher/README.md) | VST3 · a Schwung module for the Move | `engines/bit-crusher` |
-| [NI Vocalize](plugins/vocalize/README.md) | VST3 · a Schwung module for the Move | `engines/vocalize` |
-| [NI Filter Designer](plugins/filter-designer/README.md) | VST3 · a Schwung module for the Move | `engines/filter-designer` |
-| [NI High Pass](plugins/high-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Low Pass](plugins/low-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Band Pass](plugins/band-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Notch](plugins/notch/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Bell](plugins/bell/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Low Shelf](plugins/low-shelf/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI High Shelf](plugins/high-shelf/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Tilt](plugins/tilt/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI All Pass](plugins/all-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
-| [NI Loudness Meter](plugins/loudness-meter/README.md) | VST3 | `engines/loudness-meter` |
-| [NI Sound Analysis](apps/sound-analysis/README.md) | a macOS app | `engines/sound-analysis` |
+| [Subtransient Trance Gate](plugins/trance-gate/README.md) | VST3 · a Schwung module for the Move | `engines/trance-gate` |
+| [Subtransient Spectrogram](plugins/spectrogram/README.md) | VST3 | `engines/spectro` |
+| [Subtransient Listen-In](plugins/listen-in/README.md) | VST3 | `engines/audio-bus` |
+| [Subtransient Side-Chain](plugins/side-chain/README.md) | VST3 · a Schwung module for the Move | `engines/side-chain` |
+| [Subtransient Chord-Detector](plugins/chord-detector/README.md) | VST3 | `engines/chord-detector` |
+| [Subtransient Bit-Crusher](plugins/bit-crusher/README.md) | VST3 · a Schwung module for the Move | `engines/bit-crusher` |
+| [Subtransient Vocalize](plugins/vocalize/README.md) | VST3 · a Schwung module for the Move | `engines/vocalize` |
+| [Subtransient Filter Designer](plugins/filter-designer/README.md) | VST3 · a Schwung module for the Move | `engines/filter-designer` |
+| [Subtransient High Pass](plugins/high-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Low Pass](plugins/low-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Band Pass](plugins/band-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Notch](plugins/notch/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Bell](plugins/bell/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Low Shelf](plugins/low-shelf/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient High Shelf](plugins/high-shelf/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Tilt](plugins/tilt/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient All Pass](plugins/all-pass/README.md) | VST3 · a Schwung module for the Move | `engines/single-filter` |
+| [Subtransient Loudness Meter](plugins/loudness-meter/README.md) | VST3 | `engines/loudness-meter` |
+| [Subtransient Sound Analysis](apps/sound-analysis/README.md) | a macOS app | `engines/sound-analysis` |
 
 ## How it is put together
 
 ```
-Rust core        the DSP, on the shared ni-dsp and established crates
+Rust core        the DSP, on the shared st-dsp and established crates
   ├── C ABI      extern "C" with cbindgen headers, for the plugin
-  └── Schwung    the audio_fx vtable (ni-schwung), for the Move
-C++ shell        JUCE 9: the VST3 and the host plumbing (ni::Processor)
+  └── Schwung    the audio_fx vtable (st-schwung), for the Move
+C++ shell        JUCE 9: the VST3 and the host plumbing (st::Processor)
 Native editor    JUCE Components on the Ultraviolet kit
 ```
 
@@ -55,7 +55,7 @@ one product.
 ```
 engines/<product>/crates     the core, and its wrappers
 plugins/<product>/           the VST3 on the JUCE shell, and its native editor
-plugins/_shared/juce/        the JUCE shell every product derives from (ni::Processor)
+plugins/_shared/juce/        the JUCE shell every product derives from (st::Processor)
 plugins/_shared/ui/          the native Ultraviolet kit every editor is made of
 modules/<product>/           a Schwung module: module.json, module.env, its UI
 modules/_shared/             the one Dockerfile, package.sh, test.sh and install.sh for all of them
@@ -134,7 +134,7 @@ built VST3s hosted as a DAW hosts them, the snapshot goldens, the bus across
 processes and architectures, coverage with its floor and the validators.
 `scripts/test.sh product <product>` is one product's share of it, which is
 what its release runs. Every test carries ctest labels saying which tier it is
-in and which product it belongs to, or that it is shared (`cmake/NiTest.cmake`);
+in and which product it belongs to, or that it is shared (`cmake/StTest.cmake`);
 every stage is timed into a log outside the checkout
 (`scripts/build-timings.py` summarises it). CI runs both, by hand only.
 
@@ -150,18 +150,18 @@ Most of them are not smoke tests, and the repository leans on them hard:
 | `licenses`, `licenses_bundle_*` | everything that ships has a row in `THIRD_PARTY_LICENSES.md`, nothing listed has stopped shipping, and every built bundle carries the notices. The Rust crates' rows are generated by cargo-about and held to what `cargo metadata` says ships |
 | `cargo_deny` | every crate in the Rust graph is under a licence on the allowlist in `deny.toml` and comes from crates.io |
 | `spdx` | every source file this repository owns opens with its licence and its copyright |
-| `tg_host` | NI Trance Gate's built VST3 as a DAW hosts it: every set an earlier build saved reopened and saved back byte for byte, the golden render, the host's Bypass, and the window under a running transport |
-| `vz_processor`, `vz_host` | NI Vocalize on the real engine: the parameters declared from the engine's table, Mode not automatable, the latency each Mode reports and the host told of every change, a click exactly that late (bypassed too), Vocal 0 as the input bit for bit — in the processor, and in the built VST3 as a DAW hosts it, both engines' golden renders bit for bit |
-| `fd_processor`, `fd_host` | NI Filter Designer on the real engine: the parameters declared from the engine's table, a new instance the input bit for bit, a Bell heard at its gain, a kill deep, the state exact, the picture the engine's design of the host's values — in the processor, and in the built VST3 as a DAW hosts it |
+| `tg_host` | Subtransient Trance Gate's built VST3 as a DAW hosts it: every set an earlier build saved reopened and saved back byte for byte, the golden render, the host's Bypass, and the window under a running transport |
+| `vz_processor`, `vz_host` | Subtransient Vocalize on the real engine: the parameters declared from the engine's table, Mode not automatable, the latency each Mode reports and the host told of every change, a click exactly that late (bypassed too), Vocal 0 as the input bit for bit — in the processor, and in the built VST3 as a DAW hosts it, both engines' golden renders bit for bit |
+| `fd_processor`, `fd_host` | Subtransient Filter Designer on the real engine: the parameters declared from the engine's table, a new instance the input bit for bit, a Bell heard at its gain, a kill deep, the state exact, the picture the engine's design of the host's values — in the processor, and in the built VST3 as a DAW hosts it |
 | `sf_processor`, `sf_rt`, `sf_host_<product>` | the nine single filters on the real engine: each product's parameters its table, each heard doing what it is named for, the bypass, the state and the v1 fixtures exact, the window with only the product's controls; no allocation on the audio path; each built VST3 as a DAW hosts it |
-| `sc_processor`, `sc_host` | NI Side-Chain on the real engine: the sets earlier builds saved reopened and saved back byte for byte, a note ducking from its own sample, CC 120 and CC 123 opening a held duck, a key ducking the track, the shape drawn against the duck played — in the processor, and in the built VST3 as a DAW hosts it, the engine's golden render bit for bit |
-| `bc_processor`, `bc_host` | NI Bit-Crusher on the real engine: the parameters declared from the engine's table, a saved set reopened with every value exactly, a reactivation letting go of what was held, the window at its size — in the processor, and in the built VST3 as a DAW hosts it, the patch typed in and the engine's golden render bit for bit |
-| `ni_shared`, `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing — the analyzer's (ni-spectro) in `ni_shared`, the receiver's and the C ABI's in `spectro_core` |
-| `sg_processor`, `sg_host` | NI Spectrogram on the real analyzer: the sets earlier builds saved reopened and saved back byte for byte, a tone drawn at its frequency straight into the editor's buffers, a Listen-In's bus from another process listed by its name and drawn, the audio through bit for bit — in the processor, and in the built VST3 as a DAW hosts it |
+| `sc_processor`, `sc_host` | Subtransient Side-Chain on the real engine: the sets earlier builds saved reopened and saved back byte for byte, a note ducking from its own sample, CC 120 and CC 123 opening a held duck, a key ducking the track, the shape drawn against the duck played — in the processor, and in the built VST3 as a DAW hosts it, the engine's golden render bit for bit |
+| `bc_processor`, `bc_host` | Subtransient Bit-Crusher on the real engine: the parameters declared from the engine's table, a saved set reopened with every value exactly, a reactivation letting go of what was held, the window at its size — in the processor, and in the built VST3 as a DAW hosts it, the patch typed in and the engine's golden render bit for bit |
+| `st_shared`, `spectro_core` | the FFT against a naive DFT, the band mapping, and `assert_no_alloc`'s guard proving the audio path allocates nothing — the analyzer's (st-spectro) in `st_shared`, the receiver's and the C ABI's in `spectro_core` |
+| `sg_processor`, `sg_host` | Subtransient Spectrogram on the real analyzer: the sets earlier builds saved reopened and saved back byte for byte, a tone drawn at its frequency straight into the editor's buffers, a Listen-In's bus from another process listed by its name and drawn, the audio through bit for bit — in the processor, and in the built VST3 as a DAW hosts it |
 | `abus_ipc` | a bus written in one process and read in another. **The only test that would fail over a process-local ring, which is the whole reason the transport is shared memory.** `abus_ipc_rosetta` and `abus_ipc_rosetta_reader` do it between the x86_64 and arm64 slices, as Live under Rosetta and a native host would |
 | `abus_core` | the ring's wrap and overrun, the claim protocol, and a writer running flat out against a slow reader with every delivered block checked for continuity — a spliced buffer looks exactly like audio |
-| `li_processor`, `li_host` | NI Listen-In on the real bus: the sets earlier builds saved reopened and saved back byte for byte, a claim released before the next is made, a held bus refused out loud, the audio through bit for bit and on the bus as it came — in the processor, and in the built VST3 as a DAW hosts it |
-| `ni_wire` | the pieces of plugin arithmetic where being wrong is silent — the scope quantiser, the message split, the editor height, the transport advance |
+| `li_processor`, `li_host` | Subtransient Listen-In on the real bus: the sets earlier builds saved reopened and saved back byte for byte, a claim released before the next is made, a held bus refused out loud, the audio through bit for bit and on the bus as it came — in the processor, and in the built VST3 as a DAW hosts it |
+| `st_wire` | the pieces of plugin arithmetic where being wrong is silent — the scope quantiser, the message split, the editor height, the transport advance |
 | `tg_fade` | the fade's per-step level factors in both directions, pinned to the engine's own *measured* gain — DC in with no envelope, so the gain during a step IS that factor |
 
 ### Coverage
@@ -222,29 +222,29 @@ Each product's manual lives with it, and this site renders those same files:
 
 | | |
 |---|---|
-| [NI Trance Gate](plugins/trance-gate/README.md) | a tempo-locked step gate — [in Live](plugins/trance-gate/docs/live.md), [on the Move](plugins/trance-gate/docs/schwung.md) |
-| [NI Spectrogram](plugins/spectrogram/README.md) | a rolling STFT analyzer — [in Live](plugins/spectrogram/docs/live.md) |
-| [NI Listen-In](plugins/listen-in/README.md) | a tap that publishes a track on a numbered bus — [in Live](plugins/listen-in/docs/live.md) |
-| [NI Side-Chain](plugins/side-chain/README.md) | a ducker on the transport, a MIDI note or a key input — [in Live](plugins/side-chain/docs/live.md), [on the Move](plugins/side-chain/docs/schwung.md) |
-| [NI Chord-Detector](plugins/chord-detector/README.md) | names the note or chord a MIDI lane plays — [in Live](plugins/chord-detector/docs/live.md) |
-| [NI Bit-Crusher](plugins/bit-crusher/README.md) | a bit crusher: fewer levels, taken less often — [in Live](plugins/bit-crusher/docs/live.md), [on the Move](plugins/bit-crusher/docs/schwung.md) |
-| [NI Vocalize](plugins/vocalize/README.md) | any sound, more and more a voice singing A, E, I, O or U — [in Live](plugins/vocalize/docs/live.md), [on the Move](plugins/vocalize/docs/schwung.md) |
-| [NI Filter Designer](plugins/filter-designer/README.md) | sixteen minimum-phase IIR filters on one response curve — [in Live](plugins/filter-designer/docs/live.md), [on the Move](plugins/filter-designer/docs/schwung.md) |
-| [NI High Pass](plugins/high-pass/README.md) | one high-pass filter, NI Filter Designer's own — [in Live](plugins/high-pass/docs/live.md), [on the Move](plugins/high-pass/docs/schwung.md) |
-| [NI Low Pass](plugins/low-pass/README.md) | one low-pass filter, NI Filter Designer's own — [in Live](plugins/low-pass/docs/live.md), [on the Move](plugins/low-pass/docs/schwung.md) |
-| [NI Band Pass](plugins/band-pass/README.md) | one band-pass filter, NI Filter Designer's own — [in Live](plugins/band-pass/docs/live.md), [on the Move](plugins/band-pass/docs/schwung.md) |
-| [NI Notch](plugins/notch/README.md) | one notch filter, NI Filter Designer's own — [in Live](plugins/notch/docs/live.md), [on the Move](plugins/notch/docs/schwung.md) |
-| [NI Bell](plugins/bell/README.md) | one bell filter, NI Filter Designer's own — [in Live](plugins/bell/docs/live.md), [on the Move](plugins/bell/docs/schwung.md) |
-| [NI Low Shelf](plugins/low-shelf/README.md) | one low shelf, NI Filter Designer's own — [in Live](plugins/low-shelf/docs/live.md), [on the Move](plugins/low-shelf/docs/schwung.md) |
-| [NI High Shelf](plugins/high-shelf/README.md) | one high shelf, NI Filter Designer's own — [in Live](plugins/high-shelf/docs/live.md), [on the Move](plugins/high-shelf/docs/schwung.md) |
-| [NI Tilt](plugins/tilt/README.md) | one tilt filter, NI Filter Designer's own — [in Live](plugins/tilt/docs/live.md), [on the Move](plugins/tilt/docs/schwung.md) |
-| [NI All Pass](plugins/all-pass/README.md) | one all-pass filter, NI Filter Designer's own — [in Live](plugins/all-pass/docs/live.md), [on the Move](plugins/all-pass/docs/schwung.md) |
-| [NI Loudness Meter](plugins/loudness-meter/README.md) | LUFS, loudness range and true peak against eighteen delivery targets — [in Live](plugins/loudness-meter/docs/live.md) |
-| [NI Sound Analysis](apps/sound-analysis/README.md) | a standalone app that listens to NI Listen-In buses: spectrograms of every track, compare and clash, the full loudness meter, and the problems it finds — [with Live](apps/sound-analysis/docs/live.md), [the problems](apps/sound-analysis/docs/problems.md) |
+| [Subtransient Trance Gate](plugins/trance-gate/README.md) | a tempo-locked step gate — [in Live](plugins/trance-gate/docs/live.md), [on the Move](plugins/trance-gate/docs/schwung.md) |
+| [Subtransient Spectrogram](plugins/spectrogram/README.md) | a rolling STFT analyzer — [in Live](plugins/spectrogram/docs/live.md) |
+| [Subtransient Listen-In](plugins/listen-in/README.md) | a tap that publishes a track on a numbered bus — [in Live](plugins/listen-in/docs/live.md) |
+| [Subtransient Side-Chain](plugins/side-chain/README.md) | a ducker on the transport, a MIDI note or a key input — [in Live](plugins/side-chain/docs/live.md), [on the Move](plugins/side-chain/docs/schwung.md) |
+| [Subtransient Chord-Detector](plugins/chord-detector/README.md) | names the note or chord a MIDI lane plays — [in Live](plugins/chord-detector/docs/live.md) |
+| [Subtransient Bit-Crusher](plugins/bit-crusher/README.md) | a bit crusher: fewer levels, taken less often — [in Live](plugins/bit-crusher/docs/live.md), [on the Move](plugins/bit-crusher/docs/schwung.md) |
+| [Subtransient Vocalize](plugins/vocalize/README.md) | any sound, more and more a voice singing A, E, I, O or U — [in Live](plugins/vocalize/docs/live.md), [on the Move](plugins/vocalize/docs/schwung.md) |
+| [Subtransient Filter Designer](plugins/filter-designer/README.md) | sixteen minimum-phase IIR filters on one response curve — [in Live](plugins/filter-designer/docs/live.md), [on the Move](plugins/filter-designer/docs/schwung.md) |
+| [Subtransient High Pass](plugins/high-pass/README.md) | one high-pass filter, Subtransient Filter Designer's own — [in Live](plugins/high-pass/docs/live.md), [on the Move](plugins/high-pass/docs/schwung.md) |
+| [Subtransient Low Pass](plugins/low-pass/README.md) | one low-pass filter, Subtransient Filter Designer's own — [in Live](plugins/low-pass/docs/live.md), [on the Move](plugins/low-pass/docs/schwung.md) |
+| [Subtransient Band Pass](plugins/band-pass/README.md) | one band-pass filter, Subtransient Filter Designer's own — [in Live](plugins/band-pass/docs/live.md), [on the Move](plugins/band-pass/docs/schwung.md) |
+| [Subtransient Notch](plugins/notch/README.md) | one notch filter, Subtransient Filter Designer's own — [in Live](plugins/notch/docs/live.md), [on the Move](plugins/notch/docs/schwung.md) |
+| [Subtransient Bell](plugins/bell/README.md) | one bell filter, Subtransient Filter Designer's own — [in Live](plugins/bell/docs/live.md), [on the Move](plugins/bell/docs/schwung.md) |
+| [Subtransient Low Shelf](plugins/low-shelf/README.md) | one low shelf, Subtransient Filter Designer's own — [in Live](plugins/low-shelf/docs/live.md), [on the Move](plugins/low-shelf/docs/schwung.md) |
+| [Subtransient High Shelf](plugins/high-shelf/README.md) | one high shelf, Subtransient Filter Designer's own — [in Live](plugins/high-shelf/docs/live.md), [on the Move](plugins/high-shelf/docs/schwung.md) |
+| [Subtransient Tilt](plugins/tilt/README.md) | one tilt filter, Subtransient Filter Designer's own — [in Live](plugins/tilt/docs/live.md), [on the Move](plugins/tilt/docs/schwung.md) |
+| [Subtransient All Pass](plugins/all-pass/README.md) | one all-pass filter, Subtransient Filter Designer's own — [in Live](plugins/all-pass/docs/live.md), [on the Move](plugins/all-pass/docs/schwung.md) |
+| [Subtransient Loudness Meter](plugins/loudness-meter/README.md) | LUFS, loudness range and true peak against eighteen delivery targets — [in Live](plugins/loudness-meter/docs/live.md) |
+| [Subtransient Sound Analysis](apps/sound-analysis/README.md) | a standalone app that listens to Subtransient Listen-In buses: spectrograms of every track, compare and clash, the full loudness meter, and the problems it finds — [with Live](apps/sound-analysis/docs/live.md), [the problems](apps/sound-analysis/docs/problems.md) |
 
 What changed in each release, per product, is in [CHANGELOG.md](CHANGELOG.md).
 
-Published at **https://graebe.github.io/neon-ingvy-audio-plugins/**, built from this
+Published at **https://graebe.github.io/subtransient-audio-plugins/**, built from this
 repository's own Markdown — see [site/README.md](site/README.md).
 
 ## Licence

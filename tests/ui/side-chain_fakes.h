@@ -26,7 +26,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ni::sc::test
+namespace st::sc::test
 {
 
 /* The rate labels: the engine's table (sc_core_rate_label). */
@@ -46,7 +46,7 @@ inline juce::StringArray noteNames()
 }
 
 /* The fifteen, as Params.cpp declares them. */
-inline void addParameters (ni::ui::test::FakeParameters& p)
+inline void addParameters (st::ui::test::FakeParameters& p)
 {
     /* "%.1f %%", which prints no "-0.0" for a value a float's snapping left a
      * hair below zero (the plugin's values are doubles, and exact). */
@@ -144,8 +144,8 @@ public:
     FakeModel() { addParameters (common.params); }
 
     /* The shared half: the parameters. */
-    ni::ui::test::FakeEditorModel common;
-    ni::ui::test::FakeParameters& params = common.params;
+    st::ui::test::FakeEditorModel common;
+    st::ui::test::FakeParameters& params = common.params;
 
     /* The snapshots, as the test sets them. */
     State engine;
@@ -256,4 +256,4 @@ public:
     }
 };
 
-} // namespace ni::sc::test
+} // namespace st::sc::test

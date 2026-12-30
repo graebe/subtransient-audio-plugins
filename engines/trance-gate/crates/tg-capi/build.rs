@@ -13,11 +13,11 @@ fn main() {
     capi_header::generate(&[
         Header {
             name: "trance_gate_core.h",
-            /* NiHostParam, the schema's host row, is ni-params'. */
+            /* StHostParam, the schema's host row, is st-params'. */
             sources: &[
                 "src/engine.rs",
-                "../../../shared/crates/ni-dsp/src/ffi.rs",
-                "../../../shared/crates/ni-params/src/host.rs",
+                "../../../shared/crates/st-dsp/src/ffi.rs",
+                "../../../shared/crates/st-params/src/host.rs",
             ],
         },
         Header {

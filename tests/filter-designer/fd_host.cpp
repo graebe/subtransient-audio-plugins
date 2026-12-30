@@ -2,10 +2,10 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * The built NIFilterDesigner.vst3, as a DAW hosts it: what only the bundle
+ * The built SubtransientFilterDesigner.vst3, as a DAW hosts it: what only the bundle
  * can show.
  *
- *   the class        one class, NI Filter Designer from Neon Ingvy, filed as
+ *   the class        one class, Subtransient Filter Designer from Subtransient, filed as
  *                    an EQ effect, no latency
  *   the parameters   through the VST3 controller: the engine's 175 and the
  *                    host's Bypass; typing read by the engine
@@ -84,7 +84,7 @@ int main (int argc, char** argv)
 {
     if (argc != 2)
     {
-        std::fprintf (stderr, "usage: fd_host <NIFilterDesigner.vst3>\n");
+        std::fprintf (stderr, "usage: fd_host <SubtransientFilterDesigner.vst3>\n");
         return 2;
     }
     const ScopedJuceInitialiser_GUI gui;
@@ -98,7 +98,7 @@ int main (int argc, char** argv)
     if (found.isEmpty())
         return 1;
     const auto& d = *found[0];
-    check (d.name == "NI Filter Designer" && d.manufacturerName == "Neon Ingvy", "NI Filter Designer, from Neon Ingvy",
+    check (d.name == "Subtransient Filter Designer" && d.manufacturerName == "Subtransient", "Subtransient Filter Designer, from Subtransient",
            d.name + " / " + d.manufacturerName);
     check (d.category.contains ("EQ"), "filed as an EQ", d.category);
     check (! d.isInstrument, "an effect");

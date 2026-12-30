@@ -8,7 +8,7 @@
 
 #include "Detents.h"
 
-namespace ni::ui::keys
+namespace st::ui::keys
 {
 
 Key keyOf (const juce::KeyPress& k)
@@ -154,4 +154,4 @@ std::optional<int> countKey (const juce::KeyPress& k, int value, int min, int ma
     return std::nullopt;
 }
 
-} // namespace ni::ui::keys
+} // namespace st::ui::keys

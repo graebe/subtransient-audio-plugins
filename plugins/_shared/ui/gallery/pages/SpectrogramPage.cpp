@@ -23,7 +23,7 @@
 namespace
 {
 
-using ni::ui::Spectrogram;
+using st::ui::Spectrogram;
 
 constexpr int cols = 303, bands = 128;
 
@@ -87,7 +87,7 @@ void fill (Spectrogram& s)
     }
 }
 
-struct SpectrogramPage final : public ni::ui::gallery::DisplayPage
+struct SpectrogramPage final : public st::ui::gallery::DisplayPage
 {
     SpectrogramPage()
         : scroll (cols, bands), bars (cols, bands), amber (cols, bands), hatch (cols, bands)
@@ -111,7 +111,7 @@ struct SpectrogramPage final : public ni::ui::gallery::DisplayPage
         caption (name, { (float) x, (float) y, (float) cols, 14.0f });
         addAndMakeVisible (s);
         s.setBounds (x, y + 22, cols, bands);
-        ni::ui::setInfo (s, juce::String::fromUTF8 ("Spectrogram \xe2\x80\x94 hover to read a point; clash marks where channels collide."));
+        st::ui::setInfo (s, juce::String::fromUTF8 ("Spectrogram \xe2\x80\x94 hover to read a point; clash marks where channels collide."));
         fill (s);
     }
 
@@ -120,4 +120,4 @@ struct SpectrogramPage final : public ni::ui::gallery::DisplayPage
 
 } // namespace
 
-NI_GALLERY_PAGE ("Display", "Spectrogram", [] { return std::make_unique<SpectrogramPage>(); });
+ST_GALLERY_PAGE ("Display", "Spectrogram", [] { return std::make_unique<SpectrogramPage>(); });

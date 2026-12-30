@@ -6,13 +6,13 @@
  */
 #include "Info.h"
 
-namespace ni::ui
+namespace st::ui
 {
 
 namespace
 {
 /* Where a component keeps its line. */
-const juce::Identifier infoProperty { "ni.info" };
+const juce::Identifier infoProperty { "st.info" };
 
 /* The dash a line is written with, between its name and the rest. */
 const juce::String dash = juce::String::fromUTF8 (" \xe2\x80\x94 ");
@@ -282,4 +282,4 @@ void InfoTracker::mouseUp (const juce::MouseEvent& e)
     point (juce::Desktop::getInstance().findComponentAt (e.getScreenPosition()));
 }
 
-} // namespace ni::ui
+} // namespace st::ui

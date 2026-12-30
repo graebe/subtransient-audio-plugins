@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Chord-Detector's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Chord-Detector's audio callback allocates nothing, on the JUCE shell.
  *
  *   cd_rt      (run with alloc_guard inserted)
  *
@@ -37,7 +37,7 @@
 #include <functional>
 #include <vector>
 
-using ni::chord_detector::ChordDetector;
+using st::chord_detector::ChordDetector;
 
 namespace
 {
@@ -93,8 +93,8 @@ int main()
     const juce::ScopedJuceInitialiser_GUI gui;
     std::printf ("cd_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -124,7 +124,7 @@ int main()
     midi.ensureSize (4096);
     juce::MemoryBlock saved;
     processor.getStateInformation (saved);
-    std::array<ni::chord_detector::NoteEvent, 256> events {};
+    std::array<st::chord_detector::NoteEvent, 256> events {};
 
     /* What the editor has seen: how often the reading's texts changed, how
      * many note events it drained. Message thread. */
@@ -204,7 +204,7 @@ int main()
     /* Every control moved while it plays, from the message thread's side: a
      * new value each block -- the key, the mode and the spelling retexting
      * every reading, Hold keeping or letting go. */
-    const int n = ni::chord_detector::paramCount;
+    const int n = st::chord_detector::paramCount;
     allocations = 0;
     play (n * 8, false, nullptr, [&] (int k) {
         auto& p = processor.parameter (k % n);

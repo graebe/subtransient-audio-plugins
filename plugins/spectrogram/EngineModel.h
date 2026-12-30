@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Spectrogram's editor model (editor/Model.h), answered by the receiver.
+ * Subtransient Spectrogram's editor model (editor/Model.h), answered by the receiver.
  *
  * THE COLUMNS GO STRAIGHT THROUGH. takeColumns hands the editor's own buffers
  * to srecv_frame, which drains every channel in step, sums the view's
@@ -32,7 +32,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace ni::spectrogram
+namespace st::spectrogram
 {
 
 class Processor;
@@ -86,4 +86,4 @@ private:
     JUCE_DECLARE_NON_COPYABLE (EngineModel)
 };
 
-} // namespace ni::spectrogram
+} // namespace st::spectrogram

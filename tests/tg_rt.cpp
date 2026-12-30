@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Trance Gate's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Trance Gate's audio callback allocates nothing, on the JUCE shell.
  *
  *   tg_rt <tests/fixtures/iplug2>      (run with alloc_guard inserted)
  *
@@ -81,8 +81,8 @@ int main (int argc, char* argv[])
     const auto fixtures = juce::File (argv[1]).getChildFile ("NITranceGate");
     std::printf ("tg_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -100,7 +100,7 @@ int main (int argc, char* argv[])
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::tg::Processor processor;
+    st::tg::Processor processor;
     Transport transport;
     processor.setPlayHead (&transport);
     processor.prepareToPlay (sampleRate, blockSize);
@@ -141,7 +141,7 @@ int main (int argc, char* argv[])
     check (allocations == 0, "playback with the window open: the scope", allocations);
 
     allocations = 0;
-    processor.parameter (ni::tg::kSlot).setPlainNotifyingHost (3.0);
+    processor.parameter (st::tg::kSlot).setPlainNotifyingHost (3.0);
     play (20);
     processor.followEngine();
     play (20);
@@ -149,7 +149,7 @@ int main (int argc, char* argv[])
 
     allocations = 0;
     auto& model = processor.model();
-    model.setStep (3, ni::tg::StepMode::tie);
+    model.setStep (3, st::tg::StepMode::tie);
     model.setDepth (3, 0.4f);
     model.randomize();
     model.paste (model.exportText (true));

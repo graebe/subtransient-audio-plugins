@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's editor against a model with nothing behind it
+ * Subtransient Filter Designer's editor against a model with nothing behind it
  * (filter-designer_fakes.h): the window and its grid, what each gesture on
  * the picture asks of the host -- a drag one gesture per parameter, Alt for
  * Q, an edge tick for the width, a double-click to add or reset, Delete, the
@@ -22,9 +22,9 @@
 
 #include <doctest.h>
 
-using namespace ni::fd;
-using ni::fd::test::FakeModel;
-using ni::ui::gallery::Pointer;
+using namespace st::fd;
+using st::fd::test::FakeModel;
+using st::ui::gallery::Pointer;
 
 namespace
 {
@@ -57,7 +57,7 @@ struct Rig
     juce::Point<float> at (double hz, double db) { return { editor.well().xOf (hz), editor.well().yOf (db) }; }
 };
 
-int count (const ni::ui::test::FakeParameters& p, ni::ui::test::FakeParameters::Event::Kind kind, int index)
+int count (const st::ui::test::FakeParameters& p, st::ui::test::FakeParameters::Event::Kind kind, int index)
 {
     int n = 0;
     for (const auto& e : p.events)
@@ -77,7 +77,7 @@ TEST_CASE ("filter-designer: the window is its design's size, on its grid, and e
     CHECK (e.inspector().getY() == Editor::panelsY);
     CHECK (e.outputPanel().getX() == Editor::outputX);
     CHECK (e.outputPanel().getRight() == e.well().getRight());
-    NI_CHECK_INFO_LIMIT (e);
+    ST_CHECK_INFO_LIMIT (e);
 }
 
 TEST_CASE ("filter-designer: a double-click adds a filter where it is, of the type its place asks for")
@@ -97,7 +97,7 @@ TEST_CASE ("filter-designer: a double-click adds a filter where it is, of the ty
     CHECK ((int) rig.plain (param::node (1, param::type)) == type::highPass);
     CHECK (rig.editor.selected() == 1);
     /* Each change one whole gesture. */
-    CHECK (count (rig.model.params, ni::ui::test::FakeParameters::Event::Kind::begin, param::node (0, param::type)) == 1);
+    CHECK (count (rig.model.params, st::ui::test::FakeParameters::Event::Kind::begin, param::node (0, param::type)) == 1);
 }
 
 TEST_CASE ("filter-designer: dragging a handle moves Freq and Gain as one gesture each, Alt moves Q")
@@ -117,7 +117,7 @@ TEST_CASE ("filter-designer: dragging a handle moves Freq and Gain as one gestur
     pointer.up();
     CHECK (rig.plain (param::node (2, param::freq)) > 600.0);
     CHECK (rig.plain (param::node (2, param::gain)) > 3.0);
-    using K = ni::ui::test::FakeParameters::Event::Kind;
+    using K = st::ui::test::FakeParameters::Event::Kind;
     CHECK (count (rig.model.params, K::begin, param::node (2, param::freq)) == 1);
     CHECK (count (rig.model.params, K::end, param::node (2, param::gain)) == 1);
 
@@ -164,9 +164,9 @@ TEST_CASE ("filter-designer: an edge tick sets the width, the wheel the Q, a dou
     pointer.doubleClick (well, *well.handle (0));
     CHECK (rig.plain (param::node (0, param::q)) == doctest::Approx (0.7071).epsilon (0.01));
 
-    CHECK (ni::ui::gallery::key (well, juce::KeyPress::deleteKey));
+    CHECK (st::ui::gallery::key (well, juce::KeyPress::deleteKey));
     CHECK ((int) rig.plain (param::node (0, param::type)) == type::empty);
-    CHECK (! ni::ui::gallery::key (well, juce::KeyPress::deleteKey));
+    CHECK (! st::ui::gallery::key (well, juce::KeyPress::deleteKey));
 }
 
 TEST_CASE ("filter-designer: the caption's right end cycles the analyzer and the range")
@@ -306,7 +306,7 @@ TEST_CASE ("filter-designer: the window, empty and with filters")
 {
     Rig rig;
     rig.frames (2);
-    NI_CHECK_SNAPSHOT (rig.editor, "filter-designer-default");
+    ST_CHECK_SNAPSHOT (rig.editor, "filter-designer-default");
     rig.set (param::node (0, param::type), type::highPass);
     rig.set (param::node (0, param::freq), 30.0);
     rig.set (param::node (1, param::type), type::bell);
@@ -322,6 +322,6 @@ TEST_CASE ("filter-designer: the window, empty and with filters")
     rig.set (param::node (4, param::freq), 18000.0);
     rig.editor.select (4);
     rig.frames (2);
-    NI_CHECK_SNAPSHOT (rig.editor, "filter-designer-filters");
+    ST_CHECK_SNAPSHOT (rig.editor, "filter-designer-filters");
 }
 }

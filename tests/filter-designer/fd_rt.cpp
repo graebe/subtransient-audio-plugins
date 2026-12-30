@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * NI Filter Designer's audio callback allocates nothing, on the JUCE shell.
+ * Subtransient Filter Designer's audio callback allocates nothing, on the JUCE shell.
  *
  *   fd_rt      (run with alloc_guard inserted)
  *
@@ -50,8 +50,8 @@ int main()
     const juce::ScopedJuceInitialiser_GUI gui;
     std::printf ("fd_rt\n");
 
-    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_begin"));
-    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "ni_alloc_watch_end"));
+    const auto begin = reinterpret_cast<void (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_begin"));
+    const auto end = reinterpret_cast<long (*)()> (dlsym (RTLD_DEFAULT, "st_alloc_watch_end"));
     if (begin == nullptr || end == nullptr)
     {
         std::printf ("  the allocation guard is not inserted (DYLD_INSERT_LIBRARIES)  FAIL\n");
@@ -69,7 +69,7 @@ int main()
     escape = nullptr;
     check (end() >= 1, "... and a std::vector's, through the system's operator new", 1);
 
-    ni::fd::Processor processor;
+    st::fd::Processor processor;
     processor.prepareToPlay (sampleRate, blockSize);
 
     juce::AudioBuffer<float> buffer (2, blockSize);
@@ -117,7 +117,7 @@ int main()
     check (allocations == 0, "playback with the window open: the analyzer's rings", allocations);
 
     /* Every control moved while it plays, from the message thread's side. */
-    const int n = ni::fd::Processor::paramCount;
+    const int n = st::fd::Processor::paramCount;
     allocations = 0;
     play (n * 3, false, nullptr, [&] (int k) {
         auto& p = processor.parameter (k % n);
@@ -164,13 +164,13 @@ int main()
     processor.releaseResources();
 
     {
-        ni::fd::Processor mono;
+        st::fd::Processor mono;
         auto layout = mono.getBusesLayout();
         layout.inputBuses.getReference (0) = juce::AudioChannelSet::mono();
         layout.outputBuses.getReference (0) = juce::AudioChannelSet::mono();
         check (mono.setBusesLayout (layout), "a mono layout is taken", 0);
         mono.prepareToPlay (sampleRate, blockSize);
-        mono.parameter (ni::fd::param::node (0, ni::fd::param::type)).setValueNotifyingHost (0.5f);
+        mono.parameter (st::fd::param::node (0, st::fd::param::type)).setValueNotifyingHost (0.5f);
         juce::AudioBuffer<float> one (1, blockSize);
         long monoAllocations = 0;
         for (int k = 0; k < 60; ++k)

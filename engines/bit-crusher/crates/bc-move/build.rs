@@ -2,15 +2,15 @@
 // Copyright (C) 2026 Torben Gräber
 
 /*
- * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (ni_params::chain). This
- * says only how the grid draws NI Bit-Crusher -- the order of its two pages
+ * `chain_params`, WRITTEN FROM THE ENGINE'S TABLE (st_params::chain). This
+ * says only how the grid draws Subtransient Bit-Crusher -- the order of its two pages
  * and each knob's step -- and offers Rate and Cutoff as the Move's own steps
  * (src/steps.rs), sent by name, because a Schwung float turns linearly.
  * src/params.rs says why the module is what it is.
  */
 
 use bc_core::{Kind, Param, Unit};
-use ni_params::chain::{self, Entry, Knob, Wire};
+use st_params::chain::{self, Entry, Knob, Wire};
 
 #[path = "src/steps.rs"]
 mod steps;
