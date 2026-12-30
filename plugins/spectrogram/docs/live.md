@@ -117,7 +117,7 @@ that is early starts left of its line, and a swung one sits between two lines.
 
 ## Listening in on other tracks
 
-Put an **Subtransient Listen-In** on the track you want and give it a name. The
+Put a **Subtransient Listen-In** on the track you want and give it a name. The
 Spectrogram then lists every bus that exists, by that name, in two separate
 controls — and they are separate on purpose, because they answer different
 questions. It reads up to three buses at once beside its own input.

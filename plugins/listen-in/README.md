@@ -31,7 +31,7 @@ would need two Spectrograms on two tracks, each drawing its own picture, and
 your eyes doing the overlay. What you want is both spectra in **one** picture,
 and that needs one analyzer able to read audio from somewhere it is not.
 
-This is that somewhere. An Subtransient Listen-In on the bass and another on the pad, and a
+This is that somewhere. A Subtransient Listen-In on the bass and another on the pad, and a
 receiver can draw both.
 
 ## Two controls

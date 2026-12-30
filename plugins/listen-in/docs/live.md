@@ -11,7 +11,7 @@ bit for bit, so it can sit in the middle of a chain without changing what comes
 out of it. **Latency is zero** — a tap that made the track arrive late would be
 a tap nobody leaves in place.
 
-Put it *after* whatever you want to hear. An Subtransient Listen-In before the compressor
+Put it *after* whatever you want to hear. A Subtransient Listen-In before the compressor
 publishes the uncompressed signal, which is sometimes what you want and is
 almost never what you meant.
 
@@ -38,7 +38,7 @@ title bar. The **Subtransient** mark sits at the right end of the hint bar.
 
 - **Subtransient Spectrogram** draws a bus's spectrum beside its own track's, and
   compares two for the frequencies they fight over.
-- **Subtransient Side-Chain** draws a bus behind its duck: put an Subtransient Listen-In on the
+- **Subtransient Side-Chain** draws a bus behind its duck: put a Subtransient Listen-In on the
   kick, choose it as the Side-Chain's **Kick**, and the kick appears in amber
   under the shape, where it sounded
   ([Seeing the kick](../../side-chain/docs/live.md#seeing-the-kick)).
