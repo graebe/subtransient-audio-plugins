@@ -65,7 +65,7 @@ extern char** environ;
 
 using namespace st::spectrogram;
 using Bytes = std::vector<std::uint8_t>;
-namespace st = spectro::state;
+namespace saved = spectro::state;
 
 namespace
 {
@@ -82,9 +82,9 @@ Bytes fixture (const juce::String& scenario)
 /* A fixture as this build saves it back: its session, the grid after it. */
 Bytes savedBack (const Bytes& chunk)
 {
-    const auto got = st::read (chunk.data(), chunk.size(), st::Fields {});
+    const auto got = saved::read (chunk.data(), chunk.size(), saved::Fields {});
     REQUIRE (got.has_value());
-    return st::write (got->fields, got->bypass.value_or (false));
+    return saved::write (got->fields, got->bypass.value_or (false));
 }
 
 /* A transport playing at 120 BPM in 3/4 from bar 1, moved on by the caller. */
@@ -280,7 +280,7 @@ TEST_CASE ("both iPlug2 fixtures load to their session and bypass, and save back
     {
         CAPTURE (scenario);
         const auto bytes = fixture (scenario);
-        const auto decoded = st::read (bytes.data(), bytes.size(), st::Fields {});
+        const auto decoded = saved::read (bytes.data(), bytes.size(), saved::Fields {});
         REQUIRE (decoded.has_value());
 
         Instance a;
@@ -305,12 +305,12 @@ TEST_CASE ("both iPlug2 fixtures load to their session and bypass, and save back
 
 TEST_CASE ("a set saved bypassed reopens bypassed, and saves so again")
 {
-    st::Fields f;
+    saved::Fields f;
     f.sources = { 3 };
     f.view = { 0, 1 };
     f.rangeLo = 200.0f;
     f.rangeHi = 4000.0f;
-    const auto bytes = st::write (f, true);
+    const auto bytes = saved::write (f, true);
     Instance a;
     a.load (bytes);
     CHECK (a.bypassed());
@@ -347,7 +347,7 @@ TEST_CASE ("a load on the host's thread is what a save straight after it writes,
     std::thread host ([&] { a.load (session); });
     host.join();
     /* Before the message thread has applied it. */
-    CHECK (a.p.session().applied() == st::Fields {});
+    CHECK (a.p.session().applied() == saved::Fields {});
     CHECK (a.save() == savedBack (session));
     a.p.service();
     CHECK (a.p.session().applied().sources == std::vector<unsigned int> { 2, 5 });
@@ -503,12 +503,12 @@ TEST_CASE ("the session's commands apply at once and mark the set unsaved; a loa
     CHECK (a.p.session().applied().grid == 5);
     CHECK (a.ear.dirty == 5);
     m.setGrid (99);
-    CHECK (m.session().grid == st::maxGrid);
+    CHECK (m.session().grid == saved::maxGrid);
     m.setGrid (5);
 
     /* What a set writes now is what the window shows. */
     const auto saved = a.save();
-    const auto back = st::read (saved.data(), saved.size(), st::Fields {});
+    const auto back = saved::read (saved.data(), saved.size(), saved::Fields {});
     REQUIRE (back.has_value());
     CHECK (back->fields.rangeLo == 40.0f);
     CHECK (back->fields.clashFloorDb == -50.0f);

@@ -599,7 +599,7 @@ TEST_CASE ("listen-in: the tips take the bar to space-4 before the Signature")
     CHECK (st::ui::clausesWidth (bar.getConventions()) <= (float) bar.tipsBounds().getWidth());
     CHECK (bar.tipsBounds().getRight() + st::ui::Hint::gap == bar.signature().getX());
     /* The room InfoLines.h counts on for the status line's head. */
-    CHECK (bar.tipsBounds().getWidth() == 186);
+    CHECK (bar.tipsBounds().getWidth() == 170);
 }
 
 TEST_CASE ("listen-in: every control has its line, within the limit")

@@ -39,7 +39,7 @@
 #include <unistd.h>
 #include <vector>
 
-namespace st = spectro::state;
+namespace saved = spectro::state;
 using Bytes = std::vector<std::uint8_t>;
 
 namespace
@@ -47,22 +47,22 @@ namespace
 
 Bytes fixture (const char* scenario)
 {
-    std::ifstream in (std::string (ST_FIXTURES) + "/SubtransientSpectrogram/" + scenario + ".component.bin",
+    std::ifstream in (std::string (ST_FIXTURES) + "/NISpectrogram/" + scenario + ".component.bin",
                       std::ios::binary);
     REQUIRE (in.good());
     return Bytes (std::istreambuf_iterator<char> (in), std::istreambuf_iterator<char>());
 }
 
 /* A chunk as the current build writes it, read back over the defaults. */
-std::optional<st::Loaded> reread (const Bytes& b)
+std::optional<saved::Loaded> reread (const Bytes& b)
 {
-    return st::read (b.data(), b.size(), st::Fields {});
+    return saved::read (b.data(), b.size(), saved::Fields {});
 }
 
 /* The i-th of a run of distinct sessions, every field moved. */
-st::Fields variant (int i)
+saved::Fields variant (int i)
 {
-    st::Fields f;
+    saved::Fields f;
     f.sources = { unsigned (1 + i % 16), unsigned (1 + (i * 7 + 3) % 16) };
     f.clashFloorDb = -90.0f + float (i % 60);
     f.clashBalanceDb = 1.0f + float (i % 20);
@@ -72,7 +72,7 @@ st::Fields variant (int i)
     f.clashOn = (i % 2) != 0;
     f.rangeLo = 20.0f + float (i);
     f.rangeHi = 5000.0f + float (i);
-    f.grid = i % (st::maxGrid + 1);
+    f.grid = i % (saved::maxGrid + 1);
     return f;
 }
 
@@ -111,7 +111,7 @@ void putString (Bytes& out, const std::string& s)
 
 TEST_CASE ("a fresh session's strings are FORMAT.md's defaults")
 {
-    CHECK (st::strings (st::Fields {})
+    CHECK (saved::strings (saved::Fields {})
            == std::vector<std::string> { "", "-60.00:12.00", "0", "0:1:0", "10.00:20000.00", "0" });
 }
 
@@ -120,16 +120,16 @@ TEST_CASE ("both iPlug2 fixtures decode to their sessions and are written back b
     const auto fresh = fixture ("default");
     auto got = reread (fresh);
     REQUIRE (got.has_value());
-    CHECK (got->fields == st::Fields {});
+    CHECK (got->fields == saved::Fields {});
     CHECK (got->bypass == std::optional<bool> (false));
-    CHECK (st::write (got->fields, false) == withGrid (fresh));
+    CHECK (saved::write (got->fields, false) == withGrid (fresh));
 
     /* The editor's Bass zoom with buses 2 and 5 beside this track, the clash
      * between them (session.json). */
     const auto session = fixture ("session");
     got = reread (session);
     REQUIRE (got.has_value());
-    st::Fields want;
+    saved::Fields want;
     want.sources = { 2, 5 };
     want.view = { 0, 1, 2 };
     want.cmpA = 1;
@@ -138,7 +138,7 @@ TEST_CASE ("both iPlug2 fixtures decode to their sessions and are written back b
     want.rangeLo = 40.0f;
     want.rangeHi = 800.0f;
     CHECK (got->fields == want);
-    CHECK (st::write (got->fields, false) == withGrid (session));
+    CHECK (saved::write (got->fields, false) == withGrid (session));
 }
 
 TEST_CASE ("a reader of five strings reads what this build writes: the same session, the same bypass")
@@ -150,7 +150,7 @@ TEST_CASE ("a reader of five strings reads what this build writes: the same sess
         const auto before = st::nist::read (fiveStrings(), old.data(), old.size());
         auto f = reread (old)->fields;
         f.grid = 5;
-        const auto now = st::write (f, true);
+        const auto now = saved::write (f, true);
         const auto after = st::nist::read (fiveStrings(), now.data(), now.size());
         REQUIRE (before.has_value());
         REQUIRE (after.has_value());
@@ -161,24 +161,24 @@ TEST_CASE ("a reader of five strings reads what this build writes: the same sess
 
 TEST_CASE ("a chunk from before the grid opens with no grid, and the grid is kept by a save")
 {
-    st::Fields current;
+    saved::Fields current;
     current.grid = 4;
     const auto old = fixture ("session");
-    const auto got = st::read (old.data(), old.size(), current);
+    const auto got = saved::read (old.data(), old.size(), current);
     REQUIRE (got.has_value());
     /* Missing, the string keeps the value it had -- here, the caller's. */
     CHECK (got->fields.grid == 4);
     CHECK (reread (old)->fields.grid == 0);
 
-    st::Fields f;
-    f.grid = st::maxGrid;
-    CHECK (st::strings (f).back() == "8");
-    CHECK (reread (st::write (f, false))->fields.grid == st::maxGrid);
+    saved::Fields f;
+    f.grid = saved::maxGrid;
+    CHECK (saved::strings (f).back() == "8");
+    CHECK (reread (saved::write (f, false))->fields.grid == saved::maxGrid);
 }
 
 TEST_CASE ("a session: save, load, save again -- the same bytes, the bypass with them")
 {
-    st::Fields f;
+    saved::Fields f;
     f.sources = { 3, 4, 9 };
     f.clashFloorDb = -48.5f;
     f.clashBalanceDb = 6.25f;
@@ -189,21 +189,21 @@ TEST_CASE ("a session: save, load, save again -- the same bytes, the bypass with
     f.rangeLo = 40.0f;
     f.rangeHi = 800.0f;
     f.grid = 6;
-    const auto first = st::write (f, true);
+    const auto first = saved::write (f, true);
     const auto got = reread (first);
     REQUIRE (got.has_value());
     CHECK (got->fields == f);
     CHECK (got->bypass == std::optional<bool> (true));
-    CHECK (st::write (got->fields, *got->bypass) == first);
+    CHECK (saved::write (got->fields, *got->bypass) == first);
 }
 
 TEST_CASE ("an earlier build's chunk -- the selection only, no header -- still loads")
 {
     Bytes legacy;
     putString (legacy, "3,4");
-    st::Fields current;
+    saved::Fields current;
     current.rangeLo = 2000.0f;
-    auto got = st::read (legacy.data(), legacy.size(), current);
+    auto got = saved::read (legacy.data(), legacy.size(), current);
     REQUIRE (got.has_value());
     CHECK (got->fields.sources == std::vector<unsigned int> { 3, 4 });
     /* What it does not carry keeps the value it had. */
@@ -214,20 +214,20 @@ TEST_CASE ("an earlier build's chunk -- the selection only, no header -- still l
     const std::int32_t on = 1;
     legacy.insert (legacy.end(), reinterpret_cast<const std::uint8_t*> (&on),
                    reinterpret_cast<const std::uint8_t*> (&on) + 4);
-    got = st::read (legacy.data(), legacy.size(), st::Fields {});
+    got = saved::read (legacy.data(), legacy.size(), saved::Fields {});
     REQUIRE (got.has_value());
     CHECK (got->bypass == std::optional<bool> (true));
 }
 
 TEST_CASE ("a chunk may end after any string, and each missing one keeps its value")
 {
-    const auto all = st::strings (variant (3));
+    const auto all = saved::strings (variant (3));
     for (std::size_t n = 1; n <= all.size(); ++n)
     {
         CAPTURE (n);
-        st::Fields f;
-        REQUIRE (st::apply (std::vector<std::string> (all.begin(), all.begin() + (long) n), f));
-        st::Fields want;
+        saved::Fields f;
+        REQUIRE (saved::apply (std::vector<std::string> (all.begin(), all.begin() + (long) n), f));
+        saved::Fields want;
         want.sources = variant (3).sources;
         if (n > 1)
         {
@@ -255,8 +255,8 @@ TEST_CASE ("a chunk may end after any string, and each missing one keeps its val
 
 TEST_CASE ("a string that does not read keeps its value; the selection does not and is refused")
 {
-    st::Fields f = variant (1);
-    CHECK (st::apply ({ "2,7", "nonsense", "", "x", "800:40", "9" }, f));
+    saved::Fields f = variant (1);
+    CHECK (saved::apply ({ "2,7", "nonsense", "", "x", "800:40", "9" }, f));
     CHECK (f.sources == std::vector<unsigned int> { 2, 7 });
     CHECK (f.clashFloorDb == variant (1).clashFloorDb);
     /* A spectrogram showing nothing is a broken plugin, not a view. */
@@ -266,19 +266,19 @@ TEST_CASE ("a string that does not read keeps its value; the selection does not 
     CHECK (f.rangeLo == variant (1).rangeLo);
     /* A grid finer than 1/128 is not one this build draws. */
     CHECK (f.grid == variant (1).grid);
-    CHECK (st::apply ({ "", "", "", "", "0:800", "x" }, f));
+    CHECK (saved::apply ({ "", "", "", "", "0:800", "x" }, f));
     CHECK (f.grid == variant (1).grid);
     CHECK (f.rangeLo == variant (1).rangeLo);
 
     const auto before = f;
-    CHECK_FALSE (st::apply ({}, f));
-    CHECK_FALSE (st::apply ({ "2;5" }, f));
+    CHECK_FALSE (saved::apply ({}, f));
+    CHECK_FALSE (saved::apply ({ "2;5" }, f));
     CHECK (f == before);
 }
 
 TEST_CASE ("an empty chunk is refused: the very first build wrote nothing")
 {
-    CHECK_FALSE (st::read (nullptr, 0, st::Fields {}).has_value());
+    CHECK_FALSE (saved::read (nullptr, 0, saved::Fields {}).has_value());
 }
 
 TEST_CASE ("random bytes are refused")
@@ -300,13 +300,13 @@ namespace
 
 /* The receiver calls, recorded -- and each one checked to be on the thread
  * that is allowed to make it. `forward` passes them to a real receiver. */
-struct Recorder final : st::Session::Sink
+struct Recorder final : saved::Session::Sink
 {
     std::thread::id main = std::this_thread::get_id();
     srecv_t* forward = nullptr;
     std::atomic<int> offMain { 0 };
     int sources = 0, clash = 0, range = 0;
-    st::Fields last;
+    saved::Fields last;
 
     void onMain()
     {
@@ -370,7 +370,7 @@ struct Watchdog
     }
 };
 
-bool loadInto (st::Session& s, const Bytes& chunk)
+bool loadInto (saved::Session& s, const Bytes& chunk)
 {
     std::optional<bool> bypass;
     return s.load (chunk.data(), chunk.size(), bypass);
@@ -380,10 +380,10 @@ bool loadInto (st::Session& s, const Bytes& chunk)
 
 TEST_CASE ("a load on the host's thread waits for the message thread's next service")
 {
-    st::Session s;
+    saved::Session s;
     Recorder sink;
-    const st::Fields loaded = variant (5);
-    const Bytes chunk = st::write (loaded, false);
+    const saved::Fields loaded = variant (5);
+    const Bytes chunk = saved::write (loaded, false);
     const auto before = s.revision();
 
     bool ok = false;
@@ -393,11 +393,11 @@ TEST_CASE ("a load on the host's thread waits for the message thread's next serv
     CHECK (s.revision() != before);
 
     CHECK (sink.calls() == 0);
-    CHECK (s.applied() == st::Fields {});
+    CHECK (s.applied() == saved::Fields {});
 
     /* SAVED STATE NEVER REGRESSES: a save before the message thread has
      * applied the load writes the load, byte for byte. */
-    CHECK (st::write (s.get(), false) == chunk);
+    CHECK (saved::write (s.get(), false) == chunk);
 
     /* The next service applies all of it, and says it was a load. */
     CHECK (s.service (sink));
@@ -417,7 +417,7 @@ TEST_CASE ("a load on the host's thread waits for the message thread's next serv
 
 TEST_CASE ("a refused chunk marks nothing and moves no revision")
 {
-    st::Session s;
+    saved::Session s;
     Recorder sink;
     const auto before = s.revision();
     std::thread host ([&] { CHECK_FALSE (loadInto (s, Bytes {})); });
@@ -425,21 +425,21 @@ TEST_CASE ("a refused chunk marks nothing and moves no revision")
     CHECK (s.revision() == before);
     CHECK_FALSE (s.service (sink));
     CHECK (sink.calls() == 0);
-    CHECK (s.get() == st::Fields {});
+    CHECK (s.get() == saved::Fields {});
 }
 
 TEST_CASE ("an edit reaches the receiver only in the part that moved")
 {
-    st::Session s;
+    saved::Session s;
     Recorder sink;
     const auto before = s.revision();
-    s.edit ([] (st::Fields& f) { f.view = { 0, 1 }; });
+    s.edit ([] (saved::Fields& f) { f.view = { 0, 1 }; });
     CHECK (s.revision() != before);
     CHECK_FALSE (s.service (sink)); /* an edit is not a load */
     CHECK (sink.calls() == 0);      /* and the view is not the receiver's */
     CHECK (s.applied().view == std::vector<int> { 0, 1 });
 
-    s.edit ([] (st::Fields& f) { f.sources = { 2 }; });
+    s.edit ([] (saved::Fields& f) { f.sources = { 2 }; });
     s.service (sink);
     CHECK (sink.sources == 1);
     CHECK (sink.clash == 0);
@@ -456,12 +456,12 @@ TEST_CASE ("loads on the host's thread beside the message thread's service: the 
            "only ever called from the message thread, and the last load is what it ends up with")
 {
     Watchdog dog ("state loads beside the message thread's service");
-    st::Session s;
+    saved::Session s;
     Recorder sink;
     constexpr int loads = 300;
     std::vector<Bytes> chunks;
     for (int i = 0; i < loads; ++i)
-        chunks.push_back (st::write (variant (i), false));
+        chunks.push_back (saved::write (variant (i), false));
 
     std::atomic<bool> loading { true };
     std::atomic<int> refused { 0 };
@@ -471,7 +471,7 @@ TEST_CASE ("loads on the host's thread beside the message thread's service: the 
             if (! loadInto (s, c))
                 refused.fetch_add (1);
             /* A save between loads, as auval's stress test does. */
-            if (st::write (s.get(), false).empty())
+            if (saved::write (s.get(), false).empty())
                 refused.fetch_add (1);
         }
         loading.store (false);
@@ -500,13 +500,13 @@ TEST_CASE ("the same, against a running receiver: nothing waits forever")
     REQUIRE (r);
     REQUIRE (srecv_start (r) == 1);
 
-    st::Session s;
+    saved::Session s;
     Recorder sink;
     sink.forward = r;
     constexpr int loads = 100;
     std::vector<Bytes> chunks;
     for (int i = 0; i < loads; ++i)
-        chunks.push_back (st::write (variant (i), false));
+        chunks.push_back (saved::write (variant (i), false));
 
     std::atomic<bool> loading { true };
     std::thread host ([&] {

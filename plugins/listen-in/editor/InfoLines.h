@@ -65,7 +65,7 @@ inline juce::String statusText (Status s)
  * Bus parameter's text) and the name the plugin keeps, `kept`. The longest,
  * listening on bus 16 under a 31-character name, is 68 characters.
  *
- * LONGER THAN THE BAR. This 360px window leaves the tips 186px, about thirty
+ * LONGER THAN THE BAR. This 360px window leaves the tips 170px, about 28
  * characters, so the bar shows the head of the line and an ellipsis: the
  * whole reason a bus is not live is the screen reader's, not the eye's.
  * Cutting these lines to fit ("Status — bus 3 held elsewhere") is the
